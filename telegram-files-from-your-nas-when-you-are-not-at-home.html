@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If you need Telegram files from your NAS when you are not at home</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/telegram-files-from-your-nas-when-you-are-not-at-home.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>If you need Telegram files from your NAS when you are not at home</h1>
+<p>The usual pattern is simple: large files from Telegram groups are easier to keep on a NAS than on a phone, and then you leave the house and cannot reach them. If you already save downloads to your own storage, the missing piece is often access away from home, not another copy on the phone.</p>
+<p>ALinkgram is an unofficial third-party Telegram client for iPhone. It can save finished downloads to a NAS over WebDAV or SMB, open files from that share, and play videos while they download. Tailscale is built in so you can reach the NAS when you are not on the home network.</p>
+<p>That last point should be stated carefully. Tailscale, in this app, is for reaching your own storage. It is not described as a general-purpose networking tool, and it should not be treated as one.</p>
+<h2>What to test before you rely on it</h2>
+<ul>
+<li>Confirm the NAS share works at home, with a small file, before you travel.</li>
+<li>Decide whether the phone copy should be deleted after a successful save. Leave that off until you have seen a few files arrive.</li>
+<li>Remember that automatic saving works while the app is running. A download you start and then abandon may need a check later.</li>
+<li>Try opening a file from the NAS once you are on a different network, after Tailscale is set up.</li>
+</ul>
+<h2>What stays the same</h2>
+<p>Your chats remain on the Telegram network. ALinkgram runs no servers of its own and does not keep a copy of your files for you. If the NAS is asleep, misconfigured, or unreachable, the client cannot invent another place for those files to be.</p>
+<p>Free to download: <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">https://apps.apple.com/us/app/alinkgram/id6834787235</a></p>
+<p>Website: <a href="https://alinkgram.com">https://alinkgram.com</a></p>
+<p>Setup questions: <a href="https://t.me/ALinkgram">https://t.me/ALinkgram</a> or support@alinkgram.com.</p>
+<p><i>Disclosure: I work on ALinkgram. It is an unofficial third-party Telegram client for iPhone and is not affiliated with Telegram FZ-LLC.</i></p>
+</article>
+<footer>
+<p>ALinkgram is an unofficial third-party Telegram client for iPhone and is not affiliated with Telegram FZ-LLC.</p>
+<p><a href="./">All notes</a></p>
+</footer>
+</body>
+</html>
