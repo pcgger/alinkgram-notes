@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videos can play while they download from your own NAS in ALinkgram, but the NAS is yours</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/videos-can-play-while-they-download-from-your-own-nas-in-alinkgram-but-the-nas-is-yours.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Videos can play while they download from your own NAS in ALinkgram, but the NAS is yours</h1>
+<p>The ALinkgram product page says that downloads can land on your NAS automatically and that videos play while they download. That sentence is easy to read as a promise about every file and every connection, so it helps to read it slowly. It describes a feature of this iPhone client working with storage that you provide. It does not describe a service that ALinkgram runs for you.</p>
+<p>Start with the storage. ALinkgram does not provide a NAS. You connect your own over WebDAV or SMB, and the page lists auto-saving downloads and streaming while downloading as part of that NAS feature. Built-in Tailscale is described as a way to reach your own NAS when you are away from home. If you have not connected storage, there is nothing for the NAS feature to stream from, and the rest of the client keeps working as an ordinary Telegram client.</p>
+<p>Next, the words "while they download." Playing a video while it downloads is a convenience, not a guarantee of smooth playback. How well it works depends on the file, on the connection between your phone and Telegram, and on the path to your own storage. I will not promise a speed, a file size, or a format that always plays. If a video stutters, that is a reason to check your network and your NAS, not evidence that the feature is described as broken.</p>
+<p>Auto-saving is a related but separate option. It only runs while the app is running, and deleting the phone copy after a save is its own choice. Streaming a video from a download in progress is not the same decision as keeping a copy on the NAS afterward.</p>
+<p>None of this changes who you are signed in as. There is no ALinkgram account to create. A login code, if you need one, comes from Telegram, and your chats stay on Telegram's network. These NAS tools are part of ALinkgram and are not shown in the official Telegram app, Telegram Desktop, or Telegram Web.</p>
+<p>ALinkgram is an unofficial third-party Telegram client for iPhone. It is not affiliated with, endorsed by, or created by Telegram FZ-LLC or Telegram Messenger Inc. You sign in with your own Telegram account, and the client talks to Telegram directly.</p>
+<p>The app is on the <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a>. The product site is <a href="https://alinkgram.com/">https://alinkgram.com</a>. Browser utilities are at <a href="https://tools.alinkgram.com">https://tools.alinkgram.com</a>. Questions can go to t.me/ALinkgram or support@alinkgram.com.</p>
+</article>
+<footer>
+<p>ALinkgram is an unofficial third-party Telegram client for iPhone and is not affiliated with Telegram FZ-LLC.</p>
+<p>Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
