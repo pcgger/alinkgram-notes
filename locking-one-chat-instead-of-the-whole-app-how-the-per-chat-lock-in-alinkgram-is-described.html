@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locking one chat instead of the whole app: how the per-chat lock in ALinkgram is described</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/locking-one-chat-instead-of-the-whole-app-how-the-per-chat-lock-in-alinkgram-is-described.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Locking one chat instead of the whole app: how the per-chat lock in ALinkgram is described</h1>
+<p>Most of us have one or two Telegram chats we would rather not have open on the screen when the phone is passed around: a family thread, a work group, a conversation with a bank bot. This note looks at how the ALinkgram product page describes locking a single chat, and what you can reasonably take from that description.</p>
+<p>The page lists two related things under privacy. One is an app lock. The other is a per-chat lock, described as Face ID or a passcode that is asked for before a chosen chat opens. The comparison table on the same page says the official Telegram app for iPhone offers an app-wide passcode only, as of November 2026. That is the page's own comparison, so if this matters to you, check the current official app yourself before deciding.</p>
+<p>The difference is easier to see with an example. An app-wide lock asks for your Face ID or passcode when you open the app, and then everything inside is visible. A per-chat lock is narrower. You can leave the app open for everyday use and still have one sensitive conversation ask again before it opens. For someone who hands their phone to a child to watch a video, that is a small but useful distinction.</p>
+<p>The page also mentions Face ID unlock for the app and end-to-end encrypted Secret Chats, and says chat data connects directly to Telegram. A lock on the phone is not the same thing as encryption between you and the other person, and it does not hide a chat from people who already have access to your Telegram account on another device. It controls who can open the chat on this iPhone, nothing more.</p>
+<p>A few practical thoughts if you try it. First, pick the chats deliberately. Locking everything brings you back to an app-wide lock with extra taps. Second, remember that notifications are a separate matter. Check what your iPhone shows on the lock screen, because a message preview can reveal a lot even when the chat itself is locked. Third, keep your device passcode strong, since Face ID usually falls back to it.</p>
+<p>None of this replaces common sense about what you write in a chat. It is a convenience layer for a shared or borrowed phone, and the product page does not claim more than that. If you want to see how it behaves, the app is free to download according to the page, and you can test the lock on a throwaway chat first.</p>
+<p>This is a description of what the public page says, not a security audit, and I have not tested every situation. Read the Terms of Service for the details, including which advanced features belong to ALinkgram Pro.</p>
+<p>ALinkgram is an unofficial third-party Telegram client for iPhone. It is not affiliated with, endorsed by, or created by Telegram FZ-LLC or Telegram Messenger Inc. You sign in with your own Telegram account.</p>
+<p>The app is on the <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a>. The product site is <a href="https://alinkgram.com/">https://alinkgram.com</a>. Browser utilities are at <a href="https://tools.alinkgram.com">https://tools.alinkgram.com</a>. Questions can go to t.me/ALinkgram or support@alinkgram.com.</p>
+</article>
+<footer>
+<p>ALinkgram is an unofficial third-party Telegram client for iPhone and is not affiliated with Telegram FZ-LLC.</p>
+<p>Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
