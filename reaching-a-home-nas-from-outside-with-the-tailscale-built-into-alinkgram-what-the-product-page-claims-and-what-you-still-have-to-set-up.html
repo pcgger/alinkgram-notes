@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reaching a home NAS from outside with the Tailscale built into ALinkgram: what the product page claims and what you still have to set up</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/reaching-a-home-nas-from-outside-with-the-tailscale-built-into-alinkgram-what-the-product-page-claims-and-what-you-still-have-to-set-up.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Reaching a home NAS from outside with the Tailscale built into ALinkgram: what the product page claims and what you still have to set up</h1>
+<p>Connecting an iPhone app to a NAS at home is easy on your own Wi-Fi and awkward everywhere else. The ALinkgram product page describes a built-in Tailscale option for the away-from-home case, and it helps to be clear about what that does and does not cover.</p>
+<p>The page says ALinkgram can connect to your NAS over WebDAV or SMB, and that downloads can go straight to the NAS, with videos playing while they download. It then lists built-in Tailscale so that you can reach your home NAS from anywhere without a separate app, and it contrasts this with the official Telegram app for iPhone, which it describes as not offering NAS storage or Tailscale, as of November 2026.</p>
+<p>What the page does not say is that the app provides a NAS or a Tailscale network for you. It does not. Your NAS still has to run WebDAV or SMB, and, for remote access, the NAS needs to be part of your own Tailscale network. The built-in piece is the client side on the phone.</p>
+<p>A sensible setup order, based on the page: first make the NAS work on the home network with WebDAV or SMB and confirm the address and login. Then set up Tailscale on the NAS side so it has a Tailscale address. Then try the connection from ALinkgram away from home. If something fails, go back one step instead of changing everything at once.</p>
+<p>Two practical notes. The Local Network permission in iOS settings matters for the at-home case, because iOS asks once and remembers your answer. And a password that was rotated on the NAS is a very common reason for a connection that suddenly stops working.</p>
+<p>The page also says downloads can be saved automatically to the NAS. Check the free space on the NAS before relying on that for large videos.</p>
+<p>I have not tested every NAS model, so this note restates the public page. Some advanced features are part of ALinkgram Pro under the Terms of Service.</p>
+<p>Product page: <a href="https://alinkgram.com">alinkgram.com</a>. App Store: <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram</a>. You sign in with your own Telegram account.</p>
+<p>ALinkgram is an unofficial third-party Telegram client for iPhone and is not affiliated with Telegram.</p>
+</article>
+<footer>
+<p>ALinkgram is an unofficial third-party Telegram client for iPhone and is not affiliated with Telegram FZ-LLC.</p>
+<p>Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
