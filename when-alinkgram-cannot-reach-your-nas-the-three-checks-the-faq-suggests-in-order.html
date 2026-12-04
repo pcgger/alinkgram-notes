@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When ALinkgram cannot reach your NAS: the three checks the FAQ suggests, in order</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/when-alinkgram-cannot-reach-your-nas-the-three-checks-the-faq-suggests-in-order.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>When ALinkgram cannot reach your NAS: the three checks the FAQ suggests, in order</h1>
+<p>A NAS connection that worked yesterday and fails today is one of the more annoying things to debug on a phone. The ALinkgram product page has a short FAQ answer for this that works well as a checklist.</p>
+<p>The answer has three parts. First, make sure the phone and the NAS are on the same network. Second, allow ALinkgram Local Network access. Third, away from home, turn on the built-in Tailscale.</p>
+<p>The same-network check catches a lot. An iPhone can fall back to mobile data when Wi-Fi is weak, or join an isolated guest network. Look at which Wi-Fi network the phone is actually on first.</p>
+<p>The Local Network permission is an iOS setting, not an ALinkgram one. iOS asks the first time an app tries to find devices on your network, and if you tapped Don't Allow at that moment, the app cannot see the NAS even when everything else is right. You can change it later in the iPhone Settings app.</p>
+<p>Tailscale is for the away-from-home case. It is built in, but your NAS still has to be on your own Tailscale network. ALinkgram does not provide the NAS or the storage. The NAS needs WebDAV or SMB turned on.</p>
+<p>If all three checks pass and it still fails, the problem is likely on the NAS side: a changed address, a stopped WebDAV or SMB service, or a password that was rotated. That is a question for your NAS settings rather than the app.</p>
+<p>This note restates the public FAQ plus general networking habits; I have not tested every NAS model.</p>
+<p>ALinkgram is an unofficial third-party Telegram client for iPhone. It is not affiliated with, endorsed by, or created by Telegram FZ-LLC or Telegram Messenger Inc. You sign in with your own Telegram account.</p>
+<p>The app is on the <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a>. The product site is <a href="https://alinkgram.com/">https://alinkgram.com</a>. Browser utilities are at <a href="https://tools.alinkgram.com">https://tools.alinkgram.com</a>. Questions can go to t.me/ALinkgram or support@alinkgram.com.</p>
+</article>
+<footer>
+<p>ALinkgram is an unofficial third-party Telegram client for iPhone and is not affiliated with Telegram FZ-LLC.</p>
+<p>Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
