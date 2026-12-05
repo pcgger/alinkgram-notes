@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading chmod 755 and rwxr-xr-x without guessing: how the Chmod Calculator in ALink Tools turns permission bits into a command</title>
+<meta name="description" content="How the Chmod Calculator in ALink Tools turns permission bits, octal modes and ls-style strings into a command you can copy, and the limits listed on the tool page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/reading-chmod-755-and-rwxr-xr-x-without-guessing-how-the-chmod-calculator-in-alink-tools-turns-permission-bits-into-a-command.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Reading chmod 755 and rwxr-xr-x without guessing: how the Chmod Calculator in ALink Tools turns permission bits into a command</h1>
+<p>File modes are easy to mistype and hard to read back. The Chmod Calculator in ALink Tools lets you tick the permission bits, or type a mode, and shows the matching octal value, the <code>ls</code>-style string and a command you can copy. It runs in the browser tab.</p>
+<h2>Three ways in</h2>
+<p>The tool page describes three inputs that stay in sync:</p>
+<ul>
+<li>Tick the read, write and execute bits for the owner, group and others. Setuid, setgid and the sticky bit are there too, along with presets such as 644 and 755.</li>
+<li>Type an octal mode such as 755 or 0755.</li>
+<li>Type an <code>ls</code>-style string such as rwxr-xr-x, or an absolute assignment such as u=rwx,g=rx,o=rx.</li>
+</ul>
+<p>Change one field and the others update to match.</p>
+<h2>Reading the numbers</h2>
+<p>Each of owner, group and others gets read (4), write (2) and execute (1), added together. So 755 is rwxr-xr-x: the owner can read, write and execute, everyone else can read and execute. A leading fourth digit holds setuid (4), setgid (2) and the sticky bit (1), so 4755 is the same layout with setuid set. In the string, an <code>s</code> or <code>t</code> in the execute position means a special bit is set together with execute, while <code>S</code> or <code>T</code> means it is set without execute.</p>
+<h2>A short routine</h2>
+<ol>
+<li>Open the page and pick the preset closest to what you want.</li>
+<li>Adjust the bits and read the string next to the number. If the string surprises you, the number is probably not what you meant.</li>
+<li>Type the file name in the preview and copy the command.</li>
+<li>Run it yourself in a terminal, after looking at the file you are about to change.</li>
+</ol>
+<h2>What the page does not do</h2>
+<p>According to the page, it only displays a command. It does not run chmod and does not change any file on your device. Relative operators such as <code>u+x</code> are not applied, because they need a starting mode, so use the checkboxes, an octal value or an absolute assignment instead. Access Control Lists, SELinux labels and Windows permissions are out of scope, and umask is not applied. The page says nothing you type is sent to a server.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/chmod-calculator/">tools.alinkgram.com/chmod-calculator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
