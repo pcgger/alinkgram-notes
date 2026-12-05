@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sending an iPhone video to someone on Windows: when MOV to MP4 in ALink Tools copies the streams and when it re-encodes</title>
+<meta name="description" content="When the MOV to MP4 Converter in ALink Tools copies iPhone video streams losslessly, when to re-encode to H.264, and the limits listed on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/sending-an-iphone-video-to-someone-on-windows-when-mov-to-mp4-in-alink-tools-copies-the-streams-and-when-it-re-encodes.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Sending an iPhone video to someone on Windows: when MOV to MP4 in ALink Tools copies the streams and when it re-encodes</h1>
+<p>iPhone and Mac recordings are saved as .mov files. Most apps handle them, but some upload forms, older PCs and websites still ask for .mp4. The MOV to MP4 Converter in ALink Tools makes that change in the browser, and its page is clear about when the conversion is lossless and when it is not.</p>
+<h2>Why it is usually fast</h2>
+<p>MOV and MP4 share the same ISO media file structure. When the MOV already holds H.264 or HEVC video with AAC audio, as nearly all iPhone and Mac recordings do, the tool copies the streams into an MP4 container unchanged. That is remuxing: nothing is decoded or encoded, so quality stays the same and it takes seconds. The page lists lossless copy for H.264, HEVC, AV1 and VP9 video with AAC, MP3, Opus, ALAC or FLAC audio.</p>
+<h2>When to tick re-encode</h2>
+<p>Recent iPhones often record HEVC. According to the page, an HEVC MP4 plays on Apple devices, recent Android phones and Windows with the HEVC extension. For older PCs or Firefox, it suggests ticking "Re-encode to H.264", which converts the video to H.264 and the audio to AAC with your browser's WebCodecs encoders. That is a new lossy encode, so use it only when the other person cannot play the copied file. Re-encoding HEVC also needs a browser that can decode HEVC, such as Safari, or Chrome or Edge on supported hardware.</p>
+<h2>Limits worth knowing</h2>
+<ul>
+<li>The standard mode cannot convert ProRes, because browsers cannot decode it. The page also offers a legacy-codec option with a local software encoder for formats such as ProRes MOV, limited to one file up to 96 MiB, 2 minutes and 1080p.</li>
+<li>Timecode, chapter and extra metadata tracks are not kept.</li>
+<li>The result is held in memory, so multi-gigabyte files may fail on phones.</li>
+</ul>
+<p>The video is never uploaded; conversion runs on your device.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/mov-to-mp4/">tools.alinkgram.com/mov-to-mp4/</a>. The full set of browser tools is at <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
