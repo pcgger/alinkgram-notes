@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cron day-of-month and day-of-week: when both are set, how the Cron Expression Generator in ALink Tools reads them, and what it leaves out</title>
+<meta name="description" content="How the Cron Expression Generator in ALink Tools handles five and six field expressions, the day-of-month and day-of-week rule, and its stated limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/cron-day-of-month-and-day-of-week-when-both-are-set-how-the-cron-expression-generator-in-alink-tools-reads-them-and-what-it-leaves-out.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Cron day-of-month and day-of-week: when both are set, how the Cron Expression Generator in ALink Tools reads them, and what it leaves out</h1>
+<p>A cron line looks simple until two of its fields disagree. The Cron Expression Generator in ALink Tools is a browser page for building or pasting an expression, reading it in plain English and listing upcoming run times. This note follows the tool page and its FAQ; it is not a test of any particular scheduler.</p>
+<h2>What you can enter</h2>
+<p>The page accepts the usual five fields: minute, hour, day of month, month and day of week. A sixth field with leading seconds is also accepted. Names such as JAN and MON work. The page gives <code>*/15 9-17 * * MON-FRI</code> as an example of a five-field expression.</p>
+<h2>The day-of-month and day-of-week rule</h2>
+<p>When both the day-of-month and the day-of-week field are restricted (neither is <code>*</code>), the page follows Unix cron and matches if either field matches. In the page's own words, that reads as "the 1st or Mondays". The FAQ adds that some schedulers combine the two fields with AND instead, so the next-run list on the page is a reason to check your scheduler's documentation, not a replacement for it.</p>
+<h2>Reading the next runs</h2>
+<ul>
+<li>The page lists up to 20 upcoming times, only inside a five-year window.</li>
+<li>You can show them in UTC or in your computer's timezone.</li>
+<li>Impossible dates, for example 31 February, produce no runs.</li>
+<li>Local results follow the device's timezone and daylight-saving rules. The page suggests UTC if you need a schedule that does not shift by an hour.</li>
+</ul>
+<h2>What it does not do</h2>
+<p>The page does not install a crontab or talk to a scheduler. Quartz or Spring characters such as L, W and #, and a year field, are not supported. Shortcuts like <code>@hourly</code> are not accepted in this version; the page suggests writing <code>0 * * * *</code> instead. The plain-English text comes from the cronstrue library, which may read an unusual expression slightly differently from your scheduler, so the page says to confirm the next-run list.</p>
+<h2>A short routine</h2>
+<ol>
+<li>Type the expression and read the English sentence.</li>
+<li>Check the next runs in UTC first, then in local time if that is what your server uses.</li>
+<li>If both day fields are set, decide whether your scheduler uses OR or AND.</li>
+<li>Paste the final line into your own crontab or CI file.</li>
+</ol>
+<p>Nothing you type is uploaded; the page says it runs in the browser tab. Try it at <a href="https://tools.alinkgram.com/cron-generator/">tools.alinkgram.com/cron-generator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
