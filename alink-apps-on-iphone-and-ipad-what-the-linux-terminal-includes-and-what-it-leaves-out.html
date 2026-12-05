@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALink Apps on iPhone and iPad: what the Linux terminal includes, and what it leaves out</title>
+<meta name="description" content="A plain list of what the ALink Apps Linux terminal includes on iPhone and iPad, and the limits its App Store page states.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/alink-apps-on-iphone-and-ipad-what-the-linux-terminal-includes-and-what-it-leaves-out.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>ALink Apps on iPhone and iPad: what the Linux terminal includes, and what it leaves out</h1>
+<p>Free for a limited time: according to the App Store release notes for version 1.1.2, the lifetime purchase for the Android app platform on iPhone is free right now, and the Linux terminal is free.</p>
+<p>ALink Apps is a terminal for iPhone and iPad that runs programs written for arm64 Linux. Before installing a tool like this it helps to know exactly what is in the box and what is not, so this note sticks to what the App Store listing says.</p>
+<h2>What is included</h2>
+<ul>
+<li>A shell, mksh, with the toybox command set: about 240 standard commands, including ls, grep, sed, awk, tar and vi.</li>
+<li>The run-time libraries glibc 2.39 and libstdc++, so ordinary arm64 Linux programs can start without being rebuilt.</li>
+<li>One folder for your files, shared with the Files app.</li>
+<li>A terminal built for a phone: Esc, Tab, Ctrl and arrow keys above the keyboard, paste, scroll-back and external keyboard support.</li>
+<li>Several terminals at once, per-program settings (arguments, environment variables, starting folder) and shortcuts that work from the Shortcuts app or the Home Screen.</li>
+<li>On iPad, any orientation and several windows.</li>
+</ul>
+<h2>What it leaves out</h2>
+<p>The listing is direct about the limits, and they are worth reading before you decide whether this fits your use:</p>
+<ul>
+<li>It is command-line only. There is no graphical desktop, so Linux programs that need a graphical interface will not work.</li>
+<li>Programs are interpreted, so they run slower than on a Linux machine.</li>
+<li>There is no package manager. The system has a fixed set of tools, plus whatever you bring yourself.</li>
+<li>Programs run inside the app only. They cannot see other apps or the rest of your device.</li>
+</ul>
+<h2>How it works, in one paragraph</h2>
+<p>According to the listing, the app implements the Linux system-call interface on top of iOS and interprets arm64 Linux programs instruction by instruction. Nothing is compiled or generated on the device. The product page adds that there is no virtual machine and no cloud involved. I have not benchmarked anything and will not guess at speed; if you have a heavy job in mind, try a small version first.</p>
+<h2>Who it suits</h2>
+<p>People who are comfortable in a shell and want to run a script, a small command-line tool or a test binary on a phone or tablet. If you expect a full Linux desktop or a way to install packages, this is not that, and the listing says so.</p>
+<p>On iPhone there is also a second platform for Android apps installed from APK files you have. That is covered in a separate note, because it has its own limits.</p>
+<p>The app is on the App Store as ALink Apps (Developer Tools, iPhone and iPad, 22 languages, iOS 15 or later): <a href="https://apps.apple.com/us/app/alink-apps/id6838159719">https://apps.apple.com/us/app/alink-apps/id6838159719</a>. The product page is <a href="https://alinkgram.com/apps/">alinkgram.com/apps</a>. Questions: support@alinkgram.com.</p>
+<p>Linux is a registered trademark of Linus Torvalds. Android is a trademark of Google LLC. Both names are used here only to describe what the app runs. ALink Apps is not affiliated with or endorsed by Linus Torvalds, the Linux Foundation or Google.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
