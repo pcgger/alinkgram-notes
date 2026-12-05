@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validating and formatting JSON in the browser: what the JSON Formatter in ALink Tools does with duplicate keys, big numbers and the other converters on the page</title>
+<meta name="description" content="What the JSON Formatter in ALink Tools formats, validates and converts in the browser tab, and the limits listed on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/validating-and-formatting-json-in-the-browser-what-the-json-formatter-in-alink-tools-does-with-duplicate-keys-big-numbers-and-the-other-converters-on-the-page.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Validating and formatting JSON in the browser: what the JSON Formatter in ALink Tools does with duplicate keys, big numbers and the other converters on the page</h1>
+<p>A broken config file usually fails at the first stray comma. The JSON Formatter in ALink Tools is a browser page for beautifying, minifying, sorting keys and catching syntax errors, and it describes itself as safe for API payloads and configs because the work stays in the tab. This note follows the tool page.</p>
+<h2>The basic loop</h2>
+<p>Paste raw JSON into the editor or load a local .json file. Then use Format (2 spaces, 4 spaces or tabs), Minify to compact, or Validate to check syntax. The page also offers key sorting and payload statistics.</p>
+<h2>Details worth knowing</h2>
+<ul>
+<li><strong>Duplicate keys are rejected</strong> rather than silently keeping one of them.</li>
+<li><strong>Number spellings are preserved</strong> in comparisons and round trips, so a value is not quietly rewritten.</li>
+<li>When converting to TypeScript, the page warns that some numbers may lose precision.</li>
+<li>Exports to other formats write dates as ISO strings with millisecond precision, and large integers and non-finite numbers as strings.</li>
+</ul>
+<h2>Other tools on the same page</h2>
+<p>The page lists converters and checkers around the formatter. It reviews JSON-LD for structured data and links to Google's Rich Results Test for real eligibility checks. A path query tool supports members, indexes, wildcards, descendants, slices and selector lists, but filters and functions are unsupported. A schema check covers a subset of JSON Schema 2020-12 without references or regular expressions. The SQL generator needs an array of objects and, as the page says, never executes the SQL it produces.</p>
+<h2>A short routine</h2>
+<ol>
+<li>Validate first, and read the error position.</li>
+<li>Format with the indentation your project uses.</li>
+<li>Check that numbers and dates look the way you expect before exporting.</li>
+<li>Test any generated SQL or types in your own environment.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/json-formatter/">tools.alinkgram.com/json-formatter/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

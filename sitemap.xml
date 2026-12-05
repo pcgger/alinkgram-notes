@@ -40,4 +40,6 @@
   <url><loc>https://pcgger.github.io/alinkgram-notes/unix-timestamp-seconds-or-milliseconds-how-the-unix-timestamp-converter-in-alink-tools-guesses-the-unit-and-when-to-pick-it-yourself.html</loc></url>
   <url><loc>https://pcgger.github.io/alinkgram-notes/several-computers-in-tabs-on-an-iphone-what-alink-rdp-says-about-tabs-automatic-reconnect-and-returning-to-the-app.html</loc></url>
   <url><loc>https://pcgger.github.io/alinkgram-notes/checking-a-download-against-the-checksum-on-the-vendor-page-how-the-hash-generator-in-alink-tools-compares-md5-sha-1-and-sha-256-and-what-it-does-not-prove.html</loc></url>
+  <url><loc>https://pcgger.github.io/alinkgram-notes/validating-and-formatting-json-in-the-browser-what-the-json-formatter-in-alink-tools-does-with-duplicate-keys-big-numbers-and-the-other-converters-on-the-page.html</loc></url>
+  <url><loc>https://pcgger.github.io/alinkgram-notes/certificate-fingerprints-admin-mode-and-the-two-way-clipboard-what-the-alink-rdp-listing-says-about-the-windows-connection-details.html</loc></url>
 </urlset>
