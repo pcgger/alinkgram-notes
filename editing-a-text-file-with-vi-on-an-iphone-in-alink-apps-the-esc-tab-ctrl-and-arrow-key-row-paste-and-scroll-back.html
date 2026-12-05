@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editing a text file with vi on an iPhone in ALink Apps: the Esc, Tab, Ctrl and arrow key row, paste and scroll-back</title>
+<meta name="description" content="How the Esc, Tab, Ctrl and arrow key row, paste and scroll-back in the ALink Apps terminal make vi usable on an iPhone, with the limits from the App Store listing.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/editing-a-text-file-with-vi-on-an-iphone-in-alink-apps-the-esc-tab-ctrl-and-arrow-key-row-paste-and-scroll-back.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+figure { margin: 1.5rem 0; } figcaption { font-size: .85rem; opacity: .8; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Editing a text file with vi on an iPhone in ALink Apps: the Esc, Tab, Ctrl and arrow key row, paste and scroll-back</h1>
+<p>Limited time: until December 17, 2026, the lifetime purchase for the Android app platform in ALink Apps (iPhone) is free. Get it and keep it. The Linux terminal, on iPhone and iPad, is free.</p>
+<p>A text editor is one of the first things people try in any terminal, and on a phone it is also where the on-screen keyboard gets in the way. ALink Apps includes vi among its built-in commands, and its terminal adds a key row designed for exactly this. Here is how the pieces fit, based on the App Store listing.</p>
+<h2>What the terminal gives you</h2>
+<p>The listing describes "a terminal made for a phone": Esc, Tab, Ctrl and arrow keys above the keyboard, paste, scroll-back, and support for external keyboards. The shell is mksh with the toybox command set, about 240 standard commands, including ls, grep, sed, awk, tar and vi.</p>
+<figure><img src="./img/screenshot_terminal_1320x2868.png" alt="ALink Apps screenshot: the terminal on iPhone with the Esc, Tab, Ctrl and arrow key row above the keyboard" width="440" height="956" style="max-width:100%;height:auto"><figcaption>Screenshot from the ALink Apps promo kit (iPhone).</figcaption></figure>
+<h2>Why that key row matters for vi</h2>
+<ul>
+<li><strong>Esc</strong> is how you leave insert mode in vi. The iPhone keyboard has no Esc key of its own, so having it above the keyboard is what makes vi usable at all.</li>
+<li><strong>Arrow keys</strong> let you move the cursor without switching modes, which is handy when a long line needs a fix in the middle.</li>
+<li><strong>Ctrl</strong> gives you the control-key combinations that terminal programs expect.</li>
+<li><strong>Tab</strong> is there for programs and shells that use it, so you are not hunting for it on the keyboard.</li>
+</ul>
+<h2>A short routine</h2>
+<ol>
+<li>Put the file you want to change in the ALink Apps folder through the Files app. The listing says your files live in one folder shared with Files.</li>
+<li>Open a terminal, run ls to confirm the file is there, then open it with vi.</li>
+<li>Make the change, press Esc, and save and quit as you would in vi anywhere.</li>
+<li>Check the result with grep, or with sed for a quick look at a few lines, and use scroll-back to read output that ran off the screen.</li>
+<li>If the change was for one of your own programs, run it again from its entry on the first page.</li>
+</ol>
+<p>On iPad, or with an external keyboard on iPhone, the same steps work with physical keys.</p>
+<h2>Limits to keep in mind</h2>
+<ul>
+<li>The Linux platform is command-line only: there is no graphical desktop, so graphical editors are not an option.</li>
+<li>There is no package manager. The tools are a fixed set, plus programs you bring yourself as arm64 Linux binaries.</li>
+<li>Programs are interpreted, so they run slower than on a Linux machine. For editing text this rarely matters, but it is worth knowing for heavier jobs.</li>
+<li>Programs run inside ALink Apps only and cannot see other apps or the rest of your device, which is why files go in through the Files app.</li>
+</ul>
+<p>The app is on the App Store as ALink Apps (version 1.1.2, Developer Tools, iPhone and iPad, 22 languages, iOS 15 or later): <a href="https://apps.apple.com/us/app/alink-apps/id6838159719">https://apps.apple.com/us/app/alink-apps/id6838159719</a>. The product page is <a href="https://alinkgram.com/apps/">alinkgram.com/apps</a>. Pricing in short: the Linux platform is free; the Android app platform, on iPhone only, is an in-app purchase (monthly, yearly or lifetime). Questions: support@alinkgram.com.</p>
+<p>Linux is a registered trademark of Linus Torvalds. Android is a trademark of Google LLC. Both names are used here only to describe what the app runs. ALink Apps is not affiliated with or endorsed by Linus Torvalds, the Linux Foundation or Google.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
