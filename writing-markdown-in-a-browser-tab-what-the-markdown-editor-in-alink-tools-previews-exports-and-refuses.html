@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing Markdown in a browser tab: what the Markdown Editor in ALink Tools previews, exports and refuses</title>
+<meta name="description" content="What the Markdown Editor in ALink Tools previews, converts and exports in the browser tab, and the limits listed on the tool page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/writing-markdown-in-a-browser-tab-what-the-markdown-editor-in-alink-tools-previews-exports-and-refuses.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Writing Markdown in a browser tab: what the Markdown Editor in ALink Tools previews, exports and refuses</h1>
+<p>Sometimes you just want to draft a README or a note in Markdown, see how it will look, and get a file out. The Markdown Editor in ALink Tools does that in the browser tab, with a live preview and a few conversions around it.</p>
+<h2>The basic loop</h2>
+<p>According to the tool page, you type or paste Markdown, or load a local .md or .txt file. The preview updates as you type. When you are done you can download the source as .md, or the sanitized preview as .html. The page says HTML inside your Markdown is sanitized, so scripts and dangerous tags cannot run.</p>
+<h2>Other things on the page</h2>
+<ul>
+<li><strong>HTML to Markdown.</strong> Paste HTML and convert it. The page says the pasted HTML stays in the browser, scripts are not executed and links or images are not fetched. Images and active content are removed and complex tables become text, so review the result.</li>
+<li><strong>Markdown to PDF.</strong> Export to a searchable PDF with automatic pagination. You can set paper size, margin, font size and page numbers. The page lists limits of 50,000 characters, 2,000 source lines and 100 PDF pages.</li>
+<li><strong>Print layout.</strong> Preview landscape pages, right-to-left text and up to eight local PNG or JPEG images, then save a PDF from the print dialog.</li>
+</ul>
+<h2>A short routine</h2>
+<ol>
+<li>Paste or load your draft and read the preview, not just the source.</li>
+<li>Fix anything that renders oddly before exporting.</li>
+<li>Download the .md file. The page says text is not saved automatically, so closing the tab discards unsaved edits.</li>
+<li>Only then export a PDF or HTML if you need one.</li>
+</ol>
+<h2>Limits to know first</h2>
+<p>The page lists what is not supported or is stripped: LaTeX math, Mermaid diagrams, some footnote styles and raw HTML widgets. The preview is not a word processor, so fonts and page layout come from the page rather than from a published article. Very large pastes, over about 500,000 characters, are refused. The PDF export uses bundled fonts that cover Latin, Greek and Cyrillic; CJK, right-to-left scripts and emoji are rejected there.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/markdown-editor/">tools.alinkgram.com/markdown-editor/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
