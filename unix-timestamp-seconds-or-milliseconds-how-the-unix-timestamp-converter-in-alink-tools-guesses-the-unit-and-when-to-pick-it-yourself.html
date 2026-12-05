@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unix timestamp, seconds or milliseconds: how the Unix Timestamp Converter in ALink Tools guesses the unit, and when to pick it yourself</title>
+<meta name="description" content="How the Unix Timestamp Converter in ALink Tools treats 10 and 13 digit values, ISO 8601 input, time zones and its stated limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/unix-timestamp-seconds-or-milliseconds-how-the-unix-timestamp-converter-in-alink-tools-guesses-the-unit-and-when-to-pick-it-yourself.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Unix timestamp, seconds or milliseconds: how the Unix Timestamp Converter in ALink Tools guesses the unit, and when to pick it yourself</h1>
+<p>A number like 1700000000 in a log line is easy to read wrongly if you are not sure whether it counts seconds or milliseconds. The Unix Timestamp Converter in ALink Tools is a browser page that converts between timestamps, ISO 8601 and a readable date. This note follows the tool page and its FAQ.</p>
+<h2>How the unit is chosen</h2>
+<p>In Auto mode, the page treats a 10-digit value as seconds and a 13-digit value as milliseconds. Other lengths are accepted if you pick the unit yourself. The FAQ's advice is simple: when in doubt, choose the unit explicitly rather than trusting the guess.</p>
+<h2>What you can enter</h2>
+<ul>
+<li>A Unix timestamp in seconds or milliseconds.</li>
+<li>An ISO 8601 string, including the usual forms with offsets. The page says exotic calendars and week dates are not accepted.</li>
+<li>A date and time from the pickers, or nothing at all, which means "now".</li>
+</ul>
+<p>Results can be read in UTC or in your computer's timezone.</p>
+<h2>Why local time can look an hour off</h2>
+<p>The FAQ names two causes: daylight saving, or a timezone that is not the one you expected. Local time follows the device's timezone database, so a server in another zone will show a different clock. Switching to UTC is the suggested way to compare against a server log.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>Leap seconds are not applied, and sub-millisecond precision is not kept.</li>
+<li>Years outside 1 to 9999 and non-numeric input are rejected.</li>
+<li>JavaScript cannot represent every historical timezone offset from before the modern tz database.</li>
+<li>Values are not stored as 32-bit seconds, so the page says dates after 2038-01-19 are fine.</li>
+</ul>
+<h2>A short routine</h2>
+<ol>
+<li>Count the digits and set the unit explicitly if the length is unusual.</li>
+<li>Read the result in UTC first.</li>
+<li>Only then look at local time, and remember it depends on the device you are using.</li>
+</ol>
+<p>The page says nothing you type is uploaded; it runs in the browser tab. Try it at <a href="https://tools.alinkgram.com/unix-timestamp-converter/">tools.alinkgram.com/unix-timestamp-converter/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
