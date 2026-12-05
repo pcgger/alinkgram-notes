@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking a download against the checksum on the vendor page: how the Hash Generator in ALink Tools compares MD5, SHA-1 and SHA-256, and what it does not prove</title>
+<meta name="description" content="How the Hash Generator in ALink Tools verifies a file against a published checksum, the algorithms it offers and its stated limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/checking-a-download-against-the-checksum-on-the-vendor-page-how-the-hash-generator-in-alink-tools-compares-md5-sha-1-and-sha-256-and-what-it-does-not-prove.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Checking a download against the checksum on the vendor page: how the Hash Generator in ALink Tools compares MD5, SHA-1 and SHA-256, and what it does not prove</h1>
+<p>Many download pages publish a checksum so you can confirm the file arrived intact. The Hash Generator in ALink Tools computes checksums of text or files in the browser tab and can compare them with the value you paste in. This note follows the tool page and its FAQ.</p>
+<h2>The basic check</h2>
+<p>Choose the file, then paste the checksum from the download page into the Verify field. According to the page, a green match tells you which algorithm it was. MD5, SHA-1, SHA-256, SHA-384 and SHA-512 are shown in hex, with options for upper case or Base64.</p>
+<h2>Limits to know first</h2>
+<ul>
+<li>Text can be up to 2 MiB and files up to 1 GiB. The page notes that very large files may fail on phones, because Web Crypto hashes the whole file in memory.</li>
+<li>Text is hashed as UTF-8 exactly as typed, including trailing spaces and line breaks. Windows line endings (CRLF) give a different hash from Unix (LF).</li>
+<li>The page says the file is read and hashed in the browser and nothing is sent to a server.</li>
+</ul>
+<h2>When your hash differs from another tool</h2>
+<p>The FAQ says this is usually an invisible difference: a trailing newline, CRLF line endings or a different text encoding. For a file, check that the download finished and that you copied the whole checksum.</p>
+<h2>What a match does and does not mean</h2>
+<p>The page says MD5 and SHA-1 are broken for security purposes, because collisions can be made, so use them only to check for accidental corruption. A matching checksum is only as trustworthy as the page that published it. The page also says this is not a password-hashing tool; storing passwords needs a slow salted hash such as bcrypt or Argon2.</p>
+<h2>A short routine</h2>
+<ol>
+<li>Prefer the strongest algorithm the vendor publishes.</li>
+<li>Paste their value into Verify rather than comparing by eye.</li>
+<li>If it does not match, download again before assuming anything else.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/hash-generator/">tools.alinkgram.com/hash-generator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

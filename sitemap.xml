@@ -39,4 +39,5 @@
   <url><loc>https://pcgger.github.io/alinkgram-notes/cron-day-of-month-and-day-of-week-when-both-are-set-how-the-cron-expression-generator-in-alink-tools-reads-them-and-what-it-leaves-out.html</loc></url>
   <url><loc>https://pcgger.github.io/alinkgram-notes/unix-timestamp-seconds-or-milliseconds-how-the-unix-timestamp-converter-in-alink-tools-guesses-the-unit-and-when-to-pick-it-yourself.html</loc></url>
   <url><loc>https://pcgger.github.io/alinkgram-notes/several-computers-in-tabs-on-an-iphone-what-alink-rdp-says-about-tabs-automatic-reconnect-and-returning-to-the-app.html</loc></url>
+  <url><loc>https://pcgger.github.io/alinkgram-notes/checking-a-download-against-the-checksum-on-the-vendor-page-how-the-hash-generator-in-alink-tools-compares-md5-sha-1-and-sha-256-and-what-it-does-not-prove.html</loc></url>
 </urlset>
