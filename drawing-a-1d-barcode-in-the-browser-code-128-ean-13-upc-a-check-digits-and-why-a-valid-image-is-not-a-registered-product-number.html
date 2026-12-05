@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing a 1-D barcode in the browser: Code 128, EAN-13, UPC-A, check digits, and why a valid image is not a registered product number</title>
+<meta name="description" content="What the Barcode Generator in ALink Tools draws, how it handles check digits, which formats it offers and the limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/drawing-a-1d-barcode-in-the-browser-code-128-ean-13-upc-a-check-digits-and-why-a-valid-image-is-not-a-registered-product-number.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Drawing a 1-D barcode in the browser: Code 128, EAN-13, UPC-A, check digits, and why a valid image is not a registered product number</h1>
+<p>Barcode questions usually come down to two things: which format to pick, and whether the number itself is allowed. The Barcode Generator in ALink Tools answers the first and is clear that it does not answer the second. This note follows the tool page and its FAQ.</p>
+<h2>Formats on the page</h2>
+<p>The format list includes Code 128 for general text, Code 39, EAN-13, EAN-8, UPC-A, ITF-14, MSI, Codabar and Pharmacode. The page says the bars are drawn with the open-source JsBarcode library, and there is an option to show the value under the bars. You can download the result as PNG or SVG.</p>
+<h2>Check digits</h2>
+<ul>
+<li>Retail formats (EAN-13, EAN-8, UPC-A, ITF-14) expect digits and a valid check digit.</li>
+<li>If you enter every digit except the check digit, the page computes it. For EAN-13 you can type 12 digits and the 13th is added.</li>
+<li>If you type all 13 digits and the last one is wrong, the value is rejected.</li>
+<li>Some formats reject letters or the wrong length, and the error message says what the format expects.</li>
+</ul>
+<h2>Image versus product number</h2>
+<p>The page states plainly that it is a drawing tool, not a GS1 number issuer. EAN and UPC numbers are issued by GS1, and the page only draws what you type. It also does not look up product names. So a barcode that scans correctly is still not a registered product number unless the number was assigned to you.</p>
+<h2>Which format to choose</h2>
+<p>The FAQ suggests following the store or warehouse system you are labelling for. Retail shelves usually want EAN-13 or UPC-A, while internal labels often use Code 128.</p>
+<h2>What it does not do</h2>
+<ul>
+<li>QR codes, Data Matrix, PDF417 and Aztec are not generated here. The page points to its QR Code Generator and Wi-Fi QR Code tools for QR codes.</li>
+<li>It cannot test your printer. Print size, quiet zones and contrast decide whether a scanner reads the label, and very small or low-contrast prints often fail.</li>
+</ul>
+<h2>A short routine</h2>
+<ol>
+<li>Confirm which format the receiving system expects.</li>
+<li>Enter the value and let the page add or check the check digit.</li>
+<li>Download SVG if you need to scale the label without blur.</li>
+<li>Print one test label and scan it before printing a batch.</li>
+</ol>
+<p>The page says nothing you type is sent to ALink servers. Try it at <a href="https://tools.alinkgram.com/barcode-generator/">tools.alinkgram.com/barcode-generator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
