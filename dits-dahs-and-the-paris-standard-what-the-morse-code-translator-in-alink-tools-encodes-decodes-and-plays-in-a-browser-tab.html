@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dits, dahs and the PARIS standard: what the Morse Code Translator in ALink Tools encodes, decodes and plays in a browser tab</title>
+<meta name="description" content="How the Morse Code Translator in ALink Tools converts text and International Morse both ways, times its practice tone, and the limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/dits-dahs-and-the-paris-standard-what-the-morse-code-translator-in-alink-tools-encodes-decodes-and-plays-in-a-browser-tab.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Dits, dahs and the PARIS standard: what the Morse Code Translator in ALink Tools encodes, decodes and plays in a browser tab</h1>
+<p>Morse code still turns up in puzzles, escape rooms, scouting badges and amateur radio practice. The Morse Code Translator in ALink Tools converts in both directions inside the browser tab and can play the result as a tone. This note follows the tool page and its FAQ.</p>
+<h2>Two directions in one box</h2>
+<p>You type or paste on one side and the translation appears on the other. A Swap sides button flips the direction, and Clear empties both. Plain text is encoded with letters separated by a single space and words separated by a slash. Morse is decoded the other way.</p>
+<ul>
+<li>The table is International (ITU) Morse for A to Z, 0 to 9 and common punctuation.</li>
+<li>When decoding, a word break can be written as " / ", a bare slash, or three or more spaces.</li>
+<li>Characters that are not in the table are listed and skipped rather than guessed.</li>
+</ul>
+<h2>How the tone is timed</h2>
+<p>Play tone sounds the code in the tab, and Stop ends it. The speed choices shown are 12, 18, 20 and 25 words per minute, with 20 WPM as the default; the FAQ calls it a common practice speed. Timing follows the PARIS standard, which counts 50 dit units per word, so one dit lasts 1,200 divided by the WPM in milliseconds. At 20 WPM that is 60 ms.</p>
+<ul>
+<li>A dit is one unit and a dah is three.</li>
+<li>The gap inside a letter is one unit, between letters three, and between words seven.</li>
+</ul>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>International Morse only: no American (railroad) Morse and no prosigns beyond the listed punctuation.</li>
+<li>Playback is a simple tone, not an on-air signal.</li>
+<li>The page says it is a translator and practice tone, not a radio transmitter and not a training certification.</li>
+<li>Text and audio stay in the browser; nothing is uploaded.</li>
+</ul>
+<h2>A short practice routine</h2>
+<ol>
+<li>Type a short word such as your name and read the encoded pattern.</li>
+<li>Play it at 12 WPM and write down what you hear.</li>
+<li>Paste your written version into the Morse side to check it.</li>
+<li>Move up to 18 or 20 WPM once the letters feel familiar.</li>
+</ol>
+<p>If a puzzle uses unusual separators, convert them to spaces and slashes first so the decoder can read the word breaks.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/morse-code-translator/">tools.alinkgram.com/morse-code-translator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
