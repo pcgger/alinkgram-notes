@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cafe becomes cafe: how the URL Slug Generator in ALink Tools folds accents, handles other scripts, and shortens at a separator</title>
+<meta name="description" content="How the URL Slug Generator in ALink Tools turns a title into a lowercase URL path segment, its ASCII and Unicode modes, and the limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/cafe-becomes-cafe-how-the-url-slug-generator-in-alink-tools-folds-accents-handles-other-scripts-and-shortens-at-a-separator.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Cafe becomes cafe: how the URL Slug Generator in ALink Tools folds accents, handles other scripts, and shortens at a separator</h1>
+<p>Blog posts, documentation pages and product listings usually need a short, lowercase path such as hello-world. The URL Slug Generator in ALink Tools builds one from a title in the browser tab. This note follows the tool page and its FAQ.</p>
+<h2>How the slug is built</h2>
+<p>You paste a title and the slug updates as you type. The page lowercases the text, treats any run of characters that are not letters or digits as one separator, and trims separators at the ends. The default separator is a hyphen, and an underscore is optional. An optional maximum length cuts the slug at a separator when one falls inside the limit, instead of mid-word when possible.</p>
+<h2>Two letter modes</h2>
+<ul>
+<li>ASCII mode folds typographic Latin letters such as ß, æ, ø and ł, applies Unicode NFKD normalization and removes combining marks, so the accented Café becomes cafe. What remains is limited to ASCII letters, digits and the separator, which the page ties to the unreserved characters in RFC 3986.</li>
+<li>The other mode keeps letters from other scripts, such as Chinese or Cyrillic, in the slug. It does not percent-encode them; the page points to its URL encoder for that.</li>
+</ul>
+<h2>What ASCII mode will not do</h2>
+<p>The FAQ is explicit that ASCII mode does not transliterate Chinese, Japanese, Korean, Arabic, Cyrillic or other non-Latin scripts. Those characters are removed, and if nothing is left the page says no slug could be built and suggests the other mode or writing a Latin form yourself. It will not invent pinyin or romaji.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>Titles up to 10,000 characters; maximum slug length between 1 and 2,000.</li>
+<li>The result is a path segment, not a full URL, and there is no check that the path is unique on your site.</li>
+<li>It does not split camelCase identifiers; the case converter handles code-style names.</li>
+<li>Nothing typed is sent to a server.</li>
+</ul>
+<h2>A short routine before publishing</h2>
+<ol>
+<li>Paste the final headline, not a draft.</li>
+<li>Set a maximum length if your CMS or style guide has one.</li>
+<li>Check the slug still reads as the topic after shortening.</li>
+<li>Keep it unchanged after publishing, or add a redirect if you must change it.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/slug-generator/">tools.alinkgram.com/slug-generator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

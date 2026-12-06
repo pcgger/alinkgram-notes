@@ -57,4 +57,6 @@
   <url><loc>https://pcgger.github.io/alinkgram-notes/iv-not-iiii-what-the-roman-numeral-converter-in-alink-tools-accepts-between-1-and-3999-and-why-it-rejects-some-spellings.html</loc></url>
   <url><loc>https://pcgger.github.io/alinkgram-notes/reading-a-certificate-or-csr-without-a-network-connection-what-the-x509-decoder-in-alink-tools-shows-and-what-it-does-not-check.html</loc></url>
   <url><loc>https://pcgger.github.io/alinkgram-notes/euclid-in-a-browser-tab-how-the-gcf-and-lcm-calculator-in-alink-tools-finds-common-factors-and-multiples-for-up-to-20-integers.html</loc></url>
+  <url><loc>https://pcgger.github.io/alinkgram-notes/sss-sas-asa-aas-and-the-ambiguous-ssa-how-the-triangle-calculator-in-alink-tools-solves-a-plane-triangle-and-shows-two-answers-when-they-exist.html</loc></url>
+  <url><loc>https://pcgger.github.io/alinkgram-notes/cafe-becomes-cafe-how-the-url-slug-generator-in-alink-tools-folds-accents-handles-other-scripts-and-shortens-at-a-separator.html</loc></url>
 </urlset>

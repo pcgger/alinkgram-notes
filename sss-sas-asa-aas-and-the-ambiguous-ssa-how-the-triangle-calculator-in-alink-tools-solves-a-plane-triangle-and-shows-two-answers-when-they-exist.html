@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSS, SAS, ASA, AAS and the ambiguous SSA: how the Triangle Calculator in ALink Tools solves a plane triangle and shows two answers when they exist</title>
+<meta name="description" content="How the Triangle Calculator in ALink Tools solves sides, angles, area and perimeter from three known parts, handles the SSA case, and the limits on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/sss-sas-asa-aas-and-the-ambiguous-ssa-how-the-triangle-calculator-in-alink-tools-solves-a-plane-triangle-and-shows-two-answers-when-they-exist.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>SSS, SAS, ASA, AAS and the ambiguous SSA: how the Triangle Calculator in ALink Tools solves a plane triangle and shows two answers when they exist</h1>
+<p>Trigonometry homework, roof pitches, woodworking cuts and land sketches often come down to the same task: three parts of a triangle are known and the rest are not. The Triangle Calculator in ALink Tools solves that in the browser tab. This note follows the tool page and its FAQ.</p>
+<h2>Pick the case, enter three parts</h2>
+<p>You choose SSS, SAS, ASA, AAS or SSA, and the fields change to match. Sides a, b and c sit opposite angles A, B and C, and angles are in degrees. For SAS, angle C is between sides a and b; for ASA, side c is between angles A and B; for AAS and SSA, side a is opposite angle A. The results show all three sides, all three angles, the perimeter and the area.</p>
+<h2>The math the page cites</h2>
+<ul>
+<li>Law of sines: a / sin A = b / sin B = c / sin C.</li>
+<li>Law of cosines: c squared = a squared + b squared - 2ab cos C, and likewise for the other sides.</li>
+<li>Area: (1/2)ab sin C, which matches Heron's formula with the semi-perimeter s = (a + b + c) / 2.</li>
+</ul>
+<p>SSS and SAS lean on the law of cosines; ASA and AAS find the third angle from A + B + C = 180 degrees and then use the law of sines. A quick check by hand: sides 3, 4 and 5 give a right angle opposite the 5, an area of 6 and a perimeter of 12.</p>
+<h2>Why SSA can give two triangles</h2>
+<p>With two sides and an angle that is not between them, the page computes the height h = b sin A. Depending on how side a compares with that height and with b, there may be no triangle, one triangle (a right triangle when a equals h), or two. When there are two, the page shows both sets of results instead of picking one.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>Plane (Euclidean) triangles only, not spherical trigonometry.</li>
+<li>All sides must use one consistent unit; the area is that unit squared.</li>
+<li>Inputs must satisfy the triangle inequality and angles between 0 and 180 degrees, or no triangle is returned.</li>
+<li>Calculations stay in the browser.</li>
+</ul>
+<h2>A short routine</h2>
+<ol>
+<li>Sketch the triangle and label which side faces which angle.</li>
+<li>Pick the case that matches what you measured.</li>
+<li>If SSA returns two triangles, use your sketch to decide which one fits.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/triangle-calculator/">tools.alinkgram.com/triangle-calculator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
