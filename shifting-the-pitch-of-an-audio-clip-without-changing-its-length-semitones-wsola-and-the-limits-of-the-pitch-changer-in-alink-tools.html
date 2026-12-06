@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shifting the pitch of an audio clip without changing its length: semitones, WSOLA and the limits of the Pitch Changer in ALink Tools</title>
+<meta name="description" content="How the Pitch Changer in ALink Tools shifts audio by semitones while keeping duration, which library it uses, and the file and quality limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/shifting-the-pitch-of-an-audio-clip-without-changing-its-length-semitones-wsola-and-the-limits-of-the-pitch-changer-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Shifting the pitch of an audio clip without changing its length: semitones, WSOLA and the limits of the Pitch Changer in ALink Tools</h1>
+<p>Moving a song into a comfortable key, or matching two clips recorded in slightly different keys, means changing pitch without changing length. The Pitch Changer in ALink Tools does this in the browser tab. This note follows the tool page and its FAQ.</p>
+<h2>How it works</h2>
+<p>You add one audio file and enter a shift between -12 and +12 semitones. The page explains that the frequency is multiplied by 2 to the power of n/12, so +12 doubles the frequency (one octave up) and -12 halves it. Duration is then restored with WSOLA time-stretching, so the clip stays the same length. The processing uses SoundTouch (@soundtouchjs/core 2.1.1, MPL-2.0), and the page links its open-source notice.</p>
+<h2>Input and output</h2>
+<ul>
+<li>Input formats depend on the browser's audio decoder: commonly WAV, MP3 and OGG, and often M4A, AAC or FLAC. If decoding fails, the FAQ suggests converting to WAV first.</li>
+<li>The download is a 16-bit PCM WAV. The FAQ says WAV avoids another lossy encode, and the original file is not overwritten.</li>
+<li>Decoding, shifting and encoding all run in the tab, so the file is not uploaded.</li>
+</ul>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>One file at a time, at most 50 MB, mono or stereo only, and at least 0.25 seconds long.</li>
+<li>At most 16 million samples in total, about 2 minutes 47 seconds of stereo audio at 48 kHz.</li>
+<li>Large shifts can add audible artifacts, and vocal formants are not preserved, so speech can sound thinner or thicker.</li>
+<li>The page notes it is not a studio pitch-correction tool, and it shows a warning if some samples were clipped.</li>
+</ul>
+<h2>Pitch versus speed</h2>
+<p>This page keeps duration fixed. If you want to change tempo, or keep pitch while changing speed, the page points to Trim Audio, which uses the same SoundTouch processing and can also trim the clip.</p>
+<h2>A short routine</h2>
+<ol>
+<li>Start with a small shift, such as one or two semitones.</li>
+<li>Listen to the preview, especially on voices.</li>
+<li>Watch for the clipping notice.</li>
+<li>Download the WAV, then convert it to another format if you need a smaller file.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/audio-pitch-changer/">tools.alinkgram.com/audio-pitch-changer/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

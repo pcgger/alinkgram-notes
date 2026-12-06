@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar age versus days divided by 365: how the Age Calculator in ALink Tools counts years, months, days and leap-day birthdays</title>
+<meta name="description" content="How the Age Calculator in ALink Tools computes calendar age, what else it shows, how it treats 29 February birthdays, and the limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/calendar-age-versus-days-divided-by-365-how-the-age-calculator-in-alink-tools-counts-years-months-days-and-leap-day-birthdays.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Calendar age versus days divided by 365: how the Age Calculator in ALink Tools counts years, months, days and leap-day birthdays</h1>
+<p>Ask two websites for the exact age between two dates and you can get answers a day apart. The Age Calculator in ALink Tools explains its method on the page, which makes the result easier to check. This note follows the tool page and its FAQ.</p>
+<h2>What you enter and what you get</h2>
+<p>You enter a date of birth and a comparison date, which defaults to today. The result shows age in years, months and days, plus total days, total complete weeks and months, the weekday of birth, the next birthday and the days until it. You can copy the result.</p>
+<h2>Calendar age, not a division</h2>
+<p>The page says age is the calendar difference, not total days divided by 365 or 365.25. It counts complete years, then complete months, and the remaining days. That is what people usually mean by age.</p>
+<h2>Why other sites can differ</h2>
+<p>When days have to be borrowed across a month boundary, this page uses the length of the previous month. The FAQ notes that some other sites borrow a fixed 30 days, which is one reason the month or day count can differ between calculators.</p>
+<h2>Leap-day birthdays</h2>
+<p>For someone born on 29 February, the page treats 28 February as the birthday in common years. The weekday of birth still refers to the original leap-day date.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>Gregorian calendar only, for years 1 to 9999. Julian and other calendars are not supported.</li>
+<li>Time of day, time zones and hours old are not computed. Only the calendar dates from your local date picker are used.</li>
+<li>Legal ages for driving, drinking or retirement can follow local rules, and the page does not apply them.</li>
+<li>Dates stay in the browser and are not uploaded, according to the FAQ.</li>
+</ul>
+<h2>Where it helps</h2>
+<ul>
+<li>Checking an age on a form against a specific date, not just today.</li>
+<li>Counting days until a birthday.</li>
+<li>Finding the weekday someone was born on.</li>
+</ul>
+<h2>A short routine</h2>
+<ol>
+<li>Enter the birth date.</li>
+<li>Change the comparison date if the question is about a past or future date.</li>
+<li>Read years, months and days, and use total days if you need a single number.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/age-calculator/">tools.alinkgram.com/age-calculator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
