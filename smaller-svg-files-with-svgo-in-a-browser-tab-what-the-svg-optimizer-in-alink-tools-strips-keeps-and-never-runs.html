@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smaller SVG files with SVGO in a browser tab: what the SVG Optimizer in ALink Tools strips, keeps, and never runs</title>
+<meta name="description" content="How the SVG Optimizer in ALink Tools compresses SVG markup with SVGO 4.1.0, removes scripts and editor metadata, previews safely, and the limits on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/smaller-svg-files-with-svgo-in-a-browser-tab-what-the-svg-optimizer-in-alink-tools-strips-keeps-and-never-runs.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Smaller SVG files with SVGO in a browser tab: what the SVG Optimizer in ALink Tools strips, keeps, and never runs</h1>
+<p>SVG files exported from design apps often carry editor namespaces, metadata, comments and long decimal coordinates. The SVG Optimizer in ALink Tools rewrites that markup into a smaller SVG in the browser tab. This note follows the tool page and its FAQ.</p>
+<h2>How to use it</h2>
+<p>You type, paste or open a .svg file, up to 1 MB. Two switches shape the output: Multipass, kept on for a smaller file, and Pretty output, which indents the markup for reading and is often larger than the compact form. After Optimize, the page shows original and optimized previews, and you can copy the result or download optimized.svg.</p>
+<h2>What it does to the file</h2>
+<p>The page says it uses SVGO 4.1.0, MIT-licensed, from the official package and unmodified. It applies SVGO's default preset plus the removeScripts plugin. That strips editor namespaces and metadata, minifies path data and removes script elements from the downloaded file. The sample on the page shows the idea: nested empty groups, an editor comment and coordinates such as 10.0001 are the kind of markup that gets cleaned up.</p>
+<h2>How the page keeps the SVG from running</h2>
+<p>The page is specific here. It never assigns the input to innerHTML, never uses DOMParser, and never inlines the SVG into the document. Previews are img elements pointing at a blob URL, so scripts inside the SVG do not run, and the result box is plain text.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>Input is limited to 1 MB of UTF-8 text.</li>
+<li>Default plugins can simplify or drop some filters, unused definitions and hidden elements, so compare the previews before downloading.</li>
+<li>It is an optimizer, not a visual editor or linter; invalid SVG may be rejected or changed by SVGO's parser.</li>
+<li>It is different from SVG to PNG, JPG or PDF, which rasterize or print the graphic.</li>
+<li>Nothing is uploaded, logged or stored.</li>
+</ul>
+<h2>A short routine for icons</h2>
+<ol>
+<li>Export the icon from your design app as SVG.</li>
+<li>Optimize it with Multipass on and compare the two previews.</li>
+<li>If a filter or gradient looks different, keep the original for that file.</li>
+<li>Commit the optimized file and keep the editable source separately.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/svg-optimizer/">tools.alinkgram.com/svg-optimizer/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
