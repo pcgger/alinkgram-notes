@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IV, not IIII: what the Roman Numeral Converter in ALink Tools accepts between 1 and 3999, and why it rejects some spellings</title>
+<meta name="description" content="How the Roman Numeral Converter in ALink Tools converts numbers and canonical numerals both ways, the subtractive rules it follows, and the limits on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/iv-not-iiii-what-the-roman-numeral-converter-in-alink-tools-accepts-between-1-and-3999-and-why-it-rejects-some-spellings.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>IV, not IIII: what the Roman Numeral Converter in ALink Tools accepts between 1 and 3999, and why it rejects some spellings</h1>
+<p>Roman numerals still appear on clock faces, book chapters, film credits, building cornerstones and the names of sporting events. The Roman Numeral Converter in ALink Tools turns a whole number into a numeral, or a numeral back into a number, inside the browser tab. This note follows the tool page and its FAQ.</p>
+<h2>Two directions</h2>
+<p>A switch at the top picks the direction: Number to Roman numerals, or Roman numerals to a number. You enter a value, press Convert, and the result panel shows both the numeral and the number. Copy result and Reset buttons sit under the input.</p>
+<h2>The rules it follows</h2>
+<p>The page uses standard subtractive notation from 1 (I) through 3999 (MMMCMXCIX). Six pairs do the subtracting:</p>
+<ul>
+<li>4 is IV and 9 is IX.</li>
+<li>40 is XL and 90 is XC.</li>
+<li>400 is CD and 900 is CM.</li>
+</ul>
+<p>Everything else is built by adding symbols from largest to smallest. A worked example by hand: 2026 is 2000 (MM) plus 20 (XX) plus 6 (VI), so MMXXVI, which is the sample numeral the page itself mentions.</p>
+<h2>Why some spellings are rejected</h2>
+<p>When decoding, the converter accepts input only in that canonical form. The page names IIII and IC as examples it rejects. IIII does turn up on some clock faces, and IC is an informal way some people try to write 99, but neither is the standard spelling, so the tool asks for IV or XCIX instead of guessing what was meant. That strictness is useful when you are checking homework or a design proof: if the decoder refuses a numeral, the spelling is not the canonical one.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>Whole numbers from 1 to 3999 only.</li>
+<li>No overlines for larger numbers and no medieval variants; the FAQ explains that 4000 and above would need overline notation, which is not included.</li>
+<li>No zero, fractions or negative numbers.</li>
+<li>Nothing leaves the browser.</li>
+</ul>
+<h2>A quick checking routine</h2>
+<ol>
+<li>Convert the number you need, for example a year or a chapter count.</li>
+<li>Copy the numeral into your document or design.</li>
+<li>Switch direction and paste the numeral back to confirm it decodes to the same number.</li>
+<li>If a numeral from an old source is rejected, rewrite it in subtractive form and try again.</li>
+</ol>
+<p>The site also has a Number to Words page for spelling numbers out in text.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/roman-numeral-converter/">tools.alinkgram.com/roman-numeral-converter/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading a certificate or CSR without a network connection: what the X.509 Decoder in ALink Tools shows, and what it does not check</title>
+<meta name="description" content="How the X.509 Decoder in ALink Tools reads PEM, DER and CSR files locally, the fields it shows, and why it is not a trust, hostname or revocation check.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/reading-a-certificate-or-csr-without-a-network-connection-what-the-x509-decoder-in-alink-tools-shows-and-what-it-does-not-check.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Reading a certificate or CSR without a network connection: what the X.509 Decoder in ALink Tools shows, and what it does not check</h1>
+<p>Sometimes you have a certificate file and just need to know what is in it: which names it covers, who issued it, and when it expires. The X.509 Decoder in ALink Tools reads that locally in the browser. This note follows the tool page and its FAQ.</p>
+<h2>What you can give it</h2>
+<p>You paste a PEM block, or drop or choose a .pem, .crt, .cer, .der or .csr file, then press Decode. The page lists PEM certificates, trusted certificates, PKCS#10 certificate signing requests and raw DER as supported. One paste can hold up to 12 certificates or CSRs, each limited to about 1 MB of DER. Private keys are not decoded.</p>
+<h2>The fields it shows</h2>
+<ul>
+<li>Subject and issuer.</li>
+<li>Serial number and version.</li>
+<li>Validity dates, with a notice if the certificate is past its not-after date or before its not-before date.</li>
+<li>Subject alternative names.</li>
+<li>Signature algorithm and public key.</li>
+<li>A SHA-256 fingerprint, with a copy button, and the DER size.</li>
+</ul>
+<p>For a CSR, the subject and the requested SANs are shown when the request includes them. That makes it a quick way to confirm a request lists every host name before you send it to a certificate authority.</p>
+<h2>How it differs from an SSL checker</h2>
+<p>The page separates this tool from its SSL Certificate Checker and SSL Expiry Checker, which contact a host name to test a live TLS handshake. The decoder never opens a network connection; it only reads a file you already have. Certificates are parsed with the site's offline X.509 reader, and CSRs with unmodified PKIjs 3.4.3 and ASN1js 3.1.0, which the page credits under BSD-3-Clause.</p>
+<h2>What it does not check</h2>
+<ul>
+<li>It does not verify signatures, build a trust chain or check revocation.</li>
+<li>It is not a hostname check.</li>
+<li>The fingerprint is a hash of the DER bytes only; the page says dates and fingerprints identify a file but do not guarantee that a site or signature is trusted.</li>
+<li>Files stay on your device and are not uploaded.</li>
+</ul>
+<h2>A short routine before a renewal</h2>
+<ol>
+<li>Decode the current certificate and note its SANs and not-after date.</li>
+<li>Decode the new CSR and compare its requested names with that list.</li>
+<li>After the new certificate is installed, use the SSL checker pages to test the live host.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/x509-decoder/">tools.alinkgram.com/x509-decoder/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
