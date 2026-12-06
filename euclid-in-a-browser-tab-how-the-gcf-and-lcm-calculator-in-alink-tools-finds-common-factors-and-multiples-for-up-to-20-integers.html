@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Euclid in a browser tab: how the GCF and LCM Calculator in ALink Tools finds common factors and multiples for up to 20 integers</title>
+<meta name="description" content="How the GCF and LCM Calculator in ALink Tools uses the Euclidean algorithm, how it handles zero and negative numbers, and the limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/euclid-in-a-browser-tab-how-the-gcf-and-lcm-calculator-in-alink-tools-finds-common-factors-and-multiples-for-up-to-20-integers.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Euclid in a browser tab: how the GCF and LCM Calculator in ALink Tools finds common factors and multiples for up to 20 integers</h1>
+<p>Greatest common factors and least common multiples show up in fraction homework, gear ratios, scheduling repeating events and tiling problems. The GCF and LCM Calculator in ALink Tools works them out in the browser tab and shows each number's prime factors. This note follows the tool page and its FAQ.</p>
+<h2>What you enter</h2>
+<p>You type at least two integers, separated by commas or spaces, up to 20 at a time. The result panel shows the GCF (also called GCD), the LCM, the numbers used, and a factor table. Copy result and Reset buttons sit under the input.</p>
+<h2>How it computes</h2>
+<p>The page describes the Euclidean algorithm for the GCF: repeatedly replace the pair (a, b) with (b, a mod b) until the remainder is zero. For more than two numbers it reduces pairwise. The LCM uses |a x b| / GCF(a, b), also reduced pairwise. Results are exact integers rather than decimal approximations.</p>
+<p>A worked example by hand: for 12 and 18, 18 mod 12 is 6 and 12 mod 6 is 0, so the GCF is 6. The LCM is 12 x 18 / 6, which is 36. As prime factors, 12 is 2 x 2 x 3 and 18 is 2 x 3 x 3, so the shared part is 2 x 3.</p>
+<h2>Edge cases from the FAQ</h2>
+<ul>
+<li>GCF(0, n) is |n|, and LCM(0, n) is 0.</li>
+<li>Signs are ignored; GCF and LCM are reported as non-negative integers.</li>
+</ul>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>Whole numbers only, at most 20 at a time.</li>
+<li>Prime factorization uses trial division and is intended for modest integers, so very large numbers are outside its purpose.</li>
+<li>Nothing leaves the browser.</li>
+</ul>
+<h2>Where it helps</h2>
+<ol>
+<li>Adding fractions: the LCM of the denominators is the smallest common denominator.</li>
+<li>Simplifying a fraction: divide top and bottom by their GCF.</li>
+<li>Repeating schedules: two tasks every 4 and 6 days line up every LCM(4, 6) = 12 days.</li>
+<li>Cutting material into equal pieces with no waste: the GCF of the lengths is the longest piece size that fits both.</li>
+</ol>
+<p>For fraction arithmetic itself, the site also has a Fraction Calculator.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/gcf-lcm-calculator/">tools.alinkgram.com/gcf-lcm-calculator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
