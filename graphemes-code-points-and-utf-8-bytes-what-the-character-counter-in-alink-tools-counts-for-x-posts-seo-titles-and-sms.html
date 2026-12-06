@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphemes, code points and UTF-8 bytes: what the Character Counter in ALink Tools counts for X posts, SEO titles and SMS</title>
+<meta name="description" content="How the Character Counter in ALink Tools counts characters, bytes and SMS parts, applies X and SEO length guidelines, and the limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/graphemes-code-points-and-utf-8-bytes-what-the-character-counter-in-alink-tools-counts-for-x-posts-seo-titles-and-sms.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Graphemes, code points and UTF-8 bytes: what the Character Counter in ALink Tools counts for X posts, SEO titles and SMS</h1>
+<p>Length limits show up everywhere: social posts, meta descriptions, text messages and database columns. They do not all count the same thing. The Character Counter in ALink Tools shows several counts at once in a browser tab. This note follows the tool page and its FAQ.</p>
+<h2>The counts on screen</h2>
+<p>As you type or paste, the page updates characters, characters without spaces, words, letters, digits, lines, sentences, UTF-8 bytes, code points and SMS parts. Bars show how much room is left for X, meta titles and descriptions, Instagram captions and SMS, and you can set a custom limit.</p>
+<h2>Why "one character" is tricky</h2>
+<p>The page uses the example of a thumbs-up emoji with a skin tone: it looks like one character but is two code points and four UTF-16 units. The main count is user-perceived characters, called grapheme clusters, computed with Intl.Segmenter. Code points and UTF-8 bytes are shown too, because databases and APIs often limit those instead. The FAQ explains bytes: 1 for ASCII letters, 2 for accented Latin, Greek and Cyrillic, 3 for most Asian characters and 4 for emoji.</p>
+<h2>X, SEO and SMS rules</h2>
+<ul>
+<li><strong>X:</strong> an approximation that counts every link as 23 characters and CJK characters and most emoji as 2. The page notes X may change these rules.</li>
+<li><strong>SEO:</strong> about 60 characters for a title and 160 for a description, described as guidelines, since Google truncates by pixel width.</li>
+<li><strong>SMS:</strong> 160 GSM characters per message, or 70 if any emoji or non-GSM character appears. Longer messages split into 153- or 67-character parts, following GSM 03.38; some carriers handle extended characters differently.</li>
+</ul>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>Very old browsers without Intl.Segmenter fall back to counting code points.</li>
+<li>Spaces and line breaks are included in Characters and excluded from Characters without spaces.</li>
+<li>Nothing you type is uploaded, logged or stored.</li>
+</ul>
+<h2>A quick routine before publishing</h2>
+<ol>
+<li>Paste the draft and check the bar for the platform you are writing for.</li>
+<li>For a page title, aim under the 60-character guideline and preview it in search results if you can.</li>
+<li>For text messages, watch whether one emoji pushes the message into 70-character mode.</li>
+<li>For database fields, compare the UTF-8 byte count with the column size.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/character-counter/">tools.alinkgram.com/character-counter/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
