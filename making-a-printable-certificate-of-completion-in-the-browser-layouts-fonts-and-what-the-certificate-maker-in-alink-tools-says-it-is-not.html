@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making a printable certificate of completion in the browser: layouts, fonts, and what the Certificate Maker in ALink Tools says it is not</title>
+<meta name="description" content="Which fields, layouts and paper sizes the Certificate Maker in ALink Tools offers, how it builds the PDF, and the limits and disclaimers on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/making-a-printable-certificate-of-completion-in-the-browser-layouts-fonts-and-what-the-certificate-maker-in-alink-tools-says-it-is-not.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Making a printable certificate of completion in the browser: layouts, fonts, and what the Certificate Maker in ALink Tools says it is not</h1>
+<p>A workshop, a club or a short course often needs a simple certificate for each participant. The Certificate Maker in ALink Tools draws one in the browser tab. This note follows the tool page.</p>
+<h2>Fields</h2>
+<p>Only the recipient name is required. The heading can be Certificate of Completion, Achievement, Participation or Appreciation, or a custom heading. Optional lines include a preamble, a statement, a course or event, the issuer, a date, and one or two signatories with titles. The preview updates as you type.</p>
+<h2>Layouts and paper</h2>
+<ul>
+<li>Three layouts, Classic, Formal and Minimal, change the border and background. The page says they are first-party layouts drawn in the tab, not licensed stock templates or a marketplace.</li>
+<li>Paper is US Letter or A4, both landscape, with an accent colour picker.</li>
+<li>There is no portrait option and no logo upload in this version.</li>
+</ul>
+<h2>How the files are made</h2>
+<p>Download PDF writes a one-page file with pdf-lib, embedding Liberation Sans. If the text includes Chinese, Japanese or Korean, a self-hosted Noto Sans CJK font of several megabytes is loaded once per tab. The page says it does not load fonts from a third-party CDN, and characters a font cannot draw may be omitted or replaced. Download PNG saves the preview image.</p>
+<h2>Length limits</h2>
+<ul>
+<li>Recipient name: up to 200 characters.</li>
+<li>Statement: up to 500 characters.</li>
+<li>Other lines: up to 300 characters each.</li>
+</ul>
+<h2>What it is not</h2>
+<p>The page states the file is a visual, printable certificate, not an official diploma, licence, professional credential or examination result, and not an X.509 certificate. It also notes that print quality depends on your printer and PDF viewer.</p>
+<h2>A short routine for a group</h2>
+<ol>
+<li>Fill in the shared fields once: heading, event, issuer, date and signatories.</li>
+<li>Change only the recipient name for each person and download a PDF.</li>
+<li>Print one test copy to check margins and colour.</li>
+<li>Check spelling of each name before printing the rest.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/certificate-maker/">tools.alinkgram.com/certificate-maker/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
