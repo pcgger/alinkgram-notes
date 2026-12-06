@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complementary, analogous and triadic in OKLCH: how the Color Palette Generator in ALink Tools builds harmonies from a seed color or a photo</title>
+<meta name="description" content="How the Color Palette Generator in ALink Tools rotates hues in OKLCH with culori, extracts colors from a photo, exports CSS variables, and the limits on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/complementary-analogous-and-triadic-in-oklch-how-the-color-palette-generator-in-alink-tools-builds-harmonies-from-a-seed-or-a-photo.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Complementary, analogous and triadic in OKLCH: how the Color Palette Generator in ALink Tools builds harmonies from a seed color or a photo</h1>
+<p>Picking a set of colors for a slide deck, a small website or an app mockup usually starts from one color you already like. The Color Palette Generator in ALink Tools builds the rest in the browser tab. This note follows the tool page and its FAQ.</p>
+<h2>Starting point</h2>
+<p>You type a CSS color such as #2563EB, use the color well, or open an image and use one of its main colors as the seed. Images are limited to 5 MB and are sampled at a reduced resolution. The photo is drawn to a canvas and quantized with a median-cut algorithm in the tab.</p>
+<h2>The schemes</h2>
+<p>The page uses classic color-wheel intervals: complementary at 180 degrees, analogous at about plus or minus 30, triadic at 120, tetradic at 90, and split complementary at 150 and 210. Shades and tints keep the hue and change lightness, and monochromatic palettes spread lightness across a range. The number of colors, 3 to 8, applies to analogous, monochromatic, shades and tints; the other schemes use fixed intervals.</p>
+<h2>Why OKLCH</h2>
+<p>The hue rotations happen in OKLCH, the color space described in CSS Color Module Level 4, using culori 4.0.2 (MIT) from the official package. Each swatch is then clamped into the sRGB gamut so it has a HEX value you can copy. The page notes that clamping can make some colors look slightly less vivid than the theoretical OKLCH color.</p>
+<h2>Getting the colors out</h2>
+<p>You can copy CSS variables, JSON or a list of HEX values, or click a single swatch to copy that color. For a stylesheet, the CSS variables are the quickest route.</p>
+<h2>What it is not</h2>
+<ul>
+<li>Not Color Converter, which changes formats and checks contrast.</li>
+<li>Not Color Picker from Image, which samples a pixel and reads its values.</li>
+<li>Not an accessibility check; the page suggests measuring contrast in Color Converter.</li>
+<li>Nothing you type or open is uploaded, logged or stored.</li>
+</ul>
+<h2>A short routine for a small project</h2>
+<ol>
+<li>Start from your logo or main brand color as the seed.</li>
+<li>Try analogous for a calm set and complementary for an accent.</li>
+<li>Copy the CSS variables into your stylesheet.</li>
+<li>Check text and background pairs for contrast before shipping.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/color-palette-generator/">tools.alinkgram.com/color-palette-generator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
