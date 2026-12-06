@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking an STL before printing: what the 3D Model Viewer in ALink Tools opens, measures, and leaves out</title>
+<meta name="description" content="How the 3D Model Viewer in ALink Tools opens STL, OBJ, glTF/GLB and PLY files with three.js, reports size and triangle counts, and the limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/checking-an-stl-before-printing-what-the-3d-model-viewer-in-alink-tools-opens-measures-and-leaves-out.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Checking an STL before printing: what the 3D Model Viewer in ALink Tools opens, measures, and leaves out</h1>
+<p>When a model arrives from a download site or a colleague, a quick look before slicing or importing saves time. The 3D Model Viewer in ALink Tools opens common mesh files in the browser tab without installing software. This note follows the tool page and its FAQ.</p>
+<h2>Formats it reads</h2>
+<p>The viewer uses the open-source three.js library (MIT license) and its loaders. It opens STL in binary and ASCII form, Wavefront OBJ, glTF 2.0 as .glb or .gltf with embedded data, and PLY in ASCII and binary form. GLB files show their materials and textures, PLY vertex colors are displayed, and STL and OBJ files use a neutral material.</p>
+<h2>Looking around</h2>
+<p>Drag to orbit, scroll or pinch to zoom, and right-drag or two-finger drag to pan, so it works on touch screens as well as with a mouse. A wireframe toggle shows mesh density.</p>
+<h2>The numbers it reports</h2>
+<p>The page shows vertex and triangle counts and a bounding box with width, height and depth. The box is in the file's own units, which the page says are usually millimeters for STL and meters for glTF. For a 3D-printing STL, that is a quick way to confirm a part will fit on the bed before slicing.</p>
+<h2>Two common surprises</h2>
+<p>If a model is lying on its side, it is probably Z-up: CAD and printing files often are, while glTF and most game engines are Y-up. A "Convert between Z-up and Y-up" option stands it upright in the view. If an OBJ shows no textures, that is expected: only the .obj file is read, not the .mtl file or texture images. The FAQ suggests converting it to GLB with textures in Blender for a textured preview.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>CAD formats such as STEP, IGES, SolidWorks or Fusion files are not supported.</li>
+<li>FBX, 3MF and Draco-compressed GLB are not supported either.</li>
+<li>Large scans with millions of triangles may render slowly on phones.</li>
+<li>The file is read with the browser's File API and rendered with WebGL on your device; nothing is sent to a server.</li>
+</ul>
+<h2>A short pre-print check</h2>
+<ol>
+<li>Open the STL and fix the orientation if it is Z-up.</li>
+<li>Read the bounding box in millimeters and compare it with your printer's build volume.</li>
+<li>Turn on wireframe to spot very dense or very coarse areas.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/3d-model-viewer/">tools.alinkgram.com/3d-model-viewer/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
