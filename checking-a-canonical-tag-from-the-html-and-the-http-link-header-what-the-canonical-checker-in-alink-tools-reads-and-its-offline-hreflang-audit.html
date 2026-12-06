@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking a canonical tag from the HTML and the HTTP Link header: what the Canonical Checker in ALink Tools reads, and its offline hreflang audit</title>
+<meta name="description" content="What the Canonical Checker in ALink Tools inspects for a single URL, how its offline canonical and hreflang audits work, and the limits listed on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/checking-a-canonical-tag-from-the-html-and-the-http-link-header-what-the-canonical-checker-in-alink-tools-reads-and-its-offline-hreflang-audit.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Checking a canonical tag from the HTML and the HTTP Link header: what the Canonical Checker in ALink Tools reads, and its offline hreflang audit</h1>
+<p>A canonical tag tells search engines which of several near-identical URLs is the preferred one. Parameters, trailing slashes, uppercase paths and HTTP versus HTTPS variants can all produce duplicates. The Canonical Checker in ALink Tools looks at one URL, and also offers offline audits for many pages. This note follows the tool page.</p>
+<h2>Single URL check</h2>
+<p>You paste a page URL. The page says its server checks both the link rel="canonical" elements in the HTML and any HTTP Link rel="canonical" response header. The aim is one clear, absolute https:// canonical that does not conflict with noindex or a redirect target. The page notes that conflicting canonicals, such as two different tags or a header pointing elsewhere, can lead search engines to ignore the hint.</p>
+<h2>Limits of the live check</h2>
+<ul>
+<li>Only static HTML link tags and HTTP Link headers are checked. Canonicals injected only by client-side JavaScript after load are not executed.</li>
+<li>At most 1 MiB of HTML is read.</li>
+<li>About 20 lookups per minute and 200 per hour per IP address, counted separately in each Cloudflare data centre, so the limit is approximate.</li>
+<li>What you type is sent to the site's Cloudflare function. The page says it is not stored in a database or logged on purpose, while Cloudflare keeps standard short-lived request logs.</li>
+</ul>
+<h2>Offline audits</h2>
+<p>Two sections work on data you supply, on your device, without fetching pages. One audits a CSV or TSV table with url, canonical, hreflang and alternate columns, for up to 1,500 pages in a file of up to 2 MiB. The other compares canonical and hreflang snapshots in a five-column CSV, up to 5,000 records and 1,000 pages. Findings include a missing canonical, a canonical cycle, a missing return link and an alternate target that is not self-canonical. The page notes that findings describe only the supplied records and do not verify indexing or rankings.</p>
+<h2>A short routine</h2>
+<ol>
+<li>Check the live URL first.</li>
+<li>Look for a second canonical in the headers.</li>
+<li>For a multilingual site, export page metadata and run the offline audit.</li>
+<li>Fix return links and cycles before re-checking.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/canonical-checker/">tools.alinkgram.com/canonical-checker/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
