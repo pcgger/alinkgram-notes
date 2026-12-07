@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiding a name or an ID number in a screenshot before you share it: blur, pixelate or black box in the Blur Image tool from ALink Tools</title>
+<meta name="description" content="How the Blur Image Region page in ALink Tools hides parts of a screenshot or photo with blur, pixelate or a black box, removes EXIF on save, and which effect to pick.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/hiding-a-name-or-an-id-number-in-a-screenshot-before-you-share-it-blur-pixelate-or-black-box-in-the-blur-image-tool-from-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Hiding a name or an ID number in a screenshot before you share it: blur, pixelate or black box in the Blur Image tool from ALink Tools</h1>
+<p>Before a screenshot goes into a bug report, a chat or a forum thread, there is often something to hide: an email address, an order number, a face in the background. The <a href="https://tools.alinkgram.com/blur-image/">Blur Image Region</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a> is a browser editor for that job. You drag a box, choose an effect, and save a new file. The page states that nothing is uploaded.</p>
+<h2>Steps</h2>
+<ol>
+<li>Drop a photo or screenshot. It opens in the editor at full resolution.</li>
+<li>Drag boxes over the areas you want to hide. Switch between blur, pixelate and black box, adjust the strength, and remove a box with the × button.</li>
+<li>Download the result as JPG, PNG or WebP.</li>
+</ol>
+<p>On a phone you can drag with your finger to draw the boxes.</p>
+<h2>Which effect to choose</h2>
+<p>The page gives practical guidance here. For passwords, card numbers, ID numbers and other text, it recommends Black box. It explains that strong blur and coarse pixelation are very hard to reverse, but that research has shown light blur or fine pixelation of short, predictable text can sometimes be reconstructed. For faces and license plates, it suggests Blur or Pixelate at 50% or more.</p>
+<p>A simple rule from that: if the hidden content is text someone could guess, use a solid box.</p>
+<h2>What the saved file contains</h2>
+<p>According to the page, all three effects are burned into the pixels of the saved image, which is re-encoded from a canvas. There is no hidden layer to undo and no copy of the original underneath. Saving also removes EXIF metadata such as camera details and GPS location, which is easy to forget when sharing a photo taken on a phone.</p>
+<h2>Limits listed on the page</h2>
+<ol>
+<li>Areas are rectangles only, and there is no automatic face or text detection, so you mark each area yourself.</li>
+<li>Saving re-encodes the image. The page suggests PNG for screenshots, since it is lossless, and JPG or WebP for photos.</li>
+<li>Very large images, over about 40 megapixels, may exceed canvas limits on some phones.</li>
+<li>Selective background blur is not available yet; there is a Blur whole image option for a fully blurred version.</li>
+</ol>
+<h2>Privacy</h2>
+<p>The editor works in your browser, and the page says the original never leaves your device.</p>
+<p>Open the editor at <a href="https://tools.alinkgram.com/blur-image/">tools.alinkgram.com/blur-image</a>, and browse the other image tools on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
