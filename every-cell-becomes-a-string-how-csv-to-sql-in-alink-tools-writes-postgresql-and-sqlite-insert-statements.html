@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every cell becomes a string: how CSV to SQL in ALink Tools writes PostgreSQL and SQLite INSERT statements</title>
+<meta name="description" content="How CSV to SQL in ALink Tools turns a header-row CSV into quoted INSERT statements for PostgreSQL or SQLite, why it never guesses types, and the size limits on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/every-cell-becomes-a-string-how-csv-to-sql-in-alink-tools-writes-postgresql-and-sqlite-insert-statements.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Every cell becomes a string: how CSV to SQL in ALink Tools writes PostgreSQL and SQLite INSERT statements</h1>
+<p>Loading a small spreadsheet export into a test database often means writing INSERT statements by hand. CSV to SQL in ALink Tools writes them in a browser tab. This note follows the tool page and its FAQ.</p>
+<h2>Input and options</h2>
+<p>You paste CSV or open a local .csv file, enter a table name, optionally a schema name, and choose PostgreSQL or SQLite. Convert produces the statements, which you can copy or download as insert-statements.sql. The first row must be a header, followed by at least one data row.</p>
+<h2>Quoting identifiers</h2>
+<p>Schema, table and column names are wrapped in double quotes, and a quote inside a name is doubled. Schema and table are separate fields, so a dot typed into a name stays part of that identifier.</p>
+<h2>Quoting values</h2>
+<p>A quote inside a value is doubled. For PostgreSQL the page writes <code>E'…'</code> escape strings, so the result does not depend on the standard_conforming_strings setting, and backslashes and line breaks are escaped. SQLite gets standard quoted strings.</p>
+<h2>No type guessing</h2>
+<p>This is the part to know before you run anything. Every cell is written as a SQL string: digits, empty cells and the word NULL included. The FAQ gives the example that 1 becomes '1'. The point is that nothing is silently turned into a number or a SQL NULL. Check that your target columns accept these strings, or edit the literals after downloading.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>1 MB of UTF-8 input, 1,000 data rows, 128 columns.</li>
+<li>63 bytes per identifier; empty names and control characters are rejected.</li>
+<li>4 MB of generated SQL.</li>
+<li>Comma-separated only; tabs and semicolons are not detected.</li>
+<li>Duplicate headers and rows with the wrong column count are rejected.</li>
+<li>Only PostgreSQL and SQLite; MySQL quoting differs, so the FAQ warns the output may not be safe there without changes.</li>
+</ul>
+<h2>What it does not do</h2>
+<p>It does not connect to a database or execute the SQL. Parsing uses Papa Parse 5.7.1 (MIT), and nothing is uploaded. The same converter also sits under JSON Formatter and SQL Formatter, which can start from a JSON array of objects.</p>
+<h2>A quick workflow</h2>
+<ol>
+<li>Export as comma-separated CSV with a header row.</li>
+<li>Create the table yourself with the column types you want.</li>
+<li>Convert, review the statements, and run them inside a transaction.</li>
+</ol>
+<p>Try it at <a href="https://tools.alinkgram.com/csv-to-sql/">tools.alinkgram.com/csv-to-sql/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

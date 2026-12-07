@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ed25519 or RSA, no passphrase and no second chance: how the SSH Key Generator in ALink Tools makes OpenSSH keys in the browser</title>
+<meta name="description" content="How the SSH Key Generator in ALink Tools creates Ed25519 and RSA key pairs with the Web Cryptography API, why the private key has no passphrase, and what to do right after generating.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ed25519-or-rsa-no-passphrase-and-no-second-chance-how-the-ssh-key-generator-in-alink-tools-makes-openssh-keys-in-the-browser.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Ed25519 or RSA, no passphrase and no second chance: how the SSH Key Generator in ALink Tools makes OpenSSH keys in the browser</h1>
+<p>Setting up a new server, a Git host or a Raspberry Pi usually starts with an SSH key pair. On a machine without a terminal handy, the SSH Key Generator in ALink Tools can create one in a browser tab. This note follows the tool page and its FAQ.</p>
+<h2>What you choose</h2>
+<p>There are two inputs: the algorithm and an optional comment of up to 255 characters. The algorithms offered are Ed25519, marked as recommended, and RSA at 2048, 3072 or 4096 bits. The FAQ suggests Ed25519 as a default for new keys and RSA when a server or tool still requires it.</p>
+<h2>How the keys are made</h2>
+<p>Generation uses the Web Cryptography API built into the browser. The page says no third-party cryptography library is used and no key material is uploaded. If a browser does not implement a key type in Web Crypto, the page shows a message instead of a key.</p>
+<h2>What you get</h2>
+<ul>
+<li>A fingerprint, which you can copy.</li>
+<li>A one-line OpenSSH public key, to copy or download as a .pub file.</li>
+<li>An OpenSSH private key block, to copy or download.</li>
+</ul>
+<h2>No passphrase, and why</h2>
+<p>The private key is written unencrypted. The page explains that OpenSSH's passphrase format depends on a bcrypt key derivation function that it does not bundle. Its advice is to add a passphrase afterwards on your computer with <code>ssh-keygen -p</code>.</p>
+<h2>No second chance</h2>
+<p>The key exists only in that tab. Closing it, refreshing, or tapping Clear discards it, and the FAQ is explicit that a private key you did not copy or download cannot be recovered.</p>
+<h2>What it does not touch</h2>
+<p>The tool does not access ssh-agent, hardware security keys or remote hosts. It produces files; installing them is up to you.</p>
+<h2>A sensible sequence</h2>
+<ol>
+<li>Pick Ed25519 unless the target needs RSA, and add a comment such as the device name.</li>
+<li>Download both files before doing anything else.</li>
+<li>Move the private key to <code>~/.ssh/</code>, restrict its permissions, and run <code>ssh-keygen -p -f</code> on it to set a passphrase.</li>
+<li>Paste the public key into the server's <code>authorized_keys</code> or your Git host's settings.</li>
+<li>Clear the page when you are done.</li>
+</ol>
+<p>On a machine where you already have OpenSSH, running <code>ssh-keygen</code> locally gives you a passphrase from the start; the browser page is handy when that is not available.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/ssh-key-generator/">tools.alinkgram.com/ssh-key-generator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
