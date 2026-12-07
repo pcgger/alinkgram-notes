@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a space becomes %20 in one place and + in another, and how %2520 happens: the URL Encoder and Decoder in ALink Tools</title>
+<meta name="description" content="How the URL Encoder / Decoder in ALink Tools handles component, full-URL and form encoding, UTF-8 bytes and double encoding, with its listed limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/why-a-space-becomes-20-in-one-place-and-in-another-and-how-2520-happens-the-url-encoder-and-decoder-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Why a space becomes %20 in one place and + in another, and how %2520 happens: the URL Encoder and Decoder in ALink Tools</h1>
+<p>Percent encoding shows up constantly in Linux work: a query string in a curl command, a file name with spaces in a download link, a redirect URL inside another URL, or a log line full of %2F and %3D. Getting it wrong leads to broken links or values that arrive cut in half at the server. The <a href="https://tools.alinkgram.com/url-encoder/">URL Encoder / Decoder</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> is a browser page for encoding text or reading an encoded link back.</p>
+<h2>Steps</h2>
+<ol>
+<li>Paste the text to encode, or an encoded URL to decode.</li>
+<li>Choose encode or decode, as a URL component or as a full URL, with optional + for spaces.</li>
+<li>Copy the result. For a full URL, the page also lists its query parameters in a table.</li>
+</ol>
+<h2>Component versus full URL</h2>
+<p>The page explains the two modes in terms of the JavaScript functions behind them. Component encoding (encodeURIComponent) escapes every character that has a meaning in URLs, including / ? &amp; = and #, which is what you want for a single query value or path segment. Full-URL encoding (encodeURI) keeps the structure characters and only escapes spaces, non-ASCII characters and other unsafe characters. Encoding a whole URL in component mode turns its slashes into %2F, which is a common mistake when a redirect target is pasted into a parameter.</p>
+<h2>%20 or +</h2>
+<p>The FAQ is direct: %20 is correct everywhere in a URL. A + means a space only in query strings sent by HTML forms, the application/x-www-form-urlencoded format. The page offers form encoding as an option for that case.</p>
+<h2>Many %XX codes for one character</h2>
+<p>Chinese characters or emoji turn into several %XX codes because they are first encoded as UTF-8 bytes, three or four per character, and each byte becomes one %XX.</p>
+<h2>Double encoding</h2>
+<p>Encoding an already encoded string turns % into %25, so %20 becomes %2520. If you see %25 in a log, the value was probably encoded twice; decoding once removes one level.</p>
+<h2>Limits listed on the page</h2>
+<ol>
+<li>Text is encoded as UTF-8. Legacy percent-escapes in encodings such as Shift_JIS or Windows-1252 are not supported.</li>
+<li>Malformed sequences, such as a lone % or invalid UTF-8, produce an error instead of a guess.</li>
+<li>With "Each line separately" ticked, every line is processed on its own; otherwise the whole input is one value, which is handy for a list of values.</li>
+</ol>
+<h2>Privacy</h2>
+<p>The page says everything runs in the browser tab with JavaScript and nothing typed or pasted is uploaded, logged or stored. Still, avoid pasting URLs that carry access tokens anywhere you do not need to.</p>
+<p>Other encoders and web tools are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
