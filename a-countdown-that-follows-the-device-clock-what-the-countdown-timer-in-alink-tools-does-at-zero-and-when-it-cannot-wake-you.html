@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A countdown that follows the device clock: what the Countdown Timer in ALink Tools does at zero, and when it cannot wake you</title>
+<meta name="description" content="How the Countdown Timer in ALink Tools counts down from the device clock, generates its beep with Web Audio, and the background-tab limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/a-countdown-that-follows-the-device-clock-what-the-countdown-timer-in-alink-tools-does-at-zero-and-when-it-cannot-wake-you.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>A countdown that follows the device clock: what the Countdown Timer in ALink Tools does at zero, and when it cannot wake you</h1>
+<p>Tea steeping, a presentation slot, a short break: a simple countdown in a browser tab covers a lot of small jobs. The Countdown Timer in ALink Tools does one thing, counting down from hours, minutes and seconds. This note follows the tool page and its FAQ.</p>
+<h2>Setting and running it</h2>
+<p>You enter hours, minutes and seconds, or pick a preset of 1, 5, 10 or 25 minutes. Start begins the countdown, Pause holds it, and Reset returns to the duration you set. The longest duration is 99 hours, 59 minutes and 59 seconds. At zero the display stops at 0:00:00.</p>
+<h2>Why it does not drift</h2>
+<p>When you press Start, the page computes an end time from your device clock and updates the display from that target. A brief stall in the page animation therefore does not skip or add time. If you hide the tab and come back, the remaining time is corrected from the system clock.</p>
+<h2>The beep</h2>
+<p>An optional short beep plays at zero. It is a tone synthesized with the Web Audio API in the tab; no audio file is downloaded. The page is upfront that browsers often block sound until you click on the page, may mute background tabs, and a muted device stays silent. There is no notification or lock-screen alarm.</p>
+<h2>Where it falls short, by design</h2>
+<ul>
+<li>Hiding the tab or locking the phone can slow or pause timers, so the moment it fires may be delayed.</li>
+<li>It is not an alarm clock: closing the tab or letting the computer sleep means it will not wake the device.</li>
+<li>The FAQ says a phone's built-in timer is more reliable if you leave the screen, for example as a kitchen alarm.</li>
+<li>The 25-minute preset is a common focus interval, but this is not a full Pomodoro app with breaks and logs; the site has a separate Pomodoro Timer for that.</li>
+<li>Nothing is uploaded.</li>
+</ul>
+<h2>Getting a reliable beep on a laptop</h2>
+<ol>
+<li>Click once on the page before starting so the browser allows sound.</li>
+<li>Turn on the beep and check the device volume.</li>
+<li>Keep the timer in its own window rather than a background tab.</li>
+<li>Stop the computer from sleeping for long countdowns.</li>
+</ol>
+<p>For timing a talk or a workout set while you watch the screen, those steps are usually enough.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/countdown-timer/">tools.alinkgram.com/countdown-timer/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
