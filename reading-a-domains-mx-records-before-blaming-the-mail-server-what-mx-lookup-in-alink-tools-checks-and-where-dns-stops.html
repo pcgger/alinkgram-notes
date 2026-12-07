@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading a domain's MX records before blaming the mail server: what MX Lookup in ALink Tools checks, and where DNS stops</title>
+<meta name="description" content="MX Lookup in ALink Tools reads a domain&#x27;s MX records and the addresses behind them, flags common DNS mistakes, and says plainly that it does not connect to mail servers.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/reading-a-domains-mx-records-before-blaming-the-mail-server-what-mx-lookup-in-alink-tools-checks-and-where-dns-stops.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Reading a domain's MX records before blaming the mail server: what MX Lookup in ALink Tools checks, and where DNS stops</h1>
+<p>When mail to a domain bounces or never arrives, one early question is simple: where does DNS say that mail should go? The <a href="https://tools.alinkgram.com/mx-lookup/">MX Lookup</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a> answers that question in a browser tab, and it is careful to say what it does not test.</p>
+<h2>What you type and what it looks up</h2>
+<p>You enter the email domain, the part after the @, such as gmail.com or your own company domain. The page queries the domain's MX records, then the A and AAAA records of each mail server it finds. Lower priority numbers are tried first by sending servers, so the list order matters when you read it.</p>
+<h2>The warnings worth reading</h2>
+<p>The page flags three things: a null MX (a domain that says it accepts no mail), MX targets that are CNAMEs, and mail hosts that have no address at all. Any of these can explain mail that never lands, and they are easy to miss when you only glance at a DNS dashboard.</p>
+<h2>Where DNS stops</h2>
+<p>The page states that it checks DNS only. It does not connect to the mail servers on port 25, because Cloudflare does not allow outbound port 25, so it cannot tell you whether a server will accept a message. At most 10 MX hosts are resolved to addresses. If the records look right and mail still fails, the next step is the receiving server's logs or your provider's support, not more DNS lookups.</p>
+<h2>Two extra panels on the same page</h2>
+<p>Below the lookup there is a blocklist check for a sending server's IPv4 address against SpamCop. The page notes that a clean result applies to SpamCop at the time of the query, and that other services and recipient servers may decide differently. There is also a report reader where you can choose up to 12 XML, JSON or GZIP reports, each up to 4 MB after decompression; the page says that processing stays in the browser.</p>
+<h2>Privacy and limits</h2>
+<p>The domain, URL or IP address you type is sent to the site's Cloudflare function and from there to the public services named on the page. The page says it is not stored in a database or logged on purpose, while Cloudflare keeps its standard short-lived request logs. Each IP address can run roughly 20 lookups per minute and 200 per hour, counted per data center, so the limit is approximate.</p>
+<h2>A short routine</h2>
+<ol>
+<li>Look up the domain that is not receiving mail.</li>
+<li>Check that every MX host has an address and is not a CNAME.</li>
+<li>Note the priorities, so you know which server is tried first.</li>
+<li>If you run your own sending server, run the SpamCop check on its IPv4 address.</li>
+<li>If DNS looks correct, move on to server logs.</li>
+</ol>
+<p>It is a small page, but it keeps the DNS part of a mail problem separate from everything else.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
