@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting an image back out of a data URL in a log or API response: what Base64 to Image in ALink Tools decodes, sniffs and warns about</title>
+<meta name="description" content="How Base64 to Image in ALink Tools decodes a data URL or raw Base64 into a downloadable image, how it picks the file type, and its 20 MB and SVG warnings.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/getting-an-image-back-out-of-a-data-url-in-a-log-or-api-response-what-base64-to-image-in-alink-tools-decodes-sniffs-and-warns-about.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Getting an image back out of a data URL in a log or API response: what Base64 to Image in ALink Tools decodes, sniffs and warns about</h1>
+<p>Images sometimes show up as long Base64 strings: inside an API response, a JSON fixture, an email source, or a data:image URL in a stylesheet. The <a href="https://tools.alinkgram.com/base64-to-image/">Base64 to Image</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a> turns that string back into an image you can preview and download, with decoding done in your browser tab.</p>
+<h2>What you can paste</h2>
+<p>According to the page, you can paste a full data:image/...;base64,... URL or raw Base64. Whitespace is ignored, so a string copied across several lines from a log still works. Standard Base64 is accepted, and so is URL-safe Base64; the FAQ explains that hyphens and underscores are translated to plus and slash before decoding.</p>
+<h2>Steps</h2>
+<ol>
+<li>Paste the data URL or the raw Base64 string.</li>
+<li>Check the preview.</li>
+<li>Download the image with an extension that matches its type.</li>
+</ol>
+<h2>How the file type is chosen</h2>
+<p>The page describes two cases. With a data URL, the MIME type in the prefix is used. With raw Base64, the decoded bytes are checked for PNG, JPEG, GIF, WebP, BMP, ICO, SVG and AVIF signatures. If the type cannot be guessed, the file is offered as .bin and the preview may be blank.</p>
+<p>The FAQ covers a related situation: a file downloads but the preview is blank. The page says the bytes may be a type the browser cannot paint, such as HEIC, or the MIME type in the data URL may be wrong. Trying another browser or converting the file are the suggested next steps.</p>
+<h2>Limits and a safety note</h2>
+<ol>
+<li>Decoded output is limited to 20 MB.</li>
+<li>It is meant for images. For other kinds of files encoded as Base64, the page points to Base64 Encoder / Decoder.</li>
+<li>A truncated string or one with wrong padding should fail with an error rather than produce a broken file, where possible.</li>
+<li>SVG is not sanitized. The page warns that SVG can contain script, so treat an SVG from an untrusted source like any scriptable file and only open files you trust.</li>
+</ol>
+<p>That last point matters when the string comes from a source you do not control, such as a form submission or a third-party API.</p>
+<h2>Privacy</h2>
+<p>The page says the string is not uploaded and is not sent through an image CDN; nothing you paste is sent to a server, logged or stored by ALink Tools.</p>
+<p>Open it at <a href="https://tools.alinkgram.com/base64-to-image/">tools.alinkgram.com/base64-to-image</a>, and see the other text and image pages on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
