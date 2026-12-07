@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test with 302 before 301: how the .htaccess Redirect Generator in ALink Tools writes Apache rules</title>
+<meta name="description" content="How the .htaccess Redirect Generator in ALink Tools writes Apache 2.4 Redirect and RewriteRule lines for path moves, HTTPS, www and trailing slashes, and what you still have to do on the server.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/test-with-302-before-301-how-the-htaccess-redirect-generator-in-alink-tools-writes-apache-rules.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Test with 302 before 301: how the .htaccess Redirect Generator in ALink Tools writes Apache rules</h1>
+<p>Moving a page, forcing HTTPS or settling on www versus non-www usually means a few lines in an Apache .htaccess file, and a typo can loop or send visitors to the wrong place. The .htaccess Redirect Generator in ALink Tools writes those lines from a short form. This note follows the tool page and its FAQ.</p>
+<h2>Rule types</h2>
+<ul>
+<li>Redirect one path to another.</li>
+<li>Force HTTPS.</li>
+<li>Force www, or force non-www.</li>
+<li>Force a trailing slash, or remove it.</li>
+</ul>
+<p>You choose the status code, 301, 302, 307 or 308, and whether the output uses RewriteRule from mod_rewrite or Redirect and RedirectMatch from mod_alias. There are fields for the from path, the destination, the host name without a scheme, and an option to keep the query string with QSA. The result can be copied or downloaded as a .htaccess file.</p>
+<h2>Picking a status code</h2>
+<p>The FAQ explains that 301 and 308 mean a permanent move and are cached by browsers and CDNs, so a wrong one can stick. It suggests 302 or 307 while testing. 307 and 308 keep the original request method, while 301 and 302 may turn a POST into a GET in older clients.</p>
+<h2>What the page cannot do</h2>
+<p>The generator only prints Apache 2.4 directives; it does not talk to your server and says it cannot prove a rule will work. You still need:</p>
+<ol>
+<li>AllowOverride enabled for the directory, or the .htaccess file is ignored.</li>
+<li>mod_rewrite loaded, and usually RewriteEngine On, for RewriteRule output.</li>
+<li>The file in the right directory, with no parent config taking precedence.</li>
+<li>A test on a staging host, since query strings, encoded characters and trailing slashes are easy to get wrong.</li>
+</ol>
+<p>If nothing happens on your site, the FAQ points to the Apache error log.</p>
+<h2>Limits stated on the page</h2>
+<ul>
+<li>Apache only: the rules are not for Nginx, IIS, Caddy or Cloudflare Rules, and there is no Nginx output in this version.</li>
+<li>mod_rewrite flags are a conservative set: L, QSA or QSD when asked, and R with the code.</li>
+<li>Rewrite maps, header conditions and alias versus rewrite precedence are not modelled.</li>
+<li>Internationalized domain names and unusual percent-encoding may need manual edits.</li>
+</ul>
+<h2>After deploying</h2>
+<p>The site's Redirect Checker traces each 301, 302, 307 and 308 hop from a URL to the final page, which is a quick way to confirm a new rule does what you meant without a redirect chain. Nothing typed into the generator is uploaded.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/htaccess-redirect-generator/">tools.alinkgram.com/htaccess-redirect-generator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
