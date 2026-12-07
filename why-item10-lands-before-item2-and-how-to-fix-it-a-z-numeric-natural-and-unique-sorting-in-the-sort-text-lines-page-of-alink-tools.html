@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why item10 lands before item2 and how to fix it: A-Z, numeric, natural and unique sorting in the Sort Text Lines page of ALink Tools</title>
+<meta name="description" content="What the Sort Text Lines page in ALink Tools does with A-Z, numeric, natural, length, unique and shuffle sorting, and the limits it lists.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/why-item10-lands-before-item2-and-how-to-fix-it-a-z-numeric-natural-and-unique-sorting-in-the-sort-text-lines-page-of-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Why item10 lands before item2 and how to fix it: A-Z, numeric, natural and unique sorting in the Sort Text Lines page of ALink Tools</h1>
+<p>Anyone who has sorted a list of file names, hostnames or log tags has seen it: item10 shows up before item2, because a plain alphabetical sort compares characters, not numbers. On Ubuntu the usual answer is sort -V or sort -n in a terminal, but sometimes the list is in a chat message or a ticket and a browser tab is closer. The <a href="https://tools.alinkgram.com/sort-text-lines/">Sort Text Lines</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a> is a small page for that job.</p>
+<h2>Steps</h2>
+<ol>
+<li>Paste one item per line, or load a local .txt file.</li>
+<li>Pick a sort: A-Z, Z-A, length, numeric, natural order, reverse or shuffle. Tick case-insensitive, trim, drop blanks or unique if needed.</li>
+<li>Copy the result or download it as a .txt file.</li>
+</ol>
+<h2>Numeric versus natural</h2>
+<p>The two options sound alike but do different things. Numeric sort reads a number at the start of each line, so "10.5 apples" counts as 10.5, and lines that do not start with a number are treated as 0 and grouped at the start. Natural sort finds every run of digits anywhere in the line and compares those as numbers, so item2 comes before item10 and ch2-s10 comes after ch2-s3. For lists of versioned files or numbered hosts, natural is usually the one you want.</p>
+<h2>Alphabetical order and accents</h2>
+<p>A-Z and Z-A use the browser's Unicode collation, so accented letters sort in a locale-aware way rather than being pushed to the end by their byte value. That can differ from what LC_ALL=C sort prints in a terminal, which is worth knowing if you compare the two outputs.</p>
+<h2>Unique and shuffle</h2>
+<p>Unique keeps the first occurrence of a line after the trim and case options are applied, and drops later duplicates. Shuffle uses the browser's cryptographically strong random values when they are available, and each re-shuffle gives a new order.</p>
+<h2>Limits listed on the page</h2>
+<ol>
+<li>Natural sort only special-cases decimal digit runs. It does not parse dates, versions with letters such as v1 and v1b, or locale-specific numerals.</li>
+<li>Shuffle is not meant for cryptography or lotteries that need an audited draw.</li>
+<li>Pastes over about 500,000 characters are refused so the tab does not freeze; split large lists first.</li>
+<li>Each line is sorted as a whole, so CSV columns are not sorted individually. Use a spreadsheet for that.</li>
+</ol>
+<h2>Privacy</h2>
+<p>The FAQ says everything runs in the browser tab with JavaScript, and nothing typed or pasted is uploaded, logged or stored on the site's servers. That makes it reasonable for internal host lists, though for very large files a terminal sort is still the practical route.</p>
+<p>More small browser tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
