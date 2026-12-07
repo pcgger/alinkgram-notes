@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After moving a site to HTTPS or a new domain: tracing every 301 and 302 hop with the Redirect Checker in ALink Tools</title>
+<meta name="description" content="How the Redirect Checker in ALink Tools follows a URL hop by hop, shows each status code and Location header, and what it does not detect.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/after-moving-a-site-to-https-or-a-new-domain-tracing-every-301-and-302-hop-with-the-redirect-checker-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>After moving a site to HTTPS or a new domain: tracing every 301 and 302 hop with the Redirect Checker in ALink Tools</h1>
+<p>Moving a small site to HTTPS, adding or dropping www, or changing a domain usually leaves old links behind. Each old link should reach its new address in one clean step, but configuration layers in Nginx, a CDN and an application can stack up into chains: http to https, then to www, then to a trailing slash. On Ubuntu you can trace that with curl -sIL, and the <a href="https://tools.alinkgram.com/redirect-checker/">Redirect Checker</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> shows the same chain as a list in the browser.</p>
+<h2>Steps</h2>
+<ol>
+<li>Paste the old link, short link or http:// address you want to trace.</li>
+<li>Run the trace. The page's server requests the URL without following redirects automatically, reads each Location header and requests that in turn.</li>
+<li>Read the chain and look for long chains, 302s that should be 301s, double hops such as http to https to www, and loops.</li>
+</ol>
+<h2>What each hop shows</h2>
+<p>For each hop the page lists the status code, the Location header, the server and the response time. Temporary redirects (302, 303 and 307) are highlighted. The page explains why: 301 and 308 are permanent, so search engines move signals to the new URL, while with 302 and 307 the old URL usually stays indexed.</p>
+<h2>How many hops is too many</h2>
+<p>The FAQ suggests aiming for one. It notes that Google follows up to about 10 hops, but every extra hop is another round trip, and chains of three or more are worth fixing. After a migration, the target is a single permanent hop from each old URL to its final address.</p>
+<h2>Limits listed on the page</h2>
+<ol>
+<li>Only server-side HTTP redirects (a 3xx status with a Location header) are followed. JavaScript and meta refresh redirects are not detected, because page bodies are not downloaded.</li>
+<li>At most 10 redirects are followed, loops are detected and stopped, and each request times out after 8 seconds.</li>
+<li>Only public http and https URLs on ports 80, 443, 8080 and 8443 are allowed. Every hop is re-checked, and private or internal targets are blocked, so it cannot trace an intranet address.</li>
+<li>Lookups are rate limited per IP address, at roughly 20 per minute and 200 per hour.</li>
+</ol>
+<h2>A final 403 or 503</h2>
+<p>Sometimes the chain ends in 403 or 503. The FAQ explains that the final server may block requests from data centers or bots, and that the redirects before it are still accurate.</p>
+<h2>Privacy note</h2>
+<p>Unlike the in-browser tools on the site, this lookup runs on a Cloudflare server, so the URL you enter is sent there. The page says it is not stored in a database or logged on purpose, apart from Cloudflare's standard short-lived request logs. Other web and DNS checks are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
