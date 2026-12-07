@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a background gradient you can paste straight into a stylesheet: what the CSS Gradient Generator in ALink Tools writes and leaves out</title>
+<meta name="description" content="A practical walkthrough of the CSS Gradient Generator in ALink Tools: linear and radial gradients, 2 to 8 color stops, repeating mode, and the limits listed on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/building-a-background-gradient-you-can-paste-straight-into-a-stylesheet-what-the-css-gradient-generator-in-alink-tools-writes-and-leaves-out.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Building a background gradient you can paste straight into a stylesheet: what the CSS Gradient Generator in ALink Tools writes and leaves out</h1>
+<p>A gradient background is one of those small jobs that tends to turn into ten minutes of nudging angles and percentages by hand. The <a href="https://tools.alinkgram.com/css-gradient-generator/">CSS Gradient Generator</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> is a browser page for that job: you choose a gradient type, add color stops, watch a preview, and copy a CSS background-image rule.</p>
+<h2>What the page does</h2>
+<p>According to the page, you can pick a linear or a radial gradient. For linear gradients you set an angle in degrees; the page notes that 0deg points up and 90deg points to the right, following CSS Images Module Level 3. For radial gradients you choose a circle or an ellipse and a center position. The preview in the tab applies the same CSS string that appears in the output box, so what you see is the rule you copy.</p>
+<h2>A simple workflow</h2>
+<ol>
+<li>Choose linear or radial, then set the angle or the center point.</li>
+<li>Add two or more color stops using hex, rgb(), rgba(), hsl() or hsla() values, with positions from 0% to 100%.</li>
+<li>Turn on Repeating if you want the stops to tile, and check the preview.</li>
+<li>Copy or download the background-image rule and paste it into your stylesheet.</li>
+</ol>
+<h2>Limits worth knowing before you start</h2>
+<p>The page lists its limits plainly. You can use 2 to 8 color stops. Named colors and newer color functions such as oklch() are not parsed here, so convert those to hex or rgb() first. The output is a standard background-image value: no vendor prefixes and no older Internet Explorer gradient filters are generated. The page also says it does not generate conic-gradient; it writes linear-gradient and radial-gradient, including the repeating- forms.</p>
+<p>Repeating gradients have one detail that trips people up. The page explains that the distance to the last color stop is the length of one repeat cycle. If your last stop sits at 100%, the repeat may not be visible in the preview. Set the last stop lower, for example at 20%, if you want a striped pattern to repeat inside the box.</p>
+<h2>Where it fits with other pages</h2>
+<p>The page points out that it is not CSS Formatter, which formats or minifies a stylesheet you already have, and not Color Palette Generator, which builds a set of related colors. If you want the gradient wrapped in a larger rule set, you can paste the result into CSS Formatter afterward.</p>
+<h2>Privacy</h2>
+<p>The FAQ says everything runs in your browser tab with JavaScript and that nothing you type or paste is sent to a server, logged, or stored by ALink Tools. That makes it convenient for quick design tweaks while you are already editing a page.</p>
+<p>You can open the generator at <a href="https://tools.alinkgram.com/css-gradient-generator/">tools.alinkgram.com/css-gradient-generator</a> and browse the rest of the collection on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
