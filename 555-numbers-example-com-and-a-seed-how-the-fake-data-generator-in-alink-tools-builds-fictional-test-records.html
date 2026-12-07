@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>555 numbers, example.com and a seed: how the Fake Data Generator in ALink Tools builds fictional test records</title>
+<meta name="description" content="How the Fake Data Generator in ALink Tools assembles fictional people, addresses and companies from built-in lists, uses reserved ranges for emails, phones and IPs, and reproduces a set from a seed.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/555-numbers-example-com-and-a-seed-how-the-fake-data-generator-in-alink-tools-builds-fictional-test-records.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>555 numbers, example.com and a seed: how the Fake Data Generator in ALink Tools builds fictional test records</h1>
+<p>Test fixtures and UI mock-ups need data that looks real but belongs to nobody. The Fake Data Generator in ALink Tools builds small sets of fictional records in a browser tab. This note follows the tool page and its FAQ.</p>
+<h2>Choosing fields</h2>
+<p>Presets cover People, Addresses, Companies and All fields, or you tick fields yourself: first, last and full name, email, phone, street, city, country, postal code, username, URL, IPv4, company, job title, UUID, date, integer and boolean. You set the number of rows, from 1 to 200, and an optional seed.</p>
+<h2>Output</h2>
+<p>Results come as JSON, CSV or JSON Lines, to copy or download as sample-data.json, sample-data.csv or sample-data.jsonl. Keys stay in English, for example firstName and email, even when the controls are translated, so fixtures stay stable for tests.</p>
+<h2>Reserved ranges, on purpose</h2>
+<ul>
+<li>Emails use example.com, example.net and example.org, the domains reserved by RFC 2606.</li>
+<li>Phone numbers use +1-555-01xx, a range reserved for fiction in the North American Numbering Plan.</li>
+<li>IPv4 addresses come from the documentation ranges 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24 in RFC 5737.</li>
+</ul>
+<p>The page explains this makes the records less likely to collide with a real inbox or phone number.</p>
+<h2>What the seed does</h2>
+<p>The same seed, fields, row count and format reproduce the same file in this tool. That is handy when a test needs a fixed fixture you can regenerate. The page adds that it is not a cryptographic generator.</p>
+<h2>What it will not produce</h2>
+<p>There are no government identity numbers, payment-card numbers or login passwords. Names and streets are combined from a short built-in English list, not from a database of real people, and the page asks that they not be used to impersonate anyone. City and country names are ordinary place labels, not a claim that someone lives there.</p>
+<h2>Why not Faker.js</h2>
+<p>The page says @faker-js/faker is MIT-licensed but about 2.9 MB unpacked, so a smaller built-in list keeps the script light. The trade-off, stated on the page, is that the list is not a complete or balanced world-name dataset.</p>
+<h2>A practical use</h2>
+<ol>
+<li>Pick the People preset, set 50 rows and a seed you note in your test file.</li>
+<li>Download CSV to import into a staging table, or JSON Lines for a streaming test.</li>
+<li>Regenerate with the same seed whenever the fixture is lost.</li>
+</ol>
+<p>Nothing you type is uploaded. For placeholder paragraphs rather than records, the site has a separate Lorem Ipsum Generator.</p>
+<p>Try it at <a href="https://tools.alinkgram.com/fake-data-generator/">tools.alinkgram.com/fake-data-generator/</a>. More browser tools: <a href="https://tools.alinkgram.com">tools.alinkgram.com</a>.</p>
+<p><em>Disclosure: I work on ALink Tools. The description above follows the public tool page.</em></p></article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
