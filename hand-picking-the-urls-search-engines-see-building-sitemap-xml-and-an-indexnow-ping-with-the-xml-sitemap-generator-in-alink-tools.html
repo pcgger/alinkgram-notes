@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand-picking the URLs search engines see: building sitemap.xml and an IndexNow ping with the XML Sitemap Generator in ALink Tools</title>
+<meta name="description" content="How the XML Sitemap Generator in ALink Tools turns a pasted URL list into sitemap.xml or a sitemap index, what it validates, and its robots.txt and IndexNow helpers.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/hand-picking-the-urls-search-engines-see-building-sitemap-xml-and-an-indexnow-ping-with-the-xml-sitemap-generator-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Hand-picking the URLs search engines see: building sitemap.xml and an IndexNow ping with the XML Sitemap Generator in ALink Tools</h1>
+<p>Static sites and small self-hosted projects often have no CMS plugin to produce a sitemap. You know which pages matter, but you still need a valid sitemap.xml at the site root. The <a href="https://tools.alinkgram.com/sitemap-generator/">XML Sitemap Generator</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> builds one from a list of URLs you paste.</p>
+<h2>You provide the list</h2>
+<p>The page is clear that it does not crawl your website. You paste one absolute URL per line or load a .txt or .csv file, for example an export from a static site generator, Search Console or a crawler. Duplicates, blank lines and invalid URLs are removed. URLs on a different host from the sitemap location are flagged, since a sitemap should cover one host.</p>
+<p>That approach has an advantage the page points out: the sitemap contains exactly the pages you intend to be indexed. It suggests leaving out redirects, noindex pages and duplicates.</p>
+<h2>Options and output</h2>
+<ol>
+<li>Paste or load the URLs.</li>
+<li>Optionally set a last-modified date, change frequency and priority for every URL.</li>
+<li>Download sitemap.xml, or a ZIP with a sitemap index when the list is large.</li>
+</ol>
+<p>The page says it follows the sitemaps.org protocol: URLs are entity-escaped, each file holds at most 50,000 URLs and stays under 50 MB, and a sitemap index is created when more files are needed. It also notes that Google ignores changefreq and priority, and uses lastmod only when it is accurate, so you can skip those fields if you are unsure.</p>
+<h2>robots.txt and IndexNow</h2>
+<p>Below the output there is a section for publishing a sitemap reference. The page suggests adding a Sitemap: line to robots.txt and submitting the file in Google Search Console and Bing Webmaster Tools. It also has an IndexNow helper for URLs you have added, updated or removed: you place the key text file at the site root, or in a subdirectory to limit submission to that directory, then submit up to 20 HTTPS URLs on the same host. The page says IndexNow reports receipt or pending verification, and that search engines decide whether to index the URLs.</p>
+<h2>On a self-hosted server</h2>
+<p>On an Ubuntu box serving a static site with nginx, the workflow is short: generate the list of public pages from your build output, paste it in, download sitemap.xml, copy it into the web root, and add the Sitemap: line to robots.txt. Rerun it when you publish new pages.</p>
+<p>According to the page, everything runs in the browser and nothing you type is sent to a server. Other webmaster tools, such as the canonical checker and hreflang generator, are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
