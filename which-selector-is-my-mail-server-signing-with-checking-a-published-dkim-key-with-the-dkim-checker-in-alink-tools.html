@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which selector is my mail server signing with? Checking a published DKIM key with the DKIM Checker in ALink Tools</title>
+<meta name="description" content="How the DKIM Checker in ALink Tools looks up a selector&#x27;s _domainkey TXT record, probes common selectors when you leave it blank, and reports key type, bit length, t=y and revocation.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/which-selector-is-my-mail-server-signing-with-checking-a-published-dkim-key-with-the-dkim-checker-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Which selector is my mail server signing with? Checking a published DKIM key with the DKIM Checker in ALink Tools</h1>
+<p>If you run Postfix with OpenDKIM on an Ubuntu VPS, or send through a hosted provider, the signing side and the DNS side are configured in different places. A common situation is that mail is being signed, but the public key in DNS is missing, truncated, still marked as testing, or published under a different selector than the one the server uses. The <a href="https://tools.alinkgram.com/dkim-checker/">DKIM Checker</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> looks at the DNS side of that pair.</p>
+<h2>Find the selector first</h2>
+<p>The selector is the s= tag inside the DKIM-Signature header of a message you sent. Open the raw headers of a test message in your mail client and copy that value, together with the d= domain. The tool page points out that DNS has no way to list every selector a domain uses, so the exact selector is the reliable input.</p>
+<h2>Steps</h2>
+<ol>
+<li>Enter the domain and the selector, for example the value from s=.</li>
+<li>If you do not know it, leave the selector blank. The page then probes 12 common selectors: default, google, selector1, selector2, k1, s1, s2, dkim, mail, mxvault, mandrill and amazonses.</li>
+<li>The page's Cloudflare Worker queries selector._domainkey.yourdomain TXT over DNS-over-HTTPS, following CNAME delegations.</li>
+<li>Read the key type (RSA or Ed25519), the key bit length, whether the testing flag t=y is set, and whether the key is revoked.</li>
+</ol>
+<h2>Reading the result</h2>
+<p>An empty p= tag means the key was intentionally revoked, so receivers should stop trusting signatures from that selector. If you rotated keys on purpose, that is expected for the old selector; if it is the selector your server still signs with, the DNS record and the signing configuration have drifted apart.</p>
+<p>On bit length, the FAQ says many providers still accept 1024-bit RSA keys, while 2048-bit RSA or Ed25519 is recommended. Some DNS panels split a 2048-bit key into several quoted strings; checking the bit length the tool reports is a quick way to see whether the whole key was published.</p>
+<p>Providers such as Microsoft 365 and SendGrid use CNAME records for their selectors so they can rotate keys for you. Because the lookup follows CNAMEs, a delegated selector still resolves to the provider's key.</p>
+<h2>What it does not do</h2>
+<p>The page states that it inspects the published DNS public key only. It does not sign a message or verify a signature on a real email, so it complements, rather than replaces, reading the Authentication-Results header of a delivered message.</p>
+<p>The domain you type is sent to the site's Cloudflare function and on to public DNS services. The page says it is not stored in a database or logged on purpose, apart from Cloudflare's standard short-lived request logs. Lookups are limited to about 20 per minute and 200 per hour per IP address.</p>
+<p>The rest of the network and DNS checks are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
