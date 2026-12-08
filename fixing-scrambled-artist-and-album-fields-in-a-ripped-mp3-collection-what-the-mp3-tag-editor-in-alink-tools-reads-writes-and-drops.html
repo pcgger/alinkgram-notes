@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixing scrambled artist and album fields in a ripped MP3 collection: what the MP3 Tag Editor in ALink Tools reads, writes and drops</title>
+<meta name="description" content="How the MP3 Tag Editor in ALink Tools reads ID3v1 and ID3v2 tags, edits title, artist, album and cover art in the browser, and writes a new ID3v2.3 tag without re-encoding.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fixing-scrambled-artist-and-album-fields-in-a-ripped-mp3-collection-what-the-mp3-tag-editor-in-alink-tools-reads-writes-and-drops.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Fixing scrambled artist and album fields in a ripped MP3 collection: what the MP3 Tag Editor in ALink Tools reads, writes and drops</h1>
+<p>Old CD rips and files collected over the years often show up in a music player as "Unknown Artist" or "Track 01". On a Linux desktop you can fix that with command-line taggers, but sometimes you just want to correct one file from a laptop, a borrowed machine or a phone browser. The <a href="https://tools.alinkgram.com/mp3-tag-editor/">MP3 Tag Editor</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> is a single page for that job.</p>
+<h2>What you can edit</h2>
+<p>You add one MP3 and the page reads its existing tags. It understands ID3v2.2, ID3v2.3, ID3v2.4 and ID3v1, and if the common ID3v2 frames are missing it falls back to a trailing ID3v1 tag. The fields shown are title, artist, album, album artist, year, track, genre and comment, plus a front cover picture. You can replace the cover with a JPEG or PNG of up to 5 MB, or remove it.</p>
+<h2>What happens when you save</h2>
+<p>Saving writes a new ID3v2.3 tag in UTF-16 and puts it in front of the original audio. The audio itself is not re-encoded, so the sound is unchanged. The page lets you download the edited copy; your original file stays where it was.</p>
+<h2>What it drops on purpose</h2>
+<p>The page is honest about the trade-offs, and they are worth reading before you tag a whole library:</p>
+<ol>
+<li>Frames the page does not show are not preserved. That includes unsynchronised lyrics, custom TXXX fields and extra pictures.</li>
+<li>A trailing ID3v1 tag is removed on save, so players do not keep showing stale v1 values.</li>
+<li>Only ID3v2.3 is written, even if the file had a v2.4 tag.</li>
+<li>The year must be four digits or left blank.</li>
+</ol>
+<p>If you rely on lyrics or custom fields (for example, values written by a music library manager), keep a copy of the original or use a tool that preserves every frame.</p>
+<h2>Limits</h2>
+<p>It works on one MP3 at a time, up to 80 MB. Files that are not valid MP3s are rejected, and an unsupported ID3 version produces an error rather than a guess.</p>
+<h2>Privacy</h2>
+<p>The tool page says the file never leaves the browser tab. The reader and writer are part of ALink Tools itself, with no extra library downloaded for this page. That makes it reasonable for personal recordings, podcasts you produced or voice memos you converted to MP3.</p>
+<h2>A practical workflow</h2>
+<p>For a small batch, open one file, check the fields the page reads, correct the artist and album, add a cover, and download. Play the result in your usual player to confirm the tags look right before moving on. For hundreds of files a scripted tool is still the better fit; this page is for the handful that need a careful manual fix.</p>
+<p>Other audio pages, such as trimming and joining, are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
