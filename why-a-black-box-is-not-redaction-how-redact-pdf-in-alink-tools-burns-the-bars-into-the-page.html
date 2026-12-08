@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a black box is not redaction: how Redact PDF in ALink Tools burns the bars into the page</title>
+<meta name="description" content="How the Redact PDF page in ALink Tools rasterizes redacted pages in the browser, what Find &amp; Mark can miss, and the limits listed on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/why-a-black-box-is-not-redaction-how-redact-pdf-in-alink-tools-burns-the-bars-into-the-page.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Why a black box is not redaction: how Redact PDF in ALink Tools burns the bars into the page</h1>
+<p>Before sending a bank statement, a contract or a form with an ID number, many people draw a black rectangle over the sensitive parts in a PDF editor. The <a href="https://tools.alinkgram.com/redact-pdf/">Redact PDF page in ALink Tools</a> explains why that is often not enough: in a normal editor the original text usually stays underneath the shape, and anyone can copy it out.</p>
+<h2>How this tool handles it</h2>
+<p>The page says every page that has a redaction is rendered to a high-resolution image, the opaque bars are burned into the pixels, and the page is written back with none of the original text, vectors or annotations. Pages you did not mark stay as normal vector pages, so their text remains selectable. There is an option to flatten all pages and an option to strip document metadata such as Title, Author and Creator. The PDF is processed in the browser tab rather than uploaded, according to the page.</p>
+<h2>A short routine</h2>
+<ol>
+<li>Open the PDF and type a word, name or number into Find &amp; Mark to box every match.</li>
+<li>Scroll through each page and drag extra boxes by hand where needed.</li>
+<li>Pick a resolution: 200 DPI is the default, 300 DPI is the sharpest option.</li>
+<li>Turn on metadata stripping, then apply and download.</li>
+<li>Open the result and try to select the text under a bar to confirm it is gone.</li>
+</ol>
+<h2>Limits listed on the page</h2>
+<p>Find &amp; Mark searches the text layer, so scanned PDFs without text must be boxed manually, and unusual kerning or rotated text can be missed. Redacted pages are no longer selectable and the file can grow. Password-protected PDFs need to be unlocked first. Very large files may run out of memory on a phone.</p>
+<p>Redaction is final on the output file, so keep your original somewhere private until you have checked the result. Other browser tools are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
