@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An unfamiliar address in the nginx access log: registry, origin ASN and PTR from the IP Address Lookup in ALink Tools</title>
+<meta name="description" content="How the IP Address Lookup in ALink Tools combines RIR RDAP, RIPEstat routing data and a PTR query, plus its range-to-CIDR converter and regional ping, and why it shows no city or map.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/an-unfamiliar-address-in-the-nginx-access-log-registry-origin-asn-and-ptr-from-the-ip-address-lookup-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>An unfamiliar address in the nginx access log: registry, origin ASN and PTR from the IP Address Lookup in ALink Tools</h1>
+<p>When you scroll through /var/log/nginx/access.log on an Ubuntu server and one address keeps requesting odd paths, the first questions are simple: what network is this, which autonomous system announces it, and does it have a reverse DNS name? The <a href="https://tools.alinkgram.com/ip-lookup/">IP Address Lookup</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> puts those answers on one page.</p>
+<h2>Steps</h2>
+<ol>
+<li>Enter a public IPv4 address such as 8.8.8.8, or an IPv6 address such as 2606:4700::1111.</li>
+<li>The page asks the regional internet registry over RDAP, asks RIPEstat for the routing origin, and queries the PTR record.</li>
+<li>Read the network name and range, the registrant organization and abuse contact, the origin ASN and the reverse DNS name.</li>
+</ol>
+<h2>Why the ASN helps</h2>
+<p>The FAQ describes an autonomous system number as the identifier of a network that routes traffic on the internet, and the origin ASN as the network announcing the address's prefix. In a log review, a run of requests from different addresses that all share one origin ASN usually points to the same hosting provider. The PTR name often makes that clearer, since many providers publish recognizable reverse DNS names.</p>
+<h2>Extra panels on the page</h2>
+<p>Below the registration result there is a regional ping and traceroute panel. It runs three ICMP echo requests per probe, or shows the route to HTTPS port 443, from two regions. The page notes that the host name goes directly to Globalping and asks you to run checks only for hosts you manage or have permission to test.</p>
+<p>There is also a converter that turns an IP range into CIDR prefixes. Enter the first and last IPv4 or IPv6 address and it returns prefixes that cover every address in the range exactly. That is handy when a registry lists a block as a start and end address but your firewall wants CIDR notation.</p>
+<h2>No city, no map</h2>
+<p>The page deliberately shows no city or map. It explains that the free geolocation APIs reviewed were either non-commercial only or required an API key, and that geolocation is often wrong, so it would rather show nothing than a guess. The country shown is the registration country of the block, which can differ from where the address is used.</p>
+<p>The FAQ is also clear that registration data names a network operator such as an ISP, hosting company or business, never an individual subscriber.</p>
+<h2>Limits</h2>
+<p>Private, loopback, CGNAT and other special-use addresses are rejected. Registry records can be out of date, and large blocks may be sub-allocated to customers who are not listed. Addresses you enter go to the site's Cloudflare function and the public services named on the page; the page says they are not stored in a database or logged on purpose, apart from Cloudflare's short-lived request logs. Lookups are limited to about 20 per minute and 200 per hour per IP.</p>
+<p>For the full RDAP record with handles and remarks there is a separate IP Whois page; both are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

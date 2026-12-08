@@ -84,4 +84,5 @@
   <url><loc>https://pcgger.github.io/alinkgram-notes/did-certbot-actually-renew-it-reading-the-certificate-your-server-sends-right-now-with-the-ssl-expiry-checker-in-alink-tools.html</loc></url>
   <url><loc>https://pcgger.github.io/alinkgram-notes/which-selector-is-my-mail-server-signing-with-checking-a-published-dkim-key-with-the-dkim-checker-in-alink-tools.html</loc></url>
   <url><loc>https://pcgger.github.io/alinkgram-notes/is-nginx-really-compressing-my-css-and-json-checking-content-encoding-and-vary-with-the-gzip-and-http-compression-checker-in-alink-tools.html</loc></url>
+  <url><loc>https://pcgger.github.io/alinkgram-notes/an-unfamiliar-address-in-the-nginx-access-log-registry-origin-asn-and-ptr-from-the-ip-address-lookup-in-alink-tools.html</loc></url>
 </urlset>
