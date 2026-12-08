@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did certbot actually renew it? Reading the certificate your server sends right now with the SSL Expiry Checker in ALink Tools</title>
+<meta name="description" content="How the SSL Expiry Checker in ALink Tools reads the leaf certificate a server serves on port 443 or 8443, when it falls back to Certificate Transparency logs, and its limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/did-certbot-actually-renew-it-reading-the-certificate-your-server-sends-right-now-with-the-ssl-expiry-checker-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Did certbot actually renew it? Reading the certificate your server sends right now with the SSL Expiry Checker in ALink Tools</h1>
+<p>On an Ubuntu server with Let's Encrypt, certbot usually renews certificates on its own. The quiet failure is when the renewal works but the web server keeps serving the old certificate because it was never reloaded, or a second virtual host still points at an old file. Looking up the domain in Certificate Transparency logs does not settle it, because those logs show every certificate ever issued, not the one being served. The <a href="https://tools.alinkgram.com/ssl-expiry-checker/">SSL Expiry Checker</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> tries to read the certificate the server sends at that moment.</p>
+<h2>Steps</h2>
+<ol>
+<li>Enter a host name such as example.com. Ports 443 and 8443 are supported.</li>
+<li>The page's Cloudflare Worker opens a TCP socket to the resolved public IP, sends a TLS 1.2 ClientHello with SNI, and parses the leaf X.509 certificate the server returns.</li>
+<li>Read the issuer, SANs, serial number, validity dates and days remaining.</li>
+</ol>
+<h2>The countdown</h2>
+<p>The FAQ notes that ACME clients typically renew 90-day certificates about 30 days before expiry. The countdown on the page turns yellow under 30 days and red under 14 days or when expired, so a yellow result on a certbot host is a hint that renewal or reload is not happening.</p>
+<h2>When it falls back to CT logs</h2>
+<p>A direct read is not always possible. If the server only speaks TLS 1.3, the Certificate message is encrypted and cannot be read this way. Sites behind Cloudflare are also read from logs, because Workers' outbound sockets block connections to Cloudflare IP ranges. In those cases the page falls back to Certificate Transparency records from CertSpotter and crt.sh, filtered to currently valid certificates whose SANs match the host name, and labels the result as possibly not the certificate your server sends. That label matters: for a fallback result, confirm on the server with openssl s_client.</p>
+<h2>Limits listed on the page</h2>
+<ol>
+<li>Only ports 443 and 8443. Other ports are blocked so the tool cannot be used as a port scanner.</li>
+<li>Host names are resolved over DNS-over-HTTPS, and private, loopback, link-local and reserved IPs are blocked, so internal hosts cannot be checked.</li>
+<li>The direct handshake has an 8-second timeout and a 256 KiB cap.</li>
+<li>Lookups are limited to roughly 20 per minute and 200 per hour per IP address.</li>
+</ol>
+<h2>Privacy</h2>
+<p>The host name you enter goes to the site's Cloudflare function and from there to the public services named on the page. The page says it is not stored in a database or logged on purpose, apart from Cloudflare's standard short-lived request logs.</p>
+<p>Related certificate and DNS checks are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
