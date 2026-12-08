@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping an eye on teammates' local time from a browser tab: how the World Clock in ALink Tools handles daylight saving and what it relies on</title>
+<meta name="description" content="How the World Clock in ALink Tools shows current times for chosen cities with the browser&#x27;s IANA time-zone data, stores the list in localStorage, and where its limits are.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/keeping-an-eye-on-teammates-local-time-from-a-browser-tab-how-the-world-clock-in-alink-tools-handles-daylight-saving-and-what-it-relies-on.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Keeping an eye on teammates' local time from a browser tab: how the World Clock in ALink Tools handles daylight saving and what it relies on</h1>
+<p>If you work with people in other countries, or run servers whose logs are in UTC, you probably glance at time zones several times a day. A Linux desktop panel can show extra clocks, but sometimes a browser tab is simpler, especially on a shared or borrowed machine. The <a href="https://tools.alinkgram.com/world-clock/">World Clock</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> is a small page for that.</p>
+<h2>What it shows</h2>
+<p>You add cities from a list. Each card shows the local time, the date if it differs from yours, and the current UTC offset. Your own local time always stays at the top, and you can remove any city you no longer need.</p>
+<h2>Where the times come from</h2>
+<p>The page is clear that there is no live time feed. Each clock uses the JavaScript Intl API with an IANA time-zone name such as America/Los_Angeles. Daylight saving changes are applied as well as your browser's time-zone data knows them; the FAQ gives London switching between GMT and BST as an example. There is also no network time service, so if your device clock is wrong, every city is wrong by the same amount. On Linux that is a good reason to keep NTP or systemd-timesyncd running.</p>
+<h2>Limits stated on the page</h2>
+<ol>
+<li>The city list is a fixed set of common IANA zones, not every town in the world. If a city is missing, the page suggests the Time Zone Converter or a nearby city in the same zone.</li>
+<li>Historical and future time-zone policy changes are only as current as your browser and operating system.</li>
+<li>Background tabs may update less often; the time jumps to the correct second when the tab is visible again.</li>
+<li>It is a world clock, not a meeting planner with working hours or a flight-time calculator.</li>
+</ol>
+<h2>Storage and privacy</h2>
+<p>Your city list is saved only in the browser's localStorage. Clearing site data removes it, and another browser or profile will not have it. The page states that nothing you type is sent to ALink servers.</p>
+<h2>World clock or time zone converter?</h2>
+<p>The FAQ draws the line: the Time Zone Converter is for converting a specific date and time between zones, while this page is a live wall of current clocks. For "what time is it for them right now", use the clock. For "will 9 a.m. my Tuesday be inside their working day", use the converter and meeting planner linked from the tool page.</p>
+<h2>A small habit that helps</h2>
+<p>Add the cities of the people you message most, plus UTC if you read server logs, and pin the tab. Glancing at the offset column before sending a late message saves an awkward ping at 3 a.m. Related utilities are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
