@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Putting a small comparison grid on a static site without a spreadsheet: what the HTML Table Generator in ALink Tools outputs and leaves out</title>
+<meta name="description" content="How the HTML Table Generator in ALink Tools builds escaped table markup with an optional caption, header row and basic CSS, fills the grid from CSV, and where its limits are.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/putting-a-small-comparison-grid-on-a-static-site-without-a-spreadsheet-what-the-html-table-generator-in-alink-tools-outputs-and-leaves-out.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Putting a small comparison grid on a static site without a spreadsheet: what the HTML Table Generator in ALink Tools outputs and leaves out</h1>
+<p>Static site generators and hand-written pages handle paragraphs well, but a table is still tedious to type: every row needs its own tags, and a stray &lt; or &amp; in a cell can break the layout. The <a href="https://tools.alinkgram.com/html-table-generator/">HTML Table Generator</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> lets you fill a grid in the browser and copy the markup.</p>
+<h2>Building the grid</h2>
+<p>You set the number of rows and columns, each from 1 to 50, and type into the cells. A header row and a caption can be switched on. If the data already exists, you can paste CSV into a box to fill the grid. The page says this uses the same Papa Parse parser as its CSV to JSON tool, and that tab-separated text copied from a spreadsheet usually works too. Merged cells and formatting from the spreadsheet are not kept.</p>
+<h2>What the output looks like</h2>
+<p>The result is a table element with an optional caption, thead and tbody. You can copy it or download it as an .html file. An optional small stylesheet adds borders and padding; the page describes it as a minimal default, not a design system or a responsive kit.</p>
+<p>Every cell's text is HTML-escaped. That protects the markup when a cell contains characters such as &lt; or &amp;, but it also means you cannot type a raw link or other HTML into a cell. The FAQ suggests adding links after you paste the table into your editor.</p>
+<h2>Limits worth knowing</h2>
+<ol>
+<li>At most 50 rows and 50 columns. The page notes that a 50 by 50 grid is already many DOM nodes on a phone, so smaller is better.</li>
+<li>No merged cells, colspans, rowspans or nested tables in this version.</li>
+<li>No formulas and no Excel export; it is a markup helper, not a spreadsheet.</li>
+<li>On narrow screens the default table may still scroll horizontally, so wrap it in your own layout if it needs to collapse.</li>
+</ol>
+<h2>Where it fits</h2>
+<p>For a hardware compatibility list, a short changelog grid or a keyboard shortcut table in project documentation, generating the markup once and pasting it into a page template is quicker than typing tags by hand. For large or frequently changing data, a build step that renders from a data file is still the better tool.</p>
+<h2>Privacy</h2>
+<p>The tool page states that everything runs in the browser tab and nothing you type, paste or drop is sent to a server, logged or stored by ALink Tools.</p>
+<p>Related pages, including an HTML Formatter and an HTML Encoder / Decoder, are linked from the tool page and from the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
