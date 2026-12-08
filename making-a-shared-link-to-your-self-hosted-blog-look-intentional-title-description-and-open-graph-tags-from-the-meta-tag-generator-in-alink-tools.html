@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making a shared link to your self-hosted blog look intentional: title, description and Open Graph tags from the Meta Tag Generator in ALink Tools</title>
+<meta name="description" content="How the Meta Tag Generator in ALink Tools builds title, description, canonical, robots, Open Graph and Twitter card tags, with length counters and an approximate preview.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/making-a-shared-link-to-your-self-hosted-blog-look-intentional-title-description-and-open-graph-tags-from-the-meta-tag-generator-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Making a shared link to your self-hosted blog look intentional: title, description and Open Graph tags from the Meta Tag Generator in ALink Tools</h1>
+<p>When you paste a link to your own blog into a chat app or forum, the preview card comes from a handful of tags in the page head. Search result snippets come from a similar set. If you run a hand-written static site or a small self-hosted blog, those tags are easy to forget or copy wrongly from an old page. The <a href="https://tools.alinkgram.com/meta-tag-generator/">Meta Tag Generator</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> fills them in from a short form.</p>
+<h2>What you enter</h2>
+<p>You describe the page: a title, a description, the canonical URL, and optionally a share image and site name. Counters show whether the title and description fit typical search-result limits, and an approximate search result preview shows how they may look.</p>
+<h2>What it outputs</h2>
+<p>The generated HTML covers the title, meta description, canonical link, robots, Open Graph tags and Twitter card tags. The page says it outputs only tags that are actually used today, and leaves out outdated ones such as meta keywords, which Google has ignored for many years.</p>
+<h2>The page's own guidance on lengths</h2>
+<p>The FAQ gives some practical numbers:</p>
+<ol>
+<li>A title of around 50 to 60 characters usually fits on desktop results; longer titles are truncated, so put the important words first.</li>
+<li>A meta description of roughly 120 to 160 characters, though Google may show more or less, and sometimes writes its own snippet from the page text.</li>
+<li>An Open Graph image of 1200 × 630 pixels (1.91:1), with important content kept away from the edges.</li>
+</ol>
+<h2>Limits it lists</h2>
+<ol>
+<li>The search preview is an approximation. Google may rewrite titles and descriptions or cut them at a different width.</li>
+<li>Social networks cache previews. After changing tags, use each network's debugger to refresh them, otherwise you may keep seeing the old card.</li>
+<li>Everything runs in the browser and nothing you type is sent to a server.</li>
+</ol>
+<h2>Fitting it into a static site</h2>
+<p>For a site built from plain HTML files or a simple template, a reasonable habit is to generate the tags for each new post, paste them into the head, and check the canonical URL matches the address you actually publish. If the site has localized versions, the same site has a separate Hreflang Generator, and the Canonical URL Checker can confirm what a live page declares.</p>
+<p>Once the tags are in place, shared links show the title, description and image you chose rather than whatever a crawler guessed. More webmaster tools are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
