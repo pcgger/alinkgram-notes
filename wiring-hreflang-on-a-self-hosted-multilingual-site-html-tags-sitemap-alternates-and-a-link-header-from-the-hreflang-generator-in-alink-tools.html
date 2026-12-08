@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiring hreflang on a self-hosted multilingual site: HTML tags, sitemap alternates and a Link header from the Hreflang Generator in ALink Tools</title>
+<meta name="description" content="How the Hreflang Generator in ALink Tools turns a list of language versions into HTML link tags, sitemap xhtml:link entries and an HTTP Link header, and what it checks in the browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/wiring-hreflang-on-a-self-hosted-multilingual-site-html-tags-sitemap-alternates-and-a-link-header-from-the-hreflang-generator-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Wiring hreflang on a self-hosted multilingual site: HTML tags, sitemap alternates and a Link header from the Hreflang Generator in ALink Tools</h1>
+<p>If you run a small site on an Ubuntu box behind nginx and publish the same page in two or three languages, search engines need a way to tell which version is meant for which reader. That is the job of hreflang annotations. Writing them by hand is easy to get slightly wrong: one version forgets to list itself, a region code is invented, or the sitemap and the page head disagree. The <a href="https://tools.alinkgram.com/hreflang-generator/">Hreflang Generator</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> is a small browser page that builds the full set for you.</p>
+<h2>What you enter</h2>
+<p>You add one row per language version: an hreflang value such as en, en-GB, zh-Hans or x-default, and the fully qualified URL of that version. The page accepts between 2 and 40 versions in one set, and alternate URLs must start with http:// or https://.</p>
+<h2>What it checks</h2>
+<p>The checks happen in your browser tab. Language values must be current ISO 639-1 two-letter codes; three-letter codes are not accepted. Region values must be officially assigned ISO 3166-1 Alpha 2 codes, so reserved values such as UK and EU, and UN M.49 regions such as 419, are rejected. Deprecated aliases such as iw are rejected in favour of the preferred code, he. Output is written in the usual BCP 47 case, for example en-GB or zh-Hans-US. The page says it checks against the IANA Language Subtag Registry and points to Google Search Central's documentation on localized versions.</p>
+<h2>Three output shapes</h2>
+<p>The same set of alternates is produced in three forms, and you pick the one that fits your setup:</p>
+<ol>
+<li>HTML link tags to paste into the head of every version of the page.</li>
+<li>Sitemap XML with xhtml:link alternates, if you prefer to keep hreflang out of templates.</li>
+<li>An HTTP Link header, which is handy for PDFs or other files that have no HTML head; in nginx it can go into an add_header line for that location.</li>
+</ol>
+<p>Each version lists itself and all the others, which is what Google asks for.</p>
+<h2>What it does not do</h2>
+<p>The page is clear about its limits. It does not fetch your pages, so it cannot confirm that the live versions link back to each other; check that after deploying, for example with the Canonical URL Checker on the same site. It is also not the Meta Tag Generator or the XML Sitemap Generator, which build different things. Your URL list stays in the browser and is not sent to a server.</p>
+<p>For a two-language personal project, this is a quick way to get a consistent set of tags before you edit templates and reload nginx. The full tool list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
