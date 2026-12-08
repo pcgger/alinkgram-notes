@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is nginx really compressing my CSS and JSON? Checking Content-Encoding and Vary with the Gzip and HTTP Compression Checker in ALink Tools</title>
+<meta name="description" content="How the Gzip &amp; HTTP Compression Checker in ALink Tools requests a URL with br, gzip, zstd and deflate, reads the raw Content-Encoding and Vary headers, and why Cloudflare-proxied results can be marked unverified.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/is-nginx-really-compressing-my-css-and-json-checking-content-encoding-and-vary-with-the-gzip-and-http-compression-checker-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Is nginx really compressing my CSS and JSON? Checking Content-Encoding and Vary with the Gzip and HTTP Compression Checker in ALink Tools</h1>
+<p>On a stock Ubuntu nginx install, gzip is switched on, but the default gzip_types only covers text/html. Stylesheets, scripts, JSON from an API, and SVG icons can go out uncompressed until you add them. Apache has a similar story with mod_deflate and its filter list. A quick way to see what a single URL actually returns is the <a href="https://tools.alinkgram.com/gzip-http-checker/">Gzip &amp; HTTP Compression Checker</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a>.</p>
+<h2>Steps</h2>
+<ol>
+<li>Paste the URL of an HTML, CSS, JS, JSON or SVG file. Testing a stylesheet and an API endpoint separately is useful, since they are often configured differently from the HTML page.</li>
+<li>The page's server requests it while advertising gzip, deflate, br and zstd, reads the raw Content-Encoding header before any decompression, and measures up to 1 MiB of the body.</li>
+<li>Check that Content-Encoding is present and that Vary: Accept-Encoding is set.</li>
+</ol>
+<p>According to the limits section, if the server returns no Content-Encoding, the tool probes br, gzip and deflate individually before calling the site uncompressed.</p>
+<h2>Why Vary matters</h2>
+<p>The page explains that shared caches and CDNs rely on Vary: Accept-Encoding so compressed and uncompressed copies are not mixed up. In nginx, gzip_vary on adds that header. Without it, a cache in front of your server could store a gzipped copy and hand it to a client that did not ask for one, or the other way round.</p>
+<h2>What not to compress</h2>
+<p>The FAQ says JPEG, PNG, WebP, MP4 and PDF files are already compressed, and HTTP compression is meant for text formats such as HTML, CSS, JS, JSON, XML and SVG. If you see image types in a gzip_types line, they can usually come out. The page also says Brotli typically produces smaller output than gzip for web text and is supported by modern browsers over HTTPS; on Ubuntu, Brotli for nginx comes from a separate module rather than the default package.</p>
+<h2>Sites behind Cloudflare</h2>
+<p>One limit is spelled out clearly: requests from the tool's Cloudflare Worker to Cloudflare-proxied domains travel over internal edge routing and often lack compression headers even when browsers do get Content-Encoding: br. For those targets the result is reported as unverified rather than uncompressed. If your site is proxied, checking your origin directly, or using curl with an Accept-Encoding header from your own machine, gives a clearer answer.</p>
+<h2>Other limits</h2>
+<p>Only public http and https URLs on ports 80, 443, 8080 and 8443 are tested. URLs you enter go to the site's Cloudflare function; the page says they are not stored in a database or logged on purpose, apart from Cloudflare's short-lived request logs. Lookups are limited to about 20 per minute and 200 per hour per IP address.</p>
+<p>The other web and network checks are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

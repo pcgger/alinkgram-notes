@@ -83,4 +83,5 @@
   <url><loc>https://pcgger.github.io/alinkgram-notes/why-a-space-becomes-20-in-one-place-and-in-another-and-how-2520-happens-the-url-encoder-and-decoder-in-alink-tools.html</loc></url>
   <url><loc>https://pcgger.github.io/alinkgram-notes/did-certbot-actually-renew-it-reading-the-certificate-your-server-sends-right-now-with-the-ssl-expiry-checker-in-alink-tools.html</loc></url>
   <url><loc>https://pcgger.github.io/alinkgram-notes/which-selector-is-my-mail-server-signing-with-checking-a-published-dkim-key-with-the-dkim-checker-in-alink-tools.html</loc></url>
+  <url><loc>https://pcgger.github.io/alinkgram-notes/is-nginx-really-compressing-my-css-and-json-checking-content-encoding-and-vary-with-the-gzip-and-http-compression-checker-in-alink-tools.html</loc></url>
 </urlset>
