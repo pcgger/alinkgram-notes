@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making a self-hosted dashboard installable: writing manifest.webmanifest with the Web App Manifest Generator in ALink Tools</title>
+<meta name="description" content="How the Web App Manifest Generator in ALink Tools builds a W3C manifest, the HTML tags to link it and 192/512 px icons, plus the warnings and limits the page lists.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/making-a-self-hosted-dashboard-installable-writing-manifest-webmanifest-with-the-web-app-manifest-generator-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Making a self-hosted dashboard installable: writing manifest.webmanifest with the Web App Manifest Generator in ALink Tools</h1>
+<p>Plenty of people run a small web app on a home server: a dashboard, a notes app, a media page behind a reverse proxy on an Ubuntu machine. Adding a web app manifest lets a browser treat that page more like an app, with its own name, icon and window. The <a href="https://tools.alinkgram.com/web-app-manifest-generator/">Web App Manifest Generator</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> is a browser page that writes the file for you.</p>
+<h2>What you fill in</h2>
+<p>You enter the app name and optional short name, the start URL, a display mode and colours. Display values follow the W3C list: fullscreen, standalone, minimal-ui and browser. Orientation, scope and a language tag can be set as well. Colours must be sRGB CSS colours, such as hex, rgb(), hsl() or a CSS colour name. If you open a square icon image, the page can export 192 and 512 pixel PNG files from it.</p>
+<h2>What you get back</h2>
+<ol>
+<li>The manifest JSON, which you can copy or download as manifest.webmanifest.</li>
+<li>The HTML tags to place in your document head, including the rel=manifest link.</li>
+<li>Optionally a ZIP with the JSON and the generated PNG icons.</li>
+</ol>
+<h2>The checks it runs</h2>
+<p>The page says its members follow the W3C Web Application Manifest working draft. Every member is optional in the specification, but the generator requires a name or short name, a start URL and a display mode so the file is useful. Language tags are checked as well-formed BCP 47 tags, and scope is checked against the manifest URL with the W3C prefix rule. Warnings flag common installability gaps that MDN describes for Chromium-based browsers, such as a missing 192 or 512 pixel icon or a display mode of browser.</p>
+<h2>Limits to know</h2>
+<ol>
+<li>One manifest at a time, with at most 20 icons.</li>
+<li>Name, short name and description are capped at 256, 64 and 1,024 characters.</li>
+<li>The icon image can be up to 5 MB and stays in the browser tab.</li>
+<li>Shortcuts, share_target, file_handlers, protocol_handlers, related_applications and display_override are not generated in this version.</li>
+<li>It cannot confirm HTTPS, a service worker, or whether a browser will actually show an install prompt.</li>
+</ol>
+<h2>Putting it on the server</h2>
+<p>After downloading, copy the JSON and icons into your site's web root, add the head tags to your page, and make sure the server sends the file. On nginx that usually means the location serving your static files can reach manifest.webmanifest. The page also points out that it is different from the Favicon &amp; ICO Generator, which builds favicon.ico, Apple touch icons and a small stub manifest.</p>
+<p>Nothing you type or open is sent to a server, according to the page. Other webmaster tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
