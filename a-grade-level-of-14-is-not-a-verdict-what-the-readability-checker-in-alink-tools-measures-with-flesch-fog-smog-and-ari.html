@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A grade level of 14 is not a verdict: what the Readability Checker in ALink Tools measures with Flesch, Fog, SMOG and ARI</title>
+<meta name="description" content="What the ALink Tools readability checker reports (Flesch, Flesch-Kincaid, Gunning Fog, SMOG, Coleman-Liau, ARI), how it counts, and its stated limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/a-grade-level-of-14-is-not-a-verdict-what-the-readability-checker-in-alink-tools-measures-with-flesch-fog-smog-and-ari.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>A grade level of 14 is not a verdict: what the Readability Checker in ALink Tools measures with Flesch, Fog, SMOG and ARI</h1>
+<p>Anyone who writes for the public eventually hears a number. A council asks for leaflets at a "grade 8 reading level". A grant guide says to aim for plain English. A colleague pastes a paragraph into some checker and announces that it scored 38. These numbers come from a handful of old formulas, and it helps to know what they count before arguing about them.</p>
+<p>The <a href="https://tools.alinkgram.com/readability-checker/">Readability Checker</a> in ALink Tools runs those formulas on English text in a browser tab. Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What it reports</h2>
+<p>Paste prose or load a local .txt file and the page shows Flesch Reading Ease, the Flesch–Kincaid grade, Gunning Fog, SMOG, Coleman–Liau and ARI, along with counts of words, sentences and syllables. The scores update as you type, and a button copies a plain-text summary you can file with a draft.</p>
+<h2>Two ingredients, six recipes</h2>
+<p>The page explains that every one of these indexes combines sentence length with a measure of word difficulty. Flesch, Flesch–Kincaid, Gunning Fog and SMOG use syllables; Coleman–Liau and ARI use characters. Each formula was fitted on different material and weights the parts differently, which is why the grade levels disagree. The page suggests reading them as a range rather than a single official grade.</p>
+<p>For Flesch Reading Ease, higher is easier. The FAQ notes that many public-facing articles aim for roughly 60 to 70, and adds that a human reader still decides whether a piece is clear.</p>
+<h2>Where the counts go wrong</h2>
+<p>Syllables are counted with a small heuristic of vowel-group rules and a short exception list, so the page warns that names, abbreviations and hyphenated terms will sometimes be miscounted. The sentence splitter tries to ignore abbreviations such as "e.g." and "U.S.", but initials, decimals and ellipses can still shift the sentence count and move a score slightly.</p>
+<p>Structure matters too. Lists, code, headings, citations and dialogue with short replies can skew sentence length. If you paste a whole web page with its navigation, the numbers describe the navigation as much as the article. Paste only the running prose.</p>
+<h2>SMOG on short text</h2>
+<p>SMOG is defined on at least 30 sentences. With fewer, the tool still reports a number but labels it an informal estimate, so a SMOG grade for a three-sentence product blurb should not carry much weight.</p>
+<h2>What it does not judge</h2>
+<p>The page is explicit that these are statistical shortcuts for English prose, not a judgement of clarity, tone, truth or accessibility. It does not know about plain-language guidelines, reading disabilities or whether jargon is explained, and results for other languages are not meaningful. Very large pastes, over about 500,000 characters, are refused so the tab does not freeze.</p>
+<h2>Privacy</h2>
+<p>According to the FAQ, everything runs in the browser tab with JavaScript, and nothing typed or pasted is uploaded, logged or stored.</p>
+<h2>A practical use</h2>
+<p>Run a draft, note the range, then rewrite the two longest sentences and run it again. The change in the numbers is often more useful than the numbers themselves. Related text tools, such as the word counter and word frequency counter, are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
