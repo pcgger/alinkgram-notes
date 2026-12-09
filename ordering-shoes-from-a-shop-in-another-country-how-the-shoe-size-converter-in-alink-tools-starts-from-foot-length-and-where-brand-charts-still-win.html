@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordering shoes from a shop in another country: how the Shoe Size Converter in ALink Tools starts from foot length and where brand charts still win</title>
+<meta name="description" content="A shopper buying shoes from a Japanese or European store: how the Shoe Size Converter in ALink Tools converts Mondopoint, EU, UK and US sizes from foot length with ISO formulas, and its stated limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ordering-shoes-from-a-shop-in-another-country-how-the-shoe-size-converter-in-alink-tools-starts-from-foot-length-and-where-brand-charts-still-win.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Ordering shoes from a shop in another country: how the Shoe Size Converter in ALink Tools starts from foot length and where brand charts still win</h1>
+<p>Buying shoes from a shop in another country is easy until the size field. A Japanese store lists 26.5, a European one lists 42, your current pair says US 9.5, and the return shipping costs more than you would like. A good place to start is your foot length, because most size systems are defined from it.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the converter does</h2>
+<p>The <a href="https://tools.alinkgram.com/shoe-size-converter/">Shoe Size Converter</a> converts adult shoe sizes from foot length using ISO 9407 and ISO 19407:2023. You choose the system your number is in: foot length or Mondopoint in millimetres, foot length in centimetres (the JP, CN and KR convention), foot length in inches, EU (Paris point), UK adult, US men, or US women. The other systems update as you type, and the page shows the usual marked sizes next to the unrounded technical values. It runs in your browser.</p>
+<h2>Measure before you convert</h2>
+<p>Stand on a sheet of paper, mark the heel and the longest toe, and measure the distance in millimetres. Do both feet and use the longer one. The page itself says to "measure both feet and try shoes on."</p>
+<h2>The formulas behind it</h2>
+<p>The page cites the formulas it uses. EU = (foot length + 2 × 6.67) / 6.67, using the 6.67 mm Paris point. UK = (foot length + 2 × 8.47) / 8.47 − 25, using the 8.47 mm interval. US men is UK + 1 and US women is UK + 2, the usual offset stated in ISO 19407:2023. The "+ 2" inside each formula reflects the standard's assumption that the shoe's last is two sizes longer than the foot. Marked sizes are shown to the nearest half size, and Mondopoint is rounded to the nearest 5 mm.</p>
+<p>As a worked example from those formulas, a 265 mm foot gives an EU value of about 41.7 and a UK value of about 8.3, which round to the nearest half sizes shown on the page. In Japan or Korea, the same foot is simply 26.5 cm.</p>
+<h2>What it leaves out</h2>
+<p>The limits are stated clearly on the page:</p>
+<ol>
+<li>Results are approximate, length-based estimates; brands, lasts and widths differ.</li>
+<li>Adult sizes are covered, for foot lengths of 210–330 mm. Children's UK and US scales are not converted.</li>
+<li>Width is not converted, and some brands use UK + 2.5 for US women instead of UK + 2.</li>
+</ol>
+<p>So the practical order is: measure, convert, then check the shop's own size chart, which reflects how that brand cuts its lasts. If the chart and the converter disagree, trust the brand chart for that brand.</p>
+<h2>Related pages</h2>
+<p>The converter sits with the other unit tools, such as the Length Converter, on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
