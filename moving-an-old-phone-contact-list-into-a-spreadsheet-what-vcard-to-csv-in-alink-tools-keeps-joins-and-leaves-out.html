@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving an old phone contact list into a spreadsheet: what vCard to CSV in ALink Tools keeps, joins and leaves out</title>
+<meta name="description" content="How the ALink Tools vCard to CSV page turns a .vcf export into a spreadsheet: supported vCard versions, the fifteen English columns, semicolon-joined phone numbers, omitted photos and size limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/moving-an-old-phone-contact-list-into-a-spreadsheet-what-vcard-to-csv-in-alink-tools-keeps-joins-and-leaves-out.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Moving an old phone contact list into a spreadsheet: what vCard to CSV in ALink Tools keeps, joins and leaves out</h1>
+<p>A small club secretary wants the members' phone numbers in a sheet. Someone retiring from a job exports their work contacts before the phone goes back. A family wants to clean up the shared address book before moving it to a new phone. In each case the contacts come out of the phone as a .vcf file, a vCard, and what people actually want is rows and columns they can sort and edit.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page does</h2>
+<p>The <a href="https://tools.alinkgram.com/vcard-to-csv/">vCard to CSV converter</a> takes pasted vCard text or a single .vcf or .vcard file and produces a CSV in the browser tab. The page states that nothing is uploaded. It reads vCard 3.0 and 4.0, handles folded lines and escaped commas and semicolons, and reads a limited set of vCard 2.1 quoted-printable values, which matters for exports from older phones. A file has to include BEGIN:VCARD and END:VCARD to be recognised.</p>
+<h2>The columns you get</h2>
+<p>Each contact becomes one row. The columns are Full Name, Last Name, First Name, Additional Names, Name Prefix, Name Suffix, Nickname, Organization, Title, Emails, Phones, Address, URL, Birthday and Notes. The header names stay in English on every language version of the page, so a sheet made in one locale lines up with one made in another.</p>
+<p>Contacts often have several numbers or addresses. Emails, phones and URLs are listed in one cell, separated by a semicolon and a space. Structured names and addresses are split into columns or joined with commas. If you need home and mobile numbers in separate columns, split that cell in your spreadsheet afterwards.</p>
+<h2>What it leaves out on purpose</h2>
+<p>Photos and other binary fields are omitted, because a base64 image in a CSV cell is not useful. If some entries in the file have no usable fields, they are skipped and the page tells you.</p>
+<h2>Opening it in a spreadsheet</h2>
+<p>The download is UTF-8 with a byte order mark, so Excel detects the encoding and names in Chinese, Greek or accented Latin characters display correctly. If a plain-text editor shows an odd character at the start of the file, that is the mark and it is expected. Values that start with =, +, - or @ are escaped so a spreadsheet does not treat them as formulas, which protects against a contact note being run as a formula. The CSV itself is written with Papa Parse 5.7.1, listed on the site's licenses page.</p>
+<h2>Limits</h2>
+<ol>
+<li>One file or paste of at most 8 MB or 5,000,000 characters.</li>
+<li>At most 5,000 contacts.</li>
+<li>One-way: it does not write vCard files from a CSV.</li>
+</ol>
+<p>Review the preview before downloading, especially for an export from an old phone, where some fields may have been stored in unusual ways.</p>
+<h2>Related pages</h2>
+<p>If the next step is a workbook rather than CSV, CSV to Excel is linked from the same page, and other converters are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
