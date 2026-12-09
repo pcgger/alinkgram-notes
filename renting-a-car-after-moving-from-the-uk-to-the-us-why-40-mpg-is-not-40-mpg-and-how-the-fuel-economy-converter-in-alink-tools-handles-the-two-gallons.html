@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renting a car after moving from the UK to the US: why 40 mpg is not 40 mpg, and how the Fuel Economy Converter in ALink Tools handles the two gallons</title>
+<meta name="description" content="How the ALink Tools Fuel Economy Converter converts between L/100 km, km/L, US mpg and imperial mpg, the exact gallon and mile factors it cites, and what it does not convert.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/renting-a-car-after-moving-from-the-uk-to-the-us-why-40-mpg-is-not-40-mpg-and-how-the-fuel-economy-converter-in-alink-tools-handles-the-two-gallons.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Renting a car after moving from the UK to the US: why 40 mpg is not 40 mpg, and how the Fuel Economy Converter in ALink Tools handles the two gallons</h1>
+<p>People who move between countries run into a small but confusing problem at the car rental desk or on a used-car listing. In the UK, fuel economy is usually quoted in miles per imperial gallon. In the US it is miles per US gallon. Much of the rest of the world uses litres per 100 kilometres. A car that was "about 45 mpg" at home looks thirstier on a US sticker, and the reason is the gallon, not the car.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the converter takes and gives back</h2>
+<p>The <a href="https://tools.alinkgram.com/fuel-economy-converter/">Fuel Economy Converter</a> has one value field and From and To menus with four units: litres per 100 km (L/100 km), kilometres per litre (km/L), miles per US gallon and miles per imperial gallon. A Swap button flips the direction. As you type, the page shows the result and a table of every unit in the category, so you see all four at once. A copy button puts the result on the clipboard. The page says conversion runs in your browser.</p>
+<h2>Two gallons, labelled separately</h2>
+<p>The page explains that "US mpg and imperial mpg use different gallons; they are labeled separately." It cites exact factors: the US liquid gallon is 3.785411784 L, the imperial gallon is 4.54609 L, and the international mile is 1.609344 km. From those, it gives L/100 km = 235.2145833… / (mpg US) and L/100 km = 282.4809363… / (mpg Imp).</p>
+<p>A worked example with those formulas: 45 mpg imperial is about 6.28 L/100 km, which is about 37.5 mpg US. Nothing about the car changed; the US gallon is smaller, so fewer miles fit in it. The page's own FAQ gives a second example: 30 mpg US is about 36.03 mpg Imp.</p>
+<h2>Reciprocal units</h2>
+<p>The page also points out that mpg and km/L are distance per volume, where a larger number means lower consumption, while L/100 km is volume per distance, so the two go in opposite directions. A car that improves from 8 to 6 L/100 km goes from about 29.4 to about 39.2 mpg US. Typing a value of zero is not accepted, because the reciprocal would not exist.</p>
+<h2>What it does not cover</h2>
+<p>The limits are listed on the page:</p>
+<ol>
+<li>Values must be greater than zero.</li>
+<li>No kWh/100 km or MPGe for electric cars.</li>
+<li>No aviation fuel flow or gallons per hour.</li>
+</ol>
+<p>So if the rental is electric, this page is not the right one, and an official efficiency label is the better source.</p>
+<h2>Related pages</h2>
+<p>The page links to the Unit Converter, Length Converter, Volume Converter and Speed Converter, which help with the rest of a move between metric and imperial habits. Other tools are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
