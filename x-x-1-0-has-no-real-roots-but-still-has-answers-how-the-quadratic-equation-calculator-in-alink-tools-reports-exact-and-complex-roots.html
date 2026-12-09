@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x² + x + 1 = 0 has no real roots but still has answers: how the Quadratic Equation Calculator in ALink Tools reports exact and complex roots</title>
+<meta name="description" content="What the ALink Tools Quadratic Equation Calculator shows: the discriminant, exact roots, complex conjugate pairs, completing-the-square steps and the a = 0 case.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/x-x-1-0-has-no-real-roots-but-still-has-answers-how-the-quadratic-equation-calculator-in-alink-tools-reports-exact-and-complex-roots.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>x² + x + 1 = 0 has no real roots but still has answers: how the Quadratic Equation Calculator in ALink Tools reports exact and complex roots</h1>
+<p>Homework checkers and parents helping with algebra run into the same moment. The equation is x² + x + 1 = 0, the discriminant is negative, and a basic calculator gives an error. The equation still has two solutions; they are complex numbers. A solver that stops at "no real roots" leaves out the part the exercise is often about.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the calculator does</h2>
+<p>The <a href="https://tools.alinkgram.com/quadratic-equation-calculator/">Quadratic Equation Calculator</a> in ALink Tools takes a, b and c and solves ax² + bx + c = 0 in the browser tab. The page says it shows exact roots, the discriminant, and completing-the-square steps, and that complex roots and the linear case a = 0 are included. Nothing you type is sent to a server.</p>
+<p>The default example is x² − 5x + 6 = 0, with roots 2 and 3, which makes a quick check that the page is reading your input the way you expect.</p>
+<h2>Reading the discriminant</h2>
+<p>The discriminant, Δ = b² − 4ac, decides what kind of answer you get. Positive gives two distinct real roots. Zero gives one repeated real root, x = −b/(2a), which the page notes is also the axis of symmetry of the parabola. Negative gives a complex conjugate pair. For x² + 1 = 0 the roots are i and −i; for x² + x + 1 = 0 they are (−1 ± i√3)/2.</p>
+<h2>Exact, not rounded</h2>
+<p>Coefficients are parsed as exact rationals when they are integers or finite decimals. That is why the page can report (−1 ± i√3)/2 as an expression, together with a decimal approximation, instead of only a rounded number. For checking textbook answers, the exact form is usually the one that matches.</p>
+<h2>The steps behind the formula</h2>
+<p>A table shows how the quadratic formula comes from completing the square: divide through by a, then rewrite the equation as (x + b/(2a))² = (b² − 4ac)/(4a²). The page cites OpenStax Intermediate Algebra 2e, Section 9.3, for the formula and the derivation. Seeing the steps is useful for a student who has the answer but not the reasoning.</p>
+<h2>When a is zero</h2>
+<p>With a = 0 the equation is no longer quadratic. If b is not zero it becomes bx + c = 0 with the root x = −c/b. If a and b are both zero, the page reports either every real number (when c is also zero) or no solution.</p>
+<h2>Input limits</h2>
+<p>Each coefficient must be an integer or finite decimal; scientific notation is not accepted. A coefficient can have up to 16 significant digits, and the reduced numerator and denominator can be up to 10^12.</p>
+<h2>What it does not do</h2>
+<p>It solves one quadratic equation. It does not plot the parabola and does not solve cubic or higher-degree equations. For a picture of the curve, the page points to the <a href="https://tools.alinkgram.com/graphing-calculator/">Graphing Calculator</a>, which plots y = f(x) but does not report roots. The scientific calculator evaluates expressions and does not solve equations.</p>
+<p>Other math and conversion tools are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
