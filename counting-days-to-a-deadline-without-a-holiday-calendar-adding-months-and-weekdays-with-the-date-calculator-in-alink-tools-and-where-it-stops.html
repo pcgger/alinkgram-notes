@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting days to a deadline without a holiday calendar: adding months and weekdays with the Date Calculator in ALink Tools, and where it stops</title>
+<meta name="description" content="For people working out notice periods, project deadlines or visa day counts: how the Date Calculator in ALink Tools adds and subtracts days, weeks, months and years, counts weekdays, handles 31 January plus one month, and the limits the page states.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/counting-days-to-a-deadline-without-a-holiday-calendar-adding-months-and-weekdays-with-the-date-calculator-in-alink-tools-and-where-it-stops.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Counting days to a deadline without a holiday calendar: adding months and weekdays with the Date Calculator in ALink Tools, and where it stops</h1>
+<p>Date questions come up at awkward moments. A landlord says notice must be given two months before the end of the lease. A project manager wants to know how many working days are left until a launch. A traveller needs to know how many days lie between arriving and leaving. Counting on a wall calendar works until a month boundary or a leap year gets involved.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the calculator does</h2>
+<p>The <a href="https://tools.alinkgram.com/date-calculator/">Date Calculator</a> has three modes: add to a date, subtract from a date, or find the difference between two dates. You can add or subtract years, months, weeks and days. The result panel shows the resulting date and its weekday, the day of the year, a signed day difference, a calendar difference, the difference in weeks, a weekday count and the start and end weekdays. The page says everything runs in your browser and dates are not uploaded.</p>
+<h2>The month rule</h2>
+<p>The page explains one rule that causes many arguments. When you add months, the day of the month is kept when it exists; otherwise it moves to the last valid day of the target month. So 31 January plus one month is 28 or 29 February, depending on the year. Adding days uses the Julian day number, so leap days are included automatically.</p>
+<h2>How the day count works</h2>
+<p>The difference is "the signed number of midnights between the two dates": 1 January to 2 January is 1 day. That is the usual "how many days later" figure. If your contract or form counts both the start and end date, you add one yourself.</p>
+<h2>A worked example</h2>
+<p>Here are two sums worked from those rules:</p>
+<ol>
+<li>A notice period: 31 March plus two months lands on 31 May, because May has a 31st. 30 November plus three months lands on the last day of February, because February has no 30th.</li>
+<li>A launch countdown: with the weekday option on, the count includes Monday to Friday in the interval after the start date through the end date. Between a Monday and the Monday two weeks later, that is 10 weekdays.</li>
+</ol>
+<h2>What it leaves out</h2>
+<p>The limits section is direct:</p>
+<ol>
+<li>Gregorian calendar, years 1 to 9999.</li>
+<li>The weekday count excludes Saturdays and Sundays and nothing else. It does not know public holidays, business closures or other work weeks such as Sunday to Thursday.</li>
+<li>It does not use finance business-day conventions, so there is no "modified following" and no holiday calendar.</li>
+<li>Time of day and time zones are ignored.</li>
+</ol>
+<p>So for a legal notice, visa stay or payment date, use it to check your arithmetic and then confirm against the rule written in the contract or by the authority.</p>
+<h2>Related pages</h2>
+<p>The Age Calculator, Time Calculator and Hours Calculator are linked next to it, and the full list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
