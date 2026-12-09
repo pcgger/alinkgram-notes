@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sending Telegram keyword matches to your own home server: regex keyword alerts and webhook forwarding in ALinkgram</title>
+<meta name="description" content="A homelab-oriented look at ALinkgram keyword alerts: which chats are watched, regular expression patterns, and forwarding matches to a webhook you control.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/sending-telegram-keyword-matches-to-your-own-home-server-regex-keyword-alerts-and-webhook-forwarding-in-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Sending Telegram keyword matches to your own home server: regex keyword alerts and webhook forwarding in ALinkgram</h1>
+<p>If you run a home server, you probably already have one place where alerts land: a dashboard, a self-hosted push service, a home automation hub that blinks a light. Telegram is often the odd one out. Useful signals arrive there, such as a restock post in a hardware deals group, a maintenance notice in your internet provider's channel, or a neighbour asking about a lost cat on your street, but they sit in the app until you happen to look.</p>
+<p>Disclosure: we are the developers of ALinkgram, so this is us describing our own app. ALinkgram is an unofficial third-party Telegram client for iPhone and is not affiliated with Telegram. It signs in with your own Telegram account, so your chats stay in Telegram's cloud and in sync with your other Telegram apps.</p>
+<p>ALinkgram has a keyword monitor that can pass matches on to a webhook, which makes it possible to fold Telegram into the alerting you already run. This note describes what the <a href="https://alinkgram.com/#features">feature list on alinkgram.com</a> says it does, and how a homelab user might think about it.</p>
+<h2>What gets watched</h2>
+<p>According to the site, keyword monitoring covers every group and private chat, and channels are optional. That choice matters. Channels can be very chatty, and if you follow a few news channels a broad keyword will fire constantly. Starting with groups and private chats, then adding channels once your patterns are tight, keeps the noise down.</p>
+<h2>Regular expressions, not just words</h2>
+<p>Patterns support regular expressions, and for homelab purposes this is where the feature becomes practical. A plain keyword like "RAM" matches far too much. A pattern along the lines of (32|64) ?GB.*ECC narrows it to posts that mention the size and type you actually want. A pattern for your street name with a couple of spelling variants catches local posts without matching every message in a city-wide group. Test patterns against a few real messages before relying on them; a missing word boundary is the usual reason an alert fires on the wrong thing.</p>
+<h2>Forward to any webhook</h2>
+<p>The site states that matches can be forwarded to any webhook. On the receiving end that might be an endpoint on your home server that turns the request into a push notification, writes a line to a log, or triggers an automation. Because you choose the URL, the alert goes where you want it rather than staying inside one app.</p>
+<p>A few practical points when you set this up:</p>
+<ol>
+<li>Put the receiving endpoint somewhere your phone can reach, and protect it the way you would any service exposed to the internet or to your tailnet.</li>
+<li>Start with one or two patterns and watch what arrives for a day.</li>
+<li>Keep a separate pattern per purpose, so a noisy one is easy to switch off without losing the others.</li>
+</ol>
+<h2>Which tier includes it</h2>
+<p>Keyword alerts are part of ALinkgram Pro. The site lists them alongside unlimited AI, automatic ad detection, multiple NAS and built-in Tailscale as things Pro unlocks. Multiple accounts and the unified chat list are described separately on the same page.</p>
+<h2>Where to get it</h2>
+<p>ALinkgram is on the <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store for iPhone</a>. If you try webhook forwarding with your own setup and something does not behave the way this note describes, tell us in the community chat so we can correct it.</p>
+<p>Written by the ALinkgram developers. Questions and feedback are welcome in the official community at <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>. ALinkgram is an unofficial third-party Telegram client and is not affiliated with Telegram.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

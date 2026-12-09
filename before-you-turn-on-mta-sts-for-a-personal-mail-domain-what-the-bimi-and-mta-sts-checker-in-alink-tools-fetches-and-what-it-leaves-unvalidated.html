@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before you turn on MTA-STS for a personal mail domain: what the BIMI and MTA-STS Checker in ALink Tools fetches and what it leaves unvalidated</title>
+<meta name="description" content="A walk through the BIMI and MTA-STS Checker in ALink Tools: the four DNS names and the policy file it fetches, common failures such as redirects, and the validation it does not perform.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/before-you-turn-on-mta-sts-for-a-personal-mail-domain-what-the-bimi-and-mta-sts-checker-in-alink-tools-fetches-and-what-it-leaves-unvalidated.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Before you turn on MTA-STS for a personal mail domain: what the BIMI and MTA-STS Checker in ALink Tools fetches and what it leaves unvalidated</h1>
+<p>Running mail for a personal or family domain usually goes in stages. To begin with you get SPF, DKIM and DMARC right so your messages stop landing in spam. Later you read about MTA-STS, which lets your domain tell sending servers to require valid TLS when delivering to you, and BIMI, which lets participating inboxes show a logo next to authenticated mail. Both involve a DNS record plus something hosted elsewhere, and both are easy to half-configure.</p>
+<p>The <a href="https://tools.alinkgram.com/bimi-mta-sts-checker/">BIMI and MTA-STS Checker</a> in ALink Tools looks at the whole set in one pass. Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What it queries</h2>
+<p>You type the email domain and, optionally, a BIMI selector, which defaults to "default". The tool queries four DNS names: _bimi, _dmarc, _mta-sts and _smtp._tls. It also fetches the policy file at mta-sts.yourdomain/.well-known/mta-sts.txt over HTTPS. The results show the policy mode (enforce or testing), the MX patterns the policy authorises, max_age, and whether the BIMI logo and certificate URLs are reachable.</p>
+<h2>Things it reports that commonly trip people up</h2>
+<ol>
+<li>Redirects on the policy file. RFC 8461 says the MTA-STS policy fetch must not follow HTTP redirects, so a policy host that redirects to www or to another path is reported as a failure. This catches setups where the policy subdomain points at a general web host with a blanket redirect.</li>
+<li>BIMI on a domain still at p=none. The page explains that mailbox providers will not show a logo unless DMARC is enforced at p=quarantine at 100 percent or at p=reject, because spoofed messages would otherwise still be delivered.</li>
+<li>MX patterns. The policy may list exact hostnames or a single-label wildcard prefix. If no pattern covers your real MX host, compliant senders may refuse delivery once the policy is in enforce mode.</li>
+</ol>
+<p>A cautious order for a small domain: publish the policy in testing mode, add a TLS-RPT record so senders can report negotiation problems, read the reports for a while, and switch to enforce once they look clean.</p>
+<h2>What it does not check</h2>
+<p>The page is explicit about its limits. BIMI logo and VMC URLs are probed with HEAD requests for reachability and Content-Type. It does not validate the full SVG Tiny PS schema, and it does not cryptographically validate the Verified Mark Certificate. Treat a pass as "reachable and plausibly formatted", not as a promise that an inbox will display your logo.</p>
+<h2>Where the lookup runs</h2>
+<p>Most ALink Tools pages process files locally in the browser, but this one has to make DNS and HTTPS requests, so it runs on a Cloudflare function. The page says the domain you type is sent to that function and on to the public services involved, that it is not stored in a database or deliberately logged, and that Cloudflare keeps its standard short-lived request logs. Each IP address can run about 20 lookups per minute and 200 per hour, counted separately in each data center, so the limit is approximate.</p>
+<p>For the earlier steps in the same project, the site also has SPF, DKIM and DMARC checkers and an MX lookup, all listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
