@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What did $20 in 1995 buy? Reading the Inflation Calculator in ALink Tools as purchasing power, not a forecast</title>
+<meta name="description" content="How the ALink Tools inflation calculator uses U.S. CPI-U annual averages 1913-2025 or a custom rate, its formulas, and the limits stated on the page.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/what-did-20-in-1995-buy-reading-the-inflation-calculator-in-alink-tools-as-purchasing-power-not-a-forecast.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>What did $20 in 1995 buy? Reading the Inflation Calculator in ALink Tools as purchasing power, not a forecast</h1>
+<p>A family conversation often goes like this: a grandparent remembers paying $20 a week for groceries, a teenager laughs, and someone asks what that would be today. Or a writer wants to describe an old salary in present-day terms without guessing. These are questions about purchasing power, and they need a price index, a start year and an end year.</p>
+<p>The <a href="https://tools.alinkgram.com/inflation-calculator/">Inflation Calculator</a> in ALink Tools answers that kind of question with official U.S. data. Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Two modes</h2>
+<p>The page has a historical mode and a custom mode.</p>
+<p>Historical mode uses U.S. CPI-U annual averages from 1913 through 2025. The page names the series precisely: the Consumer Price Index for All Urban Consumers, all items, U.S. city average, not seasonally adjusted, BLS series CUUR0000SA0, with 1982-84 = 100. It says the averages were retrieved from the U.S. Bureau of Labor Statistics public API on 30 November 2026.</p>
+<p>Custom mode ignores the index and applies a constant annual rate that you type, for a number of years you choose. The page calls this a constant-rate illustration only.</p>
+<h2>The formulas</h2>
+<p>Historical mode computes amount × (CPI_end / CPI_start). The result panel shows the equivalent amount, the cumulative change, the average annual rate, and the start and end index values, so you can check the arithmetic yourself. The average annual rate over n years is (CPI_end / CPI_start)^(1/n) − 1. Custom mode uses amount × (1 + r)^n.</p>
+<p>Seeing both index values is useful. If someone quotes a different result for the same years, comparing the index numbers quickly shows whether they used another series, monthly data or a regional index.</p>
+<h2>Why 2026 is missing</h2>
+<p>The FAQ answers a common question: the official annual average for a year is published after the year ends, so 2026 is not included. If you want to look ahead, you can model a future year with a custom rate, as long as you remember it is your assumption, not data.</p>
+<h2>What it is not</h2>
+<p>The page is direct about its limits. It is not a forecast, not a regional index, and not investment or tax advice. It covers U.S. annual averages only. The FAQ also says the result is not the same as a raise or an investment return; it only compares purchasing power with a price index or a rate you type. Any currency figure works as a plain number, but the index itself is U.S. CPI, so a euro or yen amount is being adjusted with U.S. prices.</p>
+<h2>Privacy</h2>
+<p>The CPI table is bundled in the page, and according to the FAQ your amount is not sent anywhere.</p>
+<h2>For the grocery story</h2>
+<p>Enter 20, choose historical mode, set the start year to the year the grandparent remembers and the end year to 2025, and read the equivalent amount. Then say "about" when you repeat it, because a national average is not a particular supermarket. Related tools, including compound interest, retirement and percentage calculators, are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
