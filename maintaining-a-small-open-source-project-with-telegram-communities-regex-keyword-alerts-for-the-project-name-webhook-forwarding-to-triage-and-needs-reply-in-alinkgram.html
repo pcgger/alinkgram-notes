@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maintaining a small open-source project with Telegram communities: regex keyword alerts for the project name, webhook forwarding to triage and Needs Reply in ALinkgram</title>
+<meta name="description" content="For open-source maintainers whose users ask questions in several Telegram groups: keyword alerts with regular expressions across groups and private chats, optional channels, forwarding matches to a webhook you control, and Needs Reply in ALinkgram.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/maintaining-a-small-open-source-project-with-telegram-communities-regex-keyword-alerts-for-the-project-name-webhook-forwarding-to-triage-and-needs-reply-in-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Maintaining a small open-source project with Telegram communities: regex keyword alerts for the project name, webhook forwarding to triage and Needs Reply in ALinkgram</h1>
+<p>A small open-source project rarely has one place where users talk. There is the project's own Telegram group, but people also mention it in a homelab group, a regional developer chat and a few channels that review tools. Bug reports and questions show up in all of them, often from people who do not know the maintainer is there. Reading every group to catch those mentions is not realistic. This note describes how ALinkgram on iPhone can help.</p>
+<p>Disclosure: we are the developers of ALinkgram, so this is us describing our own app. ALinkgram is an unofficial third-party Telegram client for iPhone and is not affiliated with Telegram. It signs in with your own Telegram account, so your chats stay in sync with the official Telegram apps.</p>
+<h2>Keyword alerts for the project name</h2>
+<p>ALinkgram has keyword alerts, which the website lists as a Pro feature. They cover "every group and private chat; channels optional", and "regular expressions supported." For a project called, say, tinysync, a pattern like tiny[- ]?sync catches the usual spellings, and a second alert for the repository name catches pasted links. Turning channels on is useful if review channels sometimes post about the project.</p>
+<h2>Sending matches somewhere you can work with them</h2>
+<p>The part that suits maintainers is "forward to any webhook." A webhook you run yourself can receive each match and do whatever fits your workflow: post it to a private triage chat, append it to a log, or open a draft issue for you to review. The phone stays the place where alerts arrive, and the webhook turns them into a list you can work through at a desk.</p>
+<h2>Answering the people who tag you</h2>
+<p>When users do tag you, Needs Reply "gathers the private chats you haven't answered and the group messages that mention or reply to you." A question in the homelab group that mentions you sits next to a private message from a contributor. An item "leaves the list once you reply", and you can "swipe to mark as done" for mentions that need no answer. For a question that needs a fix first, Remind Me "brings you back to the exact message" later.</p>
+<h2>Keeping the project group tidy</h2>
+<p>Popular project groups attract spam. ALinkgram describes spam filtering that "detects invite links, floods, cross-group spam and throwaway accounts", and custom filters with "keywords with regular expressions; hide, collapse or dim." Collapsing obvious promotion keeps real bug reports readable.</p>
+<h2>Saved replies for common questions</h2>
+<p>The same three questions come up every week: install steps, where the config file lives, how to report a bug. Saved replies let you "send saved replies in a tap", so the standard answer goes out quickly and you can add a personal line.</p>
+<p>On Pro: the website says some advanced features are part of ALinkgram Pro, and lists Pro as unlocking unlimited AI, automatic ad detection, keyword alerts, multiple NAS and built-in Tailscale, and more. In this post that covers keyword alerts and automatic ad detection. Needs Reply, Remind Me, custom filters and saved replies are described in the main feature lists.</p>
+<h2>Links</h2>
+<ol>
+<li>ALinkgram on the App Store: <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">apps.apple.com/us/app/alinkgram/id6834787235</a></li>
+<li>Keyword alerts and filtering on the website: <a href="https://alinkgram.com/#features">alinkgram.com/#features</a></li>
+<li>Saved replies: <a href="https://alinkgram.com/#more">alinkgram.com/#more</a></li>
+</ol>
+<p>Questions and feedback are welcome in the ALinkgram community at <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>. ALinkgram is an unofficial third-party Telegram client and is not affiliated with Telegram.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

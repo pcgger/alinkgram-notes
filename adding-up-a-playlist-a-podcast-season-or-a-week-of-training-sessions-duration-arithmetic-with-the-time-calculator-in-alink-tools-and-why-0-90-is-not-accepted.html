@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adding up a playlist, a podcast season or a week of training sessions: duration arithmetic with the Time Calculator in ALink Tools and why 0:90 is not accepted</title>
+<meta name="description" content="For anyone totting up durations rather than clock times: how the Time Calculator in ALink Tools adds, subtracts, multiplies and divides hours, minutes and seconds, shows decimal hours, a worked example and the limits the page states.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/adding-up-a-playlist-a-podcast-season-or-a-week-of-training-sessions-duration-arithmetic-with-the-time-calculator-in-alink-tools-and-why-0-90-is-not-accepted.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Adding up a playlist, a podcast season or a week of training sessions: duration arithmetic with the Time Calculator in ALink Tools and why 0:90 is not accepted</h1>
+<p>Durations are a small but annoying kind of arithmetic. A podcast season has eight episodes of different lengths; a training plan has sessions of 45 minutes, 1 hour 20 and 35 minutes; a video project needs three clips to fit under ten minutes. Adding 1:20 and 0:45 in your head is fine. Adding eight of them, then turning the result into decimal hours for a timesheet, is where errors creep in.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the calculator does</h2>
+<p>The <a href="https://tools.alinkgram.com/time-calculator/">Time Calculator</a> adds or subtracts two durations, or multiplies or divides one duration by a factor. You enter durations as h:mm:ss or h:mm, for example 2:30:00 or 1:45; a bare number is treated as seconds. The result is shown as a duration and as decimal hours, decimal minutes and total seconds. The page says values are not uploaded.</p>
+<h2>Durations, not clock times</h2>
+<p>The page is careful about one distinction. It adds lengths of time, such as 2 hours 15 minutes plus 40 minutes. It does not add a duration to a clock time on a calendar. To ask what time it will be 90 minutes after 9:00 AM, it points you to the Hours Calculator or the Date Calculator.</p>
+<h2>Why 0:90 is rejected</h2>
+<p>Minutes and seconds in the input must be between 0 and 59. So 90 minutes is entered as 1:30, or as 5400 seconds; 0:90 is not accepted. Hours can be any whole number, and a result of 24 hours or more may be shown with days.</p>
+<h2>A worked example</h2>
+<p>A week of training sessions, using those rules:</p>
+<ol>
+<li>Add 0:45:00 and 1:20:00 to get 2:05:00.</li>
+<li>Add 0:35:00 to get 2:40:00, which is 2.6667 decimal hours or 9,600 seconds.</li>
+<li>To plan four weeks at the same load, multiply 2:40:00 by 4 to get 10:40:00.</li>
+<li>To split a 10:40:00 total evenly across five days, divide by 5 to get 2:08:00.</li>
+</ol>
+<p>The same steps work for a podcast season or a set of video clips: add each episode, then read the total in decimal hours if a form wants it that way.</p>
+<h2>What it leaves out</h2>
+<p>The page lists its limits: durations only, not time-of-day arithmetic and not time zones; minutes and seconds must be 0 to 59; and it does not apply leap seconds or daylight-saving rules, which belong to clock times rather than durations.</p>
+<h2>Related pages</h2>
+<p>The Hours Calculator, Date Calculator, Age Calculator and Time Zone Converter are linked next to it, and the full list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
