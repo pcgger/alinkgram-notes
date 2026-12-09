@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two part-time jobs and one overnight shift: adding up a week of hours with the Hours Calculator in ALink Tools, and what it leaves to payroll</title>
+<meta name="description" content="For people juggling part-time jobs or night shifts: how the Hours Calculator in ALink Tools adds start and end times with breaks and overnight shifts, a worked week, and the limits the page states.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/two-part-time-jobs-and-one-overnight-shift-adding-up-a-week-of-hours-with-the-hours-calculator-in-alink-tools-and-what-it-leaves-to-payroll.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Two part-time jobs and one overnight shift: adding up a week of hours with the Hours Calculator in ALink Tools, and what it leaves to payroll</h1>
+<p>If you work two part-time jobs, the weekly hours question comes up every Friday. One job is a day shift at a shop, the other is a night shift at a warehouse that starts before midnight and ends after it, and each has a different break. Doing the sums in your head works until the overnight shift, which is where most mistakes happen.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the calculator does</h2>
+<p>The <a href="https://tools.alinkgram.com/hours-calculator/">Hours Calculator</a> adds up hours worked from start and end times, including breaks and overnight shifts. You add a row per shift with an optional label, a start time, an end time and a break in minutes. It accepts 24-hour times such as 09:00 and 17:00, or 12-hour times with AM/PM such as 5:30 PM. It runs in your browser, and the page says times are not uploaded.</p>
+<p>The result is shown four ways: total hours as a decimal, hours and minutes, total minutes, and the number of shifts counted, with a per-shift table.</p>
+<h2>How it handles midnight</h2>
+<p>The page explains the rule: each shift is end minus start, minus break. "When the end time is earlier than the start, 24 hours are added so a shift from 22:00 to 06:00 counts as 8 hours." One edge case is spelled out too: a 09:00 to 09:00 shift with nothing else would count as zero, so if you really worked 24 hours you mark it as overnight or use 24:00 as the end.</p>
+<h2>A worked week</h2>
+<p>Here is a week worked out from the page's rules:</p>
+<ol>
+<li>Monday, shop: 09:00 to 17:30 with a 30-minute break is 8 hours.</li>
+<li>Wednesday, warehouse: 22:00 to 06:00 with a 30-minute break is 7.5 hours.</li>
+<li>Saturday, shop: 5:30 PM to 11:15 PM with no break is 5.75 hours.</li>
+</ol>
+<p>Together that is 21.25 hours, which is 21 hours 15 minutes or 1,275 minutes. If an employer's timesheet shows something different, the per-shift table makes it easier to see which shift disagrees.</p>
+<h2>What it leaves out</h2>
+<p>The page is clear that it is "a timesheet helper, not a payroll system." Its stated limits:</p>
+<ol>
+<li>No overtime, holiday pay, rounding clocks or labour-law rules. You compare the total to 40 hours, or your own threshold, yourself.</li>
+<li>A break is a single number of minutes per shift, subtracted in full, so paid and unpaid breaks are not told apart.</li>
+<li>Time zones and daylight-saving fallback hours are not applied; enter the clock times as worked. On the night the clocks change, a night shift can be an hour longer or shorter than the clock difference suggests.</li>
+</ol>
+<p>So it is a quick way to check your own numbers before you sign a timesheet, and the official figure is still whatever your employer's payroll system records under your contract.</p>
+<h2>Related pages</h2>
+<p>The Time Calculator and Date Calculator sit next to it among the utilities on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
