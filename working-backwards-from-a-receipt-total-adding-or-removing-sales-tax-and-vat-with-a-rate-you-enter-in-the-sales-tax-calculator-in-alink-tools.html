@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working backwards from a receipt total: adding or removing sales tax and VAT with a rate you enter in the Sales Tax Calculator in ALink Tools</title>
+<meta name="description" content="For freelancers, small sellers and travellers checking receipts: how the Sales Tax Calculator in ALink Tools adds tax to a pre-tax price or extracts it from a tax-inclusive total, the formulas the page gives, a worked example and its stated limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/working-backwards-from-a-receipt-total-adding-or-removing-sales-tax-and-vat-with-a-rate-you-enter-in-the-sales-tax-calculator-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Working backwards from a receipt total: adding or removing sales tax and VAT with a rate you enter in the Sales Tax Calculator in ALink Tools</h1>
+<p>Two tax questions come up all the time. A freelancer quotes a pre-tax amount and needs the total to invoice. A traveller or small business has a receipt that already includes tax and needs to know how much of it was tax. Both are simple formulas, but the second one is often done wrong by subtracting the rate from the total.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the calculator does</h2>
+<p>The <a href="https://tools.alinkgram.com/sales-tax-calculator/">Sales Tax Calculator</a> has two modes: add tax to a pre-tax price, or remove tax from a tax-inclusive total. You enter the amount and the rate as a percent, and it shows the pre-tax amount, the tax and the total. The page says amounts are not uploaded.</p>
+<p>The rate is always yours to provide. The page says it "does not look up local rates", has no ZIP code lookup, and suggests using the combined rate that applies (for example city, state and district together, or a VAT rate) from an official source.</p>
+<h2>The formulas</h2>
+<p>The page lists them. Adding tax: tax equals amount times rate divided by 100, and the total is amount plus tax. Removing tax from a total: pre-tax equals total divided by (1 + rate/100), and tax equals total minus pre-tax.</p>
+<h2>A worked example</h2>
+<p>Using those formulas:</p>
+<ol>
+<li>A freelancer's fee of 850 at an 8.25 percent rate: tax is 70.13 (rounded), total 920.13.</li>
+<li>A receipt total of 64.80 with 20 percent VAT included: pre-tax is 64.80 / 1.20 = 54.00, so the VAT was 10.80.</li>
+<li>The common mistake is taking 20 percent of 64.80, which gives 12.96 and overstates the tax.</li>
+</ol>
+<h2>What it leaves out</h2>
+<p>The limits are listed plainly:</p>
+<ol>
+<li>No live tax-rate API, ZIP lookup or filing.</li>
+<li>It assumes a single rate applied once. No exemptions, caps or multiple jurisdictions.</li>
+<li>It "will not handle mixed-rate invoices", where different items carry different rates.</li>
+<li>It is "not tax advice and not an official calculator from a tax authority."</li>
+</ol>
+<p>So it is a check for a single-rate sum. For a tax return, or an invoice with several rates, the official rules and your accountant decide.</p>
+<h2>Related pages</h2>
+<p>The Discount Calculator, Percentage Calculator, Tip Calculator and Loan Calculator are linked next to it, and the full list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
