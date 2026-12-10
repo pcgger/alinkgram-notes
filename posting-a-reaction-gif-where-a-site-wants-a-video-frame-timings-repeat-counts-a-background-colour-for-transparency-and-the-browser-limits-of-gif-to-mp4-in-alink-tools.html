@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posting a reaction GIF where a site wants a video: frame timings, repeat counts, a background colour for transparency and the browser limits of GIF to MP4 in ALink Tools</title>
+<meta name="description" content="GIF to MP4 in ALink Tools turns an animated GIF into an MP4 in the browser with WebCodecs and mp4-muxer: each frame keeps its duration, short animations can repeat 2 to 5 times, transparent areas get a colour you pick, and nothing is uploaded.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/posting-a-reaction-gif-where-a-site-wants-a-video-frame-timings-repeat-counts-a-background-colour-for-transparency-and-the-browser-limits-of-gif-to-mp4-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Posting a reaction GIF where a site wants a video: frame timings, repeat counts, a background colour for transparency and the browser limits of GIF to MP4 in ALink Tools</h1>
+<p>Animated GIFs are still how many people share a reaction loop, a tiny screen capture or a sticker-like animation. Plenty of places now prefer a video file instead: some social platforms reject very short clips, some upload forms take MP4 but not GIF, and a GIF of a screen recording can be surprisingly large. Converting it is a small job that you may not want to hand to an upload site.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the tool does</h2>
+<p><a href="https://tools.alinkgram.com/gif-to-mp4/">GIF to MP4</a> takes one animated GIF at a time. You choose how many times the animation plays (once, 2, 3 or 5 times) and a background colour for transparent areas, then convert. The result appears in a preview and you download the MP4. The page says "nothing is uploaded".</p>
+<p>Under the hood, the page explains that it uses the WebCodecs VideoEncoder built into modern browsers to encode H.264, and the MIT-licensed mp4-muxer library to write the MP4 file, with "no ffmpeg download and no server" involved.</p>
+<h2>Timing is kept frame by frame</h2>
+<p>GIF frames do not all last the same length of time; a reaction GIF might hold its last frame longer. The page says each frame keeps its exact display time, so the video plays at the same speed as the original.</p>
+<h2>Why the repeat option exists</h2>
+<p>A GIF loops by itself. An MP4 loops just when the player or website is told to. That is why the tool can repeat the animation inside the file. The FAQ adds that some platforms reject videos under about 3 seconds, so a 1.2-second GIF played 3 times gets past that.</p>
+<h2>Transparency and odd sizes</h2>
+<p>Video has no transparency, so transparent pixels are filled with the colour you pick. Choose the background colour of the place you are posting to and the edges will not show. H.264 also needs even dimensions, so a GIF with an odd width or height is padded by one pixel.</p>
+<h2>Limits to know</h2>
+<ol>
+<li>There is no audio track; GIFs do not contain sound.</li>
+<li>Supported browsers are listed as current Chrome, Edge and Opera on desktop and Android, Safari 16.4+ on Mac and iPhone, and Firefox 130+. Browsers without WebCodecs get a clear message instead of a broken file.</li>
+<li>If the browser has no H.264 encoder, VP9 inside MP4 is used and you are told.</li>
+</ol>
+<p>On size, the page says photographic clips and screen recordings are often much smaller as H.264, while very simple cartoon GIFs may gain less.</p>
+<h2>Related pages</h2>
+<p>The page links GIF Compressor for keeping a GIF a GIF, plus Crop Image and Resize Image for Instagram. The full list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
