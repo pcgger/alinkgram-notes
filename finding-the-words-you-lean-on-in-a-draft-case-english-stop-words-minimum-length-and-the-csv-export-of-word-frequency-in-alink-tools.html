@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding the words you lean on in a draft: case, English stop words, minimum length and the CSV export of Word Frequency in ALink Tools</title>
+<meta name="description" content="Word Frequency in ALink Tools counts single words in pasted text or a .txt/.md file in the browser, with ignore case, an English stop-word filter, a minimum length, a sortable table and CSV download.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/finding-the-words-you-lean-on-in-a-draft-case-english-stop-words-minimum-length-and-the-csv-export-of-word-frequency-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Finding the words you lean on in a draft: case, English stop words, minimum length and the CSV export of Word Frequency in ALink Tools</h1>
+<p>Every writer has a few words they reach for too often. In a grant application it might be "innovative", in a product description "easy", in a short story "just". Reading a draft again rarely catches them, because your eye skips the familiar. A plain count is often quicker. This note covers what Word Frequency in ALink Tools does and where its counting stops.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the tool does</h2>
+<p><a href="https://tools.alinkgram.com/word-frequency/">Word Frequency</a> lists the words in a text with a count and a share for each one. You paste text, or load a local .txt or .md file, and the frequency table fills in. The table can be sorted by count, word or share, and Download CSV saves the list for a spreadsheet. The page says it runs in your browser and that nothing you type or paste is uploaded, logged or stored.</p>
+<h2>Filters before you read the table</h2>
+<p>Three options shape the list. Ignore case merges "Easy" and "easy". Skip English stop words removes a short list of common function words such as "the", "and" and "of", which would otherwise fill the top of the table. Minimum word length hides short words below a length you set. For a writing check, turning on the stop-word filter and setting a minimum of four letters brings the content words to the top quickly.</p>
+<h2>How a word is counted</h2>
+<p>The page defines a word as a run of Unicode letters and numbers, with an optional apostrophe inside, so "don't" stays one word. Hyphenated compounds are split at the hyphen, and punctuation breaks words. It is described as a simple tokenizer, not a linguistic analyser: "run" and "running" count as different words, and names are not grouped. If you want to know how often a concept appears, add up the related forms yourself in the CSV.</p>
+<h2>Limits to know</h2>
+<ol>
+<li>Single tokens are counted; phrases and n-grams are not.</li>
+<li>The stop-word list is small and covers English alone. The page advises turning it off for other languages.</li>
+<li>Contractions, hashtags, CJK text without spaces and words with digits may not split the way a style guide would expect.</li>
+<li>The on-page table shows up to 5,000 distinct words; the CSV download includes the full filtered list.</li>
+<li>Pastes over about 500,000 characters are refused so the tab does not freeze. Split a long manuscript into chapters.</li>
+</ol>
+<h2>A short workflow</h2>
+<p>Paste a chapter, filter, sort by count and read down the list. Words that feel out of proportion are candidates for a search-and-replace pass in your editor, not automatic deletions.</p>
+<h2>Related pages</h2>
+<p>For totals and reading time there is Word Counter, and for a readability score there is Readability Checker; both are linked from the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
