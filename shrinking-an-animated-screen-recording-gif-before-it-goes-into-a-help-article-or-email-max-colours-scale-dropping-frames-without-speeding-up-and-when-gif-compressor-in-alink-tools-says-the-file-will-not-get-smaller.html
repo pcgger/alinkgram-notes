@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrinking an animated screen-recording GIF before it goes into a help article or email: max colours, scale, dropping frames without speeding up and when GIF Compressor in ALink Tools says the file will not get smaller</title>
+<meta name="description" content="A walkthrough of GIF Compressor from ALink Tools: colour, scale and frame options, inter-frame optimisation, transparency, memory limits and the cases where converting to MP4 is the better choice.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/shrinking-an-animated-screen-recording-gif-before-it-goes-into-a-help-article-or-email-max-colours-scale-dropping-frames-without-speeding-up-and-when-gif-compressor-in-alink-tools-says-the-file-will-not-get-smaller.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Shrinking an animated screen-recording GIF before it goes into a help article or email: max colours, scale, dropping frames without speeding up and when GIF Compressor in ALink Tools says the file will not get smaller</h1>
+<p>A support writer who records a short animated GIF of a settings screen for a help article or an email newsletter often finds the file is several megabytes, too heavy for a message or a docs page. This note looks at GIF Compressor in ALink Tools and what its page says about the options and their trade-offs.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page offers</h2>
+<p>The <a href="https://tools.alinkgram.com/gif-compressor/">GIF Compressor</a> page describes itself as shrinking "animated GIFs for chat apps, emails and docs by trimming colors, size and frame count, all on your device". It takes an animated or static GIF, one file at a time. After a GIF is added, the page shows its frame count, size and duration. There are three settings:</p>
+<ol>
+<li>Max colors: 256, 128, 64 or 32.</li>
+<li>Scale: 100%, 75%, 50% or 33%.</li>
+<li>Frames: keep all frames, drop every 2nd frame, or keep every 3rd frame.</li>
+</ol>
+<p>The result can be previewed, compared with the original size and downloaded, and the settings can be changed and run again.</p>
+<h2>Which setting matters most</h2>
+<p>The page says scale is the setting that saves the most: halving the width and height cuts the pixel count to a quarter, which it says typically reduces the file by 60–75%. It adds that reducing colours from 256 to 64 often saves another 20–40% on cartoons and screen recordings. A settings walkthrough with flat interface colours is the kind of image where fewer colours is often hard to notice.</p>
+<h2>Dropping frames without changing the speed</h2>
+<p>According to the page, when a frame is removed its display time is added to the frame before it, so the total duration stays the same. The animation looks a little less smooth but does not play faster.</p>
+<h2>How the file is rebuilt</h2>
+<p>The page explains that every frame is decoded and the animation is rebuilt with a single optimised palette. Pixels that do not change from the previous frame are written as transparent, which LZW compresses well. Fully transparent pixels stay transparent; GIF supports on or off transparency, not partial.</p>
+<h2>When it will not help</h2>
+<p>The page is clear about limits. It does not use a lossy LZW mode, so a GIF already optimised by a dedicated tool may not get smaller at full scale and 256 colours, and the tool says so and shows both sizes. There is no fixed file size limit, but every frame is decoded into memory: the page gives the example that a 500-frame GIF at 800×600 needs roughly 1 GB of RAM, which may fail on phones. For long or photographic animations it suggests converting to MP4.</p>
+<h2>Related pages</h2>
+<p>The page lists GIF to MP4, Image Compressor, PNG Compressor and Crop Image as related tools. Every tool is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
