@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning a landscape recording into a vertical clip for Stories: aspect presets, pixel-exact boxes and the re-encoding limits of Crop Video in ALink Tools</title>
+<meta name="description" content="Crop Video in ALink Tools crops MP4, MOV, M4V, MKV and WebM files in the browser with WebCodecs: drag a box or type pixel values, choose Free, 1:1, 9:16, 16:9, 4:5 or 4:3, export MP4 (H.264) or WebM (VP9), with audio kept and its limits listed.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/turning-a-landscape-recording-into-a-vertical-clip-for-stories-aspect-presets-pixel-exact-boxes-and-the-re-encoding-limits-of-crop-video-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Turning a landscape recording into a vertical clip for Stories: aspect presets, pixel-exact boxes and the re-encoding limits of Crop Video in ALink Tools</h1>
+<p>A common situation: you filmed something sideways-on, in landscape, and now you want it as a vertical clip for Stories or Reels, or square for a feed. Or a screen recording has black bars around the part you care about. Cropping is the fix, and it is a job many people would rather not upload a private video for.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the tool does</h2>
+<p><a href="https://tools.alinkgram.com/crop-video/">Crop Video</a> accepts MP4, MOV, M4V, MKV and WebM files. The video appears in a preview with a crop box. You can drag or resize the box, choose an aspect ratio, or type exact pixel values for X, Y, width and height. Then you pick MP4 (H.264) or WebM (VP9), a quality level from very high to low, and download the result.</p>
+<p>The page says the video is read, decoded and encoded in the browser with WebCodecs, and nothing is sent to a server. Audio is copied as-is when possible, or re-encoded to AAC or Opus otherwise.</p>
+<h2>Picking the shape</h2>
+<p>The presets are Free, 1:1, 9:16, 16:9, 4:5 and 4:3. The page's own guide: 9:16 for Stories, Reels and TikTok, 1:1 or 4:5 for feeds, and 16:9 for YouTube. For a landscape recording turned vertical, choose 9:16 and slide the box over the person or the action; everything outside the box is cut away, so a wide shot loses its edges.</p>
+<p>Typing pixel values is useful when you need the same crop on several clips, for example a series of screen recordings where the window is always in the same place.</p>
+<h2>Limits worth knowing before you start</h2>
+<p>The page lists them plainly:</p>
+<ol>
+<li>Crop sizes are rounded to even numbers of pixels, because video encoders require it. A box of 721 pixels becomes 720 or 722.</li>
+<li>Cropping always re-encodes the video, so there is a small quality loss. Choosing a higher quality setting gives larger files.</li>
+<li>It needs a browser with WebCodecs: Chrome or Edge 94+, Safari 26+ or Firefox 130+ on desktop. Some mobile browsers cannot encode video.</li>
+<li>The whole output stays in memory until you download it, so very long or 4K videos over about 2 GB may fail on devices with little RAM.</li>
+</ol>
+<p>On timing, the FAQ says re-encoding usually runs at or faster than real time on a modern laptop with hardware acceleration, while older phones and 4K sources are slower, and the tab should stay open until it finishes.</p>
+<h2>Cropping is not resizing</h2>
+<p>Cropping keeps part of the frame at its original detail. If you want the whole picture at a smaller resolution, the related Resize Video page is the right tool; if the video plays sideways, Rotate Video is. Crop Image and Add Subtitles to Video are linked as well, and the full list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
