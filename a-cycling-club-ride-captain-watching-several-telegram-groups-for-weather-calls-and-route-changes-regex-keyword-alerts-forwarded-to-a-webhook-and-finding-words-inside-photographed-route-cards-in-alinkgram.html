@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A cycling club ride captain watching several Telegram groups for weather calls and route changes: regex keyword alerts forwarded to a webhook and finding words inside photographed route cards in ALinkgram</title>
+<meta name="description" content="For cycling club ride captains who follow club, route and regional Telegram groups: ALinkgram keyword alerts (Pro) with regular expressions and webhook forwarding, on-device text search inside photos, and Remind Me before a ride.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/a-cycling-club-ride-captain-watching-several-telegram-groups-for-weather-calls-and-route-changes-regex-keyword-alerts-forwarded-to-a-webhook-and-finding-words-inside-photographed-route-cards-in-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>A cycling club ride captain watching several Telegram groups for weather calls and route changes: regex keyword alerts forwarded to a webhook and finding words inside photographed route cards in ALinkgram</h1>
+<p>A volunteer ride captain in a cycling club rarely lives in a single Telegram chat. There is the main club group, a group for each pace category, a regional group where other clubs post road closures, and a handful of private chats with riders who want to know whether Sunday is still on. Most of the traffic is friendly chatter. The messages that matter are few: a weather cancellation, a changed meeting point, a closed road on the planned route. This note looks at the ALinkgram features a ride captain could use so those few messages are not buried.</p>
+<p>Disclosure: we are the developers of ALinkgram, so this is us describing our own app. ALinkgram is an unofficial third-party Telegram client for iPhone and is not affiliated with Telegram. It signs in with your own Telegram account, so your chats stay in sync with the official Telegram apps.</p>
+<h2>Keyword alerts across every group</h2>
+<p>The ALinkgram website describes keyword monitoring that "covers every group and private chat; channels optional", and says "regular expressions supported". For a ride captain, one pattern can carry a lot of meaning. A single expression such as cancel(led)?|postponed|road clos(ed|ure) catches the different ways people write the same news, and adding the club's route names or meeting points narrows it down to rides they actually lead. Keyword alerts are listed among the ALinkgram Pro features.</p>
+<h2>Forwarding matches to a webhook</h2>
+<p>The site also says alerts can "forward to any webhook". A club that already keeps its own small server, or a shared tool that accepts webhooks, could receive the matching messages there, so the other ride leaders see a cancellation without everyone having to sit in every group. The captain decides which expressions are worth forwarding; routine chat stays where it is.</p>
+<h2>Finding words inside route cards and screenshots</h2>
+<p>Ride information often arrives as pictures: a photographed route card, a screenshot of a map with the turn list, a photo of a notice at the trailhead. ALinkgram says you can "find words inside screenshots, posters and photographed tables", and that this is "recognised on your phone". Searching for a street name or a café stop can bring up the picture that mentions it, weeks after it was posted.</p>
+<h2>Coming back to a question at the right moment</h2>
+<p>Some questions cannot be answered straight away. A rider asks whether the group will wait at the top of a climb, and the answer depends on how many people sign up. Remind Me is described as "remind me later — brings you back to the exact message", so the captain can set a reminder for the evening before the ride and land on the original question.</p>
+<h2>Making sure mentions get a reply</h2>
+<p>When riders tag the captain in the pace groups, Needs Reply "gathers the private chats you haven't answered and the group messages that mention or reply to you". It is a short list to clear before a ride rather than a scroll through every group.</p>
+<h2>Pro</h2>
+<p>On Pro: the website says some advanced features are part of ALinkgram Pro, and lists Pro as unlocking unlimited AI, automatic ad detection, keyword alerts, multiple NAS and built-in Tailscale, and more.</p>
+<h2>Links</h2>
+<ol>
+<li>ALinkgram on the App Store: <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">apps.apple.com/us/app/alinkgram/id6834787235</a></li>
+<li>Keyword alerts, Needs Reply and Remind Me: <a href="https://alinkgram.com/#features">alinkgram.com/#features</a></li>
+<li>Text search inside images and more: <a href="https://alinkgram.com/#more">alinkgram.com/#more</a></li>
+</ol>
+<p>Questions and feedback are welcome in the ALinkgram community at <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>. ALinkgram is an unofficial third-party Telegram client and is not affiliated with Telegram.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
