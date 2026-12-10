@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sending a client a preview of a layered Photoshop file without Photoshop on the machine: the flattened composite, the 80 MB and 16-megapixel limits and what PSD to PNG in ALink Tools may miss</title>
+<meta name="description" content="A walkthrough of PSD to PNG from ALink Tools: how it reads the composite image in the browser, its file and size limits, and which Photoshop features may be missing from the result.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/sending-a-client-a-preview-of-a-layered-photoshop-file-without-photoshop-on-the-machine-the-flattened-composite-the-80-mb-and-16-megapixel-limits-and-what-psd-to-png-in-alink-tools-may-miss.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Sending a client a preview of a layered Photoshop file without Photoshop on the machine: the flattened composite, the 80 MB and 16-megapixel limits and what PSD to PNG in ALink Tools may miss</h1>
+<p>A common situation: someone sends a PSD file, and the person who needs to look at it does not have Photoshop on the computer in front of them. It might be a manager approving a banner, a printer checking a layout, or a developer who wants a reference image. They want a picture, not a design tool. This note looks at PSD to PNG in ALink Tools, what it produces and what its page says it cannot do.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the tool does</h2>
+<p><a href="https://tools.alinkgram.com/psd-to-png/">PSD to PNG</a> describes itself as a way to "open a PSD locally and download a flattened PNG of the composite image". The steps on the page are short: add one .psd file, review the preview of the flattened image the tool could read, then download a PNG of that composite. The page says it runs in the browser and that the file is not sent to a server, which matters when the PSD is an unreleased design.</p>
+<h2>What "composite" means here</h2>
+<p>A PSD file usually stores a flattened version of the whole document alongside its layers. This tool works from that composite. The page states that individual layers are not exported, and neither are masks, layer comps or animation frames. The output is a single PNG. If you need each layer as its own image, this is not that tool.</p>
+<h2>Limits stated on the page</h2>
+<ol>
+<li>One PSD at a time, up to 80 MB.</li>
+<li>The composite may be at most 16 megapixels.</li>
+<li>Smart objects, some blend modes, adjustment layers, layer effects, fonts and vector strokes may be missing or differ from Photoshop.</li>
+<li>Password-protected or severely damaged files cannot be opened.</li>
+</ol>
+<p>The 16-megapixel limit is worth checking before you start. A 4000 × 4000 pixel document is exactly 16 megapixels; a large print layout at high resolution may be over it.</p>
+<h2>Not a Photoshop replacement</h2>
+<p>The page is direct about this. It reads the PSD with a MIT-licensed parser and writes the composite as PNG. It says it does not run Adobe Photoshop and cannot promise an exact pixel match for every document. If the file has no readable composite, the page reports an error instead of guessing. In its FAQ, the answer to whether the result will match Photoshop's flattened PNG is "often for straightforward documents".</p>
+<h2>A practical check</h2>
+<p>For a quick approval, compare the PNG with any screenshot the designer sent. If text looks wrong or an effect is missing, ask the designer to export a PNG from their own software. For simple layouts the browser preview is often enough to give feedback.</p>
+<h2>Related pages</h2>
+<p>PSD to PNG is listed under Images on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>, next to the other image converters.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
