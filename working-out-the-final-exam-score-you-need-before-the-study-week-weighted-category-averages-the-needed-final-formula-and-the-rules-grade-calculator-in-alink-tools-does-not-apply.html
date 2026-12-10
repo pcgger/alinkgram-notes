@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working out the final exam score you need before the study week: weighted category averages, the needed-final formula and the rules Grade Calculator in ALink Tools does not apply</title>
+<meta name="description" content="A walkthrough of Grade Calculator from ALink Tools: needed-final mode, weighted category mode, how weights that do not add to 100 are handled, and its stated limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/working-out-the-final-exam-score-you-need-before-the-study-week-weighted-category-averages-the-needed-final-formula-and-the-rules-grade-calculator-in-alink-tools-does-not-apply.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Working out the final exam score you need before the study week: weighted category averages, the needed-final formula and the rules Grade Calculator in ALink Tools does not apply</h1>
+<p>Near the end of a term, many students ask the same question: what do I need on the final to finish with a B? The syllabus usually gives weights for homework, quizzes, projects and the exam, but turning that into one number is easy to get wrong. This note walks through Grade Calculator in ALink Tools and what it does and does not do.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Two modes</h2>
+<p><a href="https://tools.alinkgram.com/grade-calculator/">Grade Calculator</a> has two modes. "What do I need on the final?" takes your current grade, the weight of the final exam and the overall grade you want, and shows the score needed on the final. "Weighted category average" lets you add categories, each with a score in percent and a weight, and shows the weighted overall grade and the sum of weights. You can copy the result or reset the form. The page says it runs in your browser and that grades are not uploaded.</p>
+<h2>The formula behind the needed-final number</h2>
+<p>The page explains the calculation. If the final is worth w of the course as a fraction, the score needed is (goal − current × (1 − w)) / w. For example, with a current grade of 82, a final worth 30 percent and a goal of 85, the needed score is (85 − 82 × 0.7) / 0.3, which is about 92. Seeing the formula helps when you want to check the number by hand.</p>
+<h2>When the answer is above 100 or below 0</h2>
+<p>If the needed score is above 100 percent, the page still shows the exact number, which means the target cannot be reached with that weight unless extra credit exists outside the model. If it is below 0, the target is already secured. Both cases are useful to know before planning a study week.</p>
+<h2>Weights that do not add to 100</h2>
+<p>In category mode the result is the sum of score × weight divided by the sum of weights. If your weights do not add to 100, the page uses the total you entered as the denominator and shows a warning. That catches a common typo when copying weights from a syllabus.</p>
+<h2>Limits stated on the page</h2>
+<ol>
+<li>It does not drop lowest scores, apply rounding rules, or handle pass/fail or curved grades automatically.</li>
+<li>Needed-final mode assumes the current grade already covers everything except the final, computed on the remaining weight.</li>
+<li>Extra credit has no separate rule; you can add a category or raise a score yourself.</li>
+<li>It is not an official grade from a school information system.</li>
+</ol>
+<p>If your syllabus drops the lowest quiz, adjust the numbers before typing them in.</p>
+<h2>Related pages</h2>
+<p>The page links GPA Calculator, Percentage Calculator, Average Calculator and Fraction Calculator, all listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
