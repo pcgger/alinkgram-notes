@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making a small shop website load faster: recompressing product WebP images or turning JPG and PNG into WebP with a quality slider, a max size and a ZIP download in WebP Compressor from ALink Tools, and what it will not do with animated WebP</title>
+<meta name="description" content="A walkthrough of WebP Compressor in ALink Tools: quality and max width or height settings, batch processing and ZIP download, transparency, when the original is kept and the animated WebP limit.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/making-a-small-shop-website-load-faster-recompressing-product-webp-images-or-turning-jpg-and-png-into-webp-with-a-quality-slider-a-max-size-and-a-zip-download-in-webp-compressor-from-alink-tools-and-what-it-will-not-do-with-animated-webp.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Making a small shop website load faster: recompressing product WebP images or turning JPG and PNG into WebP with a quality slider, a max size and a ZIP download in WebP Compressor from ALink Tools, and what it will not do with animated WebP</h1>
+<p>Someone who runs a small shop website often notices that the product gallery is the slowest part of every page. The photos came straight from a phone or a supplier as large JPG and PNG files, or as WebP files that had not been resized. This note looks at WebP Compressor in ALink Tools and what its page says about the settings and the trade-offs.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page does</h2>
+<p>The <a href="https://tools.alinkgram.com/webp-compressor/">WebP Compressor</a> page says it can "shrink WebP images for faster pages, or turn JPG and PNG files into compact WebP, without sending anything to a server." It accepts WebP, JPG and PNG and supports batches. Dropped WebP files are recompressed; JPG and PNG files are converted to WebP at the same time. Results show the savings per file, and you can download files one by one or all together as a ZIP.</p>
+<h2>The two settings</h2>
+<ol>
+<li>Quality, set to 75% by default, on a scale from smallest size to higher detail. The page suggests 75% for most web images, 60–65% for thumbnails and 85% for detailed product photos.</li>
+<li>Max width / height: original size, 2560 px, 1920 px, 1280 px or 800 px.</li>
+</ol>
+<p>For a shop, that could mean 85% and 1280 px for the main product photos and a lower quality for the small thumbnails in category lists.</p>
+<h2>What the page says about WebP</h2>
+<p>According to the page, WebP's lossy mode is based on VP8 video coding and is typically 25–35% smaller than a JPEG of similar visual quality. It supports transparency in lossy mode, so a transparent PNG converted to lossy WebP often becomes 70–90% smaller. The FAQ confirms that the transparency of PNG or WebP input is preserved.</p>
+<p>Encoding uses the browser's built-in WebP encoder; on browsers without one, such as some Safari versions, a bundled libwebp WebAssembly encoder (via jSquash, Apache-2.0) is loaded automatically. If the result would be larger than an input WebP, the original is kept.</p>
+<h2>When the file does not get smaller</h2>
+<p>The page warns that recompressing a WebP that is already at low quality gains little and adds artifacts, so it is better to start from the highest-quality source available. A WebP can also come out larger than a JPG that was saved at very low quality, because the new file reproduces the old artifacts. The suggested fix is to lower the quality slider, usually to 60–70% in that case.</p>
+<h2>Compatibility and limits</h2>
+<p>The FAQ says current versions of Chrome, Edge, Firefox, Safari (14+) and their mobile versions display WebP, but some older desktop apps and email clients do not, so it suggests keeping a JPG copy for files sent to unknown recipients.</p>
+<p>Animated WebP is not supported: the page says just the opening frame of an animated WebP is decoded and saved, because animated compression needs a frame-by-frame encoder the tool does not include.</p>
+<h2>Related tools</h2>
+<p>The page links JPG to WebP, PNG to WebP, WebP to JPG and JPG Compressor. Every tool is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
