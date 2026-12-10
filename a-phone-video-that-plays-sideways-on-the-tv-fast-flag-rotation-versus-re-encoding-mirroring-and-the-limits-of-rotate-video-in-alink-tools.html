@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A phone video that plays sideways on the TV: fast flag rotation versus re-encoding, mirroring, and the limits of Rotate Video in ALink Tools</title>
+<meta name="description" content="Rotate Video in ALink Tools turns MP4, MOV, M4V, MKV and WebM clips 90 or 180 degrees and can mirror them, either by writing a rotation flag without re-encoding or by re-encoding every frame, in the browser with WebCodecs, with its requirements and limits listed.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/a-phone-video-that-plays-sideways-on-the-tv-fast-flag-rotation-versus-re-encoding-mirroring-and-the-limits-of-rotate-video-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>A phone video that plays sideways on the TV: fast flag rotation versus re-encoding, mirroring, and the limits of Rotate Video in ALink Tools</h1>
+<p>Most people have a clip like this: a child's school concert filmed with the phone turned the wrong way, a video of a whiteboard that plays on its side, or a recording that looks fine on the phone and sideways on the television. Fixing it should not require an editing app or uploading a private video somewhere.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the tool does</h2>
+<p><a href="https://tools.alinkgram.com/rotate-video/">Rotate Video</a> accepts MP4, MOV, M4V, MKV and WebM files, one or several at a time. You pick 90° right, 180°, 90° left or no rotation, and can also mirror horizontally, vertically or both. The result is an MP4 to preview and download. The page says the video is read, decoded and encoded in the browser with WebCodecs, and nothing is sent to a server.</p>
+<h2>Two ways to rotate</h2>
+<p>This is the part worth understanding before you click.</p>
+<ol>
+<li>Fast mode writes a rotation flag into the MP4 and leaves the video data alone. Nothing is re-encoded, so there is no quality loss. The page says modern players, phones and social platforms respect the flag.</li>
+<li>Re-encode mode turns every frame. It is needed for mirroring, and for old players, smart TVs or editors that ignore the flag. The page says it uses a high quality setting with a small loss.</li>
+</ol>
+<p>So for the concert clip you will watch on a phone, fast mode is enough. If your television or an older editor still shows it sideways, the FAQ's answer is to tick Re-encode so the frames themselves are rotated.</p>
+<h2>When mirroring helps</h2>
+<p>Front-camera recordings are sometimes mirrored, which makes text on a sign or a whiteboard read backwards. Flip horizontally fixes that. Flipping is done by re-encoding, so expect it to take longer than fast mode.</p>
+<h2>Requirements and limits</h2>
+<p>The page is specific:</p>
+<ol>
+<li>It needs a browser with WebCodecs: Chrome or Edge 94+, Safari 26+ or Firefox 130+ on desktop. Some mobile browsers cannot encode video.</li>
+<li>Fast mode needs a codec MP4 can hold (H.264, HEVC, AV1, VP9); otherwise the video is re-encoded automatically.</li>
+<li>The whole output stays in memory until you download it, so very long or 4K videos over about 2 GB may fail on devices with little RAM.</li>
+<li>Re-encoding usually runs at or faster than real time on a modern laptop with hardware acceleration; older phones and 4K sources are slower, and the tab has to stay open.</li>
+</ol>
+<p>For a long 4K recording, a laptop is the safer choice than a phone.</p>
+<h2>Related pages</h2>
+<p>Crop Video, Resize Video, Rotate Image and Merge Videos are linked from the page, and the full list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
