@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking a linear algebra homework answer with exact fractions: add, multiply, determinant, inverse and transpose up to 10x10 in the Matrix Calculator from ALink Tools, and what it does not compute</title>
+<meta name="description" content="The Matrix Calculator in ALink Tools adds, subtracts and multiplies matrices and finds a determinant, inverse or transpose in the browser, with exact rational results for integers, decimals and fractions, up to 10x10.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/checking-a-linear-algebra-homework-answer-with-exact-fractions-add-multiply-determinant-inverse-and-transpose-up-to-10x10-in-the-matrix-calculator-from-alink-tools-and-what-it-does-not-compute.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Checking a linear algebra homework answer with exact fractions: add, multiply, determinant, inverse and transpose up to 10x10 in the Matrix Calculator from ALink Tools, and what it does not compute</h1>
+<p>A student working through a linear algebra problem set by hand often wants to check one step: did the product come out right, is the determinant really zero, what is the inverse supposed to look like. A general calculator will not help with matrices, and a rounded decimal inverse is hard to compare with an answer written in fractions. This note covers what the Matrix Calculator in ALink Tools does and where it stops.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What it does</h2>
+<p>The <a href="https://tools.alinkgram.com/matrix-calculator/">Matrix Calculator</a> takes one or two matrices and offers six operations: add (A + B), subtract (A − B), multiply (A × B), and the determinant, inverse or transpose of A. You type one row per line, with entries separated by spaces or commas. Integers, finite decimals and fractions such as 3/4 are accepted. The page says the calculation runs in your browser and nothing you type is sent to a server.</p>
+<h2>Exact answers, with a decimal next to them</h2>
+<p>The result is shown as exact rationals when possible, with a decimal approximation as well. The page gives an example: the inverse of [[1, 2], [3, 4]] is reported as [[−2, 1], [3/2, −1/2]] rather than rounded decimals. For homework that expects fractions, this makes comparison straightforward.</p>
+<h2>How it calculates</h2>
+<p>The page explains its methods and cites OpenStax Precalculus 2e. Addition and subtraction work entry by entry and need matrices of the same size. A product AB needs the number of columns of A to equal the number of rows of B. The inverse is found by Gauss–Jordan elimination, row-reducing [A | I] to [I | A⁻¹]. The determinant comes from Gaussian elimination with partial pivoting, as the signed product of the pivots; for a 2x2 matrix that is ad − bc.</p>
+<h2>When something is wrong</h2>
+<p>If the sizes do not match, the page reports the two sizes instead of inventing a result. If a matrix that should be inverted is singular, meaning its determinant is 0, it says so instead of producing a fake inverse. That is useful when you suspect your own working went wrong: an error message tells you whether the problem is in the question or in your arithmetic.</p>
+<h2>Limits to know</h2>
+<ol>
+<li>Each matrix can be at most 10x10.</li>
+<li>Entries must be integers, finite decimals or fractions; scientific notation is not accepted.</li>
+<li>Each entry can have up to 16 significant digits, and reduced numerators and denominators are capped at 10^12.</li>
+<li>Eigenvalues, decompositions and reduced row-echelon form are not computed, and a general system AX = B is not solved except by offering the inverse when A is invertible.</li>
+</ol>
+<h2>Related pages</h2>
+<p>The page notes that the Scientific Calculator does not handle matrices. For other algebra there are the Quadratic Equation Calculator, the Graphing Calculator and GCF and LCM, all listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
