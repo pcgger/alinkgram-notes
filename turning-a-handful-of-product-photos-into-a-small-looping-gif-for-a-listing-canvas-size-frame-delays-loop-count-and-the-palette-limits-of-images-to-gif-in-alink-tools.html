@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning a handful of product photos into a small looping GIF for a listing: canvas size, frame delays, loop count and the palette limits of Images to GIF in ALink Tools</title>
+<meta name="description" content="Images to GIF in ALink Tools combines JPG, PNG or WebP stills into an animated GIF in the browser: you set the canvas, the delay per frame and the loop count; up to 32 images, delays rounded to 10 ms, and nothing is uploaded.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/turning-a-handful-of-product-photos-into-a-small-looping-gif-for-a-listing-canvas-size-frame-delays-loop-count-and-the-palette-limits-of-images-to-gif-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Turning a handful of product photos into a small looping GIF for a listing: canvas size, frame delays, loop count and the palette limits of Images to GIF in ALink Tools</h1>
+<p>A seller with four photos of a handmade bag, a teacher with six steps of a science experiment, a gamer with a few screenshots of a build: sometimes a small looping animation says more than a row of stills. Many chat apps, forums and listing pages accept GIFs where they would not embed a slideshow. This note covers what Images to GIF in ALink Tools does with your photos and what it openly cannot keep.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the tool does</h2>
+<p><a href="https://tools.alinkgram.com/images-to-gif/">Images to GIF</a> takes two or more JPG, PNG or WebP stills and builds an animated GIF. You arrange the frame order with move up and move down, choose a canvas width and height, set how long each frame stays on screen in milliseconds, and set a loop count. The page says "Files stay in this browser tab" and "Nothing is uploaded".</p>
+<h2>How photos of different sizes fit</h2>
+<p>Product photos rarely share the same size. The page explains that each still is fitted inside the canvas you choose and centred on a transparent background. If your photos are portrait and the canvas is square, expect transparent bands at the sides; choosing a canvas close to the shape of most photos keeps them small.</p>
+<h2>Timing and looping</h2>
+<p>Frame delay is set once for every frame. The page notes that delays are rounded to the nearest 10 milliseconds, including a delay of 0, and that some viewers impose their own minimum delay, so a very fast setting may play slower in some apps. For a product loop, around a second per photo is a sensible place to start.</p>
+<p>A loop count of 0 repeats forever, 1 plays once, and a larger number is the total number of plays.</p>
+<h2>Why the GIF looks a bit different</h2>
+<p>GIF is an old format. The page says the palette can hold up to 255 opaque colours plus one transparent index, and that pixels with alpha below 128 become transparent while partial transparency is not kept. In practice, smooth gradients such as a sky or a studio backdrop may show banding, and soft edges of a cut-out PNG become hard edges.</p>
+<h2>Limits to know</h2>
+<ol>
+<li>Accepted sources are JPG, PNG and WebP stills; PDF, HEIC and already-animated GIFs are not accepted as a source sequence.</li>
+<li>At most 32 images, 8 MB each and 32 MB in total.</li>
+<li>The canvas edge is at most 2,048 pixels, and a frame is rejected if its source is larger than 8,192 pixels on an edge or 16 megapixels.</li>
+<li>Encoding uses the MIT-licensed gifenc library.</li>
+</ol>
+<p>If your photos are HEIC from an iPhone, convert them to JPG before adding them.</p>
+<h2>Related pages</h2>
+<p>Other image and video tools, including GIF to MP4, a GIF compressor and HEIC to JPG, are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
