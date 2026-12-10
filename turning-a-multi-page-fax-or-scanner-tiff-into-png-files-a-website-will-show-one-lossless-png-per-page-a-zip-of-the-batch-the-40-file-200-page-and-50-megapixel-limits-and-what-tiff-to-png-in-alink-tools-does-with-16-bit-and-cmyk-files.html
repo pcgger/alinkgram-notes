@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning a multi-page fax or scanner TIFF into PNG files a website will show: one lossless PNG per page, a ZIP of the batch, the 40-file, 200-page and 50-megapixel limits and what TIFF to PNG in ALink Tools does with 16-bit and CMYK files</title>
+<meta name="description" content="A walkthrough of TIFF to PNG in ALink Tools: multi-page splitting, lossless PNG output, ZIP download, supported TIFF compressions, file and page limits, and bit-depth and CMYK handling.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/turning-a-multi-page-fax-or-scanner-tiff-into-png-files-a-website-will-show-one-lossless-png-per-page-a-zip-of-the-batch-the-40-file-200-page-and-50-megapixel-limits-and-what-tiff-to-png-in-alink-tools-does-with-16-bit-and-cmyk-files.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Turning a multi-page fax or scanner TIFF into PNG files a website will show: one lossless PNG per page, a ZIP of the batch, the 40-file, 200-page and 50-megapixel limits and what TIFF to PNG in ALink Tools does with 16-bit and CMYK files</h1>
+<p>A small office that still receives faxes, or a scanner that saves everything as TIFF, often ends up with files that phones, browsers and websites cannot show. This note walks through the TIFF to PNG page in ALink Tools, using what the tool page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the tool does</h2>
+<p>The <a href="https://tools.alinkgram.com/tiff-to-png/">TIFF to PNG converter</a> opens "TIFF scans, faxes, and camera exports" and converts every page to a lossless PNG, including transparent areas. It runs in the browser. The FAQ says TIFF decoding and PNG encoding happen in your browser and nothing is sent to a server.</p>
+<h2>Multi-page files</h2>
+<p>Multi-page files are split so each page becomes its own PNG. The page says the files are named file-p1.png, file-p2.png and so on, and you can download each PNG or save every page from the batch as one ZIP.</p>
+<h2>How to use it</h2>
+<ol>
+<li>Drop one or more .tif or .tiff files.</li>
+<li>Check each page preview.</li>
+<li>Download each PNG, or download all pages as a ZIP.</li>
+</ol>
+<h2>Why PNG</h2>
+<p>The page explains that TIFF is common for scanners, fax software and print workflows, and that PNG keeps lossless 8-bit color and transparency. It describes PNG as a better match than JPEG for line art, documents and graphics with sharp edges, which suits a faxed form or a scanned drawing.</p>
+<h2>Supported TIFF types</h2>
+<p>Decoding uses unmodified utif2 4.1.0 (MIT), which the page says is the same UTIF library used by TIFF to JPG and TIFF to PDF. It supports uncompressed, LZW, PackBits, Deflate, CCITT fax and JPEG-compressed TIFF files. Some rare compressions and tiled layouts may fail to decode, and the file is then marked with an error.</p>
+<h2>Limits</h2>
+<p>You can convert at most 40 files at a time, 200 pages per file and 50 megapixels per page. Very large pages, over about 50 megapixels, may run out of browser memory.</p>
+<p>16-bit and 32-bit float images are reduced to 8 bits per channel. CMYK TIFFs are converted to sRGB with a simple formula, without an ICC profile, so colours in a print-ready CMYK file may not match exactly.</p>
+<h2>Which tool to pick</h2>
+<p>The page notes that it is not TIFF to JPG, which writes lossy JPEG pages, and not TIFF to PDF, which places pages in a PDF. Image Converter can also export a PNG, but it converts just the opening page of a multi-page TIFF; this page exports every page.</p>
+<h2>Related tools</h2>
+<p>The page links TIFF to JPG and TIFF to PDF. Every tool is listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
