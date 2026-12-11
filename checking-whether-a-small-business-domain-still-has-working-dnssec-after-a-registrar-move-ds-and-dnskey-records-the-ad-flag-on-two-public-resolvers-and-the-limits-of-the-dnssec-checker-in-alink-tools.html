@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking whether a small business domain still has working DNSSEC after a registrar move: DS and DNSKEY records, the AD flag on two public resolvers and the limits of the DNSSEC Checker in ALink Tools</title>
+<meta name="description" content="For people who look after a small business domain: what the DNSSEC Checker in ALink Tools queries, how to read AD=true, missing DS or DNSKEY and SERVFAIL, KSK versus ZSK, and the privacy and rate limits its page states.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/checking-whether-a-small-business-domain-still-has-working-dnssec-after-a-registrar-move-ds-and-dnskey-records-the-ad-flag-on-two-public-resolvers-and-the-limits-of-the-dnssec-checker-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Checking whether a small business domain still has working DNSSEC after a registrar move: DS and DNSKEY records, the AD flag on two public resolvers and the limits of the DNSSEC Checker in ALink Tools</h1>
+<p>A small business moved its domain to a new registrar last month, and the person who looks after the website and email wants to know whether DNSSEC survived the move. A mismatch between the DS record at the registrar and the keys at the DNS host can make the domain fail to resolve for anyone using a validating resolver, which looks to customers as if the site were down. This note describes how the DNSSEC Checker in ALink Tools approaches that question, using what its page states.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the check does</h2>
+<p>The <a href="https://tools.alinkgram.com/dnssec-checker/">DNSSEC Checker page</a> says it verifies "whether your domain has DNSSEC enabled by checking DS and DNSKEY records and the Authenticated Data (AD) flag on public validating resolvers". You type a domain such as example.com, and the tool queries the public resolvers 1.1.1.1 and 8.8.8.8 with the DNSSEC OK (DO) bit set, then shows the DS, DNSKEY and AD results.</p>
+<h2>Reading the result</h2>
+<p>The page describes three situations: both resolvers set AD=true; DS or DNSKEY records are missing; or the lookup returns SERVFAIL. Its FAQ explains that AD "means the recursive validating resolver cryptographically verified the DNSSEC chain from the root zone to the answer". After a registrar move, AD=true on both resolvers is the result to hope for.</p>
+<p>If DS and DNSKEY are both missing, the domain is not signed, which may be expected if DNSSEC was not turned on before. The worrying case is SERVFAIL. The page explains that "if a DS record is published at the registrar that does not match the DNSKEY or RRSIGs on the authoritative DNS host, validating resolvers treat it as broken and return SERVFAIL". After a move, that often means an old DS record was left at the registrar, or the new DNS host signs with different keys.</p>
+<h2>KSK, ZSK and algorithms</h2>
+<p>The DNSKEY list can be confusing. According to the page, a KSK (flags 257) signs the DNSKEY set and matches the DS record at the registrar, while a ZSK (flags 256) signs the zone's individual records. The page describes Algorithm 13 (ECDSA P-256) and Algorithm 15 (Ed25519) as modern, compact and widely supported.</p>
+<h2>What it does not do</h2>
+<p>The page is clear about its scope. It reports the resolvers' AD flag along with the DS and DNSKEY records "rather than independently recomputing full cryptographic RRSIG chains in JavaScript". For a subdomain without its own zone cut, it inspects DS and DNSKEY at that exact name, so the page suggests entering the zone apex for domain-level DNSSEC.</p>
+<h2>Privacy and rate limits</h2>
+<p>This lookup runs on a server rather than in the tab: the page says what you type "is sent to our Cloudflare function and from there to the public services named on this page", that it is not stored in a database or logged on purpose, and that Cloudflare keeps its standard short-lived request logs. Each IP address can run about 20 lookups per minute and 200 per hour, counted separately in each data centre, so the figure is approximate.</p>
+<h2>A short checklist after a registrar move</h2>
+<ol>
+<li>Enter the domain apex in the checker.</li>
+<li>If both resolvers show AD=true, the chain validates on those public resolvers.</li>
+<li>If you see SERVFAIL, compare the DS record at the registrar with the KSK the DNS host publishes, then update or remove the DS record.</li>
+</ol>
+<p>DNS lookup, SSL checks and the other web checks are listed with every tool on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
