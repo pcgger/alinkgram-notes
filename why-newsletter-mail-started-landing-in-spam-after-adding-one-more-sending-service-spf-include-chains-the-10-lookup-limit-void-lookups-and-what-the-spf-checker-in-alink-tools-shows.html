@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why newsletter mail started landing in spam after adding one more sending service: SPF include chains, the 10-lookup limit, void lookups and what the SPF Checker in ALink Tools shows</title>
+<meta name="description" content="For small teams that send email through several services: how the SPF Checker in ALink Tools expands include and redirect chains, counts DNS lookups against the RFC 7208 limit, flags duplicate records and +all, and the limits its page states.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/why-newsletter-mail-started-landing-in-spam-after-adding-one-more-sending-service-spf-include-chains-the-10-lookup-limit-void-lookups-and-what-the-spf-checker-in-alink-tools-shows.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Why newsletter mail started landing in spam after adding one more sending service: SPF include chains, the 10-lookup limit, void lookups and what the SPF Checker in ALink Tools shows</h1>
+<p>A small online shop sends order confirmations from one service, a newsletter from another and support replies from a helpdesk. Each time a new service is added, its setup guide asks for one more include: in the domain's SPF record. One day newsletter mail starts landing in spam folders, and nobody changed the newsletter itself. A common cause is an SPF record that has quietly grown past its lookup budget. This note describes how the SPF Checker in ALink Tools helps check that, using what its page states.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the checker does</h2>
+<p>The <a href="https://tools.alinkgram.com/spf-checker/">SPF Checker page</a> says it can "parse your domain’s SPF record, walk recursive include: and redirect= chains, and verify you stay within the strict 10 DNS lookup limit." You type the sending domain, the one used in the Return-Path or From address, and the tool reads the v=spf1 TXT record and follows nested include: and redirect= targets.</p>
+<h2>The 10-lookup budget</h2>
+<p>The page explains that RFC 7208 enforces "a hard ceiling of 10 DNS-querying mechanisms per evaluation". Mechanisms that count are include, a, mx, ptr, exists and redirect=; ip4, ip6, all and exp= do not. Going past 10 causes receiving servers to return a permanent error (PermError), which the page says hurts deliverability. Each service's include can contain includes of its own, so three services can use far more than three lookups. The checker shows an X / 10 counter, which is the number to look at here.</p>
+<h2>Void lookups and other warnings</h2>
+<p>The page also counts void lookups, DNS queries that return NXDOMAIN or zero answers, where RFC 7208 sets a default limit of 2. Old includes for a service the shop stopped using are a typical source. The checker warns about +all, duplicate SPF records and syntax problems. On duplicates, the FAQ says RFC 7208 forbids more than one SPF record on a domain and that receivers treat it as a PermError, so the records should be merged into one TXT record. On the ending, it describes -all as strict fail and ~all as softfail, and advises avoiding +all and ?all.</p>
+<h2>What it does not do</h2>
+<p>Recursive expansion is capped at 25 DNS fetches. SPF macros such as %{i} or %{d} depend on per-message SMTP context and are flagged rather than expanded. The page says the tool inspects published DNS records and does not send email.</p>
+<h2>Privacy and rate limits</h2>
+<p>The lookup runs on a server: what you type is sent to the site's Cloudflare function and on to the public services named on the page, it is not stored in a database or logged on purpose, and Cloudflare keeps its standard short-lived request logs. Each IP address can run about 20 lookups per minute and 200 per hour.</p>
+<h2>Steps for the shop</h2>
+<ol>
+<li>Enter the sending domain and look at the lookup counter.</li>
+<li>Remove includes for services no longer in use.</li>
+<li>If the count is still over 10, ask the sending services whether they offer a narrower include or fixed IP ranges.</li>
+</ol>
+<p>DNS lookup, DNSSEC and other web checks are listed with every tool on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
