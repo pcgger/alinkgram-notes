@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A makerspace volunteer turning shared STL files into 3MF for the club slicer: binary or ASCII STL up to 40 MB, checking the triangle count in the preview, why the 3MF says millimeters, and what STL to 3MF in ALink Tools leaves out</title>
+<meta name="description" content="A practical look at STL to 3MF in ALink Tools: binary and ASCII STL up to 40 MB, 3D preview, Z-up and Y-up option, a 3MF with the mesh data and unit millimeter, processed in the browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/a-makerspace-volunteer-turning-shared-stl-files-into-3mf-for-the-club-slicer-binary-or-ascii-stl-up-to-40-mb-checking-the-triangle-count-in-the-preview-why-the-3mf-says-millimeters-and-what-stl-to-3mf-in-alink-tools-leaves-out.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>A makerspace volunteer turning shared STL files into 3MF for the club slicer: binary or ASCII STL up to 40 MB, checking the triangle count in the preview, why the 3MF says millimeters, and what STL to 3MF in ALink Tools leaves out</h1>
+<p>In a community makerspace, members bring print files from everywhere: downloads from model sites, exports from CAD classes, files sent by a friend. Most of them are STL. A volunteer who looks after the club printers may prefer to keep a shared folder of 3MF files, because the slicer opens them directly and the club is used to that format. This note walks through the STL to 3MF page in ALink Tools, using what the tool page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the tool does</h2>
+<p><a href="https://tools.alinkgram.com/stl-to-3mf/">STL to 3MF</a> turns "a binary or ASCII STL into a 3MF package your slicer can open". The page describes the download as "triangles" packed in the browser tab. The page says conversion runs in the browser and that nothing you select is sent to a server.</p>
+<h2>How to use it</h2>
+<ol>
+<li>Add one .stl file, up to 40 MB. Binary and ASCII STL are both accepted.</li>
+<li>Review the mesh: rotate the preview and confirm the triangle count. The preview shows vertices, triangles, meshes and the bounding box in model units, with wireframe and auto-rotate switches.</li>
+<li>Convert and download a 3MF package.</li>
+</ol>
+<p>There is also an option to convert between Z-up and Y-up. The page explains that CAD and 3D-printing files are usually Z-up, while glTF and most game engines are Y-up, which matters if a model was exported from a game-oriented tool and arrives lying on its side.</p>
+<h2>What ends up in the 3MF</h2>
+<p>3MF can store materials, textures, beams and printer metadata. The page is clear that it writes a mesh 3MF with the vertices and triangles from the STL, and nothing else. Colours, textures and printer settings are not added, because STL has no standard way to store them and the page does not invent materials. In a makerspace that is usually fine, since print settings are chosen in the slicer anyway.</p>
+<h2>Why it says millimeters</h2>
+<p>3MF requires a unit. The tool writes unit="millimeter" and keeps the STL coordinates unchanged, because an STL file has no unit and the numbers are not scaled. If a member modelled a part in inches, the volunteer should set the unit in the slicer; otherwise a 2-inch bracket would appear as a 2 mm one. Checking the bounding box in the preview before converting is a quick way to catch this.</p>
+<h2>When conversion stops</h2>
+<p>If the file has no mesh triangles, the page says conversion stops with a clear error rather than inventing geometry.</p>
+<h2>How it is built</h2>
+<p>The STL is read locally with a three.js STL loader, and the 3MF package is packed with unmodified JSZip (MIT), which is listed on the licenses page.</p>
+<h2>Related tools</h2>
+<p>The page links to 3MF to STL for the opposite direction, plus STL to OBJ, STL to GLB and a 3D Model Viewer. Every tool is listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
