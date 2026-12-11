@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A club website shows a certificate warning on some phones: the TLS handshake test, unknown issuer and missing intermediates, Certificate Transparency history and the limits of the SSL Checker in ALink Tools</title>
+<meta name="description" content="For volunteers who look after a club or small business website: what the SSL Checker in ALink Tools tests on port 443, how to read a failed handshake, what the crt.sh certificate list does and does not show, and the privacy and rate limits its page states.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/a-club-website-shows-a-certificate-warning-on-some-phones-the-tls-handshake-test-unknown-issuer-and-missing-intermediates-certificate-transparency-history-and-the-limits-of-the-ssl-checker-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>A club website shows a certificate warning on some phones: the TLS handshake test, unknown issuer and missing intermediates, Certificate Transparency history and the limits of the SSL Checker in ALink Tools</h1>
+<p>A sports club's website was moved to a new host by a volunteer, and a few members now report a certificate warning on their phones while others see the site normally. The volunteer is not a server administrator and wants a quick way to see what is wrong. This note describes the SSL Checker in ALink Tools from that volunteer's point of view, using what its page states.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Two checks</h2>
+<p>The <a href="https://tools.alinkgram.com/ssl-checker/">SSL Checker page</a> says it finds out "whether a host completes a trusted TLS handshake on port 443" and shows "the certificates issued for it according to Certificate Transparency logs". You enter a host name such as www.example.com. The tool opens a TLS connection on port 443 and searches the public crt.sh Certificate Transparency index at the same time.</p>
+<h2>Reading a failed handshake</h2>
+<p>The page says a failed handshake shows the reason: expired, untrusted issuer or wrong host name. Its FAQ explains the case that most often matches "works on some phones": an "unknown issuer" means the certificate is self-signed or "the server does not send the intermediate certificate chain". Some devices fill in a missing intermediate themselves and some do not, which is why members see different results. The fix the page gives is to install the full chain provided by the certificate authority.</p>
+<p>A wrong host name result usually means the certificate covers example.com but not www.example.com, or the other way round, so testing both names is worth it.</p>
+<h2>The certificate history</h2>
+<p>The Certificate Transparency list shows unexpired certificates for the name, their issuers and expiry dates. The page is careful about what that means: it is issuance history, "not necessarily the certificate the server is using now". Renewals, different CDNs and wildcard certificates can all appear. If the handshake succeeds and the newest certificate is listed, the page says that is usually the one in use.</p>
+<h2>Regional probes and the PEM viewer</h2>
+<p>The page also offers a regional TLS handshake view from up to four HTTPS probes, showing the TLS version, cipher, handshake time, whether the certificate is trusted and when it expires. It notes that the public host name is sent to Globalping for this, and asks you to limit tests to hosts you manage or have permission to test. A separate viewer reads a pasted PEM certificate or a PEM or DER file locally.</p>
+<h2>What it does not do</h2>
+<p>The page says the handshake test "does not grade protocols or ciphers". For hosts on Cloudflare's network it falls back to an HTTPS request. It tests port 443 and no other ports, so it cannot be used as a port scanner. The CT index can be slow or briefly unavailable; the handshake result still appears.</p>
+<h2>Privacy and limits</h2>
+<p>The host name is sent to the site's Cloudflare function and the public services named on the page, it is not stored in a database or logged on purpose, and each IP address can run about 20 lookups per minute and 200 per hour.</p>
+<p>SPF, DNSSEC and the other web checks are listed with every tool on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
