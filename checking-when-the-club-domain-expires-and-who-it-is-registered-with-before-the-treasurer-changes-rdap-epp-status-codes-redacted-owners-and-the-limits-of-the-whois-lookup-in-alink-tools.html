@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking when the club domain expires and who it is registered with before the treasurer changes: RDAP, EPP status codes, redacted owners and the limits of the Whois Lookup in ALink Tools</title>
+<meta name="description" content="For volunteers handing over a club or small business domain: what the Whois Lookup in ALink Tools reads from registry RDAP, how to read expiry dates and EPP status codes, why owner details are hidden and the limits its page states.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/checking-when-the-club-domain-expires-and-who-it-is-registered-with-before-the-treasurer-changes-rdap-epp-status-codes-redacted-owners-and-the-limits-of-the-whois-lookup-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Checking when the club domain expires and who it is registered with before the treasurer changes: RDAP, EPP status codes, redacted owners and the limits of the Whois Lookup in ALink Tools</h1>
+<p>A walking club's treasurer is stepping down, and the committee realises nobody else knows where the club's domain is registered or when it expires. If it lapses, the website and the club email stop working. The incoming treasurer wants to check the basics before the handover meeting. This note describes the Whois Lookup in ALink Tools from that volunteer's point of view, using what its page states.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What it shows</h2>
+<p>The <a href="https://tools.alinkgram.com/whois-lookup/">Whois Lookup page</a> says it can check "who a domain is registered with, when it was created and when it expires, its status codes and its name servers, straight from the registry". You type the registered domain, such as example.com; a full URL can be pasted and the host name is used. The result lists the registrar, creation, expiry and last-changed dates, EPP status codes, name servers and DNSSEC state.</p>
+<h2>Where the data comes from</h2>
+<p>The page explains that the tool looks up the registry for the top-level domain in the IANA RDAP bootstrap list. RDAP, it says, returns structured JSON over HTTPS with standard fields, while WHOIS is an older plain-text protocol on port 43 with a different format for each registry. For thin registries such as .com, the tool follows the registry's link to the registrar's RDAP server once. Many country-code domains, the page notes, do not offer RDAP yet, so it falls back to classic WHOIS and shows the raw text.</p>
+<h2>Reading the status codes</h2>
+<p>The FAQ explains that clientTransferProhibited "means the registrar has locked the domain against transfers, which is normal protection". A status such as redemptionPeriod or pendingDelete means the domain has expired and may be deleted. For the club, the expiry date and the absence of those two statuses are the key checks.</p>
+<h2>Why the owner is hidden</h2>
+<p>The incoming treasurer may hope to see the old treasurer's name. The page says that since GDPR took effect in 2018, most registries and registrars redact personal contact data, so usually the registrar, its abuse contact and the dates are shown, and the tool cannot reveal redacted details. The registrar name is still the useful part: it tells the committee which company to contact about moving the account.</p>
+<h2>Limits</h2>
+<p>Enter the registered domain, not a subdomain. Some country-code registries answer slowly, limit how often they answer or return short records. A "not found" result often means the name is available, but the page warns that reserved, blocked or premium names may also return no record. Lookups run on a server: what you type goes to the site's Cloudflare function and the registries, it is not stored in a database or logged on purpose, and each IP address can run about 20 lookups per minute and 200 per hour.</p>
+<h2>Handover checklist</h2>
+<ol>
+<li>Look up the domain and write down the registrar and expiry date.</li>
+<li>Check the status codes for anything other than normal transfer locks.</li>
+<li>Ask the outgoing treasurer for the registrar login and turn on renewal reminders.</li>
+</ol>
+<p>DNS lookup, SSL and the other web checks are listed with every tool on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
