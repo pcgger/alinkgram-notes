@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A school design and technology teacher turning pupils' logo SVGs into printable keyrings: why paths must be filled, text converted to outlines, extrusion depth in SVG units, the 8 MB and 500-path caps and what SVG to STL in ALink Tools leaves out</title>
+<meta name="description" content="A practical look at SVG to STL in ALink Tools: extruding filled SVG paths with a depth from 0.01 to 1,000, path detail 8, 12 or 24, binary or ASCII STL, a 3D preview and conversion in the browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/a-school-design-and-technology-teacher-turning-pupils-logo-svgs-into-printable-keyrings-why-paths-must-be-filled-text-converted-to-outlines-extrusion-depth-in-svg-units-the-8-mb-and-500-path-caps-and-what-svg-to-stl-in-alink-tools-leaves-out.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>A school design and technology teacher turning pupils' logo SVGs into printable keyrings: why paths must be filled, text converted to outlines, extrusion depth in SVG units, the 8 MB and 500-path caps and what SVG to STL in ALink Tools leaves out</h1>
+<p>In a school design and technology class, a common early 3D printing project is a keyring with the pupil's initials or a simple logo. Pupils usually draw the logo in a vector editor and export an SVG, and the teacher needs an STL for the slicer. This note walks through the SVG to STL page in ALink Tools with that class in mind, using what the tool page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page does</h2>
+<p><a href="https://tools.alinkgram.com/svg-to-stl/">SVG to STL</a> takes SVG markup pasted into the page or one .svg file, extrudes the filled paths to a set depth and writes an STL. The page describes it as turning "filled SVG paths into a solid mesh by extruding them along the Z axis", meant for logos, icons and other outlines. It says the work runs in the browser and nothing is uploaded.</p>
+<h2>Why some pupils' text disappears</h2>
+<p>The most common surprise in class will be missing letters. The FAQ explains that SVG text elements are not turned into geometry, so text needs converting to paths (outlines) in the vector editor before conversion. The page also says strokes, filters, masks, images, animation, scripts and external file references are not converted. A logo drawn as unfilled outlines should have its strokes filled or turned into closed paths. Colours are dropped too, because STL stores triangles.</p>
+<h2>Setting the thickness</h2>
+<p>The extrusion depth can be from 0.01 to 1,000. The page explains that the depth uses the same numbers as the SVG, and that STL files have no unit. Many slicers treat the numbers as millimeters, so an SVG drawn in pixels or inches may need its unit or scale set in the slicer. For a keyring, checking the size in the slicer before printing is worth a minute.</p>
+<h2>Detail and format</h2>
+<p>Path detail can be Coarse (8), Standard (12) or Fine (24); curved letters look smoother at higher detail. The output can be binary or ASCII STL. A 3D preview appears before download, and the page asks you to review it before downloading.</p>
+<h2>Limits worth knowing</h2>
+<p>One file or paste can be at most 8 MB or 2,000,000 characters, with at most 500 filled paths and 500 shapes, and the mesh is capped at 2,000,000 triangles. A pupil who exports a traced photograph rather than a simple logo may hit the path cap.</p>
+<h2>How it works</h2>
+<p>The page uses unmodified three.js (MIT), including SVGLoader, ExtrudeGeometry and STLExporter, listed on the licenses page. The drawing is flipped on Y so it is not mirrored, then placed on z = 0, which means it sits on the print bed the right way round.</p>
+<h2>Related tools</h2>
+<p>The page links to SVG to PNG, SVG to PDF, STL to 3MF and the 3D Model Viewer. Every tool is listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
