@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A renter sending move-in photos to a landlord as one PDF: page size, order, margins and the limits of Image to PDF in ALink Tools</title>
+<meta name="description" content="For renters documenting the condition of a flat at move-in: combining JPG, PNG, WebP, GIF, BMP and AVIF photos into one PDF in the browser with Image to PDF in ALink Tools, the page options, the scanner and the limits the page states.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/a-renter-sending-move-in-photos-to-a-landlord-as-one-pdf-page-size-order-margins-and-the-limits-of-image-to-pdf-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>A renter sending move-in photos to a landlord as one PDF: page size, order, margins and the limits of Image to PDF in ALink Tools</h1>
+<p>Moving into a rented flat usually comes with a condition check. The renter walks through each room, photographs scratches on the floor, a stain on the carpet and the state of the oven, and then needs to send the landlord or letting agent something tidier than forty separate photos in a chat. One PDF with one photo per page, in room order, is easier for both sides to keep. This note describes how the Image to PDF converter in ALink Tools handles that, using what its page states.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What goes in</h2>
+<p>The <a href="https://tools.alinkgram.com/image-to-pdf/">Image to PDF page</a> says it can "combine JPG, PNG, WebP, GIF, BMP and AVIF images into one PDF document, in any order, right in your browser". The page notes that HEIC "is not supported by most browsers" and suggests converting it beforehand with HEIC to PNG, which matters for photos taken on an iPhone with its default format.</p>
+<h2>One photo, one page, in room order</h2>
+<p>According to the page, "one image becomes one page", and you "use the arrows to change the order". A renter can sort the photos as hallway, kitchen, bathroom, bedroom, so that the PDF follows the walk-through.</p>
+<h2>Page size, orientation and margin</h2>
+<p>The page offers A4, US Letter, US Legal, A3, A5 or "Same as image" as the page size. Orientation can be automatic, portrait or landscape; the page says automatic "turns each page landscape for wide images and portrait for tall ones". Margin can be none, small or large. Page size, orientation and margin apply to every page, and with "Same as image" every page takes the size of its image.</p>
+<h2>Scanning the signed inventory</h2>
+<p>The page also includes a document scanner: "Take a photo or add photos, adjust the four corners, then save the pages as one PDF". That suits the paper inventory list the agent hands over. The scanner message on the page mentions up to 12 JPG, PNG or WebP files of 16 MiB each.</p>
+<h2>Where the files go</h2>
+<p>The page says the tool "runs in your browser" and, in its FAQ, "everything runs on your device", so the photos of the flat are not uploaded to make the PDF.</p>
+<h2>The limits, in its own words</h2>
+<p>The page lists its limits. WebP, GIF, BMP and AVIF images are converted to PNG inside the PDF, and a GIF contributes its opening frame. Formats the browser cannot decode are skipped. Images are scaled to fit the page and centred within the margin, not cropped. Very large batches "can use a lot of memory; on phones, convert in smaller groups". The FAQ says there is no fixed file limit and that it depends on the device's memory.</p>
+<h2>A practical order of steps</h2>
+<ol>
+<li>Convert any HEIC photos to PNG.</li>
+<li>Add the photos and arrange them room by room.</li>
+<li>Choose A4 or US Letter, automatic orientation and a small margin, then create and download the PDF.</li>
+</ol>
+<p>Related converters on the page include JPG to PDF and PNG to PDF. Every tool is listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
