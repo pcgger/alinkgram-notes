@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning up a long document before it goes out: plain or regex mode, the match count, whole-word matching, $1 replacements and the limits of Find and Replace in ALink Tools</title>
+<meta name="description" content="Find and Replace in ALink Tools searches pasted or loaded text in the browser, in plain or JavaScript regular expression mode with ignore case and whole word, shows a match count before you apply changes, and refuses pastes over about 500,000 characters. Nothing is uploaded.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/cleaning-up-a-long-document-before-it-goes-out-plain-or-regex-mode-the-match-count-whole-word-matching-1-replacements-and-the-limits-of-find-and-replace-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Cleaning up a long document before it goes out: plain or regex mode, the match count, whole-word matching, $1 replacements and the limits of Find and Replace in ALink Tools</h1>
+<p>Many editing jobs come down to one repeated change. A product name changed halfway through a manual, a log file needs every IP address masked before it is shared, a subtitle file uses the wrong character name, a list of addresses has "Street" in some lines and "St." in others. Word processors can do some of this, but not every text arrives in a word processor, and not every editor shows you how many places you are about to change. This note covers what Find and Replace in ALink Tools does.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the tool does</h2>
+<p><a href="https://tools.alinkgram.com/find-and-replace/">Find and Replace</a> works on text you paste or a local file you load. You type what to find and what to replace it with, and you can switch on regular expression, ignore case and whole word. The page describes its purpose as letting you "see how many matches you will change before you apply them". You can then replace all, or replace one and step through the matches. The result can be copied, downloaded as a .txt file, or used as the new input for another pass. The page says "Everything runs in your browser tab with JavaScript" and that nothing you type or paste "is uploaded, logged or stored on our servers".</p>
+<h2>Plain mode and regex mode</h2>
+<p>In plain mode, the find box is taken literally, including punctuation and spaces, so searching for "St." does not need any escaping. In regex mode, the tool uses JavaScript regular expressions, the same engine as your browser. Replacement patterns such as $1 and $&amp; work in regex mode, not plain mode. That lets you, for example, capture a date written as 12/11/2026 and rewrite it as 2026-12-11 with groups.</p>
+<h2>Whole word and case</h2>
+<p>Whole-word mode makes the query fall on Unicode letter and number boundaries, so replacing "cat" does not touch "category". It can be combined with regex, but the page warns that a pattern with its own anchors may then match less than you expect. Ignore case uses the regex i flag, adding u when possible; case folding follows the JavaScript engine, which covers many but not all language-specific mappings.</p>
+<h2>Limits to know</h2>
+<ol>
+<li>Pastes over about 500,000 characters are refused so the tab does not freeze; split large files.</li>
+<li>A regular expression that backtracks heavily can freeze the tab; make the pattern more specific.</li>
+<li>Lookbehind and Unicode property escapes need a current browser.</li>
+<li>There is no undo history beyond the original text remaining in the input.</li>
+<li>It works on one text at a time, not across several files.</li>
+</ol>
+<h2>Related pages</h2>
+<p>Text Cleaner, Text Diff Checker, Case Converter and a Regex Tester are in the Text &amp; Code section of the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>. Running Text Diff on the before and after versions is a quick way to review a large replacement.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
