@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eine Jugendfeuerwehr-Betreuerin im Schwarzwald sichert Übungsfotos aus Telegram auf dem Vereins-NAS: automatische Ablage nach Chat und Monat, Videos vom NAS streamen, integriertes Tailscale und Textsuche in Bildern mit ALinkgram</title>
+<meta name="description" content="Für alle, die Fotos und Videos aus Vereinsgruppen in Telegram auf einem eigenen NAS ablegen: WebDAV und SMB, automatisches Speichern ausgewählter Chats nach Chat und Monat, Streaming vom NAS, integriertes Tailscale, Textsuche in Bildern, Export als Webseite und Sammel-Download in ALinkgram.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-jugendfeuerwehr-betreuerin-schwarzwald-nas-tailscale-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Eine Jugendfeuerwehr-Betreuerin im Schwarzwald sichert Übungsfotos aus Telegram auf dem Vereins-NAS: automatische Ablage nach Chat und Monat, Videos vom NAS streamen, integriertes Tailscale und Textsuche in Bildern mit ALinkgram</h1>
+<p>Sabine betreut ehrenamtlich die Jugendfeuerwehr in einem Dorf im Schwarzwald. Nach jeder Übung schicken die Ausbilder Fotos und kurze Videos in die Telegram-Gruppe der Betreuer: Schlauch auslegen, Knotenkunde, der Aufbau beim Leistungsabzeichen. Dazu kommen Dienstpläne als Screenshot und abfotografierte Materiallisten. Das Vereins-NAS steht im Gerätehaus, und bisher hat Sabine alles am Wochenende von Hand vom Handy kopiert. In diesem Beitrag geht es darum, wie die Funktionen, die auf der offiziellen ALinkgram-Website beschrieben sind, zu so einer Ablage passen.</p>
+<p>Offenlegung: Wir sind die Entwickler von ALinkgram und schreiben hier also über unsere eigene App. ALinkgram ist ein inoffizieller Telegram-Client eines Drittanbieters für iPhone und iPad und steht in keiner Verbindung zu Telegram. Man meldet sich mit dem eigenen Telegram-Konto an, und die Chats bleiben mit den offiziellen Telegram-Apps synchron.</p>
+<h2>Das NAS einbinden</h2>
+<p>ALinkgram verbindet sich per WebDAV oder SMB mit einem NAS, auch wenn das Gerät nur ein selbstsigniertes Zertifikat hat, wie es bei vielen Vereinsgeräten der Fall ist. Eine einzelne Nachricht oder ein ganzer Chat lässt sich mit einem Tippen dort sichern. Alternativ kann das NAS als Standardspeicher dienen; die Dateien werden dann nach Chat und Monat abgelegt. Sabine findet die Bilder der Herbstübung also später im Ordner der Betreuergruppe unter dem passenden Monat. Beschrieben ist das unter <a href="https://alinkgram.com/#features">alinkgram.com/#features</a>.</p>
+<h2>Nur die richtigen Gruppen automatisch</h2>
+<p>Neue Fotos, Videos und Dateien aus ausgewählten Chats können automatisch auf dem NAS landen. Sabine wählt dafür nur die Betreuergruppe und den Chat mit dem Jugendwart aus, nicht ihre privaten Unterhaltungen. Ob und welche Bilder von Jugendlichen gespeichert werden dürfen, regelt natürlich weiterhin der Verein mit den Eltern, nicht die App.</p>
+<h2>Unterwegs ans NAS</h2>
+<p>Gespeicherte Videos werden direkt vom NAS gestreamt, man muss sie also nicht erst wieder aufs Handy laden. Wenn Sabine bei einem Kreisjugendtreffen eine Übung von letztem Jahr zeigen möchte, braucht sie aber Zugriff von außerhalb. Dafür hat ALinkgram Tailscale integriert, ohne zusätzliche App. Das integrierte Tailscale und die Nutzung mehrerer NAS gehören laut Website zu ALinkgram Pro. Klappt die Verbindung im Gerätehaus nicht, nennt der FAQ-Bereich unter <a href="https://alinkgram.com/#support">alinkgram.com/#support</a> die üblichen Punkte: dasselbe Netzwerk und die Berechtigung für das lokale Netzwerk.</p>
+<h2>Text in Bildern finden</h2>
+<p>Viele Informationen kommen als Foto: der Dienstplan für Dezember, die Packliste fürs Zeltlager, ein Aushang mit Terminen. ALinkgram findet Wörter in Screenshots, Plakaten und abfotografierten Tabellen; die Erkennung läuft auf dem Gerät. Wer nach „Zeltlager“ sucht, bekommt also auch das Foto der Liste. Mehr dazu unter <a href="https://alinkgram.com/#more">alinkgram.com/#more</a>.</p>
+<h2>Für die Chronik</h2>
+<p>Zum Jahresende möchte der Verein eine Chronik. Ein Chat lässt sich als Webseite mit Fotos, Videos und Dateien exportieren, auch direkt aufs NAS. Ältere Dateien lädt Sabine per Sammel-Download nach Typ und Datum in einem Rutsch herunter, etwa alle Videos aus dem Frühjahr.</p>
+<p>Laut Website gehören einige erweiterte Funktionen zu ALinkgram Pro; Pro schaltet unbegrenzte KI, automatische Werbeerkennung, Stichwort-Benachrichtigungen, mehrere NAS, integriertes Tailscale und mehr frei.</p>
+<p>Die App für iPhone und iPad gibt es im <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a>. Neuigkeiten wie den Short Video Mode zeigt <a href="https://alinkgram.com/#new">alinkgram.com/#new</a>, das Layout für iPad und Falt-Smartphones <a href="https://alinkgram.com/#foldable">alinkgram.com/#foldable</a>.</p>
+<p>Fragen und Rückmeldungen gern in der ALinkgram-Community: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>. ALinkgram ist ein inoffizieller Telegram-Client eines Drittanbieters und steht in keiner Verbindung zu Telegram.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

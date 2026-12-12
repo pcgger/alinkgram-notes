@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A homelab hobbyist who wants Telegram mentions of his self-hosted projects to reach his own webhook: keyword alerts with regular expressions, AI bots that file favourites and manage the NAS, and bringing his own AI key in ALinkgram</title>
+<meta name="description" content="For self-hosting hobbyists who follow many Telegram groups: keyword alerts across groups and private chats with regular expressions and forwarding to a webhook, building AI bots that file favourites, set filters and manage a NAS, bring-your-own AI provider with keys kept on the phone, and locked chats kept out of AI in ALinkgram.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/homelab-hobbyist-keyword-alerts-webhook-ai-bots-own-ai-key-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>A homelab hobbyist who wants Telegram mentions of his self-hosted projects to reach his own webhook: keyword alerts with regular expressions, AI bots that file favourites and manage the NAS, and bringing his own AI key in ALinkgram</h1>
+<p>Marcus runs a small homelab in his garage: a NAS, a mini PC with a few containers, and a couple of open-source projects he maintains in his spare time. Much of the discussion about those projects happens on Telegram, spread over a dozen groups for self-hosting, home automation and specific NAS models. He does not want to read all of them, but he does want to know when someone mentions one of his projects, posts a bug report or asks about a setting he wrote. This note goes through the ALinkgram features on the official website that fit that kind of setup.</p>
+<p>Disclosure: we are the developers of ALinkgram, so this is about our own app. ALinkgram is an unofficial third-party Telegram client for iPhone and iPad and is not affiliated with Telegram. You sign in with your own Telegram account, and your chats stay in sync with the official Telegram apps.</p>
+<h2>Keyword alerts that understand patterns</h2>
+<p>Keyword alerts cover every group and private chat, and channels can be included as an option. Regular expressions are supported, so Marcus does not need a separate rule for every spelling. One pattern catches his project name with or without a hyphen, another catches error codes that people paste from logs. Keyword alerts are an ALinkgram Pro feature, according to the website. The feature is described at <a href="https://alinkgram.com/#features">alinkgram.com/#features</a>.</p>
+<h2>Forwarding matches to a webhook</h2>
+<p>Matches can be forwarded to any webhook. Marcus points them at a small endpoint on his own server, which writes each match into the issue tracker he already uses for the project. That way a bug report posted in a group at midnight is waiting for him the next morning next to the GitHub issues, instead of sitting unread in a chat he muted. Anyone doing the same should treat the endpoint like any other public-facing service and protect it accordingly.</p>
+<h2>AI bots he builds himself</h2>
+<p>ALinkgram includes an AI Agent: you can build your own AI bots that file favourites, set filters and manage your NAS, and it can even run the app for you. Marcus sets one up to file links to documentation and config snippets into his saved-message folders, sorted as category › sub-category, and another to keep his custom filters current when a new spam pattern shows up in the self-hosting groups.</p>
+<h2>His own AI provider</h2>
+<p>Because he already pays attention to where his data goes, the option to bring his own AI provider matters to him. The website says keys stay on the phone. Chats he locks individually stay out of AI and the share sheet, so the private chat with his family is never part of an unread briefing or a plain-language search. More is listed at <a href="https://alinkgram.com/#more">alinkgram.com/#more</a>.</p>
+<h2>The NAS side</h2>
+<p>Files from chosen chats can be saved automatically to the NAS over WebDAV or SMB, with self-signed certificates accepted, and built-in Tailscale reaches home from anywhere without an extra app; built-in Tailscale is part of ALinkgram Pro.</p>
+<p>According to the website, some advanced features are part of ALinkgram Pro; Pro unlocks unlimited AI, automatic ad detection, keyword alerts, multiple NAS and built-in Tailscale, and more.</p>
+<p>ALinkgram is on the <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a> for iPhone and iPad. New features such as Short Video Mode are on <a href="https://alinkgram.com/#new">alinkgram.com/#new</a>, iPad and foldable layouts on <a href="https://alinkgram.com/#foldable">alinkgram.com/#foldable</a>, and the FAQ on <a href="https://alinkgram.com/#support">alinkgram.com/#support</a>.</p>
+<p>Questions or feedback are welcome in the ALinkgram community: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>. ALinkgram is an unofficial third-party Telegram client and is not affiliated with Telegram.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
