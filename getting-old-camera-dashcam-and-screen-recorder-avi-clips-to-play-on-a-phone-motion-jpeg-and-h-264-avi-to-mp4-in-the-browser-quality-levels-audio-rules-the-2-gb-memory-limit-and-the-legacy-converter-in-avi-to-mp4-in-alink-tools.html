@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting old camera, dashcam and screen-recorder AVI clips to play on a phone: Motion JPEG and H.264 AVI to MP4 in the browser, quality levels, audio rules, the 2 GB memory limit and the legacy converter in AVI to MP4 in ALink Tools</title>
+<meta name="description" content="How AVI to MP4 in ALink Tools reads AVI files in the browser, decodes H.264 and Motion JPEG with WebCodecs and writes H.264 + AAC MP4, plus the codec, audio, memory and browser limits listed on the page and the separate legacy converter.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/getting-old-camera-dashcam-and-screen-recorder-avi-clips-to-play-on-a-phone-motion-jpeg-and-h-264-avi-to-mp4-in-the-browser-quality-levels-audio-rules-the-2-gb-memory-limit-and-the-legacy-converter-in-avi-to-mp4-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Getting old camera, dashcam and screen-recorder AVI clips to play on a phone: Motion JPEG and H.264 AVI to MP4 in the browser, quality levels, audio rules, the 2 GB memory limit and the legacy converter in AVI to MP4 in ALink Tools</h1>
+<p>A retired teacher finds a memory card from an old compact camera in a drawer. The clips of a school trip are AVI files, and when she copies them to her phone they will not open. Her son has a similar problem with a dashcam that records AVI. This note looks at the <a href="https://tools.alinkgram.com/avi-to-mp4/">AVI to MP4</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a> for this job, and at the limits the page spells out.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page does</h2>
+<p>The page says it converts "AVI videos from cameras, dashcams and screen recorders into MP4 that plays everywhere" and that "the conversion runs on your device". The output is H.264 video with AAC audio in an MP4 file. The FAQ explains that this is a widely compatible combination for phones, TVs, editors and websites, and that the video is read, decoded and encoded inside the browser with WebCodecs, so private recordings are not sent to a server.</p>
+<h2>Why the codec matters</h2>
+<p>AVI is an old container that can hold dozens of codecs. The page reads the AVI structure itself, decodes H.264 video with WebCodecs and Motion JPEG frame by frame, and encodes a new H.264 MP4 with Mediabunny. Motion JPEG is what many cameras, webcams and dashcams record, so the teacher's old camera clips are a good fit. H.264 AVI is common from screen recorders and newer devices.</p>
+<h2>Steps</h2>
+<ol>
+<li>Drop one or more .avi files on the page. The codecs are detected and shown.</li>
+<li>Pick a quality level: very high, high, medium or low. Higher quality means larger files.</li>
+<li>Preview and download each MP4. Results stay on the device.</li>
+</ol>
+<h2>Limits listed on the page</h2>
+<ol>
+<li>DivX, Xvid and other MPEG-4 Part 2 AVI files are not supported, because browsers have no decoder for them; the page tells you the codec when this happens.</li>
+<li>Audio must be PCM, MP3 or AAC; other audio codecs are dropped and the video is converted without sound.</li>
+<li>The whole AVI file is read into memory, so files over about 2 GB may fail.</li>
+<li>A browser with WebCodecs is needed: Chrome or Edge 94+, Safari 26+ or Firefox 130+ on desktop. Some mobile browsers cannot encode video.</li>
+</ol>
+<p>Re-encoding usually runs at or faster than real time on a modern laptop with hardware acceleration; older phones and 4K sources are slower, and the tab must stay open until it finishes.</p>
+<h2>The legacy converter on the same page</h2>
+<p>For files the main path cannot open, the page also offers a "Convert with legacy codec support" section that uses a local software encoder for videos such as ProRes MOV, DivX or Xvid AVI and HEVC MKV. It accepts one file up to 96 MiB, 2 minutes and 1080p, and can write MP4, MOV, MKV, WebM or AVI. The converter is loaded on initial use. For a long DivX home video, that size limit is worth checking before starting.</p>
+<h2>Links</h2>
+<ol>
+<li>AVI to MP4: <a href="https://tools.alinkgram.com/avi-to-mp4/">tools.alinkgram.com/avi-to-mp4/</a></li>
+<li>All ALink Tools: <a href="https://tools.alinkgram.com/">tools.alinkgram.com</a></li>
+</ol>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
