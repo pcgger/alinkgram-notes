@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutting a voice memo or a podcast intro in the browser: sample-accurate cuts, fades, MP3, M4A or WAV output and the memory limits of Trim Audio in ALink Tools</title>
+<meta name="description" content="How Trim Audio in ALink Tools cuts MP3, WAV, M4A, OGG, Opus and FLAC files in the browser: the waveform, typed start and end times, fades, output formats and bitrates, the ringtone steps and why long recordings need a computer.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/cutting-a-voice-memo-or-a-podcast-intro-in-the-browser-sample-accurate-cuts-fades-mp3-m4a-or-wav-output-and-the-memory-limits-of-trim-audio-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Cutting a voice memo or a podcast intro in the browser: sample-accurate cuts, fades, MP3, M4A or WAV output and the memory limits of Trim Audio in ALink Tools</h1>
+<p>A volunteer edits a short weekly podcast for a community group. Each episode starts with a few seconds of chatter before the host begins, and the recording ends with a long pause. Members also send voice memos that need a clean start and end before they go into the episode. This note looks at the <a href="https://tools.alinkgram.com/trim-audio/">Trim Audio</a> page in ALink Tools for that job, including its limits.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What it accepts</h2>
+<p>The page lists MP3, WAV, M4A, AAC, OGG, Opus and FLAC, one file at a time. It says files are decoded with the browser's Web Audio API and that the audio is not uploaded.</p>
+<h2>Marking the part to keep</h2>
+<p>When a file is added, a waveform is drawn so quiet and loud parts are visible. The start and end can be set by clicking the waveform, dragging sliders or typing times, and there are buttons to set the start or end at the playhead. The FAQ says times can be typed to 0.1 second precision and that audio is cut at the exact sample. "Play selection" checks the cut before export.</p>
+<h2>Fades</h2>
+<p>Fade in and fade out each offer none, 0.5, 1, 2 or 3 seconds. The page says fades are applied as linear ramps. A one-second fade in removes the click at the start of a memo cut mid-breath.</p>
+<h2>Output</h2>
+<p>The output formats are MP3, M4A/AAC and WAV. The page notes that M4A avoids a re-encode when the source is AAC, and that WAV is 16-bit PCM. MP3 and AAC bitrates run from 128 to 320 kbps. The FAQ says WAV output is lossless while MP3 and M4A are a new lossy encode, and suggests 192 kbps or more for music.</p>
+<h2>Ringtones</h2>
+<p>The FAQ gives steps for an iPhone ringtone: trim to 30 seconds or less, save as M4A, rename the extension to .m4r and add it with Finder or iTunes.</p>
+<h2>Limits</h2>
+<p>Because audio is decoded into memory, the page says a one-hour stereo recording needs several hundred MB of RAM, and recommends a computer for long recordings. For a full episode, that matters: trimming a short memo on a phone is fine, but the full recording is better trimmed on a laptop. To keep the picture of a video, the page points to Trim Video instead.</p>
+<h2>Other sections on the page</h2>
+<p>Below the trimmer, the page also has sections for gain, speed and pitch, loudness normalization, an equalizer, background noise reduction from a sample containing just the noise, removing silent sections and converting between mono and stereo.</p>
+<h2>A workflow</h2>
+<ol>
+<li>Trim the intro chatter and trailing silence from the episode on a computer.</li>
+<li>Trim each member memo, adding a short fade in.</li>
+<li>Export as MP3 at 192 kbps for the episode.</li>
+</ol>
+<p>Related audio converters are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
