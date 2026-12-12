@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bundling a stack of bug-report screenshots into one PDF for an outside vendor: PNG to PDF in the browser without re-compression, page size and margin choices, transparency, page order and when PNG to PDF in ALink Tools is the wrong tool</title>
+<meta name="description" content="How PNG to PDF in ALink Tools turns PNG screenshots into one lossless PDF in the browser with pdf-lib: one image per page, A4/Letter/Legal/A3/A5 or image-sized pages, orientation and margins, transparency, file size and memory limits on phones.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/bundling-a-stack-of-bug-report-screenshots-into-one-pdf-for-an-outside-vendor-png-to-pdf-in-the-browser-without-re-compression-page-size-and-margin-choices-transparency-page-order-and-when-png-to-pdf-in-alink-tools-is-the-wrong-tool.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Bundling a stack of bug-report screenshots into one PDF for an outside vendor: PNG to PDF in the browser without re-compression, page size and margin choices, transparency, page order and when PNG to PDF in ALink Tools is the wrong tool</h1>
+<p>A QA tester on a small product team has fourteen PNG screenshots from a release check: error dialogs, a misaligned settings screen, a chart with the wrong labels. The outside agency that fixes the front end asks for "one PDF, in order, please", because their ticket system takes a single attachment per ticket. Pasting screenshots into a word processor tends to recompress them and blur small text. This note looks at the <a href="https://tools.alinkgram.com/png-to-pdf/">PNG to PDF</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a> and at the limits the page lists.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page does</h2>
+<p>The page turns PNG screenshots, diagrams and scans into one PDF. According to its FAQ, the PDF is built in your browser with the open-source pdf-lib library, and the images are not uploaded. PNG images are embedded without being converted to JPEG, so text in screenshots stays sharp when the vendor zooms in on an error message.</p>
+<h2>Steps</h2>
+<ol>
+<li>Drop the PNG files. Batches are supported, and each image becomes one page.</li>
+<li>Use the arrows to put the screenshots in the order of the test steps.</li>
+<li>Choose a page size: A4, US Letter, US Legal, A3, A5 or "Same as image".</li>
+<li>Choose the orientation (automatic, following each image, or fixed portrait or landscape) and a margin (none, small or large).</li>
+<li>Click Create PDF and download the file.</li>
+</ol>
+<p>For bug reports, "Same as image" makes each page exactly the size of its screenshot, which avoids white borders around phone screenshots. If the vendor wants to print the report, A4 or Letter with a small margin gives a document that prints well. Images are scaled to fit the page, never cropped, and centered within the margin.</p>
+<h2>Transparency and file size</h2>
+<p>Transparent areas stay transparent in the PDF; most viewers show them as white. Because the PNG data is kept as it is, the PDF ends up about as large as the images together. That is fine for screenshots, which compress well as PNG, but photos saved as PNG can make a large file. The page suggests JPG to PDF or Compress PDF for photo-heavy documents.</p>
+<h2>Limits worth checking</h2>
+<ol>
+<li>One image is always one page; there is no option to put several screenshots on a single page.</li>
+<li>Very large batches, hundreds of images, can use a lot of memory. On a phone, convert in smaller groups.</li>
+<li>The page is for PNG files. For a mix of JPG, PNG and WebP, the page points to Image to PDF instead.</li>
+</ol>
+<h2>A practical routine</h2>
+<p>Before sending, it helps to name the screenshots with a step number so the order is obvious when you add them, and to crop away personal notifications at the top of phone screenshots with a separate crop tool. Then a single PDF goes into the ticket, and the original PNG files stay on your device.</p>
+<h2>Related pages</h2>
+<p>PDF to PNG goes the other way and turns PDF pages into lossless PNG images. JPG to PDF combines photos, and Compress PDF can shrink a finished document if the ticket system has a size limit.</p>
+<h2>Links</h2>
+<ol>
+<li>PNG to PDF: <a href="https://tools.alinkgram.com/png-to-pdf/">tools.alinkgram.com/png-to-pdf/</a></li>
+<li>All ALink Tools: <a href="https://tools.alinkgram.com/">tools.alinkgram.com</a></li>
+</ol>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
