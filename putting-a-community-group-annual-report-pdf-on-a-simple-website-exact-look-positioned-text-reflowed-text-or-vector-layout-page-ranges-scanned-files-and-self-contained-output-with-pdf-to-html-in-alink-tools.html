@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Putting a community group annual report PDF on a simple website: exact look, positioned text, reflowed text or vector layout, page ranges, scanned files and self-contained output with PDF to HTML in ALink Tools</title>
+<meta name="description" content="How the PDF to HTML tool in ALink Tools converts a PDF into one self-contained HTML file in the browser: the four HTML styles, page ranges, what each mode keeps or drops, scanned PDFs without OCR and file sizes.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/putting-a-community-group-annual-report-pdf-on-a-simple-website-exact-look-positioned-text-reflowed-text-or-vector-layout-page-ranges-scanned-files-and-self-contained-output-with-pdf-to-html-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Putting a community group annual report PDF on a simple website: exact look, positioned text, reflowed text or vector layout, page ranges, scanned files and self-contained output with PDF to HTML in ALink Tools</h1>
+<p>A volunteer maintains a small website for a community gardening group. Each year the treasurer produces an annual report as a PDF, and members keep asking for it to be readable on the site without downloading a file. Some pages are mostly text, one has a chart and the cover has photos. This note walks through the <a href="https://tools.alinkgram.com/pdf-to-html/">PDF to HTML</a> page in ALink Tools for that task.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Why there is no single right answer</h2>
+<p>The page explains that PDFs place every piece of text at fixed coordinates, so there is no single correct HTML version. It offers four styles instead.</p>
+<h2>The four styles</h2>
+<ol>
+<li>Exact look: each page is rendered as an image with Mozilla's PDF.js and an invisible, selectable text layer is laid on top. The page looks the same and the text can still be selected and searched.</li>
+<li>Positioned text: the real text at the same positions without images. Small and crisp, but graphics are lost.</li>
+<li>Reflowed text: text grouped into headings and paragraphs, suited to pasting into a CMS or editing.</li>
+<li>Vector layout: keeps shapes, local images and selectable text for up to 40 pages.</li>
+</ol>
+<p>For the annual report, exact look keeps the cover photos and the chart. If the goal is to paste the treasurer's summary into an existing web page, reflowed text is closer to what a CMS expects.</p>
+<h2>What each mode drops</h2>
+<p>The page lists the limits: text modes do not include images, vector graphics, links or form fields, and reflow may merge columns or tables into paragraphs. A two-column page or a budget table can come out as running text, so it is worth checking the preview.</p>
+<h2>Scanned PDFs</h2>
+<p>There is no OCR. A scanned PDF contains pictures of text, so it makes sense in exact-look mode alone, and the text will not be selectable.</p>
+<h2>Size</h2>
+<p>Exact-look output is large for long documents, roughly 100 to 300 KB per page according to the page. A twenty-page report could reach several megabytes, which matters on a small hosting plan. A page range such as 1-3, 7 can limit the output to the pages that matter.</p>
+<h2>The output file</h2>
+<p>The FAQ says the HTML file is self-contained: styles and images are embedded, so the single .html file works offline and can be uploaded anywhere. Password-protected PDFs need to be unlocked beforehand. The page states nothing is uploaded during conversion.</p>
+<h2>Steps</h2>
+<ol>
+<li>Add the annual report PDF and note the page count.</li>
+<li>Choose exact look and leave the page box blank, or enter a range.</li>
+<li>Preview, download the .html file and upload it to the site.</li>
+</ol>
+<p>Other PDF tools, such as Split PDF and Compress PDF, are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
