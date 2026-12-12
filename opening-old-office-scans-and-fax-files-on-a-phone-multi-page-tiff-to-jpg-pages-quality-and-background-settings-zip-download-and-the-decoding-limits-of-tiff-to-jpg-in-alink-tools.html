@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening old office scans and fax files on a phone: multi-page TIFF to JPG pages, quality and background settings, ZIP download and the decoding limits of TIFF to JPG in ALink Tools</title>
+<meta name="description" content="How TIFF to JPG in ALink Tools converts single and multi-page TIFF scans and faxes to JPG in the browser: page naming, quality, background colour, ZIP download, 16-bit and CMYK handling, very large pages and when to use TIFF to PDF.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/opening-old-office-scans-and-fax-files-on-a-phone-multi-page-tiff-to-jpg-pages-quality-and-background-settings-zip-download-and-the-decoding-limits-of-tiff-to-jpg-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Opening old office scans and fax files on a phone: multi-page TIFF to JPG pages, quality and background settings, ZIP download and the decoding limits of TIFF to JPG in ALink Tools</h1>
+<p>A volunteer clearing out a small charity office finds a folder of scanned letters and old fax records saved as TIFF files. Nobody's phone will open them, and the board wants a few pages shared in a group chat before the meeting. This note looks at the <a href="https://tools.alinkgram.com/tiff-to-jpg/">TIFF to JPG</a> page in ALink Tools for that job, and at the limits it lists.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page does</h2>
+<p>The page describes itself as a way to "Open TIFF scans, faxes and camera exports and convert every page to a JPG that any device can view". It accepts .tif and .tiff files, single or multi-page, and several files can be dropped at once. The page says it runs in the browser and that files are not uploaded: TIFF decoding and JPG encoding happen on the device.</p>
+<h2>Multi-page files</h2>
+<p>A fax record is often one TIFF with several pages. The FAQ says every page becomes its own JPG, named file-p1.jpg, file-p2.jpg and so on, so the page order stays clear when the images are shared.</p>
+<h2>Settings</h2>
+<p>There is a JPG quality slider, set to 90% by default, and a background colour for transparent areas. An optional maximum size can be set for smaller images. The FAQ notes that JPG is lossy, but at 90% the difference is hard to see for photos and scans. For lossless output it points to the Image Converter with PNG.</p>
+<h2>Downloading</h2>
+<p>Each page can be saved on its own, or all pages can be downloaded as one ZIP, which suits a folder of dozens of scans.</p>
+<h2>Limits to know</h2>
+<p>The page lists several:</p>
+<ol>
+<li>16-bit and 32-bit float images are reduced to 8 bits per channel.</li>
+<li>CMYK TIFFs are converted with a simple formula, without an ICC profile, so print colours may shift.</li>
+<li>Some rare compressions and tiled layouts may fail to decode; those files are marked with an error.</li>
+<li>Very large pages, over about 50 megapixels, may run out of browser memory.</li>
+</ol>
+<p>Decoding uses the UTIF library, which the page says supports uncompressed, LZW, PackBits, Deflate, CCITT fax and JPEG-compressed TIFF files. CCITT fax support is what makes the old fax records readable.</p>
+<h2>When a PDF is better</h2>
+<p>If the board wants all pages of a letter in one document, the FAQ points to TIFF to PDF, which combines pages and files into one PDF.</p>
+<h2>Office example</h2>
+<ol>
+<li>Drop the folder of TIFF files onto the page.</li>
+<li>Leave quality at 90% and set a white background.</li>
+<li>Download all pages as a ZIP and share the few that matter.</li>
+</ol>
+<p>Converters for PNG, WebP and PDF are linked from the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
