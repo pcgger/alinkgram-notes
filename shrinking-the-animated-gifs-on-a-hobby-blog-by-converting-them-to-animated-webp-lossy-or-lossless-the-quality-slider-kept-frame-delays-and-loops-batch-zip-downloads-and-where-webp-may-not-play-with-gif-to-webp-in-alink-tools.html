@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrinking the animated GIFs on a hobby blog by converting them to animated WebP: lossy or lossless, the quality slider, kept frame delays and loops, batch ZIP downloads and where WebP may not play with GIF to WebP in ALink Tools</title>
+<meta name="description" content="How the GIF to WebP converter in ALink Tools turns animated GIFs into animated WebP in the browser: lossy and lossless modes, quality settings, what is kept from the GIF, memory use on long GIFs, app support and why files stay on the device.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/shrinking-the-animated-gifs-on-a-hobby-blog-by-converting-them-to-animated-webp-lossy-or-lossless-the-quality-slider-kept-frame-delays-and-loops-batch-zip-downloads-and-where-webp-may-not-play-with-gif-to-webp-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Shrinking the animated GIFs on a hobby blog by converting them to animated WebP: lossy or lossless, the quality slider, kept frame delays and loops, batch ZIP downloads and where WebP may not play with GIF to WebP in ALink Tools</h1>
+<p>A person writes a hobby blog about building mechanical keyboards. Each post has several animated GIFs showing a switch being pressed or a keycap being swapped, and the pages have become slow to load on phones. The hosting plan is small and every megabyte counts. This note looks at the <a href="https://tools.alinkgram.com/gif-to-webp/">GIF to WebP</a> page in ALink Tools for that problem, and at the cases where it may not help.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What changes</h2>
+<p>The page explains that WebP supports full colour and smooth transparency and compresses animation more efficiently than GIF, and gives typical savings of 50 to 80% at the same visual quality. Results depend on the GIF, so it is worth comparing the sizes the page shows after conversion.</p>
+<h2>Lossy or lossless</h2>
+<p>Two modes are offered. Lossy gives the smallest files; the FAQ says lossy at 75 to 85% looks the same as the GIF in most cases and is much smaller. Lossless keeps every pixel exactly but produces larger files. The quality slider starts at 80%. For the keyboard animations, lossy at 80% is a sensible starting point.</p>
+<h2>What is kept</h2>
+<p>According to the FAQ, every frame, its delay and the loop setting are copied into the WebP file, so the animation plays at the same pace and loops the same way.</p>
+<h2>When savings are smaller</h2>
+<p>The page notes that each frame is stored in full, so GIFs that change a small area per frame may not shrink as much in lossless mode. Long or large GIFs, with hundreds of frames at high resolution, can take a minute and use a lot of memory.</p>
+<h2>Several files</h2>
+<p>More than one GIF can be dropped in at once, and the results downloaded one by one or as a ZIP, which suits converting a whole post's animations together.</p>
+<h2>Where WebP plays</h2>
+<p>The page says animated WebP plays in current browsers, but some older apps and email clients do not support it. For a blog, browsers are what matters. For an email newsletter, keeping the GIF or using the site's GIF to MP4 tool may be safer.</p>
+<h2>How it runs</h2>
+<p>Frames are decoded with gifuct-js and encoded with the libwebp encoder compiled to WebAssembly in the browser. The FAQ says files are not uploaded.</p>
+<h2>Steps</h2>
+<ol>
+<li>Drop the post's GIFs into GIF to WebP.</li>
+<li>Choose lossy at 80% and convert.</li>
+<li>Compare sizes, download the ZIP and update the image links in the post.</li>
+</ol>
+<p>The same page also has a GIF frame editor. Other image tools are on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
