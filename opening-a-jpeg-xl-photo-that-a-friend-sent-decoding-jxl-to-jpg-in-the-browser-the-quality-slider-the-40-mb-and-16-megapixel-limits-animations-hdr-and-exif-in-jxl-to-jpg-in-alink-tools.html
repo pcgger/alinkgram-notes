@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening a JPEG XL photo that a friend sent: decoding JXL to JPG in the browser, the quality slider, the 40 MB and 16 megapixel limits, animations, HDR and EXIF in JXL to JPG in ALink Tools</title>
+<meta name="description" content="How JXL to JPG in ALink Tools decodes JPEG XL images in the browser and writes standard JPEG files: quality from 1 to 100, per-file downloads, size limits, animated files, 8-bit sRGB output and metadata handling.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/opening-a-jpeg-xl-photo-that-a-friend-sent-decoding-jxl-to-jpg-in-the-browser-the-quality-slider-the-40-mb-and-16-megapixel-limits-animations-hdr-and-exif-in-jxl-to-jpg-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Opening a JPEG XL photo that a friend sent: decoding JXL to JPG in the browser, the quality slider, the 40 MB and 16 megapixel limits, animations, HDR and EXIF in JXL to JPG in ALink Tools</h1>
+<p>A photographer friend exports holiday pictures as JPEG XL files to save space and sends them over. The pictures open on the friend's computer, but a family member's older laptop and a photo printing kiosk do not accept .jxl files. This note looks at the <a href="https://tools.alinkgram.com/jxl-to-jpg/">JXL to JPG</a> page in ALink Tools for turning those files into ordinary JPEGs, and at the limits the page lists.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page does</h2>
+<p>The page describes itself as a way to "Decode a JPEG XL image in your browser and download a standard JPEG". The page explains that JPEG XL is an efficient still and animation format, but support in everyday tools is still uneven. It decodes JXL locally with a MIT-licensed decoder, then writes a baseline JPEG from a canvas. The FAQ says images are not uploaded: decoding and encoding run in the browser.</p>
+<h2>Steps</h2>
+<ol>
+<li>Drop one or more .jxl files onto the page.</li>
+<li>Choose a JPEG quality from 1 to 100. The default is 90.</li>
+<li>Each successful conversion gets its own download button.</li>
+</ol>
+<p>For a print kiosk, a quality around the default is a reasonable place to start.</p>
+<h2>Limits to know</h2>
+<p>The page lists them clearly:</p>
+<ol>
+<li>Each file may be at most 40 MB and 16 megapixels. Larger images are skipped.</li>
+<li>Animated JXL exports just the opening frame. Loop counts and later frames are not kept.</li>
+<li>Output is 8-bit sRGB JPEG. HDR, wide-gamut and high-bit-depth colour is reduced.</li>
+<li>EXIF is not copied, so the date taken and camera details do not carry over.</li>
+<li>Quality is a slider passed to the browser JPEG encoder, and results vary by browser vendor.</li>
+</ol>
+<p>The EXIF point matters for the holiday photos. If the family wants pictures sorted by date, it helps to rename the JPEGs with the date before sharing, or keep the original JXL files as the archive. The HDR point matters if the friend shot high dynamic range scenes: the JPEG will look flatter than the original on an HDR screen.</p>
+<h2>When another format fits better</h2>
+<p>The related tools on the page include AVIF to JPG and PNG, WebP and AVIF to PNG, and an Image Converter that handles JPG, PNG, WebP, HEIC, TIFF, SVG, GIF, BMP and AVIF. If a picture needs transparency kept, a PNG output from one of those pages is the better route.</p>
+<h2>Holiday example</h2>
+<ol>
+<li>Drop the folder of .jxl files onto the page.</li>
+<li>Leave quality at 90.</li>
+<li>Download each JPEG and send them to the kiosk or the family chat.</li>
+</ol>
+<p>Other image converters are linked from the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
