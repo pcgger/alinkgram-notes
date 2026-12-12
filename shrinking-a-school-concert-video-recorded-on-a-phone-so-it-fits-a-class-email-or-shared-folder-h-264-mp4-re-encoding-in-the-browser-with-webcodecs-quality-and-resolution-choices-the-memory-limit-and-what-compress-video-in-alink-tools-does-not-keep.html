@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrinking a school concert video recorded on a phone so it fits a class email or shared folder: H.264 MP4 re-encoding in the browser with WebCodecs, quality and resolution choices, the memory limit and what Compress Video in ALink Tools does not keep</title>
+<meta name="description" content="How Compress Video in ALink Tools re-encodes MP4, MOV, WebM or MKV clips to H.264 MP4 in the browser: quality presets, max resolution, audio volume or removal, browser requirements, memory limits on phones and the subtitles and extra tracks it drops.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/shrinking-a-school-concert-video-recorded-on-a-phone-so-it-fits-a-class-email-or-shared-folder-h-264-mp4-re-encoding-in-the-browser-with-webcodecs-quality-and-resolution-choices-the-memory-limit-and-what-compress-video-in-alink-tools-does-not-keep.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Shrinking a school concert video recorded on a phone so it fits a class email or shared folder: H.264 MP4 re-encoding in the browser with WebCodecs, quality and resolution choices, the memory limit and what Compress Video in ALink Tools does not keep</h1>
+<p>A parent filmed the twelve-minute end-of-term concert on a phone in 4K. The class teacher has asked for a copy to share with the other families, but the file is several gigabytes, too big for an email and slow to put in a shared folder. This note looks at the <a href="https://tools.alinkgram.com/compress-video/">Compress Video</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a>, which re-encodes a video on your own device, and at the limits the page lists.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page does</h2>
+<p>The page describes it as a way to make a video small enough to email, share or upload by re-encoding it to an H.264 MP4 on your own device. It accepts MP4, MOV, WebM and MKV, one video at a time. According to the page, it uses the open-source mediabunny library to read the file and the browser's WebCodecs encoder to write the new MP4, with audio kept as AAC. The video is not uploaded; the FAQ says you can even go offline once the page has loaded.</p>
+<h2>Steps</h2>
+<ol>
+<li>Drop the concert video. The page shows its length, resolution and codecs.</li>
+<li>Choose one of the three quality presets (Smallest file, Balanced or the highest-quality setting) and a maximum resolution (keep original, 1080p, 720p, 480p or 360p).</li>
+<li>Optionally change the audio volume with a whole number from −40 to +12 dB, or remove the audio track.</li>
+<li>Compress, compare the sizes, preview the result and download it.</li>
+</ol>
+<p>The page says lowering the resolution saves the most space, and that 1080p or 4K phone videos at 720p Balanced are often much smaller. For a concert that families will watch on phones, 720p is a reasonable start.</p>
+<h2>When the file does not shrink</h2>
+<p>Screen recordings and videos that are already heavily compressed shrink less. The page says it tells you when the result is not smaller, so you can keep the original.</p>
+<h2>Limits worth checking</h2>
+<ol>
+<li>Encoding needs WebCodecs: Chrome/Edge 94+, Safari 16.4+ or Firefox 130+.</li>
+<li>Speed depends on the device; pure software encoding of long 4K videos can take longer than the video itself.</li>
+<li>HEVC/H.265 sources can be decoded just in browsers that support HEVC, which matters for iPhone recordings.</li>
+<li>The result is kept in memory, so files over about 1 GB can fail, especially on phones. A laptop is the safer choice for the concert file.</li>
+<li>Subtitles, chapters and extra audio tracks are not kept.</li>
+</ol>
+<h2>Related pages</h2>
+<p>If just the songs of one class are needed, Trim Video can cut the start and end beforehand. MOV to MP4 converts iPhone MOV files, usually without re-encoding, and Extract Audio saves just the soundtrack.</p>
+<h2>Links</h2>
+<ol>
+<li>Compress Video: <a href="https://tools.alinkgram.com/compress-video/">tools.alinkgram.com/compress-video/</a></li>
+<li>All ALink Tools: <a href="https://tools.alinkgram.com/">tools.alinkgram.com</a></li>
+</ol>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
