@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidying a volunteer newsletter template before handing it over: indent or minify HTML, check the markup, and what the HTML Formatter in ALink Tools does not do</title>
+<meta name="description" content="A walk-through of the HTML Formatter page in ALink Tools: indenting HTML with 2 or 4 spaces or minifying whitespace in the browser with js-beautify, the markup validation panel, the stated input limits, and why the page says formatting is not a sanitizer.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/tidying-a-volunteer-newsletter-template-before-handing-it-over-indent-or-minify-html-validate-markup-and-what-the-html-formatter-in-alink-tools-does-not-do.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Tidying a volunteer newsletter template before handing it over: indent or minify HTML, check the markup, and what the HTML Formatter in ALink Tools does not do</h1>
+<p>Priya has edited the monthly email newsletter for a community allotment association for three years. The template is a single HTML file that has been copied, patched and pasted by four different volunteers, and by now everything sits on a handful of very long lines. Before handing it to the next editor, she wants it readable: consistent indentation, one tag per line where possible, and a rough check that nothing is obviously broken. She does not want to install an editor plugin on the shared library computer. The <a href="https://tools.alinkgram.com/html-formatter/">HTML Formatter</a> in <a href="https://tools.alinkgram.com/">ALink Tools</a> runs in a browser tab.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page does</h2>
+<p>The page describes itself plainly: it indents an HTML document so it is readable, or minifies whitespace. The work is done by js-beautify (MIT licence) running in the tab. The page also says what it does not do: the markup is not rendered and not sanitized.</p>
+<h2>Step by step</h2>
+<ol>
+<li>Paste the HTML, type it, or use Load file to open an .html file.</li>
+<li>Choose the indent: 2 spaces, 4 spaces, or Compact / minify whitespace.</li>
+<li>Copy the result or download it as an .html file. There is also a Use as input button for running another pass.</li>
+</ol>
+<p>Priya chose 4 spaces so the next editor can see where each table cell of the layout begins and ends. When the email platform later needs a compact version, she can run the same file through the minify option.</p>
+<h2>Scripts and styles inside the file</h2>
+<p>According to the page, js-beautify's HTML beautifier reprints tags with consistent indentation and also formats the contents of script and style blocks with its JavaScript and CSS beautifiers. It tries to respect void tags and to preserve text inside preformatted elements, but the page notes it is not a full HTML5 parser.</p>
+<h2>Checking the markup</h2>
+<p>Below the formatter is a Markup validation panel. It checks pasted code on the device for common HTML structure and element rules, and can export diagnostics as JSON with rule names and line numbers when available. The page points to the Nu HTML Checker for a broader conformance review. Priya used the panel to spot an unclosed table row a previous volunteer had left behind.</p>
+<h2>The limits the page lists</h2>
+<p>- Input is limited to 2 MB of UTF-8 text, or 8 MB if you load a file; larger files can run out of memory in a phone browser tab. - Malformed HTML may be auto-corrected in surprising ways or left messy. - Huge pages, or pages with very large inline scripts, may be slow. - Templating languages such as Handlebars, Vue, Angular or PHP mixed into HTML are not first-class and may wrap poorly. The newsletter's merge tags in double curly braces fall into this category, so Priya checked those lines by eye.</p>
+<h2>Not a security step</h2>
+<p>The FAQ is direct: formatting only changes whitespace. Scripts, event handlers and unsafe URLs stay in the output, so a tidied file is not a safer file. The page also states that nothing you type, paste or drop is sent to a server, logged or stored by ALink Tools.</p>
+<h2>Related pages</h2>
+<p>For other file types there are the <a href="https://tools.alinkgram.com/xml-formatter/">XML Formatter</a>, <a href="https://tools.alinkgram.com/css-formatter/">CSS Formatter</a> and <a href="https://tools.alinkgram.com/js-formatter/">JavaScript Formatter</a>, and the <a href="https://tools.alinkgram.com/html-encoder/">HTML Encoder / Decoder</a> escapes entities without rendering markup. The full list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
