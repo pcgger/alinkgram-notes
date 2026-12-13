@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retouching scanned family photos for a genealogy album without piling up JPEG artifacts: what the ALink Tools JPG to PNG converter can and cannot do</title>
+<meta name="description" content="A walkthrough of the JPG to PNG page on ALink Tools for someone retouching old family photos: batch conversion in the browser, lossless PNG output, EXIF orientation, ZIP download, and the page&#x27;s own notes on file size, transparency and lost detail.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/retouching-scanned-family-photos-for-a-genealogy-album-without-piling-up-jpeg-artifacts-what-the-alink-tools-jpg-to-png-converter-can-and-cannot-do.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Retouching scanned family photos for a genealogy album without piling up JPEG artifacts: what the ALink Tools JPG to PNG converter can and cannot do</h1>
+<p>Helen is putting together a family history album for her mother's eightieth birthday. Her cousins have sent her about forty scanned photos as JPG files: wedding portraits from the 1950s, a faded picture of the farmhouse, school photos with handwritten names on the back. She wants to remove dust spots and add small captions in a photo editor, working on each picture over several evenings and saving as she goes. Before starting, she ran the scans through the <a href="https://tools.alinkgram.com/jpg-to-png/">JPG to PNG converter</a> on ALink Tools. This note describes the page, sticking to what the page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Why convert before editing</h2>
+<p>The page explains that converting to PNG "locks in the current pixels": further edits and saves will not add new JPEG artifacts. It names retouching, annotating and layering an image in a design tool as cases where that helps. That matched Helen's plan of saving each photo many times while she cleaned it up. The page also mentions that some upload forms and print services simply require PNG.</p>
+<h2>Converting the scans</h2>
+<p>The badges read "Runs in your browser", "Lossless output" and "Batch &amp; ZIP", and the results area says "Results appear here. Nothing is uploaded." Helen dropped the whole folder of .jpg and .jpeg files onto the page, and the how-to says conversion starts immediately. Each PNG keeps the exact pixels and dimensions of the decoded JPG. She downloaded everything as a ZIP rather than saving each file on its own.</p>
+<h2>Sideways photos</h2>
+<p>A few of the scans had been made on a phone, and her cousin's camera had stored the rotation in EXIF. The FAQ says that in this case the rotation is applied to the pixels, so the PNG appears upright everywhere, even in apps that ignore EXIF. That saved Helen from rotating several portraits by hand.</p>
+<h2>What it will not fix</h2>
+<p>The page is direct about the limits. Conversion cannot restore detail that JPEG compression already removed, so the blocky sky in one old scan stayed blocky; the FAQ adds that the PNG prevents further loss but cannot undo artifacts that are already there. It also cannot make a transparent background, because a JPG has none; the page points to a background-removal editor for cutting out a subject. Helen had hoped to place her grandparents on a plain background, so that part will need a different step.</p>
+<h2>Plan for bigger files</h2>
+<p>The page warns that a PNG is typically 2–6× larger than the JPG, because storing photographic detail losslessly is expensive. Helen's folder grew noticeably, which was fine on her laptop. For the finished album files, the page suggests the PNG Compressor if a smaller file is needed, and lists PNG to JPG, JPG to WebP and Crop Image as related tools.</p>
+<p>Other image, PDF and text tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
