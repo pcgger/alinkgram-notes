@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名古屋の少年サッカーチームのコーチと、保護者グループに届く試合の写真・動画：ALinkgram の NAS 自動保存、内蔵 Tailscale、チャットの書き出し</title>
+<meta name="description" content="少年サッカーチームの Telegram グループに集まる写真や動画を自宅の NAS に整理したい方向けに、ALinkgram の WebDAV/SMB 接続、チャットごとの自動保存、NAS からのストリーミング再生、内蔵 Tailscale、Web ページへのチャット書き出しを紹介します。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-nagoya-shonen-soccer-coach-hogosha-group-shashin-doga-nas-hozon-naizo-tailscale-chat-kakidashi-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>名古屋の少年サッカーチームのコーチと、保護者グループに届く試合の写真・動画：ALinkgram の NAS 自動保存、内蔵 Tailscale、チャットの書き出し</h1>
+<p>佐藤さんは名古屋市内のメーカーに勤める会社員で、週末は地元の少年サッカーチームでコーチをしています。チームの連絡には Telegram のグループを使っていて、試合や練習のたびに保護者の皆さんがたくさんの写真や動画を送ってくれます。ゴールの瞬間、ハーフタイムの円陣、卒団式の集合写真。気がつくと iPhone のストレージはいっぱいになり、去年の大会の動画を探そうとしても、どこにあるのか分からなくなっていました。自宅には家族の写真を保存している NAS があるので、チームの写真もそこにまとめたいと考えていました。ここでは、ALinkgram の公式サイトに書かれている機能を、佐藤さんの使い方に沿って紹介します。</p>
+<p>開示：私たちは ALinkgram の開発者で、この記事は自分たちのアプリについて書いたものです。ALinkgram は iPhone・iPad 向けの非公式サードパーティ製 Telegram クライアントで、Telegram とは提携関係がありません。ご自身の Telegram アカウントでサインインし、チャットは公式の Telegram アプリと同期されます。</p>
+<h2>自宅の NAS につなぐ</h2>
+<p>ALinkgram は WebDAV と SMB で NAS に接続でき、自己署名証明書を使っている NAS にも対応しています。佐藤さんは自宅の NAS を登録し、デフォルトの保存先に設定しました。こうしておくと、ファイルはチャットごと・月ごとに整理されて保存されます。チームのグループの下に「2026-10」「2026-11」といったフォルダが並ぶので、大会がいつだったかさえ思い出せれば、目的の動画にすぐたどり着けます。</p>
+<h2>選んだチャットだけを自動で保存</h2>
+<p>保存したいのはチームのグループとコーチ同士のグループだけで、仕事のチャットや雑談のグループまで NAS に入れる必要はありません。ALinkgram では、選んだチャットに届いた新しい写真・動画・ファイルを自動で保存できます。試合が終わった直後に保護者の方がまとめて送ってくれた動画も、佐藤さんが操作しなくても NAS に保存されます。特に残しておきたいメッセージがあれば、1 回タップするだけで、そのメッセージだけを、あるいはチャット全体を保存することもできます。</p>
+<h2>遠征先から自宅の NAS へ</h2>
+<p>県外の大会に出かけると、保護者の方から「去年の決勝の動画をもう一度見たい」と頼まれることがあります。ALinkgram には Tailscale が内蔵されているので、別のアプリを入れなくても、外出先から自宅の NAS につなげられます。保存した動画は NAS から直接ストリーミング再生でき、読み込みながら再生が始まります。ベンチの横で iPhone を手渡して、その場で見てもらえます。</p>
+<p>うまくつながらないときは、公式サイトの<a href="https://alinkgram.com/#support">サポート</a>にある FAQ が参考になります。iPhone と NAS が同じネットワークにつながっているか、ALinkgram にローカルネットワークへのアクセスが許可されているかを確認すること、外出先からは Tailscale を使うことが説明されています。</p>
+<h2>卒団する子どもたちのために書き出す</h2>
+<p>3 月には 6 年生が卒団します。佐藤さんは毎年、その学年が入団してからのやり取りをまとめて渡したいと考えていました。ALinkgram では、チャットを写真・動画・ファイル付きの Web ページとして書き出し、NAS や共有したい場所に保存できます。さらに、何年分ものファイルを種類と日付で指定して一括ダウンロードすることもできるので、「2023 年 4 月以降の動画だけ」といった集め方もできます。NAS に関する機能の詳細は、公式サイトの<a href="https://alinkgram.com/#features">機能紹介</a>にまとめられています。</p>
+<h2>補足</h2>
+<p>公式サイトによると、一部の高度な機能は ALinkgram Pro に含まれます。Pro では AI の無制限利用、広告の自動検出、キーワード通知、複数の NAS、内蔵 Tailscale などが使えるようになります。</p>
+<p>チームの写真と家族の写真を別々の NAS に保存したい場合は、複数の NAS を登録することになります。これは Pro の機能です。</p>
+<p>ALinkgram は <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store（iPhone・iPad 向け）</a>から入手できます。</p>
+<p>ご質問やご意見は ALinkgram コミュニティへどうぞ：<a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>。ALinkgram は非公式サードパーティ製 Telegram クライアントであり、Telegram とは提携関係がありません。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

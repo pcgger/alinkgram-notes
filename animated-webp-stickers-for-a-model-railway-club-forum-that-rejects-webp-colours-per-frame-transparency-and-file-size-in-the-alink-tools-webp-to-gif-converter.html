@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated WebP clips for a model railway club forum that rejects WebP: colours per frame, transparency and file size in the ALink Tools WebP to GIF converter</title>
+<meta name="description" content="A walkthrough of the WebP to GIF page on ALink Tools: animated and still WebP input, 256 to 32 colours per frame, keep transparency or fill with a colour, the listed GIF limits, ZIP download and in-browser processing with no upload.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/animated-webp-stickers-for-a-model-railway-club-forum-that-rejects-webp-colours-per-frame-transparency-and-file-size-in-the-alink-tools-webp-to-gif-converter.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Animated WebP clips for a model railway club forum that rejects WebP: colours per frame, transparency and file size in the ALink Tools WebP to GIF converter</h1>
+<p>Graham moderates the message board of a model railway club in Leeds. The board runs on old forum software that accepts GIF images but rejects WebP. Members like to post short animated clips of their layouts: a tank engine crossing a viaduct, a level crossing barrier coming down, a turntable rotating. Many of those clips come out of phone apps as animated WebP files, and every week someone asks why their upload failed. Graham now points them to the <a href="https://tools.alinkgram.com/webp-to-gif/">WebP to GIF converter</a> on ALink Tools. This note describes the page, based on what the page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What goes in</h2>
+<p>The page accepts WebP files, animated or still. You drop one or more .webp files onto the page or click to browse. The header lists "Runs in your browser", "Files are never uploaded" and "Animation kept". According to the FAQ, frames, delays and blending are rebuilt from the animated WebP and written into an animated GIF, so a clip of a train keeps its timing after conversion.</p>
+<h2>Colours per frame</h2>
+<p>GIF supports at most 256 colours per frame, and the page offers 256, 128, 64 or 32. It warns that gradients and photos show some banding. Graham's own layout clips are filmed under warm room lighting with a painted sky backdrop, and at 256 colours the backdrop looked acceptable. For a clip of a signal box diagram with flat colours, 64 colours was enough.</p>
+<h2>Transparency</h2>
+<p>GIF transparency is either on or off, so soft semi-transparent edges become hard. The page offers two choices: keep transparency, or fill with a colour. The FAQ explains that keeping transparency turns pixels below 50% opacity into transparent GIF pixels, while filling replaces transparent areas with the background colour you pick, which avoids jagged edges. One member had cut out a locomotive on a transparent background; filling it with the forum's light grey background colour gave cleaner edges than keeping transparency.</p>
+<h2>Why the GIF is bigger</h2>
+<p>The page states plainly that GIF files are usually several times larger than the WebP source, because GIF uses older, less efficient compression. The suggested fixes are fewer colours or a smaller size. The forum has an upload size limit, so Graham tells members to try 128 or 64 colours when a clip is too heavy, or to run the result through the <a href="https://tools.alinkgram.com/gif-compressor/">GIF Compressor</a>, which the page links as a related tool for reducing colours, scaling and dropping frames.</p>
+<h2>How it works</h2>
+<p>The page says the WebP container is parsed in the page and each frame is decoded by your browser's own WebP decoder, so it works in Chrome, Edge, Firefox and Safari. The GIF is encoded with gifenc. Results can be previewed and downloaded one by one, or all together as a ZIP, and the FAQ answers "Are my files uploaded?" with "No. Everything runs in your browser."</p>
+<h2>Related pages</h2>
+<p>Going the other way, the <a href="https://tools.alinkgram.com/gif-to-webp/">GIF to WebP converter</a> turns animated GIFs into smaller animated WebP files. For a still frame, there is also a <a href="https://tools.alinkgram.com/webp-to-png/">WebP to PNG converter</a>. The full list of tools is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
