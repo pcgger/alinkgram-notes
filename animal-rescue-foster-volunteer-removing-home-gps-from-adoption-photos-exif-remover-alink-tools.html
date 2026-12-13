@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An animal-rescue foster volunteer removing home GPS from adoption photos before posting them: the EXIF Remover in ALink Tools</title>
+<meta name="description" content="A foster volunteer photographs dogs at home and posts them to adoption pages, forums and emails. How the ALink Tools EXIF &amp; Metadata Remover inspects and strips GPS and camera details in the browser, what it does to JPEG, PNG and WebP, and how to check the result.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/animal-rescue-foster-volunteer-removing-home-gps-from-adoption-photos-exif-remover-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>An animal-rescue foster volunteer removing home GPS from adoption photos before posting them: the EXIF Remover in ALink Tools</h1>
+<p>Hannah fosters dogs for a small rescue near Bristol. Each new arrival lives in her house for a few weeks, and during that time she takes dozens of phone photos: the dog on the sofa, in the garden, meeting the neighbour's cat. Those photos then go out in many directions: the rescue's adoption page, two local community forums, a breed group's noticeboard and emails to interested families. One evening it occurred to her that every one of those pictures had been taken at her home address.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What a photo can carry</h2>
+<p>The <a href="https://tools.alinkgram.com/exif-remover/">EXIF &amp; Metadata Remover</a> page explains the problem in plain terms. Smartphones embed GPS coordinates, device models and exact timestamps inside JPEG files, and phone and camera photos can also store lens details, software versions and embedded thumbnail previews. The page adds a point that mattered to Hannah: even where social networks strip some fields, messaging apps, marketplaces, forums and email attachments frequently forward the untouched original. She posts to all of those.</p>
+<h2>Why she wanted it done in the browser</h2>
+<p>Sending pictures of her house to a remote server to remove the location of her house would defeat the purpose. The page says the inspection and removal happen inside the browser and that photos are never uploaded. For JPEG files, the metadata segments (EXIF and XMP, APP12, IPTC and comments) are removed in browser memory without re-encoding the pixels.</p>
+<h2>Her routine for a new foster dog</h2>
+<ol>
+<li>Pick the twenty or so usable shots and convert any HEIC files with the <a href="https://tools.alinkgram.com/heic-to-jpg/">HEIC to JPG converter</a>.</li>
+<li>Drop the whole batch into the EXIF Remover; JPG, PNG and WebP are accepted, several at a time.</li>
+<li>Read the detected tag count and the highlights for each image.</li>
+<li>Download the cleaned files one by one, or the whole batch as a ZIP.</li>
+<li>Resize the forum copies with the <a href="https://tools.alinkgram.com/image-resizer/">Image Resizer</a> if a site has an upload limit.</li>
+</ol>
+<h2>Checking that it worked</h2>
+<p>Hannah did not want to take the result on trust. According to the FAQ, each JPEG is re-scanned locally before and after stripping, and the page shows the number of tags found before removal against the number remaining afterwards, which should be zero. That before-and-after count is what she glances at before attaching anything to an email.</p>
+<h2>Quality and the optional checkbox</h2>
+<p>Adoption photos need to look good, so quality matters. The page says removing EXIF from a JPEG does not reduce quality by default, because pixel data is not re-compressed. There is an optional checkbox to re-encode JPEG pixels through Canvas, which also strips the colour profile and bakes in the rotation; the FAQ suggests enabling it when you want those effects. PNG and WebP images are always re-encoded through Canvas so that their text, eXIf and XMP chunks are removed.</p>
+<h2>A small habit</h2>
+<p>Removing metadata does not hide what is visible in the picture itself, so Hannah also avoids shots that show her front door or street sign. The metadata step is now a two-minute part of every new listing. If the files are large, the page links the <a href="https://tools.alinkgram.com/image-compressor/">Image Compressor</a> as a related tool. Everything is part of <a href="https://tools.alinkgram.com/">ALink Tools</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
