@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A village fete volunteer turning SVG signs into print-ready PDFs for the local print shop: page size, margins, one PDF or many, and the limits of SVG to PDF in ALink Tools</title>
+<meta name="description" content="A volunteer has a folder of SVG signs for a village summer fete and a print shop that only takes PDF. How the ALink Tools SVG to PDF converter keeps the signs as vector pages, sets page size and margins, combines files, and what it says it cannot convert.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/a-village-fete-volunteer-turning-svg-signs-into-print-ready-pdfs-for-the-local-print-shop-svg-to-pdf-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>A village fete volunteer turning SVG signs into print-ready PDFs for the local print shop: page size, margins, one PDF or many, and the limits of SVG to PDF in ALink Tools</h1>
+<p>Tom is on the committee of a village summer fete in Somerset. Each year he makes the signs: car park arrows, the dog show ring, the cake stall, the tombola, toilets and first aid. This year a neighbour who designs logos drew them all as SVG files so they would look sharp at any size. The print shop in the next town asked for one PDF, A4, with a margin they could trim to. Tom had twenty-three SVG files and no design software on the family laptop.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Why a vector PDF matters for signs</h2>
+<p>The <a href="https://tools.alinkgram.com/svg-to-pdf/">SVG to PDF converter</a> page explains that it translates SVG paths, shapes, gradients and text into PDF drawing commands with svg2pdf.js and jsPDF, so the result stays a vector file you can print at any size. For a sign that might be printed at A4 for the tombola table and at A3 for the car park gate, that means the arrow edges do not turn into visible pixels. The FAQ also says the conversion runs in the browser and the files are not uploaded.</p>
+<h2>Setting up the pages</h2>
+<ol>
+<li>Order: the page says the order of the files you drop is the page order, so Tom renamed the files with numbers first, grouping arrows, stalls and facilities.</li>
+<li>Page size: Fit to SVG, A4 or US Letter. According to the FAQ, Fit to SVG makes each page exactly the size of the graphic, which suits logos and posters, while A4 or Letter centres the graphic on a standard page for printing. The print shop wanted A4.</li>
+<li>Orientation: Automatic, Portrait or Landscape. The arrows are wide, the stall names are tall; Automatic handled both.</li>
+<li>Margin in millimetres: Tom set a margin so the print shop had room to trim.</li>
+<li>Output: One PDF with all files, one per page, or one PDF per file, downloaded as a ZIP. He made the combined PDF for the print shop and a ZIP of single PDFs for the committee member who reprints one sign when it rains.</li>
+</ol>
+<h2>What the page says it cannot do</h2>
+<p>The tool lists its limits in plain words, and Tom checked his files against them:</p>
+<ol>
+<li>Filters, masks, blend modes and some CSS styling are not supported in vector mode and may be simplified or dropped. One sign had a soft drop shadow made with a filter; it came out without the shadow.</li>
+<li>Text is drawn with standard PDF fonts, and custom fonts are substituted unless the text is converted to paths. The neighbour converted the lettering to outlines before sending the files, so the typeface stayed as drawn.</li>
+<li>External images and fonts linked from the SVG are not loaded.</li>
+</ol>
+<p>If a file uses something the vector converter cannot handle, the page says it falls back to a high-resolution image page at 300 dpi and tells you in the result list. One file with an embedded texture came back that way, which was still fine for an A4 sign.</p>
+<h2>Related tools he used</h2>
+<p>The committee also wanted the cake stall sign as an image for the village newsletter, so Tom used <a href="https://tools.alinkgram.com/svg-to-png/">SVG to PNG</a> for a transparent PNG. When the print shop asked for the volunteer rota to be added at the end of the sign PDF, he used <a href="https://tools.alinkgram.com/merge-pdf/">Merge PDF</a> to combine the two files into one ordered PDF.</p>
+<p>All the other converters and calculators are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
