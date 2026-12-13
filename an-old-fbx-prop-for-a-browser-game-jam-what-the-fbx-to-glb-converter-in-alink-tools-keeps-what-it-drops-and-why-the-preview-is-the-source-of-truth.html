@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An old FBX prop for a browser game jam: what the FBX to GLB converter in ALink Tools keeps, what it drops, and why the preview is the source of truth</title>
+<meta name="description" content="A walkthrough of the FBX to GLB page on ALink Tools: one FBX file up to 40 MB, binary or ASCII attempted locally, Z-up/Y-up option, 3D preview with vertex, triangle and mesh counts, a single GLB with a neutral material when textures cannot be embedded, and no upload.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/an-old-fbx-prop-for-a-browser-game-jam-what-the-fbx-to-glb-converter-in-alink-tools-keeps-what-it-drops-and-why-the-preview-is-the-source-of-truth.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>An old FBX prop for a browser game jam: what the FBX to GLB converter in ALink Tools keeps, what it drops, and why the preview is the source of truth</h1>
+<p>Lena is putting together a small browser game for a weekend game jam with two friends. The engine they picked loads GLB files, and the props she wants to reuse, a lantern, a crate and a wooden sign, sit in an old project folder as FBX files from a few years ago. She did not want to install a full 3D suite just to repackage three simple meshes, so she tried the <a href="https://tools.alinkgram.com/fbx-to-glb/">FBX to GLB converter</a> on ALink Tools. This note describes what the page does, based on what the page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What goes in and what comes out</h2>
+<p>The page takes one .fbx file at a time, up to 40 MB. Both binary and ASCII FBX files are "attempted locally", in the page's words. The output is a single .glb file. GLB is glTF 2.0 in binary form, which the page describes as a common format for web 3D, AR and game engines. The page header lists three properties: "Runs in your browser", "Files are never uploaded" and "Preview in the browser".</p>
+<h2>Z-up or Y-up</h2>
+<p>Before converting there is an option to convert between Z-up and Y-up. The page explains that CAD and 3D-printing files are usually Z-up, while glTF and most game engines are Y-up. Lena's sign came in lying on its back on the initial try, and switching the axis setting stood it upright.</p>
+<h2>The preview</h2>
+<p>After a file is added, a preview appears. You drag to orbit, pinch or scroll to zoom, and right-drag or two-finger drag to pan. There are Wireframe, Auto-rotate and Reset view buttons, and the page shows counts for vertices, triangles and meshes plus a bounding box in model units. The bounding box was useful to Lena: the crate turned out to be modelled at a very different scale from the lantern, which she then fixed in the engine rather than in the file.</p>
+<h2>What the page says may not survive</h2>
+<p>The page is direct about the limits, and they are worth reading before relying on the result.</p>
+<ol>
+<li>FBX is a proprietary Autodesk format, so the page says converters cannot promise a perfect replica of every file.</li>
+<li>The conversion uses a local three.js FBX loader. It does not run a licensed Autodesk SDK.</li>
+<li>External texture or media files referenced beside the FBX are not fetched. When textures cannot be embedded, the GLB gets the mesh and a neutral material.</li>
+<li>Missing textures or animations are not reconstructed. The FAQ adds that often only the mesh is reliable, and that skins, animations, cameras and file-relative textures may be dropped or look wrong.</li>
+<li>Not every FBX version is supported. Older ASCII files, very new features or protected assets can fail, and if the preview cannot load, the file is outside what the converter can read.</li>
+</ol>
+<p>The FAQ sums it up with one line: treat the preview as the source of truth. For Lena's three static props that was enough; she re-applied simple materials in the engine.</p>
+<h2>Privacy</h2>
+<p>The FAQ answers "Is the file uploaded?" with "No. Conversion runs in your browser. Nothing you select is sent to a server."</p>
+<h2>Related pages</h2>
+<p>The page links to an <a href="https://tools.alinkgram.com/obj-to-glb/">OBJ to GLB converter</a>, an <a href="https://tools.alinkgram.com/stl-to-glb/">STL to GLB converter</a>, a <a href="https://tools.alinkgram.com/3d-model-viewer/">3D Model Viewer</a> and a <a href="https://tools.alinkgram.com/glb-to-obj/">GLB to OBJ converter</a>. Everything else is listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
