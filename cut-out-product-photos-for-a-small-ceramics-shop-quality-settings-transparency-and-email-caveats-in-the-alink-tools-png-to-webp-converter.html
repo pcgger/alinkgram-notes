@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut-out product photos for a small ceramics shop: quality settings, transparency and email caveats in the ALink Tools PNG to WebP converter</title>
+<meta name="description" content="A walkthrough of the PNG to WebP page on ALink Tools: batch conversion in the browser, a quality slider with suggested settings, transparency carried into the WebP alpha channel, ZIP download, and the page&#x27;s own notes on email clients and tiny icons.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/cut-out-product-photos-for-a-small-ceramics-shop-quality-settings-transparency-and-email-caveats-in-the-alink-tools-png-to-webp-converter.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Cut-out product photos for a small ceramics shop: quality settings, transparency and email caveats in the ALink Tools PNG to WebP converter</h1>
+<p>Marta makes stoneware mugs and bowls in a shared studio in Porto and sells them through a small online shop she built herself. Every product photo is shot on a grey sheet, then cut out so the pot sits on a transparent background and blends into whatever colour the shop page uses. The cut-outs are saved as PNG, and with twelve photos per product the gallery pages had become heavy on mobile. She tried the <a href="https://tools.alinkgram.com/png-to-webp/">PNG to WebP converter</a> on ALink Tools. This note describes the page, sticking to what the page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page does</h2>
+<p>The page describes itself as a way to convert transparent PNGs to WebP while keeping the transparent background and cutting the file size. Its badges read "Runs in your browser", "Transparency preserved" and "Batch &amp; ZIP", and the results area says "Results appear here. Nothing is uploaded." Marta dropped a whole product folder onto it at once, which matches the "PNG · batch supported" label on the drop zone.</p>
+<h2>Choosing a quality</h2>
+<p>There is a quality slider, set to 90% by default, running from "Smallest size" to "Higher detail". The how-to section gives two suggestions: 90% keeps logos and text sharp, and 75–80% suits photographic PNGs. Marta's mugs are photographs, so she tried 80% on one product and compared sizes before doing the rest. The page shows sizes so you can compare them, then lets you download each WebP on its own or all of them in a ZIP. Output dimensions are unchanged, so her shop layout did not need any edits.</p>
+<h2>What happens to transparency</h2>
+<p>The FAQ answers "Is the transparent background kept?" with yes: WebP stores transparency, including semi-transparent edges and shadows. That mattered for Marta, because each bowl has a soft shadow under it. The page also says the conversion uses lossy WebP with high-quality alpha, and that at 100% quality the result is visually lossless for nearly all images, though not bit-identical. Its explainer adds that a cut-out product photo can come out 70–90% smaller with no visible change, with smaller savings for flat graphics.</p>
+<h2>Where the page tells you to keep PNG</h2>
+<p>Two notes on the page saved Marta some trial and error. Her shop logo is a tiny PNG with a handful of colours, and the FAQ explains that such files are already very efficient, so the WebP version can end up larger; it suggests keeping small icons as PNG or SVG. And because she also sends a monthly newsletter, she read the email question: support for WebP in email clients is described as patchy, notably in older Outlook for Windows, so the page recommends sticking to PNG or JPG for email. For very sharp pixel art, it suggests raising quality to 95–100% or keeping the PNG.</p>
+<h2>Animated files on the same page</h2>
+<p>Lower down there are extra panels for animation: extracting APNG frames, making an animated PNG from several images, and converting between APNG, MNG and animated JPEG XL. The page lists limits for that converter of 12 MB, 120 frames and 2048 pixels per side, with 8-bit sRGB output and metadata omitted.</p>
+<p>The rest of the image, PDF, video and text tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
