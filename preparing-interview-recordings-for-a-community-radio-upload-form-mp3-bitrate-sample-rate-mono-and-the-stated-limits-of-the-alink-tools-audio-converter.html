@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparing interview recordings for a community radio upload form: MP3 bitrate, sample rate, mono, and the stated limits of the ALink Tools Audio Converter</title>
+<meta name="description" content="A walkthrough of the Audio Converter page on ALink Tools for a volunteer radio producer: input formats, output formats, bitrate, sample rate and channel options, batch download as ZIP, and the limits the page lists about tags, lossy files and memory.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/preparing-interview-recordings-for-a-community-radio-upload-form-mp3-bitrate-sample-rate-mono-and-the-stated-limits-of-the-alink-tools-audio-converter.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Preparing interview recordings for a community radio upload form: MP3 bitrate, sample rate, mono, and the stated limits of the ALink Tools Audio Converter</h1>
+<p>Tomasz volunteers at a small community radio station that runs a weekly program of local interviews. Guests send recordings in whatever their phone or recorder produces: an M4A voice memo from an iPhone, a WAV file from a handheld recorder, sometimes an Opus file saved from a messaging app, and once the soundtrack of an MP4 video. The station's upload form accepts MP3, and the archive folder keeps a lossless copy. This note walks through how the <a href="https://tools.alinkgram.com/audio-converter/">Audio Converter</a> page on ALink Tools fits that routine, using what the page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What goes in</h2>
+<p>The page accepts MP3, WAV, M4A, AAC, FLAC, Ogg, Opus and WebM files, and MP4 videos to take their soundtrack. Several files can be dropped at once. According to the page, the audio is decoded and encoded inside the browser tab and nothing is sent to a server, so unpublished interviews stay on the device.</p>
+<h2>Choosing the output</h2>
+<p>Output can be MP3, WAV (16-bit PCM), M4A (AAC), FLAC, Ogg (Opus) or Opus. Bitrate runs from 64 kbps, which the page labels as suited to voice, up to 320 kbps. Sample rate can be kept as is or set to 48, 44.1, 32, 22.05 or 16 kHz, and there is an 8 kHz telephone setting. Channels can be kept, or set to stereo or mono.</p>
+<p>For the upload form Tomasz picks MP3 at 128 kbps, mono, 44.1 kHz. A single voice does not need two channels, and the page notes that lower sample rates make smaller files but cut high frequencies, so he avoids the lowest settings for music beds. For the archive copy he chooses FLAC, which the page describes as lossless and roughly half the size of WAV.</p>
+<p>The FAQ gives a short rule of thumb: MP3 for compatibility, M4A for Apple devices, Opus for small files at good quality, WAV or FLAC for editing and archiving.</p>
+<h2>Downloading</h2>
+<p>Each result can be played back on the page before downloading. With several files, the page offers Download all as a ZIP, which goes straight into the week's folder.</p>
+<h2>Limits the page lists</h2>
+<ol>
+<li>Converting a lossy file such as MP3 or M4A to WAV or FLAC makes it bigger but does not restore lost quality.</li>
+<li>Tags such as title, artist and cover art are not copied.</li>
+<li>FLAC and Opus output depend on the browser's encoders, and unavailable formats are disabled in the list.</li>
+<li>Decoding also depends on the browser. The page says MP3, AAC/M4A, WAV, FLAC, Ogg Vorbis and Opus work in current Chrome, Edge, Firefox and Safari, while WMA, AC-3, DTS, AMR and ALAC are not supported in some browsers.</li>
+<li>Copy-protected files, for example old iTunes M4P purchases or streaming downloads, cannot be decoded.</li>
+<li>Each file is processed in memory, and files over about 1 GB, or several hours of audio, can run out of memory on phones.</li>
+</ol>
+<h2>How the encoding is done</h2>
+<p>The page explains that MP3 uses the browser's encoder when there is one, otherwise the LAME encoder compiled to WebAssembly (LGPL). AAC/M4A uses the browser encoder or an LGPL FFmpeg AAC build, and WAV is written as plain 16-bit PCM.</p>
+<h2>Related pages</h2>
+<p>For single conversions there are <a href="https://tools.alinkgram.com/mp3-to-wav/">MP3 to WAV</a>, <a href="https://tools.alinkgram.com/flac-to-mp3/">FLAC to MP3</a> and <a href="https://tools.alinkgram.com/m4a-to-mp3/">M4A to MP3</a>, and <a href="https://tools.alinkgram.com/join-audio/">Join Audio</a> merges several clips into one track. The full list is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
