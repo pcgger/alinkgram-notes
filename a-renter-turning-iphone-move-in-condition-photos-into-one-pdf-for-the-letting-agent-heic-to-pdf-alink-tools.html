@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A renter turning iPhone move-in condition photos into one PDF for the letting agent: page size, photo order, JPEG or PNG and the limits of HEIC to PDF in ALink Tools</title>
+<meta name="description" content="A tenant photographs every room on move-in day with an iPhone and needs one PDF for the letting agent&#x27;s portal. How the ALink Tools HEIC to PDF converter orders photos, sets page size and margins, embeds JPEG or PNG and runs in the browser, plus its stated limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/a-renter-turning-iphone-move-in-condition-photos-into-one-pdf-for-the-letting-agent-heic-to-pdf-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>A renter turning iPhone move-in condition photos into one PDF for the letting agent: page size, photo order, JPEG or PNG and the limits of HEIC to PDF in ALink Tools</h1>
+<p>Priya moved into a two-bedroom flat in Leeds last month. On the day she got the keys, she walked through every room with her iPhone and photographed the scuffed skirting board in the hallway, a crack in the bathroom tiles, the inside of the oven and the meter readings. The letting agent asked for her condition notes as a single PDF uploaded to their tenant portal within seven days. Her phone had saved fifty-two photos, all as HEIC, and the portal accepted PDF files and nothing else.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Why HEIC was the problem</h2>
+<p>The <a href="https://tools.alinkgram.com/heic-to-pdf/">HEIC to PDF converter</a> page says it plainly: Apple phones save photos as HEIC by default, and many portals and office tools will not accept them directly. The tool decodes each HEIC photo in the browser with a bundled libheif WebAssembly decoder and assembles a standard PDF with pdf-lib. According to the FAQ, decoding and PDF assembly run locally in the browser tab, so the photos are not uploaded. For pictures of the inside of her home, that was the part Priya cared about.</p>
+<h2>Putting the rooms in order</h2>
+<p>A condition report is easier to read room by room. The tool lets her drag photos, or click the arrows, to reorder them before converting, so she grouped them as hallway, kitchen, living room, bedrooms and bathroom, with the meter photos last.</p>
+<h2>Page setup</h2>
+<ol>
+<li>Page size: Fit to image, A4, US Letter or US Legal. She chose A4 because the agent prints reports on A4.</li>
+<li>Orientation: Auto (match photo), Portrait or Landscape. Auto keeps portrait and landscape shots the right way up; the FAQ says the orientation from the decoded HEIC frame is applied automatically.</li>
+<li>Margin: None, Narrow (18 pt) or Standard (36 pt). Standard left room for her handwritten notes on the printed copy.</li>
+<li>Image encoding: JPEG 92% or PNG (lossless). The FAQ says JPEG gives much smaller files for photos with usually no visible difference, and PNG is for screenshots or line art. She used JPEG.</li>
+<li>Output mode: one combined PDF, or a separate PDF for each photo downloaded together as a ZIP.</li>
+</ol>
+<h2>Limits worth knowing</h2>
+<p>The page lists its limits openly. The HEIC decoder is about 3.3 MB and is downloaded on initial use. Live Photos, burst HEICs and depth maps decode just the main still photo. Large batches of 48 MP photos can hit mobile browser memory limits, so the page suggests converting in batches of 15 to 25 on a phone. Priya did hers on a laptop; on her phone she would have made three or four PDFs.</p>
+<h2>If the portal has a size limit</h2>
+<p>Some portals cap uploads. If the combined file is too large, the <a href="https://tools.alinkgram.com/compress-pdf-to-1mb/">Compress PDF to 1 MB</a> tool targets 1 MB, 500 KB, 200 KB or a custom limit. Its page notes that if lossless cleanup is not enough, pages are rasterised as JPEG and text on those pages is no longer selectable, which matters little for a photo report. To combine her typed checklist with the photo PDF, the <a href="https://tools.alinkgram.com/image-to-pdf/">Image to PDF converter</a> and <a href="https://tools.alinkgram.com/heic-to-jpg/">HEIC to JPG</a> are listed as related tools.</p>
+<p>The date on each photo is still worth noting in the report itself. All of these tools are part of <a href="https://tools.alinkgram.com/">ALink Tools</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
