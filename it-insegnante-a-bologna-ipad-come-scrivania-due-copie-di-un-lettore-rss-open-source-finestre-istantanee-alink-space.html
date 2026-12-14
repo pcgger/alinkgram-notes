@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un'insegnante a Bologna usa l'iPad come scrivania: due copie di un lettore RSS open source, app in finestre e istantanee con ALink Space</title>
+<meta name="description" content="Caso pratico di ALink Space 1.0.3: un&#x27;insegnante di Bologna crea due ROM sull&#x27;iPad, una per la scuola e una personale, con due copie dello stesso lettore RSS open source e dati separati, app in finestre, Dock e istantanee. Come si installa e quali sono i limiti.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/it-insegnante-a-bologna-ipad-come-scrivania-due-copie-di-un-lettore-rss-open-source-finestre-istantanee-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Un'insegnante a Bologna usa l'iPad come scrivania: due copie di un lettore RSS open source, app in finestre e istantanee con ALink Space</h1>
+<p>Trasparenza: sono lo sviluppatore di ALink Space, Chao Zhang, quindi qui parlo del mio software. Funzioni e limiti sono presi dalla pagina ufficiale: <a href="https://alinkgram.com/it/space/">alinkgram.com/it/space/</a>.</p>
+<h2>La situazione</h2>
+<p>Chiara insegna storia dell'arte in un liceo di Bologna e prepara le lezioni sull'iPad. Segue molti siti di musei e riviste tramite un lettore RSS open source, ma vuole tenere separati due mondi: i feed per la scuola, che condivide con i colleghi, e quelli personali su cucina e viaggi. Con una sola copia dell'app tutto finiva mescolato.</p>
+<p>ALink Space (versione 1.0.3, iOS 15 o successivo, iPhone e iPad) esegue le app iOS dentro le ROM. Ogni ROM è un dispositivo separato, con la propria Schermata Home, le proprie app e i propri dati. Non è una macchina virtuale: nessun hardware emulato, le app girano in modo nativo sull'iPad.</p>
+<h2>Due ROM, due copie della stessa app</h2>
+<p>Chiara ha creato due ROM, "Scuola" e "Personale", e in ciascuna ha installato lo stesso lettore RSS open source, come pacchetto .ipa non cifrato compilato dal codice sorgente, che la licenza open source le consente di usare. Ogni copia conserva i propri dati: i feed dei musei restano nella ROM "Scuola", quelli di cucina nella ROM "Personale". Ogni ROM ha anche il proprio Centro di Controllo, le proprie notifiche e la propria app File, con la stessa barra laterale dell'app File di sistema.</p>
+<h2>Sull'iPad diventa una scrivania</h2>
+<p>Sullo schermo grande, le app di una ROM si aprono in finestre: Chiara tiene il lettore RSS accanto a un'altra app e può spostare, ridimensionare, ridurre a icona e ingrandire le finestre; l'app si ridisegna mentre la finestra cambia. Il Dock raccoglie le app fissate, quelle usate di recente e la Libreria app. Nella Schermata Home mette le icone dove vuole, anche lasciando spazi vuoti, raggruppa le app in cartelle e ha importato un pacchetto di icone .zip per riconoscere subito la ROM della scuola. Mentre modifica la Schermata Home, ogni passaggio si può annullare e ripetere.</p>
+<h2>Istantanee prima di sperimentare</h2>
+<p>Prima di provare una nuova versione del lettore, Chiara crea un'istantanea della ROM "Scuola". Se qualcosa non la convince, torna a quel momento. A fine anno esporta l'intera ROM in un file come copia di sicurezza, che può anche spostare su un altro dispositivo.</p>
+<h2>Come si installa</h2>
+<p>ALink Space non fornisce alcuna app: installi pacchetti non cifrati che hai il diritto di usare, scegliendo un .ipa in File oppure inserendo l'indirizzo di un pacchetto (Installa da URL). Per firmare c'è un Apple ID personale, un certificato sviluppatore o TrollStore; una volta configurato, le app vengono firmate all'interno dell'app. ALink Space stesso si installa con TrollStore così com'è, oppure firmando il pacchetto con un Apple ID personale o con il proprio account sviluppatore. Scadenza e altri limiti seguono le regole del metodo di firma.</p>
+<h2>Parliamoci chiaro</h2>
+<ul><li>Non tutte le app funzionano correttamente.</li><li>Le app cifrate scaricate dall'App Store non possono essere eseguite: per questo l'esempio usa un'app open source.</li><li>Le finestre e le altre funzioni per iPad sono su iPadOS.</li><li>Secondo l'informativa sulla privacy della pagina, ALink Space invia il proprio registro di esecuzione a log.alinkgram.com per correggere i problemi (eliminato dopo 16 giorni), senza certificati, password né dati delle app.</li></ul>
+<p>Domande: support@alinkgram.com. Pagina ufficiale: <a href="https://alinkgram.com/it/space/">ALink Space</a>.</p>
+<p>Di nuovo, per trasparenza: ha scritto questo articolo Chao Zhang, sviluppatore di ALink Space.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
