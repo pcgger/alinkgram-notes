@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Antiquar in Freiburg und die Sammlergruppen auf Telegram: Stichwort-Benachrichtigungen mit Webhook, Texterkennung in Bildern und Favoriten mit Unterordnern in ALinkgram</title>
+<meta name="description" content="Wie ein Antiquar in Freiburg im Breisgau mit ALinkgram Angebote in Telegram-Sammlergruppen im Blick behält: Stichwort-Benachrichtigungen mit regulären Ausdrücken und Webhook, Suche nach Text in Fotos, Favoriten mit Kategorie und Unterkategorie sowie Gruppenvorschau vor dem Beitritt.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-antiquar-in-freiburg-stichwort-benachrichtigungen-webhook-texterkennung-in-bildern-favoriten-unterordner-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Ein Antiquar in Freiburg und die Sammlergruppen auf Telegram: Stichwort-Benachrichtigungen mit Webhook, Texterkennung in Bildern und Favoriten mit Unterordnern in ALinkgram</h1>
+<p>Herr Albrecht führt ein kleines Antiquariat in der Freiburger Altstadt. Neben dem Ladengeschäft ist er in gut zwanzig Telegram-Gruppen unterwegs: Sammlerkreise für alte Landkarten, Gruppen für Nachlassauflösungen in Südbaden, ein Kanal eines Auktionshauses und mehrere Tauschgruppen für Erstausgaben. Wer dort ein gesuchtes Stück anbietet, hat es oft innerhalb einer Stunde verkauft. Alle Gruppen ständig mitzulesen, schafft er zwischen Kundschaft und Katalogarbeit nicht. Dieser Text beschreibt anhand der Angaben auf der Website, wie er ALinkgram dafür einsetzt.</p>
+<p>Offenlegung: Wir sind die Entwickler von ALinkgram und schreiben hier also über unsere eigene App. ALinkgram ist ein inoffizieller Telegram-Client eines Drittanbieters für iPhone und iPad und steht in keiner Verbindung zu Telegram. Man meldet sich mit dem eigenen Telegram-Konto an, und die Chats bleiben mit den offiziellen Telegram-Apps synchron.</p>
+<h2>Stichwort-Benachrichtigungen über alle Gruppen hinweg</h2>
+<p>Die <a href="https://alinkgram.com/#features">Stichwort-Benachrichtigungen</a> überwachen alle Gruppen und Privatchats; Kanäle lassen sich optional dazunehmen. Herr Albrecht hat Begriffe wie „Merian“, „Homann“ und „Kupferstich“ hinterlegt. Weil reguläre Ausdrücke unterstützt werden, reicht ein Muster wie „Erstausg(abe|\.)“, um beide Schreibweisen zu erfassen, und „Schwarzwald.*Karte“ fängt Angebote ab, in denen beides vorkommt. Laut Website gehören die Stichwort-Benachrichtigungen zu ALinkgram Pro.</p>
+<p>Treffer lassen sich zusätzlich an einen beliebigen Webhook weiterleiten. Sein Neffe hat ihm dafür einen einfachen Webhook eingerichtet, der jeden Treffer als Zeile in eine Tabelle schreibt. So sieht Herr Albrecht am Abend, was tagsüber angeboten wurde, auch wenn er eine Benachrichtigung verpasst hat.</p>
+<h2>Text in Fotos finden</h2>
+<p>Viele Anbieter fotografieren einfach die Titelseite oder ein Inventarblatt. ALinkgram erkennt Wörter in Screenshots, Plakaten und abfotografierten Tabellen direkt auf dem Telefon. Sucht er nach „Breisgau 1790“, findet er auch das Foto einer handgeschriebenen Liste aus einer Haushaltsauflösung, in der dieser Titel steht.</p>
+<h2>Favoriten mit Kategorie und Unterkategorie</h2>
+<p>Interessante Angebote, Preisbeispiele und Kontakte von Händlern legt er in den Favoriten ab, sortiert nach Kategorie und Unterkategorie: „Karten › Baden“, „Karten › Elsass“, „Bücher › Reiseliteratur“. Die Favoriten werden über seine eigene Telegram-Cloud zwischen Geräten synchronisiert, ohne zusätzlichen Server. Im eigenen Saved-Tab blättert er Fotos eines Ordners im Vollbild durch und kann die Inhalte nach Anhangstyp exportieren, etwa nur die Fotos für eine Zustandsbeschreibung.</p>
+<h2>Vor dem Beitritt prüfen</h2>
+<p>Wird er in eine neue Tauschgruppe eingeladen, schaut er sich vorher die Vorschau an: Mitgliederzahl, Aktivität, Werbeanteil und wie viele Leute er bereits kennt. Gruppen, die fast nur aus Werbung bestehen, lässt er aus.</p>
+<h2>Kleinigkeiten, die helfen</h2>
+<ul><li>Für häufige Antworten („Ist das Stück noch zu haben? Bitte Fotos vom Einband“) nutzt er gespeicherte Schnellantworten.</li><li>Chats mit Stammanbietern bekommen private Notizen und farbige Etiketten, nach denen er filtern kann.</li><li>Bei Nachrichten von Unbekannten, die sofort über Zahlungen oder Bestätigungscodes reden, zeigt die App abgestufte Warnungen.</li></ul>
+<p>Laut Website gehören einige erweiterte Funktionen zu ALinkgram Pro; Pro schaltet unbegrenzte KI, automatische Werbeerkennung, Stichwort-Benachrichtigungen, mehrere NAS, integriertes Tailscale und mehr frei.</p>
+<p>Download: <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram im App Store</a>. Alle Funktionen unter <a href="https://alinkgram.com/#features">alinkgram.com/#features</a>, Fragen und Antworten unter <a href="https://alinkgram.com/#support">alinkgram.com/#support</a>.</p>
+<p>Fragen und Rückmeldungen gern in der ALinkgram-Community: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>. ALinkgram ist ein inoffizieller Telegram-Client eines Drittanbieters und steht in keiner Verbindung zu Telegram.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

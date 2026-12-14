@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joining parents' phone clips into one end-of-season video for a youth football team: clip order, frame size and the stated limits of Merge Videos in ALink Tools</title>
+<meta name="description" content="A volunteer coach combines short match clips filmed on different phones into one video in the browser with the ALink Tools Merge Videos page: clip order, output size, MP4 or WebM, repetitions, and the limits the page lists.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/joining-parents-phone-clips-into-one-end-of-season-video-for-a-youth-football-team-clip-order-frame-size-and-the-stated-limits-of-merge-videos-in-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Joining parents' phone clips into one end-of-season video for a youth football team: clip order, frame size and the stated limits of Merge Videos in ALink Tools</h1>
+<p>Tom coaches an under-10 football team on Saturday mornings in Leeds. Over the season, parents have sent him dozens of short clips from the touchline: a first goal, a save, the team huddle before the cup match. Some were filmed upright on a phone, some sideways, one on an old camera. For the end-of-season awards evening he wants a single video he can play from a laptop in the clubhouse. He does not want to install an editor or upload children's footage to an unfamiliar service. The <a href="https://tools.alinkgram.com/merge-videos/">Merge Videos</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a> fits that job reasonably well, provided you read its limits.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page says it does</h2>
+<p>Merge Videos joins clips from phones, cameras or screen recordings into one video, and it runs in the browser. The page states that files are never uploaded: each clip is read, decoded and encoded on the device using WebCodecs. Clips of different sizes are fitted into one frame size, with black bars where the shapes differ. Clips without sound get silence, so audio and picture stay in step across the whole file.</p>
+<h2>The steps</h2>
+<ol>
+<li>Drop two or more clips onto the page. MP4, MOV, M4V, MKV and WebM are accepted.</li>
+<li>Use the arrows to put the clips in order. Tom goes in match order, then ends with the team photo clip.</li>
+<li>Choose the output size: the same as the first clip, 1920 × 1080, 1280 × 720, 1080 × 1920 for vertical, or 1080 × 1080 square. Because most of his clips are landscape, he picks 1920 × 1080 and accepts that the upright clips will have bars at the sides.</li>
+<li>Choose MP4 (H.264) or WebM (VP9), and a quality level from very high to low. He uses MP4 at High, since the clubhouse laptop plays MP4 without fuss.</li>
+<li>Press Merge, wait for the progress bar, preview, and download.</li>
+</ol>
+<p>There is also a repetitions setting from 1× to 10× for repeating a clip or the whole sequence, but the page notes that repeated exports are limited to 3 minutes. Tom leaves it at 1×.</p>
+<h2>Limits listed on the page</h2>
+<ul><li>Every clip is re-encoded, so merging takes roughly as long as playing the clips, or less on devices with hardware acceleration.</li><li>There are no transitions. Clips are joined back to back.</li><li>It needs a browser with WebCodecs: Chrome or Edge 94+, Safari 26+ or Firefox 130+ on desktop. Some mobile browsers cannot encode video.</li><li>The whole output is held in memory until download, so very long or 4K material (over about 2 GB) may fail on devices with little RAM.</li><li>There is no fixed clip count; the merged video simply has to fit in memory.</li></ul>
+<p>Tom has about nine minutes of footage in total, so he does the merge on his home laptop rather than his phone and keeps the tab open until it finishes.</p>
+<h2>Related pages</h2>
+<p>The same page also includes a simple multitrack timeline (up to 12 clips, 90 seconds and 192 MiB in total) for text clips and an audio track, if a plain join is not enough. For titles under each clip there is <a href="https://tools.alinkgram.com/add-subtitles-to-video/">Add Subtitles to Video</a>; to shrink the result for a group chat, <a href="https://tools.alinkgram.com/resize-video/">Resize Video</a>; and for a photo slideshow to play after the clips, <a href="https://tools.alinkgram.com/images-to-video/">Images to Video</a>.</p>
+<p>The full list of video, image and PDF tools is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
