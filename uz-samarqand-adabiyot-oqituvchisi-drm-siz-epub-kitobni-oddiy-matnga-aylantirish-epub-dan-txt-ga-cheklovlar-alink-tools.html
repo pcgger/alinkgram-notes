@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samarqandlik adabiyot o‘qituvchisi DRM siz EPUB kitobni oddiy matnga aylantiradi: ALink Tools’dagi «EPUB dan TXT ga» vositasi va uning cheklovlari</title>
+<meta name="description" content="Samarqanddagi maktab o‘qituvchisi DRM siz EPUB kitobdan dars uchun oddiy matn oladi: ALink Tools’dagi EPUB dan TXT ga vositasi brauzer tabida ishlaydi, faylni serverga yuklamaydi. Qadamlar, nima saqlanadi va cheklovlar (32 MB, 200 spine hujjati, DRM).">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/uz-samarqand-adabiyot-oqituvchisi-drm-siz-epub-kitobni-oddiy-matnga-aylantirish-epub-dan-txt-ga-cheklovlar-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Samarqandlik adabiyot o‘qituvchisi DRM siz EPUB kitobni oddiy matnga aylantiradi: ALink Tools’dagi «EPUB dan TXT ga» vositasi va uning cheklovlari</h1>
+<p>Oshkora: men ALink Tools dasturchisi Chao Zhangman, bu maqola o‘z loyiham haqida. Vosita qanday ishlashi haqidagi barcha ma’lumotlar uning sahifasidan olingan: <a href="https://tools.alinkgram.com/uz/epub-to-txt/">ALink Tools’dagi EPUB dan TXT ga</a>. Barcha vositalar ro‘yxati: <a href="https://tools.alinkgram.com/">tools.alinkgram.com</a>.</p>
+<h2>Vaziyat</h2>
+<p>Dilnoza Samarqanddagi maktabda o‘zbek adabiyotidan dars beradi. U o‘quvchilar uchun mualliflik huquqi muddati tugagan klassik asarlardan parchalar tayyorlaydi, o‘zi yozgan metodik qo‘llanmani esa EPUB formatida saqlaydi. Darsga tayyorlanayotganda unga kitobning faqat matni kerak: parcha olish, savollar qo‘shish, so‘zlarni sanash yoki matnni oddiy muharrirda ochish uchun. Elektron kitob o‘quvchi ilovasidan matnni bo‘limma-bo‘lim nusxalash esa ko‘p vaqt oladi.</p>
+<h2>Vosita nima qiladi</h2>
+<p>Sahifada aytilishicha, siz hajmi 32 MB dan oshmaydigan bitta .epub faylini tanlaysiz. Sahifa kitobni shu brauzer tabida ochadi, matnni spine tartibida o‘qiydi va UTF-8 .txt faylini yuklab olishga imkon beradi. Fayl serverga yuklanmaydi: arxivni ochish ham, matnni ajratish ham shu tabda bajariladi. Arxivni ochish uchun litsenziyalar sahifasida keltirilgan o‘zgartirilmagan JSZip (MIT) ishlatiladi.</p>
+<p>EPUB aslida HTML yoki XHTML hujjatlari va o‘qish tartibini ko‘rsatadigan paket faylidan iborat ZIP arxiv. Vosita spine hujjatlarini tartib bilan o‘qiydi va ularning ko‘rinadigan matnini yozadi. Natija LF qator yakunlari bilan, bayt tartibi belgisiz UTF-8 oddiy matn bo‘ladi.</p>
+<h2>Dilnozaning qadamlari</h2>
+<ol>
+<li>Maktab kompyuterida ALink Tools’dagi EPUB dan TXT ga sahifasini ochadi.</li>
+<li>Qo‘llanmaning .epub faylini tanlaydi.</li>
+<li>«Ogohlantirishlar bilan aylantirildi» degan xabar chiqsa, ajratilgan matnni diqqat bilan tekshiradi.</li>
+<li>TXT faylni saqlaydi va undan dars uchun kerakli parchalarni oladi.</li>
+</ol>
+<p>Bob sarlavhalari haqida: spine hujjatlarida ko‘rinadigan sarlavha matni oddiy matn sifatida qoladi, faqat vizual uslub saqlanmaydi. Dilnoza uchun bu yetarli, chunki u parchalarni bob nomlari bo‘yicha topadi.</p>
+<h2>Cheklovlar</h2>
+<ul><li>Bir vaqtda faqat bitta .epub fayli, ko‘pi bilan 32 MB va ko‘pi bilan 200 ta spine hujjati.</li><li>Ajratilgan matn 2,000,000 belgi bilan cheklangan.</li><li>META-INF/encryption.xml bo‘lgan kitoblar, jumladan faqat shriftlarni shifrlaydiganlari ham, rad etiladi. Parol bilan himoyalangan ZIP arxivlari ham qabul qilinmaydi.</li><li>Vosita DRM ni olib tashlamaydi va chetlab o‘tmaydi. Kitobingiz qulflangan bo‘lsa, DRM siz o‘qishga ruxsatingiz bor nusxadan foydalaning.</li><li>Tasvirlar, muqovalar, shriftlar, CSS, audio va video tashlab ketiladi. Jadvallar, ro‘yxatlar va sarlavhalar matnga tekislanadi; izohlar, sahifa ro‘yxatlari va navigatsiya hujjatlari to‘liq bo‘lmasligi yoki yo‘qolishi mumkin.</li><li>Natija maketni saqlaydigan eksport emas, vosita to‘liq elektron kitob o‘quvchisi ham emas. Ishlatishdan oldin natijani ko‘rib chiqing.</li></ul>
+<h2>Boshqa vosita qachon kerak</h2>
+<p>Sahifaning o‘zi maslahat beradi: kitobni chop etish uchun sahifalangan PDF kerak bo‘lsa, EPUB dan PDF ga vositasidan foydalaning; matnli PDF dan matn kerak bo‘lsa, PDF dan matnga vositasi bor. Dilnoza qo‘llanmaning bosma nusxasini tayyorlaganda EPUB dan PDF ga vositasini, matn bilan ishlaganda esa EPUB dan TXT ga vositasini ishlatadi.</p>
+<p>Savol va takliflar: support@alinkgram.com.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
