@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrinking a scanned lease and utility bills for a rental application portal: modes, render scale and honest limits in the ALink Tools Compress PDF page</title>
+<meta name="description" content="A walkthrough of the Compress PDF page on ALink Tools for someone uploading scanned documents to a size-limited portal: in-browser processing, Auto, Downscale Pages and Lossless Structure Cleanup modes, render scale and JPEG quality, and the page&#x27;s own notes on text, signatures and encrypted files.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/shrinking-a-scanned-lease-and-utility-bills-for-a-rental-application-portal-modes-render-scale-and-honest-limits-in-the-alink-tools-compress-pdf-page.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Shrinking a scanned lease and utility bills for a rental application portal: modes, render scale and honest limits in the ALink Tools Compress PDF page</h1>
+<p>Daniel is applying for a new flat, and the letting agency's portal wants proof of address and income as PDFs of no more than 2 MB each. His scanner app produced a 14 MB PDF of his current lease and a 9 MB file of three utility bills. He did not want to send documents with his address and account numbers to an unknown website, so he used the <a href="https://tools.alinkgram.com/compress-pdf/">Compress PDF page</a> on ALink Tools. This note describes the page, sticking to what the page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>Where the file goes</h2>
+<p>The page says it reduces file size locally in browser memory and that files are never uploaded. Rendering and PDF assembly use locally bundled Mozilla PDF.js and pdf-lib. For scans of a lease and bills, that was the main reason Daniel picked it.</p>
+<h2>Three modes</h2>
+<p>Auto tries both lossless cleanup and downscaling and keeps the smaller result. Downscale Pages, which the page recommends for scans and photo PDFs, renders each page and re-encodes it as a compact JPEG page; the page says this can shrink large scanned PDFs by 60% to 90%, but turns selectable text and hyperlinks into page images. Lossless Structure Cleanup strips metadata and packs object streams without changing text or images; it keeps text selectable, but the page is upfront that savings on clean text PDFs are modest, typically 5% to 20%.</p>
+<p>Daniel's files were pure scans, so he chose Downscale Pages.</p>
+<h2>Render scale and JPEG quality</h2>
+<p>Render scale can be 1.0x for the smallest file, 1.25x as a balance, or 1.5x for sharper text. JPEG quality defaults to 68%. For getting a scan under 1 or 2 MB, the page suggests Downscale Pages with render scale at 1.0x or 1.25x and JPEG quality at 60% to 70%. At 1.25x and 65%, the lease came out under the portal's limit and the small print was still legible when Daniel zoomed in.</p>
+<h2>Limits worth knowing</h2>
+<p>The page never returns a file larger than the original: if no smaller version is found, you get the original back. It shows exact before-and-after byte sizes. Encrypted, password-protected PDFs block access, so the password has to be removed locally beforehand. The page also explains why a browser tool does not re-compress embedded fonts and vectors the way heavy desktop software can.</p>
+<p>There are extra options too. A fast web view copy can be made for unencrypted PDFs up to 16 MiB, with a note that it may be larger and that existing digital signatures may become invalid. A visual PDF/A-2b archive copy stores pages as images, supports up to 25 pages at 144 DPI, and the page advises keeping the source for editable text, links, forms and signatures.</p>
+<h2>A short checklist</h2>
+<ol>
+<li>Use Downscale Pages for scans and Lossless Structure Cleanup for text PDFs you need to search.</li>
+<li>Zoom in on small print before uploading.</li>
+<li>Keep the original file, especially if it carries a digital signature.</li>
+</ol>
+<p>Related pages include <a href="https://tools.alinkgram.com/merge-pdf/">Merge PDF</a> and <a href="https://tools.alinkgram.com/split-pdf/">Split PDF</a>. Other PDF, image and text tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
