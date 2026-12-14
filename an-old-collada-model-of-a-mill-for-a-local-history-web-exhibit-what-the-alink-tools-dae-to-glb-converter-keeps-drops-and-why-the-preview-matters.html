@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An old COLLADA model of a mill for a local history web exhibit: what the ALink Tools DAE to GLB converter keeps, drops, and why the preview matters</title>
+<meta name="description" content="A walkthrough of the DAE to GLB page on ALink Tools for a volunteer at a small history society: local in-browser conversion, Z-up to Y-up, the 3D preview, file size limit, and the page&#x27;s own notes on textures, animations and supported COLLADA versions.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/an-old-collada-model-of-a-mill-for-a-local-history-web-exhibit-what-the-alink-tools-dae-to-glb-converter-keeps-drops-and-why-the-preview-matters.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>An old COLLADA model of a mill for a local history web exhibit: what the ALink Tools DAE to GLB converter keeps, drops, and why the preview matters</h1>
+<p>Tom volunteers for a local history society that runs a small website about the town's industrial past. Years ago, a member built a 3D model of the old water mill and exported it from a modelling program as a .dae (COLLADA) file. The society now wants to show the mill in an interactive viewer on a new exhibit page, and the web viewer they picked expects GLB. Tom used the <a href="https://tools.alinkgram.com/dae-to-glb/">DAE to GLB converter</a> on ALink Tools. This note describes the page, sticking to what the page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the formats are</h2>
+<p>The page describes COLLADA as an XML scene format used by older exporters, SketchUp and some game tools, and GLB as the usual compact package for web 3D and game engines. It uses a local three.js Collada loader in the browser. It says files are never uploaded and that it makes no external fetches: it does not request image or geometry files referenced beside the DAE.</p>
+<h2>Step 1: add the DAE</h2>
+<p>You drop one .dae file, up to 40 MB. Before converting, there is an option to convert between Z-up and Y-up. The page explains that CAD and 3D-printing files are usually Z-up, while glTF and most game engines are Y-up. Tom's mill initially appeared lying on its side in the preview, which is the typical sign that this option needs switching.</p>
+<h2>Step 2: check the preview</h2>
+<p>The preview lets you drag to orbit, pinch or scroll to zoom, and right-drag or two-finger drag to pan. There are wireframe and auto-rotate toggles, a reset view button, and counts for vertices, triangles and meshes, plus the bounding box in model units. The page asks you to treat the preview as what will be in the GLB.</p>
+<h2>What does not survive</h2>
+<p>This is the part Tom needed to read carefully. Linked texture files on disk or on the web are ignored, because the page does not fetch them. Data already inside the DAE can be used, and materials are embedded in the GLB when they were already inside the DAE. Missing textures, cameras and animations are not reconstructed, and animations, cameras and lights may be dropped. If the preview is untextured, the GLB will be too. The mill's stone texture had been a separate JPG next to the DAE, so the converted model came out plain grey. The society decided a clean grey model was fine for the exhibit, with photos of the real mill beside it.</p>
+<h2>Supported files</h2>
+<p>The loader targets common COLLADA 1.4 meshes. The page says unusual extensions, encrypted files, or scenes without vertices will fail with an error.</p>
+<h2>A short checklist</h2>
+<ol>
+<li>Fix orientation with the Z-up / Y-up option before downloading.</li>
+<li>Compare the triangle count with what your web viewer can handle.</li>
+<li>Expect a plain model if textures were stored as separate files.</li>
+</ol>
+<p>For other formats, see the <a href="https://tools.alinkgram.com/obj-to-glb/">OBJ to GLB</a> and <a href="https://tools.alinkgram.com/3d-model-viewer/">3D Model Viewer</a> pages. Other 3D, image and PDF tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
