@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marking every page of a tenants' association draft budget as DRAFT before it circulates: text or logo, tiled placement, opacity, and why Watermark PDF in ALink Tools is not a security feature</title>
+<meta name="description" content="A tenants&#x27; association treasurer stamps a draft budget PDF with a DRAFT watermark in the browser using the ALink Tools Watermark PDF page: pages, text or logo, size, opacity, angle, placement, and the limits the page lists.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/marking-every-page-of-a-tenants-association-draft-budget-as-draft-before-it-circulates-text-or-logo-tiled-placement-opacity-and-why-watermark-pdf-in-alink-tools-is-not-a-security-feature.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Marking every page of a tenants' association draft budget as DRAFT before it circulates: text or logo, tiled placement, opacity, and why Watermark PDF in ALink Tools is not a security feature</h1>
+<p>Marek is the volunteer treasurer of a tenants' association for a block of about sixty flats. Each autumn he prepares a draft budget for the coming year and sends it to the committee before the general meeting. Last year an early version was forwarded to residents and treated as final, which led to a long evening of explaining. This year he wants every page clearly marked DRAFT, and he wants to do it without installing a PDF editor or uploading the association's figures to an unknown service. The <a href="https://tools.alinkgram.com/watermark-pdf/">Watermark PDF</a> page in <a href="https://tools.alinkgram.com/">ALink Tools</a> does this in the browser.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>What the page offers</h2>
+<p>Watermark PDF adds a text watermark such as "CONFIDENTIAL" or "DRAFT", or a logo, to every page or selected pages, with control over size, colour, opacity, angle and tiling. The page states that it runs in the browser and files are never uploaded. It takes one PDF at a time.</p>
+<h2>The settings Marek used</h2>
+<ol>
+<li>He dropped the budget PDF onto the page.</li>
+<li>Pages: he left the field empty, which means all pages.</li>
+<li>Watermark type: Text, with the word DRAFT, font size 48, a grey colour and Bold switched on.</li>
+<li>Opacity: the default 30%, so the numbers underneath stay readable.</li>
+<li>Angle: 45°. The other choices are 0°, −45° and 90°.</li>
+<li>Placement: Tiled (repeat) instead of Center, so a cropped screenshot of one table still shows the mark. Top and Bottom are also available.</li>
+<li>He pressed Add watermark, checked the preview of the first page, and downloaded the result.</li>
+</ol>
+<p>For the final version after the meeting, he plans to switch to the Image (logo) type and place the association's small PNG logo at the bottom, with the image width set to 20% of the page width.</p>
+<h2>Limits — the page asks you to read them</h2>
+<ul><li>The watermark is placed on top of the page content. With high opacity it can hide text underneath, which is why Marek stayed at 30%.</li><li>The built-in font covers Latin, Greek and Cyrillic. Chinese, Japanese and Korean text downloads a self-hosted Noto Sans CJK font on first use (about 5.5–10.2 MB, then cached). Other scripts such as Arabic, Hebrew, Hindi, Thai and emoji are replaced with "?".</li><li>The text or image is drawn onto the pages and is not a separate layer that can be switched off, but someone with a PDF editor can still remove it. **It is not a security feature.** Marek's covering email still says the figures are provisional.</li><li>Password-protected PDFs must be unlocked first, and digital signatures become invalid when a signed PDF is changed. So he watermarks before anyone signs anything.</li></ul>
+<h2>Related pages</h2>
+<p>To number the pages for the meeting, there is <a href="https://tools.alinkgram.com/add-page-numbers-pdf/">Add Page Numbers</a>; to restrict who can open the file, <a href="https://tools.alinkgram.com/protect-pdf/">Protect PDF</a>; and to merge the budget with last year's accounts, <a href="https://tools.alinkgram.com/merge-pdf/">Merge PDF</a>.</p>
+<p>The full list of PDF, image and media tools is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
