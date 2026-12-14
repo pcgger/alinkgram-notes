@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sending iPhone photos to a council planning portal that accepts JPG files: HEIC to JPG in the browser, quality settings, batch size, Live Photos and EXIF in ALink Tools</title>
+<meta name="description" content="A homeowner preparing a small extension application needs to upload iPhone photos to a portal that rejects .heic files. How the HEIC to JPG converter in ALink Tools handles it in the browser: JPG or PNG output, the quality slider, batches and ZIP download, what happens to Live Photos, and why EXIF is stripped.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/sending-iphone-photos-to-a-council-planning-portal-that-accepts-jpg-files-heic-to-jpg-in-the-browser-quality-batches-live-photos-and-exif-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Sending iPhone photos to a council planning portal that accepts JPG files: HEIC to JPG in the browser, quality settings, batch size, Live Photos and EXIF in ALink Tools</h1>
+<p>Disclosure: I'm the developer, Chao Zhang, and ALink Tools is my own project. Everything below about how the tool behaves is taken from the tool page itself: <a href="https://tools.alinkgram.com/heic-to-jpg/">HEIC to JPG in ALink Tools</a>.</p>
+<h2>The situation</h2>
+<p>Gareth is applying for permission to build a small rear extension on his terraced house in Cardiff. The local council's planning portal asks for photos of the existing rear elevation, the garden boundary and the neighbouring windows. He took twenty-odd photos on his iPhone, tried to upload them from a library computer, and the portal refused every single one: it accepts JPG files, and the iPhone had saved them as .heic.</p>
+<p>Apple devices save photos in HEIC (High Efficiency Image Container) by default to save storage space, but many web forms, Windows applications and older image editors still expect standard JPEG files. That gap is exactly what this tool is for.</p>
+<h2>How the conversion works</h2>
+<p>The HEIC to JPG page converts .heic and .heif photos to JPG locally in your browser. According to the page, it bundles a WebAssembly build of the libheif decoder inside the page, so decoding happens on your own device. The photos stay in device memory and are not uploaded to a server. For Gareth, that mattered: the photos show his neighbours' windows, and he did not want them sitting on some unknown conversion service.</p>
+<p>The steps are simple:</p>
+<ol>
+<li>Choose the output format (JPG or PNG) and set the JPEG quality.</li>
+<li>Drop one or more .heic or .heif files into the box, or tap to choose photos from the device.</li>
+<li>Save the converted images one by one, or use Download All (ZIP) for the whole batch.</li>
+</ol>
+<h2>Choosing a quality setting</h2>
+<p>The quality slider starts at 90%. The page explains why the JPG can end up larger than the original: HEIC uses HEVC compression, which stores roughly the same detail in about half the bytes. High settings of 90 to 95% keep detail but produce bigger files; 80 to 85% keeps sizes compact. The planning portal had a per-file size limit, so Gareth used 85% for the wide shots and kept 90% for the two close-ups of the boundary wall where detail matters.</p>
+<h2>Batches and memory</h2>
+<p>Because decoding runs on your own CPU and RAM, there is no upload queue. The page is honest that very large photos or batches of several dozen depend on your browser tab's memory, and that 10 to 30 photos per batch works most reliably on phones and laptops. Gareth split his photos into two batches and downloaded each as a ZIP.</p>
+<h2>Live Photos and EXIF</h2>
+<p>Two things surprised him, and both are documented on the page:</p>
+<ul><li><strong>Live Photos</strong>: the converter extracts the primary still frame. The paired MOV clip is not included in the JPG output.</li><li><strong>EXIF</strong>: when photos are re-encoded in the browser, camera EXIF metadata is stripped by default. For a public planning file this was welcome, since it removes location data. If you actually need the capture date as evidence, note it separately before converting. For existing JPEGs, the page points to the EXIF Remover tool to inspect or remove metadata.</li></ul>
+<h2>Limits worth repeating</h2>
+<ul><li>HEIC and HEIF in; JPG or PNG out. It does not edit, crop or annotate photos.</li><li>Large batches depend on available browser memory.</li><li>Live Photo motion and EXIF data do not carry over.</li></ul>
+<p>The converter is one of many browser tools on <a href="https://tools.alinkgram.com/">ALink Tools</a>; related ones include an image resizer and an image compressor for portals with strict size limits.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
