@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repórter de rádio comunitária em Fortaleza tira o áudio de entrevistas gravadas em vídeo: M4A sem recodificar, WAV para edição, MP3 e os limites do Extrair áudio de vídeo no ALink Tools</title>
+<meta name="description" content="Uma repórter de rádio comunitária em Fortaleza extrai o áudio de entrevistas gravadas em vídeo no celular com o Extrair áudio de vídeo do ALink Tools: roda no navegador, o vídeo não é enviado, M4A copia o AAC sem perdas, WAV para edição, MP3 de 128 a 320 kbps, e os limites.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pt-br-reporter-de-radio-comunitaria-em-fortaleza-extrair-audio-de-entrevista-em-video-m4a-sem-recodificar-wav-mp3-limites-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Repórter de rádio comunitária em Fortaleza tira o áudio de entrevistas gravadas em vídeo: M4A sem recodificar, WAV para edição, MP3 e os limites do Extrair áudio de vídeo no ALink Tools</h1>
+<p>Transparência: sou o desenvolvedor do ALink Tools, Chao Zhang, e este texto fala de um projeto meu. Tudo o que descrevo sobre a ferramenta vem da própria página: <a href="https://tools.alinkgram.com/pt-br/extract-audio-from-video/">Extrair áudio de vídeo no ALink Tools</a>. A lista de todas as ferramentas fica em <a href="https://tools.alinkgram.com/">tools.alinkgram.com</a>.</p>
+<h2>A situação</h2>
+<p>Joana é repórter voluntária de uma rádio comunitária no bairro do Pirambu, em Fortaleza. Quase todas as entrevistas que ela faz — com a dona da quitanda, com o pessoal da escolinha de futebol, com os pescadores — são gravadas em vídeo no celular, porque é o que está à mão. Só que a rádio precisa de áudio: o editor monta o programa numa estação de edição, e a reprise vai para o player do site da rádio.</p>
+<p>Antes, Joana mandava o vídeo inteiro por aplicativo de mensagens para o editor, que extraía o som no computador da rádio. Agora ela mesma faz isso no navegador.</p>
+<h2>Como ela usa</h2>
+<ol>
+<li>Abre a página e solta o vídeo (MP4, MOV, WebM ou MKV — um vídeo por vez). A ferramenta detecta e mostra o codec de áudio.</li>
+<li>Escolhe o formato de saída.</li>
+<li>Clica em Extrair áudio, ouve a prévia e baixa o arquivo.</li>
+</ol>
+<p>Tudo roda no navegador: o vídeo nunca é enviado. Como só a faixa de áudio é processada, a extração é rápida.</p>
+<h2>Qual formato para cada uso</h2>
+<ul><li><strong>M4A para o arquivo da rádio</strong>: a maioria dos vídeos MP4 e MOV guarda o som em AAC. Escolhendo M4A, esse fluxo AAC é copiado para um arquivo novo sem recodificar, então o áudio fica idêntico ao original e a extração leva segundos. É o que Joana usa para guardar a entrevista bruta.</li><li><strong>WAV para a edição</strong>: quando o editor vai cortar e mixar o programa, ela gera WAV, sem compactação (PCM de 16 bits). A página avisa que o WAV tem cerca de 10 MB por minuto.</li><li><strong>MP3 para o player do site</strong>: para a reprise, MP3 recodificado com o codificador LAME, na taxa escolhida entre 128, 192, 256 e 320 kbps. A página recomenda 192 kbps ou mais para música — útil quando a entrevista tem um trecho de forró ao vivo.</li></ul>
+<p>Por baixo, a ferramenta usa a biblioteca de código aberto mediabunny, o decodificador de áudio WebCodecs do navegador e, quando o navegador não tem codificador próprio de MP3 ou AAC, pequenos codificadores WebAssembly (LAME e o codificador AAC do FFmpeg, ambos com licença LGPL).</p>
+<h2>Limites, como a página descreve</h2>
+<ul><li>Precisa de um navegador com decodificação de áudio WebCodecs (Chrome/Edge 94+, Safari 26+, Firefox 130+), a não ser que o áudio seja PCM sem compactação.</li><li>Só a faixa de áudio principal é extraída; outras faixas de idioma são ignoradas.</li><li>Se a fonte for Opus, Vorbis ou MP3 e você escolher M4A, o áudio é recodificado; só o AAC é copiado sem perdas.</li><li>Gravações muito longas podem esgotar a memória no celular. Um vídeo de uma hora funciona na maioria dos computadores, então Joana deixa as reuniões longas da associação de moradores para o computador da rádio.</li></ul>
+<h2>O combinado na rádio</h2>
+<p>Uma regra da própria rádio, não da ferramenta: Joana só extrai e publica o áudio de quem autorizou a gravação. E, para cortar só um trecho depois, a página relaciona outras ferramentas de vídeo e áudio do mesmo site.</p>
+<p>Página da ferramenta: <a href="https://tools.alinkgram.com/pt-br/extract-audio-from-video/">Extrair áudio de vídeo</a> · Todas as ferramentas: <a href="https://tools.alinkgram.com/">tools.alinkgram.com</a></p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

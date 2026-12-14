@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大阪の専門学校講師が学生チームの自作アプリをROMごとに採点する：識別子のリセット、スナップショット、ROMごとの「ファイル」App（ALink Space）</title>
+<meta name="description" content="大阪の専門学校でiOSアプリ開発を教える講師が、ALink Space 1.0.3を使って学生チームの自作アプリをチームごとのROMで確認する方法。同じアプリの複数コピー、デバイス識別子のリセット、スナップショット、ROMの書き出し、そして正直な制限事項。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-osaka-senmon-gakkou-koushi-gakusei-team-no-jisaku-app-wo-rom-goto-ni-saiten-shikibetsushi-reset-snapshot-file-app-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>大阪の専門学校講師が学生チームの自作アプリをROMごとに採点する：識別子のリセット、スナップショット、ROMごとの「ファイル」App（ALink Space）</h1>
+<p>開示：私はALink Spaceの開発者のChao Zhangです。この記事は自分のアプリについて書いたものです。機能、要件、制限は、すべて公式ページ（<a href="https://alinkgram.com/ja/space/">alinkgram.com/ja/space/</a>）に書かれている内容に基づいています。</p>
+<h2>背景</h2>
+<p>大阪の専門学校でiOSアプリ開発の授業を担当している森先生は、学期末に学生チームの制作物を採点します。今年は6チームで、課題は「学内イベントの出欠管理アプリ」。どのチームも同じテンプレートから作り始めたため、バンドルIDが似ていて、同じ端末に入れると互いのデータが混ざってしまうことがありました。</p>
+<p>学生たちは自分たちで作ったアプリの暗号化されていない.ipaを提出し、採点のために先生の端末で動かすことを了承しています。森先生はALink Space 1.0.3で、チームごとにROMを分けることにしました。</p>
+<h2>ROMとは</h2>
+<p>ALink Spaceは、iPhoneとiPad上のROMでiOSアプリを実行します。ROMは1台ごとに独立したデバイスで、それぞれホーム画面、アプリ、データを持ちます。仮想マシンではありません。ハードウェアのエミュレーションでもなく、アプリはお使いのデバイス上でネイティブに動作します。動作環境はiOS 15以降で、パッケージは公式サイトから直接ダウンロードします。</p>
+<h2>チームごとに1つのROM</h2>
+<p>森先生は「チームA」から「チームF」まで6つのROMを作り、それぞれに提出された.ipaを「ファイル」から読み込んでインストールしました。署名は、個人のApple ID、開発者証明書、TrollStoreのいずれかを設定しておけば、アプリ内で自動的に行われます。</p>
+<p>同じアプリを複数のROMに入れても、データはそれぞれ独立しています。テンプレート由来で似た構成のアプリでも、チーム同士のデータが混ざることはなくなりました。</p>
+<h2>採点で使った機能</h2>
+<ul><li><strong>デバイス識別子のリセット</strong>：「初回起動時の案内画面がきちんと出るか」を確認するため、ROMに新しいデバイス識別子一式を割り当ててから起動し直しました。</li><li><strong>スナップショット</strong>：採点を始める前に各ROMのスナップショットを撮っておき、確認作業で出欠データを入力したあとは、その時点まで戻します。再採点のときも同じ状態から始められます。</li><li><strong>ROMごとの「ファイル」App</strong>：出欠データを書き出す機能を作ったチームもあり、書き出したファイルはそのROMの「ファイル」Appで確認できます。サイドバーのレイアウトはシステムの「ファイル」Appと同じです。</li><li><strong>iPadでのウインドウ表示</strong>：講評会では、iPad上のROMでアプリをウインドウで開き、サイズを変えながら画面の崩れを確認しました。</li></ul>
+<h2>講評のあとで</h2>
+<p>講評が終わったら、ROMをまるごとファイルに書き出して、バックアップとして学内のストレージに保存しています。翌年度に同じ課題を出すとき、比較の材料になります。</p>
+<h2>正直にお伝えしたいこと</h2>
+<ul><li>すべてのアプリが正しく動作するわけではありません。App Storeから入手した暗号化済みのアプリは実行できません。</li><li>ALink Spaceはアプリを一切提供しません。インストールできるのは、使用する権利をお持ちの暗号化されていないパッケージだけです。</li><li>有効期限などの制限は、署名方法のルールに従います。ウインドウなどのiPadの機能にはiPadOSが必要です。</li><li>ライセンスはデバイスに紐づきます。</li><li>問題の調査のため、ALink Spaceは自身の実行ログをlog.alinkgram.comに自動で送信し、ログは16日後に削除されます。証明書、パスワード、ライセンスコード、アプリのデータは含まれません。</li></ul>
+<p>ご質問やご要望は support@alinkgram.com まで。公式ページ：<a href="https://alinkgram.com/ja/space/">ALink Space</a></p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
