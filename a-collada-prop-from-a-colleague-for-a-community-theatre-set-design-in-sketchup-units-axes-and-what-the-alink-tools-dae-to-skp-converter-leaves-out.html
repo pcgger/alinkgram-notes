@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A COLLADA prop from a colleague for a community theatre set design in SketchUp: units, axes and what the ALink Tools DAE to SKP converter leaves out</title>
+<meta name="description" content="A walkthrough of the DAE to SKP page on ALink Tools for a volunteer set designer: in-browser conversion, source units and the Y-up option, softened edges, triangle limits, the SketchUp 2017 classic format, and the page&#x27;s own notes on textures, cameras and components.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/a-collada-prop-from-a-colleague-for-a-community-theatre-set-design-in-sketchup-units-axes-and-what-the-alink-tools-dae-to-skp-converter-leaves-out.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>A COLLADA prop from a colleague for a community theatre set design in SketchUp: units, axes and what the ALink Tools DAE to SKP converter leaves out</h1>
+<p>Rosa designs sets for a community theatre group. For a spring production she is planning the stage in SketchUp, and a friend who models props for a local game studio sent her a carved wooden throne as a .dae (COLLADA) file. Rosa's SketchUp setup has no COLLADA importer she trusts, so she used the <a href="https://tools.alinkgram.com/dae-to-skp/">DAE to SKP converter</a> on ALink Tools to get a .skp she could drop into the stage model. This note describes the page, sticking to what the page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>How it works</h2>
+<p>The page runs in your browser and says the file is never uploaded: reading the mesh and writing the .skp both happen in the tab. It loads the DAE with three.js, converts coordinates to SketchUp's inches and Z-up axes, and writes every triangle as a face with the open-source OpenSKP writer. The page notes that OpenSKP was built by reverse engineering the file format and is not affiliated with or endorsed by Trimble or SketchUp. Before you download, the new file is read back with OpenSKP to make sure it parses.</p>
+<h2>Step 1: units and axes</h2>
+<p>COLLADA has no reliable unit for every file, so the page defaults to metres and lets you choose centimetres, millimetres or inches. It also defaults to treating the source as Y-up, which COLLADA files often assume, and rotates it to SketchUp's Z-up. The page's advice is simple: change these if the model comes out the wrong size or lying on its side. Rosa's throne arrived the right way up but far too large, because her friend's studio works in centimetres.</p>
+<h2>Step 2: edges and limits</h2>
+<p>An option softens and smooths edges between triangles to hide the triangle lines in SketchUp. The soft limit is about 100,000 triangles, meshes over 500,000 triangles are refused, and zero-area triangles are skipped. The preview shows vertices, triangles, materials and size before you create the file.</p>
+<h2>What the .skp contains</h2>
+<p>The output is written in SketchUp 2017 classic format. The page says SketchUp 2017 and newer should open it, that older versions such as 2016 cannot, and that it has not been tested in desktop SketchUp. The mesh is what gets written: components, groups, layers or tags, textures, scenes, cameras, lights and animations are not created, and every triangle becomes a separate face. External texture or geometry files referenced by the DAE are not fetched. For a set design, a plain throne was enough to check sight lines and how much space the actors had around it; Rosa painted it a wood colour in SketchUp afterwards.</p>
+<h2>A short checklist</h2>
+<ol>
+<li>Ask the sender which units the DAE uses before converting.</li>
+<li>Keep high-detail props under the soft triangle limit.</li>
+<li>Group the imported mesh in SketchUp so it is easy to move around the stage.</li>
+</ol>
+<p>Related pages include <a href="https://tools.alinkgram.com/skp-to-dae/">SKP to DAE</a> and <a href="https://tools.alinkgram.com/glb-to-skp/">GLB to SKP</a>. Other 3D, image and PDF tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
