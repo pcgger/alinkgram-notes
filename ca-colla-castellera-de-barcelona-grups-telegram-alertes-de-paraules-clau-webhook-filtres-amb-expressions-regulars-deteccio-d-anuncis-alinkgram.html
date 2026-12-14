@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La junta d'una colla castellera de Barcelona i els grups de Telegram: alertes de paraules clau amb Webhook, filtres amb expressions regulars i detecció d'anuncis a ALinkgram</title>
+<meta name="description" content="Com el cap de logística d&#x27;una colla castellera de Barcelona fa servir ALinkgram per rebre avisos de paraules clau, enviar-los a un Webhook, amagar missatges amb filtres propis i reduir el correu brossa als grups oberts.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ca-colla-castellera-de-barcelona-grups-telegram-alertes-de-paraules-clau-webhook-filtres-amb-expressions-regulars-deteccio-d-anuncis-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>La junta d'una colla castellera de Barcelona i els grups de Telegram: alertes de paraules clau amb Webhook, filtres amb expressions regulars i detecció d'anuncis a ALinkgram</h1>
+<p>En Jordi és el responsable de logística d'una colla castellera de Barcelona. La colla té un grup de Telegram general amb més de dues-centes persones, un grup per als músics de gralla i timbal, un altre per a la canalla i les famílies, i un grup obert on escriu gent nova que vol venir a assajar. Entre tants missatges, el que li importa a ell és concret: canvis d'horari de l'assaig, el lloguer de l'autocar per a les diades i qualsevol menció de "lesió" o "farmaciola". Aquest article explica, segons el que descriu el web oficial, com ho organitza amb ALinkgram.</p>
+<p>Transparència: som els desenvolupadors d'ALinkgram, així que aquí descrivim la nostra pròpia aplicació. ALinkgram és un client de Telegram no oficial i de tercers per a iPhone i iPad, i no està afiliat a Telegram. Hi entres amb el teu propi compte de Telegram, de manera que els xats es mantenen sincronitzats amb les aplicacions oficials de Telegram.</p>
+<h2>Alertes de paraules clau a tots els xats</h2>
+<p>Les <a href="https://alinkgram.com/#features">alertes de paraules clau</a> d'ALinkgram cobreixen tots els grups i xats privats, i els canals de manera opcional. En Jordi hi ha afegit "autocar", "assaig" i "farmaciola". També admeten expressions regulars, així que una sola regla com `lesi[óo]|ferit` recull les dues formes que fa servir la gent quan escriu de pressa.</p>
+<h2>Enviar-ho a un Webhook</h2>
+<p>Les coincidències es poden reenviar a qualsevol Webhook. La colla té una petita fulla de càlcul compartida on la junta anota les incidències; en Jordi hi ha connectat el Webhook perquè cada avís de "farmaciola" quedi registrat amb el text del missatge i ningú hagi de copiar-lo a mà.</p>
+<h2>Filtres propis: amagar, plegar o atenuar</h2>
+<p>Al grup general hi ha missatges que no són per a ell, com les fotos repetides d'una diada. Amb els filtres personalitzats, també amb paraules clau i expressions regulars, pot amagar-los, plegar-los o només atenuar-los perquè no destorbin.</p>
+<h2>Correu brossa al grup obert</h2>
+<p>El grup obert rep de tant en tant enllaços d'invitació a altres grups, missatges en massa i comptes acabats de crear. ALinkgram detecta enllaços d'invitació, inundacions de missatges, correu brossa entre grups i comptes d'un sol ús. També reconeix textos semblants i imatges recomprimides: si en Jordi marca un anunci una vegada, les còpies reformulades i les imatges recomprimides també es detecten.</p>
+<p>Abans d'entrar a un grup desconegut que algú li recomana, en Jordi mira la previsualització: membres, activitat, proporció d'anuncis i persones que coneix.</p>
+<h2>Detalls pràctics</h2>
+<ul><li>Els fulls de l'assaig fotografiats es poden cercar pel text que contenen; el reconeixement es fa al telèfon.</li><li>A l'iPad, la vista dividida li permet tenir el grup general al costat d'un xat amb el cap de colla.</li><li>Els missatges desats es poden ordenar en carpetes de dos nivells, com "Diades › Autocars".</li></ul>
+<p>Segons el web, algunes funcions avançades formen part d'ALinkgram Pro; Pro desbloqueja IA il·limitada, detecció automàtica d'anuncis, alertes de paraules clau, diversos NAS, Tailscale integrat i més. Segons el web, les alertes de paraules clau i la detecció automàtica d'anuncis són funcions Pro.</p>
+<p>Descarrega: <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram a l'App Store</a>. Més detalls a <a href="https://alinkgram.com/#features">alinkgram.com/#features</a> i <a href="https://alinkgram.com/#more">alinkgram.com/#more</a>.</p>
+<p>Preguntes i comentaris són benvinguts a la comunitat d'ALinkgram: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>. ALinkgram és un client de Telegram no oficial i de tercers, i no està afiliat a Telegram.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
