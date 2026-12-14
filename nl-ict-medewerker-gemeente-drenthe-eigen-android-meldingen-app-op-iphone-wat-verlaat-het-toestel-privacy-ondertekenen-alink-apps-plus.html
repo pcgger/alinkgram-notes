@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een ICT-medewerker van een gemeente in Drenthe test de eigen Android-meldingenapp op een iPhone en kijkt eerst wat het toestel verlaat: privacy, ondertekenen en grenzen van ALink Apps+ 1.2.5</title>
+<meta name="description" content="Een ICT-medewerker van een kleine gemeente in Drenthe probeert de eigen Android-app voor meldingen openbare ruimte op een iPhone met ALink Apps+ 1.2.5. Eerst de privacyvragen: welke verbinding er is, wat statistieken bevatten. Daarna ondertekenen met een ontwikkelaarsaccount, camera, klembord en eerlijke grenzen.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-ict-medewerker-gemeente-drenthe-eigen-android-meldingen-app-op-iphone-wat-verlaat-het-toestel-privacy-ondertekenen-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Een ICT-medewerker van een gemeente in Drenthe test de eigen Android-meldingenapp op een iPhone en kijkt eerst wat het toestel verlaat: privacy, ondertekenen en grenzen van ALink Apps+ 1.2.5</h1>
+<p>Openheid: ik ben de ontwikkelaar van ALink Apps+, Chao Zhang, en dit stuk gaat over mijn eigen app. Alle functies, vereisten en grenzen hieronder komen van de officiële pagina: <a href="https://alinkgram.com/nl/apps/plus/">alinkgram.com/nl/apps/plus/</a>.</p>
+<h2>De situatie</h2>
+<p>Bart werkt op de ICT-afdeling van een kleine gemeente in Drenthe. De gemeente heeft een eigen Android-app laten bouwen waarmee buitendienstmedewerkers meldingen in de openbare ruimte vastleggen: een losliggende stoeptegel, een volle afvalbak, een kapotte lantaarnpaal. De app en het APK-bestand zijn van de gemeente. Maar een deel van de collega's heeft een dienst-iPhone, en de leverancier maakt voorlopig geen iOS-versie.</p>
+<p>Bart wil ALink Apps+ proberen, maar een gemeente stelt eerst de privacyvraag: wat gaat er van het toestel af?</p>
+<h2>Eerst de privacyvragen</h2>
+<p>Op de officiële pagina vond hij de antwoorden:</p>
+<ul><li>Wat je typt, je bestanden en de gegevens van je apps blijven op het toestel.</li><li>Gebruiksstatistieken en crashrapporten zijn uit te zetten in Instellingen, en ze bevatten nooit wat je typt, bestandsnamen of opdrachten. Bart zette ze op de testtoestellen uit.</li><li>Alleen om de Android-licentie op te halen, te activeren, te verlengen of over te zetten maakt de app verbinding met license-plus.alinkgram.com. Daarbij gaat er een sleutel mee die op het toestel voor de licentie is gemaakt, een handtekening en eventueel een ingevoerde activeringscode.</li><li>Er is geen account nodig.</li></ul>
+<p>Dat kon hij zo in zijn notitie voor de privacyfunctionaris zetten. Het Android-platform heeft een licentie nodig, die je in de app ophaalt of met een activeringscode activeert, en die werkt alleen op dat ene toestel.</p>
+<h2>Ondertekenen met het ontwikkelaarsaccount</h2>
+<p>TrollStore werkt niet op de dienst-iPhones, dus koos Bart de tweede installatiemanier: ondertekenen met het Apple-ontwikkelaarsaccount van de gemeente. Volgens de pagina:</p>
+<ol>
+<li>Voeg het toestel toe aan de apparatenlijst van het ontwikkelaarsaccount (UDID).</li>
+<li>Vink op developer.apple.com bij de App ID de opties Extended Virtual Addressing en Increased Memory Limit aan.</li>
+<li>Maak een nieuw provisioning-profiel voor die App ID en gebruik dat in je ondertekeningstool.</li>
+</ol>
+<p>De handtekening is een jaar geldig, dus hij hoeft niet elke week opnieuw te ondertekenen. Versie 1.2.5 is ongeveer 550 MB en vraagt iOS 15 of nieuwer.</p>
+<h2>Op straat</h2>
+<ul><li><strong>Camera</strong>: de meldingenapp gebruikt de camera van de iPhone voor de foto van de schade.</li><li><strong>Gedeeld klembord</strong>: het meldingsnummer kopiëren uit de Android-app en plakken in een iOS-mail aan de aannemer.</li><li><strong>Volledig scherm en gebaren</strong>: de app vult het scherm rond het Dynamic Island; onderaan staan Terug, Home en Recent, en vanaf de rand veeg je terug.</li><li><strong>Instelbare opslagruimte</strong>: met veel foto's per dag maakte Bart de Android-opslag groter.</li></ul>
+<h2>Eerlijke grenzen</h2>
+<ul><li>Zonder TrollStore is er geen vertaling naar de eigen code van het toestel, dus het draait langzamer dan met TrollStore.</li><li>Met een persoonlijke Apple ID draaien Android-apps in een compatibiliteitsmodus: trager, minder geheugen, grote apps mogelijk minder stabiel, en de handtekening verloopt na 7 dagen.</li><li>Installeer alleen APK's die van jou zijn of die je mag gebruiken. Hier is de app eigendom van de gemeente.</li></ul>
+<p>Vragen: support@alinkgram.com of de Telegram-groep <a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a>. Officiële pagina: <a href="https://alinkgram.com/nl/apps/plus/">ALink Apps+</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

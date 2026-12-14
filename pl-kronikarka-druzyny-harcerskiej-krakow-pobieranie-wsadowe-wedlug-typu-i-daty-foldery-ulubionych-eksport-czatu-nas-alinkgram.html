@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kronikarka drużyny harcerskiej z Krakowa porządkuje kilka lat zdjęć z Telegrama: pobieranie wsadowe według typu i daty, foldery ulubionych i eksport czatu do strony WWW (ALinkgram)</title>
+<meta name="description" content="Kronikarka krakowskiej drużyny harcerskiej zbiera w ALinkgram na iPhonie i iPadzie materiały z kilku lat: pobieranie wsadowe według typu i daty, zapis na domowym NAS według czatu i miesiąca, dwupoziomowe foldery ulubionych, wyszukiwanie tekstu na zdjęciach i eksport czatu do strony WWW.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pl-kronikarka-druzyny-harcerskiej-krakow-pobieranie-wsadowe-wedlug-typu-i-daty-foldery-ulubionych-eksport-czatu-nas-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Kronikarka drużyny harcerskiej z Krakowa porządkuje kilka lat zdjęć z Telegrama: pobieranie wsadowe według typu i daty, foldery ulubionych i eksport czatu do strony WWW (ALinkgram)</h1>
+<p>Ujawnienie: jestem deweloperem ALinkgram, Chao Zhang, i ten tekst dotyczy mojej aplikacji. ALinkgram to nieoficjalny, zewnętrzny klient Telegrama na iPhone'a i iPada, niezwiązany z Telegramem. Logujesz się własnym kontem Telegram, a czaty pozostają zsynchronizowane z oficjalnymi aplikacjami.</p>
+<h2>Pięć lat w jednym kanale</h2>
+<p>Ola od pięciu lat prowadzi kronikę krakowskiej drużyny harcerskiej. Kiedyś była to gruba księga ze zdjęciami wklejanymi po każdym obozie. Dziś prawie wszystko trafia na Telegram: drużynowi wrzucają zdjęcia z biwaków do grupy kadry, rodzice dostają relacje na kanale drużyny, a zastępowi wysyłają filmiki z gier terenowych. Przed jubileuszem drużyny Ola dostała zadanie: zebrać materiały z kilku lat i ułożyć z nich kronikę.</p>
+<p>Poniżej opisuję, jak robi to w ALinkgram. Wszystkie funkcje pochodzą z oficjalnej strony: <a href="https://alinkgram.com/pl/#more">alinkgram.com/pl/#more</a> i <a href="https://alinkgram.com/pl/#features">alinkgram.com/pl/#features</a>.</p>
+<h2>Pobieranie wsadowe zamiast przewijania</h2>
+<p>Pierwszy krok to pobieranie wsadowe. Ola wybiera kanał drużyny, zaznacza typ plików (zdjęcia i wideo) oraz zakres dat, na przykład lipiec i sierpień, i pobiera cały sezon obozowy za jednym razem. Nie musi przewijać tysięcy wiadomości i zapisywać każdego zdjęcia osobno. Potem powtarza to samo dla zimowisk i jesiennych biwaków.</p>
+<h2>Wszystko na domowym NAS</h2>
+<p>W domu stoi mały NAS. ALinkgram łączy się z nim przez WebDAV lub SMB, a certyfikaty samopodpisane też są akceptowane. Ola ustawiła NAS jako domyślne miejsce zapisu, więc pliki same układają się w folderach według czatu i miesiąca — w pracy nad kroniką przydaje się to bardziej, niż się spodziewała. Dla grupy kadry włączyła automatyczne zapisywanie nowych zdjęć, filmów i plików, żeby nic z bieżącego roku nie umknęło. Zapisane filmy odtwarza prosto z NAS.</p>
+<h2>Ulubione w dwóch poziomach</h2>
+<p>Do kroniki trafiają tylko wybrane wiadomości. Ola dodaje je do ulubionych w dwupoziomowych folderach, np. „Obozy › 2023”, „Obozy › 2024”, „Biwaki › Jesień”. Foldery synchronizują się między jej iPhone'em a iPadem przez jej własną chmurę Telegram, bez dodatkowego serwera. W karcie Saved przegląda zdjęcia i filmy z jednego folderu na pełnym ekranie, a potem eksportuje zawartość według typu załącznika — osobno zdjęcia, osobno wideo.</p>
+<h2>Szukanie tekstu na zdjęciach</h2>
+<p>Wiele „dokumentów” drużyny to po prostu zdjęcia: grafik wart obozowych, lista zastępów sfotografowana z tablicy, plakat z ogniska. Wyszukiwanie tekstu na obrazach rozpoznaje słowa na zrzutach ekranu, plakatach i sfotografowanych tabelach bezpośrednio na telefonie. Ola wpisuje nazwisko zastępowego i od razu trafia na właściwą tabelę.</p>
+<h2>Kopia czatu jako strona WWW</h2>
+<p>Na koniec eksportuje najważniejszy czat kadry do strony WWW ze zdjęciami, filmami i plikami i zapisuje ją na NAS. Taką stronę można otworzyć w przeglądarce, co ułatwi przekazanie archiwum następnej kronikarce.</p>
+<h2>Kilka uczciwych uwag</h2>
+<ul><li>Część zaawansowanych funkcji należy do ALinkgram Pro, m.in. nielimitowane AI, automatyczne wykrywanie reklam, alerty słów kluczowych, kilka serwerów NAS i wbudowany Tailscale.</li><li>Zasada drużyny, nie aplikacji: zdjęcia dzieci trafiają do kroniki i na NAS tylko za zgodą rodziców.</li><li>Gdy NAS się nie łączy, sekcja pomocy na stronie radzi sprawdzić, czy telefon i NAS są w tej samej sieci i czy ALinkgram ma dostęp do sieci lokalnej.</li></ul>
+<p>Strona w App Store: <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram</a>. Pytania i pomysły: społeczność ALinkgram na <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>.</p>
+<p>Jeszcze raz: ALinkgram to nieoficjalny, zewnętrzny klient Telegrama na iPhone'a i iPada, niezwiązany z Telegramem. Tekst napisał jego deweloper, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
