@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contadora em Belo Horizonte tira páginas em branco de um PDF escaneado antes de enviar ao cliente: Excluir páginas de PDF no ALink Tools, intervalos, páginas pares e ímpares e os limites</title>
+<meta name="description" content="Um escritório de contabilidade em Belo Horizonte remove versos em branco e folhas duplicadas de um PDF escaneado com a ferramenta Excluir páginas de PDF do ALink Tools, que roda no navegador sem enviar o arquivo. Passo a passo, o que é conservado e os limites (assinaturas, favoritos, senha).">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pt-br-contadora-em-belo-horizonte-paginas-em-branco-de-pdf-escaneado-excluir-paginas-de-pdf-intervalos-pares-impares-e-limites-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Contadora em Belo Horizonte tira páginas em branco de um PDF escaneado antes de enviar ao cliente: Excluir páginas de PDF no ALink Tools, intervalos, páginas pares e ímpares e os limites</h1>
+<p>Divulgação: sou o desenvolvedor do ALink Tools, Chao Zhang, e este texto é sobre um projeto meu. Tudo o que está abaixo sobre o funcionamento da ferramenta vem da própria página: <a href="https://tools.alinkgram.com/pt-br/delete-pdf-pages/">Excluir páginas de PDF no ALink Tools</a>. A lista completa de ferramentas fica em <a href="https://tools.alinkgram.com/">tools.alinkgram.com</a>.</p>
+<h2>A situação</h2>
+<p>Patrícia tem um pequeno escritório de contabilidade em Belo Horizonte. No fim do ano, um cliente traz uma pasta de notas fiscais e recibos, e a estagiária passa tudo pelo scanner em modo frente e verso. O resultado é um PDF de 86 páginas em que quase metade dos versos está em branco, e duas folhas foram escaneadas duas vezes. Antes de devolver o arquivo ao cliente e anexá-lo ao sistema do escritório, ela quer tirar as páginas inúteis.</p>
+<h2>Como funciona</h2>
+<p>A ferramenta roda no navegador e o arquivo nunca é enviado a um servidor. Isso pesa na escolha: são documentos fiscais de terceiros.</p>
+<ol>
+<li>Adicione um PDF (um arquivo por vez). Cada página aparece como miniatura.</li>
+<li>Marque as páginas: clique nas miniaturas ou digite intervalos como 1, 4-6 e clique em Aplicar. Há atalhos para selecionar as páginas ímpares ou as pares, e botões para limpar a seleção ou redefinir.</li>
+<li>Exclua e baixe. As páginas restantes são salvas como um novo PDF.</li>
+</ol>
+<p>Como o scanner gerou um verso para cada frente, Patrícia começa com "Páginas pares", desmarca os versos que têm conteúdo (alguns recibos têm carimbo atrás) e depois clica nas duas folhas duplicadas. As páginas marcadas aparecem riscadas, o que ajuda a conferir duas vezes antes de salvar.</p>
+<h2>O que fica igual e o que muda</h2>
+<ul><li>As páginas restantes são copiadas, na ordem original, para um novo PDF, sem recompressão. Texto, links e qualidade das imagens permanecem iguais.</li><li>O arquivo original no dispositivo não é alterado; um novo PDF é criado.</li><li>Não dá para excluir todas as páginas: um PDF precisa de pelo menos uma, então o botão fica desativado se todas estiverem marcadas.</li></ul>
+<h2>Limites — leia antes</h2>
+<ul><li>Favoritos (sumário), a lógica dos campos de formulário e as assinaturas digitais não são levados para o novo arquivo. Um PDF assinado perde a assinatura quando é alterado. Por isso Patrícia não usa a ferramenta em documentos já assinados digitalmente: ela corta as páginas antes da assinatura.</li><li>PDFs protegidos por senha precisam ser desbloqueados primeiro.</li><li>As miniaturas são renderizadas no próprio dispositivo; PDFs muito longos (mais de mil páginas) podem ficar lentos no celular.</li></ul>
+<h2>Quando usar outra ferramenta</h2>
+<p>A própria página indica: se você quer conservar só algumas páginas, Extrair páginas de PDF é mais rápido; se também precisa reordenar, use Organizar PDF. Para Patrícia, que quer remover poucas páginas de um arquivo grande, excluir é o caminho direto. Para um contrato em que o cliente pediu só as páginas de assinatura, ela usaria a extração.</p>
+<h2>Resumo para o escritório</h2>
+<p>A estagiária agora segue uma regra simples: escanear, abrir o PDF em Excluir páginas de PDF, marcar os versos em branco, conferir as páginas riscadas, baixar o novo arquivo e só então renomeá-lo com o nome do cliente e o mês.</p>
+<p>Dúvidas ou sugestões: support@alinkgram.com.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

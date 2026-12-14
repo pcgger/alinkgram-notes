@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>札幌の個人ゲーム開発者が自作のAndroidゲームをiPadで確認する：ALink Apps+ の全画面表示・自動回転・ストレージ調整と開発者署名でのインストール</title>
+<meta name="description" content="週末にAndroid向けパズルゲームを作っている札幌の会社員が、自分でビルドしたAPKをALink Apps+ 1.2.5でiPadにインストール。開発者署名の手順（UDID、App IDの2項目）、全画面表示、自動回転、ストレージ調整、制限事項をまとめました。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-sapporo-kojin-game-kaihatsusha-jisaku-android-game-ipad-zengamen-jidoukaiten-storage-kaihatsusha-shomei-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>札幌の個人ゲーム開発者が自作のAndroidゲームをiPadで確認する：ALink Apps+ の全画面表示・自動回転・ストレージ調整と開発者署名でのインストール</h1>
+<p>開示：私は ALink Apps+ の開発者、Chao Zhang です。この記事は自分のアプリについて書いています。機能や条件、制限はすべて公式ページ（<a href="https://alinkgram.com/ja/apps/plus/">alinkgram.com/ja/apps/plus/</a>）の記載にもとづいています。</p>
+<h2>状況</h2>
+<p>札幌に住む佐藤さんは、会社員として働きながら、週末に個人でAndroid向けのパズルゲームを作っています。横画面で遊ぶゲームで、ステージデータや効果音を合わせるとそれなりの容量になります。テスト用のAndroid端末は1台だけで、出張や帰省のときには持っていけないこともあります。いつも持ち歩いているのはiPhoneとiPadです。そこで、自分でビルドしたAPKをiPadでも動かして、移動中にステージの流れを確かめられないかと考えました。</p>
+<p>ALink Apps+ は、手持ちのAPKからiPhoneやiPadにAndroidアプリをインストールできるアプリで、Linuxターミナルも付属しています。App Storeではなく公式サイトで配布されている版で、バージョン 1.2.5、約 550 MB、iOS 15以降に対応しています。</p>
+<h2>インストール方法と、開発者署名を選んだ理由</h2>
+<p>インストール方法は3つあり、どれも同じパッケージを使います。</p>
+<ul><li>TrollStore：TrollStoreが対応するiOSバージョンのデバイスでのみ使えます。署名が不要で有効期限もなく、プログラムをいったんデバイス自身のコードに変換してから実行するため、動作が速くなります。</li><li>開発者署名：ご自身のApple Developerアカウントで署名してインストールします。iOS 15以降のiPhone・iPadならどれでも入れられ、署名は1年間有効です。</li><li>個人のApple ID：サイドロードツールで署名します。Androidアプリは互換モードで動作し、署名は7日で期限が切れます。</li></ul>
+<p>佐藤さんのiPadはTrollStoreに対応していませんでしたが、iOSアプリの勉強のためにApple Developerアカウントを持っていました。そこで開発者署名を選びました。</p>
+<p>手順はこうです。まずiPadのUDIDを開発者アカウントのデバイスリストに登録します。次に developer.apple.com の Certificates, Identifiers &amp; Profiles › Identifiers で、署名に使うApp IDの「Extended Virtual Addressing」と「Increased Memory Limit」にチェックを入れて保存します。そのApp IDでプロビジョニングプロファイルを作り直し、署名ツールで使えば準備完了です。この2項目がなくてもAndroidアプリは動きますが、互換モードになり、速度が落ちて使えるメモリも少なくなります。</p>
+<h2>実際の確認作業</h2>
+<ul><li>全画面表示：ゲームはノッチやダイナミックアイランドを避けて画面全体に表示され、上部にはiOSの時刻とステータスアイコンが出ます。</li><li>自動回転とiPad：横向きのゲームはデバイスの向きに合わせて回転し、iPadでは大きな画面に合わせて表示されます。ボタン配置が大画面でどう見えるかを確かめるのに役立っています。</li><li>ストレージ容量の調整：設定でAndroidのストレージ容量を決められるので、ステージデータが増えても保存できます。</li><li>ナビゲーションキー：下部の「戻る」「ホーム」「マルチタスク」キーと画面端からの戻るジェスチャーで、ゲーム内の「戻る」処理が意図どおりに動くかを確認できます。</li><li>クリップボードの共有：デバッグ用のシード値をiOSのメモからコピーして、ゲームの入力欄に貼り付けています。</li></ul>
+<h2>注意点</h2>
+<ul><li>開発者署名では、デバイス自身のコードへの変換による高速化がないため、TrollStoreより動作が遅くなります。佐藤さんは操作感の細かな比較はAndroid実機で行い、iPadでは主に画面レイアウトとステージの流れを確認しています。</li><li>Androidプラットフォームにはライセンスが必要で、アプリ内で取得するか、アクティベーションコードで有効化します。ライセンスはそのデバイスでのみ使えます。接続先は、ライセンスの取得・有効化・更新・移行のときの license-plus.alinkgram.com だけで、アカウントは不要です。</li><li>使用状況の統計とクラッシュレポートは設定でオフにできます。入力した内容、ファイル、アプリのデータはデバイスの中にとどまります。</li><li>インストールするのは、自分で作ったAPKなど、使う権利のあるものだけにしてください。</li></ul>
+<p>パッケージのダウンロードとインストール方法の詳細は、<a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+ の公式ページ</a>にまとまっています。質問や不具合の報告は support@alinkgram.com または <a href="https://t.me/ALinkApps_chat">Telegramグループ</a> へどうぞ。その際、ALink Apps+ を使っていることを書き添えていただけると助かります。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
