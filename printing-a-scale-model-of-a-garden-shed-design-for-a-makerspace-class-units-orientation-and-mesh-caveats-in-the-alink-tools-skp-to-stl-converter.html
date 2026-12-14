@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printing a scale model of a garden shed design for a makerspace class: units, orientation and mesh caveats in the ALink Tools SKP to STL converter</title>
+<meta name="description" content="A walkthrough of the SKP to STL page on ALink Tools for a makerspace volunteer: in-browser conversion of SketchUp files, the millimetres setting for slicers, Z-up orientation, size limits, supported SketchUp versions, and the page&#x27;s own notes on watertight meshes.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/printing-a-scale-model-of-a-garden-shed-design-for-a-makerspace-class-units-orientation-and-mesh-caveats-in-the-alink-tools-skp-to-stl-converter.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Printing a scale model of a garden shed design for a makerspace class: units, orientation and mesh caveats in the ALink Tools SKP to STL converter</h1>
+<p>Sam helps run an evening 3D printing class at a community makerspace. One student designed a garden shed in SketchUp and wanted to print a small scale model to show her family before building it. Nobody at the makerspace had SketchUp installed on the class laptops, and the slicer needs an STL. Sam used the <a href="https://tools.alinkgram.com/skp-to-stl/">SKP to STL converter</a> on ALink Tools. This note describes the page, sticking to what the page itself says.</p>
+<p>Disclosure: ALink Tools is made by the same small developer team that writes these notes.</p>
+<h2>How the page reads SketchUp files</h2>
+<p>The page reads .skp files with the open-source OpenSKP library, which it says was built by reverse engineering the file format and is not affiliated with or endorsed by Trimble or SketchUp. It runs in your browser and the file is never uploaded; closing the tab discards it. It places every component and group, triangulates the faces and writes one binary STL, with nesting flattened into a single model.</p>
+<h2>Step 1: add the file and check the options</h2>
+<p>The page lists SketchUp 4 to 2026 files as read in its tests, while SketchUp 3 files and some SketchUp 5 files may not be readable; re-saving in a newer SketchUp usually helps. The soft limit is about 20 MB or 80,000 to 100,000 faces, and files well over 100 MB may not open in a browser tab at all. The student's shed was a few megabytes, well inside that.</p>
+<p>Two options matter for printing. Units default to metres, the OpenSKP default, and the page recommends millimetres for most slicers. The class learned this the hard way: the first test came out tiny in the slicer until Sam switched to millimetres. The model is also turned so Z points up by default, as slicers expect.</p>
+<h2>Step 2: check the preview</h2>
+<p>The preview shows the SketchUp version, faces, triangles, materials, components and groups, and the size. If part of an older file cannot be read, you get a warning that some items were skipped. Sam asked the student to orbit around the model and toggle wireframe before exporting.</p>
+<h2>What STL leaves out</h2>
+<p>STL stores triangles, so colours, materials, textures and component structure are dropped, and each face is written once using its front side. The page is clear that the mesh is not repaired or made watertight, and SketchUp models often have open edges, internal faces or reversed faces. The class ran the STL through the slicer's repair tool before printing, which closed a gap where the roof met the walls.</p>
+<h2>A short checklist</h2>
+<ol>
+<li>Choose millimetres before converting for 3D printing.</li>
+<li>Watch for the skipped-items warning on older files.</li>
+<li>Repair the mesh in your slicer before you print.</li>
+</ol>
+<p>Related pages include <a href="https://tools.alinkgram.com/skp-to-obj/">SKP to OBJ</a> and <a href="https://tools.alinkgram.com/skp-to-glb/">SKP to GLB</a>. Other 3D, image and PDF tools are listed on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
