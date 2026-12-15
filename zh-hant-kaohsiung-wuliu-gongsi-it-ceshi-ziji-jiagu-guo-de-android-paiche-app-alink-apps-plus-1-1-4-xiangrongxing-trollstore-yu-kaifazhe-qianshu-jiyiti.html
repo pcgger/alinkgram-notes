@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高雄物流公司的 IT 人員測試自家加固過的 Android 派車 App：ALink Apps+ 1.1.4 的相容性改進、TrollStore 與開發者簽署的記憶體差異、怎麼回報問題（ALink Apps+）</title>
+<meta name="description" content="高雄一家物流公司的 IT 人員，用 ALink Apps+ 在 iPhone 上測試公司自家、為防逆向而加固過的 Android 派車 App：1.1.4 對加固 App 的相容性改進、TrollStore 與開發者簽署的差別、可調整儲存空間、隱私與意見回饋。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-kaohsiung-wuliu-gongsi-it-ceshi-ziji-jiagu-guo-de-android-paiche-app-alink-apps-plus-1-1-4-xiangrongxing-trollstore-yu-kaifazhe-qianshu-jiyiti.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>高雄物流公司的 IT 人員測試自家加固過的 Android 派車 App：ALink Apps+ 1.1.4 的相容性改進、TrollStore 與開發者簽署的記憶體差異、怎麼回報問題（ALink Apps+）</h1>
+<p>先說清楚：我是 ALink Apps+ 的開發者 Chao Zhang，這篇寫的是我自己的 App。以下功能、安裝方式與限制，全部依照 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+ 官網頁面</a> 的說明：版本 1.2.5、約 550 MB、需要 iOS 15 或更新版本，是一個紫色圖示的獨立 App。</p>
+<h2>一個打不開的派車 App</h2>
+<p>阿翔（化名）在高雄一家中型物流公司做 IT。公司幾年前委外開發了一個 Android 派車 App，司機用它看當天路線、拍簽收單。因為裡面有客戶地址，當初交件時廠商做了加固，防止被反編譯。App 是公司自己的，APK 也在公司手上。</p>
+<p>問題是，這兩年新進的司機和調度員很多人用 iPhone。阿翔想先在自己的 iPhone 上試試看，能不能用 ALink Apps+ 跑這個 App，讓少數人在換手機前有個過渡方案。早先他試過舊版本，加固過的 APK 打開就退出。</p>
+<h2>1.1.4 的相容性改進</h2>
+<p>官網寫得很清楚：1.1.4 讓加固過、修改過的 Android 應用程式相容性更好，更多應用程式能正常開啟和使用。阿翔更新到目前的 1.2.5 之後重新測試：這次 App 能開到登入畫面，但還有兩個畫面會閃退（後面會講他怎麼回報）。</p>
+<p>我也要誠實說：頁面寫的是「相容性更好」，不是「每個加固 App 都能跑」。加固的方式很多，能不能正常使用，還是要用自己的 APK 實際測過才知道。</p>
+<h2>TrollStore 和開發者簽署差在哪</h2>
+<p>阿翔有兩台測試機。一台舊 iPhone 能裝 TrollStore，另一台不行，只能用公司的 Apple 開發者帳號簽署。</p>
+<ul><li><strong>TrollStore</strong>：程式會先轉譯成裝置自己的程式碼再執行，不用簽署、不會過期，可用記憶體也更多，大型應用程式更穩定。但只有 TrollStore 支援的 iOS 版本能用。</li><li><strong>開發者簽署</strong>：iOS 15 或更新版本的 iPhone 和 iPad 都能裝，簽署一年有效；要先把裝置加入開發者帳號的裝置清單（UDID）。沒有程式碼轉譯加速，所以比 TrollStore 慢。</li></ul>
+<p>他照頁面說明，在 developer.apple.com 為簽署用的 App ID 勾選 Extended Virtual Addressing 和 Increased Memory Limit，再重新產生描述檔。少了這兩項，Android 應用程式仍能執行，但會改用相容模式，速度較慢、記憶體也較少。</p>
+<h2>實際測試時用到的功能</h2>
+<ul><li><strong>相機</strong>：司機要拍簽收單，Android 應用程式可以直接使用 iPhone 的相機。</li><li><strong>儲存空間可調整</strong>：派車 App 會快取地圖圖資，他在設定裡把 Android 的儲存容量調大。</li><li><strong>剪貼簿同步</strong>：把 iOS 訊息裡的訂單編號複製，貼進 Android App 查詢。</li><li><strong>全螢幕顯示</strong>：App 鋪滿整個螢幕，避開動態島，頂部仍看得到 iOS 的時間和狀態圖示。</li><li><strong>三鍵與多工</strong>：測試時常常要重開 App，在多工畫面一鍵全部清除很方便。</li></ul>
+<h2>授權、隱私與回報</h2>
+<p>Android 平台需要授權，可在 App 內領取或用啟用碼啟用，僅限本機使用；Linux 平台不需要授權。只有在領取、啟用、續期或轉移授權時才會連線到 license-plus.alinkgram.com，不需要帳號。輸入的內容、檔案和應用程式資料都留在裝置上；使用統計和當機報告可以在設定中關閉，也不包含輸入內容、檔名和指令。新版本只在官網發布，不經過 App Store。</p>
+<p>阿翔把仍然會閃退的兩個畫面整理好，寄到 support@alinkgram.com，註明自己用的是 ALink Apps+。也可以到 <a href="https://t.me/ALinkApps_chat">Telegram 群組</a> 回報。</p>
+<p>安裝細節請看官網的 <a href="https://alinkgram.com/zh-hant/apps/plus/#install">安裝說明</a>。本文作者：ALink Apps+ 開發者 Chao Zhang。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

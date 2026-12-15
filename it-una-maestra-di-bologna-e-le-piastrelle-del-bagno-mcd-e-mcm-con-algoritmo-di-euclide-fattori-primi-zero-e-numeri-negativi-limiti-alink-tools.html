@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una maestra di Bologna, le piastrelle del bagno e due autobus: MCD e mcm con l’algoritmo di Euclide, la tabella dei fattori primi, lo zero e i numeri negativi (ALink Tools)</title>
+<meta name="description" content="Come una maestra di Bologna usa il calcolatore MCD e mcm di ALink Tools per preparare esercizi e controllare problemi reali come piastrelle e orari degli autobus: algoritmo di Euclide, fattori primi, fino a 20 interi, zero, negativi e limiti.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/it-una-maestra-di-bologna-e-le-piastrelle-del-bagno-mcd-e-mcm-con-algoritmo-di-euclide-fattori-primi-zero-e-numeri-negativi-limiti-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Una maestra di Bologna, le piastrelle del bagno e due autobus: MCD e mcm con l’algoritmo di Euclide, la tabella dei fattori primi, lo zero e i numeri negativi (ALink Tools)</h1>
+<p>Premessa doverosa: sono Chao Zhang, il creatore di ALink Tools, e qui parlo di un mio sito. Tutto quello che segue riprende ciò che dice la pagina del <a href="https://tools.alinkgram.com/it/gcf-lcm-calculator/">Calcolatore di MCD e mcm</a>.</p>
+<h2>Le schede di quinta elementare</h2>
+<p>Giulia (nome di fantasia) insegna matematica in una quinta elementare di Bologna. A novembre la classe affronta massimo comune divisore e minimo comune multiplo, e lei prepara ogni settimana una scheda con una decina di esercizi. Il problema non è inventarli, ma controllare le soluzioni prima di fotocopiarle: un errore in una scheda significa venti bambini confusi.</p>
+<p>Ora apre il calcolatore sul telefono. Si digitano almeno due interi, separati da virgole o spazi, fino a 20 numeri alla volta. La pagina mostra il MCD (indicato anche come GCD), il mcm e una tabella con i fattori primi di ciascun numero. Il pulsante per copiare il risultato le permette di incollarlo direttamente nel file delle soluzioni.</p>
+<h2>Perché la tabella dei fattori serve in classe</h2>
+<p>Ai bambini Giulia insegna il metodo della scomposizione in fattori primi. La tabella della pagina le serve proprio per questo: con 36, 48 e 60 vede subito i fattori di ogni numero e può controllare che il procedimento scritto sulla scheda porti allo stesso MCD, cioè 12, e allo stesso mcm, cioè 720.</p>
+<p>La pagina spiega anche come calcola: il MCD usa l’algoritmo di Euclide, sostituendo ripetutamente (a, b) con (b, a mod b) finché il resto è 0; con più di due numeri si procede a coppie. Il mcm usa |a × b| / GCF(a, b), anch’esso a coppie. È una buona occasione per mostrare ai bambini più curiosi che esiste un secondo metodo.</p>
+<h2>Problemi presi dalla vita reale</h2>
+<p>Giulia preferisce esercizi concreti. Due esempi che ha controllato con lo strumento:</p>
+<ul><li><strong>Le piastrelle</strong>: il pavimento di un ripostiglio misura 240 cm per 180 cm. Qual è il lato del quadrato più grande che lo copre senza tagli? Il MCD di 240 e 180 è 60, quindi piastrelle da 60 cm.</li><li><strong>Gli autobus</strong>: una linea passa ogni 12 minuti, un’altra ogni 18. Se partono insieme alle 8:00, quando ripartono insieme? Il mcm è 36, quindi alle 8:36.</li></ul>
+<h2>Domande che i bambini fanno davvero</h2>
+<p>Qualcuno chiede sempre cosa succede con lo zero. La pagina risponde: GCF(0, n) è |n| e LCM(0, n) è 0. E con i numeri negativi? I segni vengono ignorati; MCD e mcm sono riportati come interi non negativi.</p>
+<h2>Limiti indicati dalla pagina</h2>
+<ul><li>Solo interi, al massimo 20 alla volta.</li><li>La scomposizione in fattori primi usa la divisione per tentativi ed è pensata per interi modesti: per numeri enormi non è lo strumento adatto.</li><li>I risultati sono interi esatti, non approssimazioni decimali.</li></ul>
+<p>Tutto funziona nel browser: secondo la pagina, niente lascia il dispositivo. Giulia ha anche aggiunto ALink Tools alla schermata Home da Safari (Condividi, poi Aggiungi alla schermata Home), così lo apre come un’app durante la correzione.</p>
+<p>Lo strumento controlla i conti, non sostituisce la spiegazione in classe: il ragionamento lo devono fare i bambini.</p>
+<p>Gli altri strumenti (convertitori, calcolatori, PDF, immagini…) sono sulla <a href="https://tools.alinkgram.com/">home page di ALink Tools</a>; questo è qui: <a href="https://tools.alinkgram.com/it/gcf-lcm-calculator/">Calcolatore di MCD e mcm</a>.</p>
+<p>Articolo scritto da Chao Zhang, creatore di ALink Tools.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
