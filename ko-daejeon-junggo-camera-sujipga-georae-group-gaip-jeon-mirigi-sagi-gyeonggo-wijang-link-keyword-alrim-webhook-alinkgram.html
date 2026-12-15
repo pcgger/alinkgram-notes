@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대전의 중고 필름 카메라 수집가가 Telegram 거래 그룹을 다루는 법: 가입 전 미리 보기, 사기 경고, 위장 링크, 키워드 알림과 Webhook (ALinkgram)</title>
+<meta name="description" content="대전에서 중고 필름 카메라를 모으는 회사원이 iPhone과 iPad의 ALinkgram으로 여러 Telegram 거래 그룹을 관리합니다. 가입 전 미리 보기, 단계별 사기 경고, 위장 링크 표시, 광고 필터, 정규식 키워드 알림과 Webhook 전달까지 정리했습니다.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ko-daejeon-junggo-camera-sujipga-georae-group-gaip-jeon-mirigi-sagi-gyeonggo-wijang-link-keyword-alrim-webhook-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>대전의 중고 필름 카메라 수집가가 Telegram 거래 그룹을 다루는 법: 가입 전 미리 보기, 사기 경고, 위장 링크, 키워드 알림과 Webhook (ALinkgram)</h1>
+<p>밝혀 둡니다: 저는 ALinkgram 개발자 Chao Zhang이고, 이 글은 제가 만든 앱에 관한 글입니다. ALinkgram은 iPhone과 iPad용 비공식 서드파티 Telegram 클라이언트이며, Telegram과 제휴 관계가 없습니다. 본인의 Telegram 계정으로 로그인하고, 대화는 공식 앱과 계속 동기화됩니다.</p>
+<h2>렌즈 하나 때문에 그룹 열두 개</h2>
+<p>대전에 사는 회사원 민호 씨는 주말마다 중고 필름 카메라를 만집니다. 오래된 레인지파인더와 수동 렌즈를 사고팔고 고치는 사람들이 모이는 Telegram 그룹이 열두 개쯤 됩니다. 정보는 많지만 문제도 많습니다. 처음 보는 그룹 초대 링크가 계속 날아오고, 같은 판매 글이 그룹 다섯 곳에 동시에 올라오고, 가끔은 "운영자"라며 먼저 말을 거는 낯선 계정도 있습니다.</p>
+<p>아래는 민호 씨가 ALinkgram에서 이 그룹들을 정리하는 방식입니다. 기능 설명은 모두 공식 사이트에서 가져왔습니다: <a href="https://alinkgram.com/ko/#features">alinkgram.com/ko/#features</a>, <a href="https://alinkgram.com/ko/#more">alinkgram.com/ko/#more</a>.</p>
+<h2>들어가기 전에 먼저 살펴보기</h2>
+<p>새 거래 그룹 링크를 받으면 민호 씨는 바로 들어가지 않습니다. ALinkgram은 가입 전에 그룹의 멤버 수, 활동량, 광고 비율, 그리고 그 그룹에 내가 아는 사람이 있는지를 보여 줍니다. 멤버는 많은데 대화가 거의 없고 광고 비율만 높다면, 민호 씨는 그냥 닫습니다. 아는 수리 기사가 이미 들어가 있는 그룹이라면 조금 더 믿고 들어갑니다.</p>
+<h2>사기는 시작되기 전에</h2>
+<p>중고 거래에서 특히 피곤한 순간은 낯선 사람이 먼저 연락해 올 때입니다. ALinkgram은 고객센터나 운영자를 사칭하는 낯선 계정, 내 연락처 이름을 베낀 계정, 대화를 시작하자마자 송금이나 인증 코드부터 요구하는 상대에게 단계별 경고를 띄웁니다. 표시된 글자와 실제 이동 주소가 다른 링크는 열기 전에 표시해 줍니다. "택배 조회" 같은 문구 뒤에 전혀 다른 주소가 숨어 있는 링크를 민호 씨는 이 표시 덕분에 몇 번 걸렀습니다.</p>
+<h2>같은 홍보는 한 번만 표시</h2>
+<p>광고 필터는 초대 링크, 도배, 여러 그룹에 뿌리는 스팸, 일회용 계정을 알아봅니다. 문구만 살짝 바꾼 글이나 다시 압축한 이미지도 잡아내고, 광고를 한 번 표시해 두면 그 변형들도 걸러집니다. 민호 씨는 직접 키워드와 정규식으로 필터를 만들어, 카메라와 관계없는 홍보는 숨기고 애매한 글은 접거나 흐리게 보이도록 했습니다.</p>
+<h2>찾는 렌즈가 나오면 바로 알림</h2>
+<p>민호 씨가 몇 달째 찾는 렌즈가 하나 있습니다. 열두 개 그룹을 하루 종일 넘겨 볼 수는 없으니 키워드 알림을 씁니다. 키워드 알림은 모든 그룹과 개인 대화를 지켜보고, 채널은 선택해서 포함할 수 있습니다. 정규식을 지원해서 렌즈 이름을 한글, 영문, 띄어쓰기 차이까지 하나의 규칙으로 묶었습니다. 알림은 원하는 Webhook으로도 보낼 수 있어서, 민호 씨는 집에서 쓰는 메모 서버로 전달해 기록을 남깁니다.</p>
+<h2>솔직하게 덧붙이면</h2>
+<ul><li>자동 광고 탐지, 키워드 알림, 무제한 AI, 여러 대의 NAS, 내장 Tailscale 등은 ALinkgram Pro 기능입니다.</li><li>경고는 판단을 돕는 표시일 뿐입니다. 송금 전에 상대를 직접 확인하는 습관은 그대로 필요합니다.</li><li>여러 계정을 쓴다면 모든 대화가 하나의 목록에 계정 표시와 함께 모이고, Needs Reply가 답하지 않은 대화와 나를 언급한 그룹 메시지를 모아 줍니다.</li></ul>
+<p>App Store 페이지: <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram</a>. 질문과 의견은 <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> 커뮤니티에 남겨 주세요.</p>
+<p>다시 한번: ALinkgram은 iPhone과 iPad용 비공식 서드파티 Telegram 클라이언트이며, Telegram과 제휴 관계가 없습니다. 이 글은 개발자 Chao Zhang이 썼습니다.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Волонтерський склад у Вінниці запускає власний Android-застосунок обліку на iPhone: три способи встановлення, як обрати, спільний буфер обміну й обмеження (ALink Apps+ 1.2.5)</title>
+<meta name="description" content="Координатор волонтерського складу у Вінниці порівнює три способи встановлення ALink Apps+ 1.2.5 — TrollStore, підпис обліковим записом розробника та особистий Apple ID — щоб запустити на iPhone власний Android-застосунок обліку. Буфер обміну, нещодавні застосунки й чесні обмеження.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/uk-volonterskyi-sklad-u-vinnytsi-vlasnyi-android-zastosunok-obliku-na-iphone-try-sposoby-vstanovlennia-yak-obraty-bufer-obminu-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Волонтерський склад у Вінниці запускає власний Android-застосунок обліку на iPhone: три способи встановлення, як обрати, спільний буфер обміну й обмеження (ALink Apps+ 1.2.5)</h1>
+<p>Розкриття: я розробник ALink Apps+, Chao Zhang, і цей текст про мій власний застосунок. Можливості, вимоги та обмеження нижче взято лише з офіційної сторінки: <a href="https://alinkgram.com/uk/apps/plus/">alinkgram.com/uk/apps/plus/</a>.</p>
+<h2>Ситуація</h2>
+<p>Олег координує невеликий волонтерський склад у Вінниці. Два роки тому знайомий програміст зробив для складу Android-застосунок обліку: що надійшло, що видали, яка партія куди поїхала. Файл APK належить волонтерській групі. Але половина волонтерів ходить з iPhone, і щоразу шукати вільний Android-телефон незручно.</p>
+<p>Олег вирішив спробувати ALink Apps+ і спершу розібратися, який спосіб встановлення підходить кожному телефону.</p>
+<h2>Три способи — один пакет</h2>
+<p>ALink Apps+ 1.2.5 — окремий застосунок із фіолетовою піктограмою, пакет близько 550 МБ, потрібна iOS 15 або новіша. TrollStore, підпис обліковим записом розробника й особистий Apple ID використовують той самий пакет. Ось як Олег розклав варіанти за сторінкою:</p>
+<ol>
+<li><strong>TrollStore</strong> — якщо пристрій його підтримує. Програми й застосунки спершу транслюються у власний код пристрою, тому працюють помітно швидше; немає підпису, обмеження терміну й періодичного перевстановлення; більше доступної пам’яті. Встановлення: завантажити пакет і в застосунку «Файли» відкрити його через TrollStore. Мінус: можливо лише на версіях iOS, які підтримує TrollStore.</li>
+<li><strong>Підпис обліковим записом розробника</strong> — для iPhone, де TrollStore не встановлюється. Працюють і Android-застосунки, і термінал Linux, підпис діє рік. Але трансляції у власний код немає, тому повільніше; пристрій треба додати за UDID, а в App ID варто ввімкнути Extended Virtual Addressing та Increased Memory Limit і створити новий provisioning profile.</li>
+<li><strong>Особистий Apple ID</strong> — режим сумісності: повільніше, менше пам’яті, великі застосунки можуть працювати менш стабільно, а підпис треба оновлювати кожні 7 днів.</li>
+</ol>
+<p>Старий iPhone Олега підтримує TrollStore, тож він пішов першим шляхом. Для двох iPhone інших волонтерів знайомий програміст підписав пакет своїм обліковим записом розробника.</p>
+<h2>Як це виглядає на складі</h2>
+<ul><li><strong>Спільний буфер обміну</strong>: номер партії копіюється в Android-застосунку обліку і вставляється в iOS-месенджер для водія — або навпаки.</li><li><strong>Камера</strong>: застосунок може користуватися камерою iPhone, якщо йому потрібно сфотографувати накладну.</li><li><strong>Нещодавні застосунки</strong>: кнопки «Назад», «Додому» та «Нещодавні» внизу; у «Нещодавніх» фонові застосунки можна закрити по одному або всі одразу.</li><li><strong>Повний екран</strong>: застосунок займає весь екран, обминаючи виріз і Dynamic Island.</li></ul>
+<h2>Що варто знати заздалегідь</h2>
+<ul><li>Для платформи Android потрібна ліцензія: її отримують у застосунку або активують кодом; вона діє лише на цьому пристрої. Обліковий запис не потрібен.</li><li>Дані обліку, введений текст і файли залишаються на пристрої. Статистику використання та звіти про збої можна вимкнути в налаштуваннях; вони не містять введеного тексту, назв файлів і команд.</li><li>До license-plus.alinkgram.com застосунок підключається лише для отримання, активації, подовження чи перенесення ліцензії Android.</li><li>Встановлюйте лише ті APK, якими маєте право користуватися.</li></ul>
+<p>Запитання: support@alinkgram.com або група в Telegram <a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a>.</p>
+<p>Текст написав розробник ALink Apps+, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
