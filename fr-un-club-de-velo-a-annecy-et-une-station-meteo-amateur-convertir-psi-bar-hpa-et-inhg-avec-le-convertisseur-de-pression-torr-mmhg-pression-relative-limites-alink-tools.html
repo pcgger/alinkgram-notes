@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un club de vélo à Annecy et une station météo amateur : convertir psi, bar, hPa et inHg avec le Convertisseur de pression, torr contre mmHg et pression relative (ALink Tools)</title>
+<meta name="description" content="Comment un club cycliste d’Annecy utilise le Convertisseur de pression d’ALink Tools pour passer des psi des pompes aux bars des fiches de réglage, et des inHg d’une station météo aux hPa : unités prises en charge, facteurs NIST, torr et mmHg, limites.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fr-un-club-de-velo-a-annecy-et-une-station-meteo-amateur-convertir-psi-bar-hpa-et-inhg-avec-le-convertisseur-de-pression-torr-mmhg-pression-relative-limites-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Un club de vélo à Annecy et une station météo amateur : convertir psi, bar, hPa et inHg avec le Convertisseur de pression, torr contre mmHg et pression relative (ALink Tools)</h1>
+<p>Transparence d’abord : je suis Chao Zhang, le créateur d’ALink Tools, et je parle ici de mon propre site. Ce qui suit reprend ce qu’indique la page du <a href="https://tools.alinkgram.com/fr/pressure-converter/">Convertisseur de pression</a>.</p>
+<h2>Des psi sur la pompe, des bars sur la fiche</h2>
+<p>Dans un club cycliste d’Annecy, Claire (prénom modifié) s’occupe de l’atelier du samedi matin. Le club a des pompes à pied achetées à différentes époques : certaines affichent les psi, d’autres les bars. Les fiches de réglage que les adhérents se partagent, elles, sont en bars, et les flancs de pneus mélangent souvent les deux.</p>
+<p>Plutôt que de garder un tableau plastifié au mur, elle ouvre le convertisseur sur son téléphone. On saisit une valeur, on choisit l’unité de départ et l’unité d’arrivée, et le résultat s’affiche. Le bouton pour intervertir De et Vers évite de tout ressaisir quand quelqu’un pose la question dans l’autre sens. Un bouton copie le résultat, pratique pour le coller dans le message du groupe du club.</p>
+<p>Sous le résultat, un tableau montre la même valeur dans toutes les unités de la catégorie et se met à jour pendant la saisie. Pour un pneu gonflé à 60 psi, elle voit d’un coup l’équivalent en bar, en kPa et en kgf/cm².</p>
+<h2>Les unités disponibles</h2>
+<p>La page couvre le pascal (Pa), l’hectopascal (hPa), le kilopascal (kPa), le mégapascal (MPa), le bar, le millibar (mbar), l’atmosphère standard (atm), le torr, le millimètre de mercure (mmHg), le pouce de mercure (inHg), le psi, la livre-force par pied carré (psf), le kip par pouce carré (ksi) et le kilogramme-force par centimètre carré (kgf/cm²).</p>
+<h2>La station météo de Marc</h2>
+<p>Un autre membre, Marc, a monté une petite station météo sur son balcon. La console, importée, affiche la pression atmosphérique en inHg, alors que les bulletins qu’il compare donnent des hPa. Le convertisseur fait le lien. La page rappelle d’ailleurs que 1 hectopascal vaut exactement 1 millibar, et que 1 atmosphère standard vaut exactement 101 325 Pa, soit environ 14,696 psi.</p>
+<h2>Ce que la page précise honnêtement</h2>
+<p>Trois limites sont indiquées clairement :</p>
+<ul><li><strong>Pas d’unités de colonne d’eau</strong> (inH2O, mmH2O, pieds d’eau), car elles dépendent de la température.</li><li><strong>Torr et mmHg sont listés séparément</strong> : 1 Torr vaut exactement 101 325/760 Pa, alors que le mmHg conventionnel de la page vaut 133,322387415 Pa. La différence est minuscule, mais les définitions sont distinctes.</li><li><strong>Pression relative, absolue ou différentielle : pas de distinction.</strong> La page convertit uniquement l’unité d’une valeur. Pour l’atelier, c’est important : le manomètre d’une pompe indique une pression relative, et le convertisseur ne la transforme pas en pression absolue.</li></ul>
+<p>Les facteurs sont sourcés : le psi suit la NIST Special Publication 811 (pouce international, livre avoirdupois, gravité standard 9,80665 m/s²), le bar vaut exactement 100 000 Pa, et le kgf/cm² vaut exactement 9,80665 × 10⁴ Pa.</p>
+<h2>Rien ne part sur un serveur</h2>
+<p>La conversion s’effectue dans le navigateur ; les valeurs saisies ne sont pas envoyées sur un serveur. Claire a aussi ajouté ALink Tools à l’écran d’accueil depuis Safari (Partager, puis Sur l’écran d’accueil), pour l’ouvrir comme une app à l’atelier.</p>
+<p>Le convertisseur reste un outil d’unités : les pressions recommandées pour un pneu, elles, viennent du fabricant du pneu et de la jante.</p>
+<p>Les autres outils (unités, puissance, énergie, angles…) sont sur la <a href="https://tools.alinkgram.com/">page d’accueil d’ALink Tools</a>, et celui-ci est ici : <a href="https://tools.alinkgram.com/fr/pressure-converter/">Convertisseur de pression</a>.</p>
+<p>Article écrit par Chao Zhang, créateur d’ALink Tools.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

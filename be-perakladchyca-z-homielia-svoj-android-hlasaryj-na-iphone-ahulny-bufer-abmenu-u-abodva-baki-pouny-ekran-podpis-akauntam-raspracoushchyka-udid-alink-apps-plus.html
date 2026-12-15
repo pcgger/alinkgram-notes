@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перакладчыца з Гомеля карыстаецца сваім Android-глосарыем на iPhone: агульны буфер абмену ў абодва бакі, поўны экран і подпіс уліковым запісам распрацоўшчыка (ALink Apps+)</title>
+<meta name="description" content="Як перакладчыца з Гомеля ўсталявала ALink Apps+ на iPhone, каб працаваць са сваім Android-глосарыем з уласнага APK: агульны буфер абмену паміж iOS і Android, поўны экран, клавішы Android, подпіс праз Apple Developer, UDID і абмежаванні.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/be-perakladchyca-z-homielia-svoj-android-hlasaryj-na-iphone-ahulny-bufer-abmenu-u-abodva-baki-pouny-ekran-podpis-akauntam-raspracoushchyka-udid-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Перакладчыца з Гомеля карыстаецца сваім Android-глосарыем на iPhone: агульны буфер абмену ў абодва бакі, поўны экран і подпіс уліковым запісам распрацоўшчыка (ALink Apps+)</h1>
+<p>Адразу пра галоўнае: я Chao Zhang, распрацоўшчык ALink Apps+, і пішу тут пра ўласную праграму. Усе функцыі і абмежаванні ўзятыя са <a href="https://alinkgram.com/be/apps/plus/">старонкі ALink Apps+ на нашым сайце</a>: версія 1.2.5, каля 550 МБ, iOS 15 або навейшая, асобны дадатак з фіялетавым значком.</p>
+<h2>Глосарый, які жыў на старым Android-тэлефоне</h2>
+<p>Святлана (імя зменена) — перакладчыца ў Гомелі, перакладае тэхнічную дакументацыю для вытворцаў сельгастэхнікі. Некалькі гадоў таму яе знаёмы праграміст зрабіў для яе невялікі Android-дадатак: тэрміналагічны глосарый з пошукам па ўсіх яе мінулых праектах. Файл APK у яе ёсць, праграма напісаная для яе, таму пытанняў з правамі на выкарыстанне няма.</p>
+<p>Праблема была ў тым, што глосарый жыў на старым Android-тэлефоне, а працуе яна з iPhone і iPad. Каб знайсці тэрмін, даводзілася браць другі тэлефон, перапісваць слова ўручную і вяртацца назад.</p>
+<h2>Як яна ўсталявала ALink Apps+</h2>
+<p>На старонцы апісаныя тры спосабы ўсталявання, і для ўсіх ужываецца адзін пакет. На яе iPhone TrollStore не ўсталёўваецца, таму яна выбрала подпіс уліковым запісам распрацоўшчыка: у таго ж знаёмага праграміста ёсць уліковы запіс Apple Developer.</p>
+<p>Што для гэтага спатрэбілася:</p>
+<ul><li>спачатку дадаць iPhone у спіс прылад уліковага запісу распрацоўшчыка (UDID);</li><li>у App ID уключыць Extended Virtual Addressing і Increased Memory Limit;</li><li>стварыць новы профіль забеспячэння (provisioning profile) і падпісаць ім пакет.</li></ul>
+<p>Подпіс дзейнічае год, таму перападпісваць кожны тыдзень не трэба. Затое без TrollStore няма перакладу ва ўласны код прылады, і праграма працуе павольней. Для глосарыя з пошукам па тэксце Святлане гэтага хапае.</p>
+<h2>Агульны буфер абмену — галоўная прычына</h2>
+<p>Цяпер яе дзень выглядае так. Яна капіюе незнаёмы тэрмін з PDF у iOS, адкрывае ALink Apps+ і ўстаўляе слова ў пошук свайго Android-глосарыя. Знойдзены пераклад капіюе ў Android-дадатку і ўстаўляе назад у дакумент або ў ліст на iOS. Буфер абмену агульны ў абодва бакі, таму нічога не трэба перапісваць уручную.</p>
+<p>Пару дробязей яна таксама адзначыла:</p>
+<ul><li><strong>Поўны экран</strong>: глосарый займае ўвесь экран вакол выразу і Dynamic Island, а ўверсе відаць час і значкі стану iOS.</li><li><strong>Клавішы Android</strong>: унізе ёсць «Назад», «Дадому» і «Апошнія». У спісе апошніх відаць дадаткі ў фоне, іх можна закрыць па адным або ўсе адразу.</li><li><strong>Жэст «назад» ад краю</strong>: правесці пальцам ад левага або правага краю — і вярнуцца на папярэдні экран.</li></ul>
+<h2>Што трэба ведаць загадзя</h2>
+<ul><li>Для платформы Android патрэбная ліцэнзія; яна дзейнічае толькі на той прыладзе, дзе яе атрымалі. Платформе Linux ліцэнзія не патрэбная.</li><li>Каб атрымаць, актываваць, падоўжыць або перанесці ліцэнзію, дадатак падключаецца да license-plus.alinkgram.com. Уліковы запіс не патрэбны.</li><li>Тое, што ты ўводзіш, файлы і даныя дадаткаў застаюцца на прыладзе. Статыстыку выкарыстання і справаздачы пра збоі можна адключыць у Наладах.</li><li>Новыя версіі выходзяць на сайце, а не праз App Store.</li></ul>
+<p>Падрабязнасці пра спосабы ўсталявання — у <a href="https://alinkgram.com/be/apps/plus/#install">раздзеле «Усталяванне»</a>. Калі нешта не працуе, можна напісаць на support@alinkgram.com або ў <a href="https://t.me/ALinkApps_chat">групу ў Telegram</a>, згадаўшы ALink Apps+.</p>
+<p>Гэты тэкст напісаў Chao Zhang, распрацоўшчык ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
