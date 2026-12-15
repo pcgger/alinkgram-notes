@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свадебный фотограф из Казани складывает файлы клиентов из Telegram на свой NAS: WebDAV и SMB, автосохранение по чатам, Tailscale, экспорт чата в веб-страницу (ALinkgram)</title>
+<meta name="description" content="Как свадебный фотограф из Казани с помощью ALinkgram на iPhone и iPad сохраняет референсы, договоры и видео из клиентских чатов Telegram на домашний NAS: WebDAV и SMB, автосохранение по выбранным чатам, папки по чату и месяцу, просмотр видео прямо с NAS, Tailscale, пакетная загрузка и экспорт чата в веб-страницу.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ru-svadebnyj-fotograf-iz-kazani-fajly-klientov-iz-telegram-na-nas-webdav-smb-avtosohranenie-po-chatam-tailscale-eksport-chata-v-veb-stranicu-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Свадебный фотограф из Казани складывает файлы клиентов из Telegram на свой NAS: WebDAV и SMB, автосохранение по чатам, Tailscale, экспорт чата в веб-страницу (ALinkgram)</h1>
+<p>Прозрачность: я разработчик ALinkgram, Chao Zhang, и пишу о своём приложении. ALinkgram — неофициальный сторонний клиент Telegram для iPhone и iPad, не связанный с Telegram. Вход выполняется в ваш собственный аккаунт Telegram, чаты синхронизируются с официальными приложениями. Все функции ниже описаны по разделу <a href="https://alinkgram.com/ru/#features">функций на alinkgram.com/ru</a>.</p>
+<h2>Сотня клиентских чатов и один телефон</h2>
+<p>Айгуль снимает свадьбы и семейные истории в Казани. С каждой парой она ведёт отдельный чат в Telegram: туда приходят референсы, план дня, сканы договора, голосовые от мамы невесты и короткие видео с площадки. За сезон таких чатов набирается под сотню, и память iPhone заканчивалась быстрее, чем сезон.</p>
+<p>Дома у неё стоит NAS, на котором и так хранятся исходники съёмок. Не хватало одного: чтобы материалы из Telegram попадали туда же без ручного пересохранения.</p>
+<h2>Подключение NAS</h2>
+<p>ALinkgram подключается к NAS по WebDAV и SMB; самоподписанные сертификаты принимаются, поэтому домашний сервер Айгуль подошёл без дополнительной настройки. Дальше есть два режима:</p>
+<ol>
+<li>сохранить одно сообщение или весь чат одним касанием;</li>
+<li>сделать NAS хранилищем по умолчанию — тогда файлы раскладываются по папкам по чату и месяцу.</li>
+</ol>
+<p>Она выбрала второй вариант и включила автосохранение для чатов текущих пар: новые фото, видео и файлы из этих чатов сохраняются на NAS сами. Рабочие чаты с коллегами-видеографами в список не попали.</p>
+<h2>Вне дома</h2>
+<p>На выездной регистрации под Зеленодольском ей понадобился план рассадки, который пара прислала ещё весной. Встроенный Tailscale позволяет достучаться до домашнего NAS откуда угодно без отдельного приложения, а сохранённые видео воспроизводятся прямо с NAS, по мере загрузки. Несколько NAS и встроенный Tailscale относятся к функциям ALinkgram Pro — об этом стоит сказать честно.</p>
+<p>Если NAS не подключается, раздел поддержки на сайте советует проверить, что телефон и NAS в одной сети и что ALinkgram разрешён доступ к локальной сети, или подключиться через Tailscale.</p>
+<h2>Архив сезона</h2>
+<p>В конце сезона Айгуль делает две вещи:</p>
+<ul><li>пакетно скачивает файлы из старых чатов по типу и дате — например, только видео за сентябрь;</li><li>экспортирует переписку с каждой парой в веб-страницу с фото, видео и файлами и кладёт её на NAS рядом с исходниками. Через год, если пара попросит повторить ту же цветокоррекцию, вся история под рукой.</li></ul>
+<h2>Что ещё пригодилось</h2>
+<ul><li>Поиск по тексту на изображениях: распознавание идёт на телефоне, так что по слову «тайминг» находится нужный скриншот.</li><li>Избранное с папками двух уровней, например «Свадьбы › 2026 › Референсы», синхронизируется через ваш собственный облачный Telegram без отдельного сервера.</li><li>Разделённый экран на iPad: слева список чатов, справа переписка.</li></ul>
+<p>Подробнее — в разделе <a href="https://alinkgram.com/ru/#more">«Ещё функции»</a>. Страница в App Store: <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram</a>. Вопросы и предложения — в сообществе <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>.</p>
+<p>Ещё раз: ALinkgram — неофициальный сторонний клиент Telegram для iPhone и iPad, не связанный с Telegram. Текст написал его разработчик Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
