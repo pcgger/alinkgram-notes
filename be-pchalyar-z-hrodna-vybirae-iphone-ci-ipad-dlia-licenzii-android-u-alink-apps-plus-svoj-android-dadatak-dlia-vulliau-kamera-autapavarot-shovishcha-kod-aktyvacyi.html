@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пчаляр з Гродна выбірае, на якую прыладу ставіць ліцэнзію Android у ALink Apps+: свой дадатак для вулляў, камера, аўтапаварот на iPad, сховішча і код актывацыі</title>
+<meta name="description" content="Аматар-распрацоўшчык з Гродна запускае ўласны Android-дадатак для ўліку вулляў праз ALink Apps+ і вырашае, на iPhone ці на iPad атрымаць ліцэнзію Android, якая працуе толькі на адной прыладзе: подпіс распрацоўшчыка, камера, аўтапаварот, сховішча і прыватнасць.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/be-pchalyar-z-hrodna-vybirae-iphone-ci-ipad-dlia-licenzii-android-u-alink-apps-plus-svoj-android-dadatak-dlia-vulliau-kamera-autapavarot-shovishcha-kod-aktyvacyi.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Пчаляр з Гродна выбірае, на якую прыладу ставіць ліцэнзію Android у ALink Apps+: свой дадатак для вулляў, камера, аўтапаварот на iPad, сховішча і код актывацыі</h1>
+<p>Адразу скажу: я Chao Zhang, распрацоўшчык ALink Apps+, і пішу пра ўласны дадатак. Усе магчымасці, спосабы ўсталявання і абмежаванні ніжэй узятыя са <a href="https://alinkgram.com/be/apps/plus/">старонкі ALink Apps+ на нашым сайце</a>: версія 1.2.5, каля 550 МБ, iOS 15 або навейшая, асобны дадатак з фіялетавым значком.</p>
+<h2>Дадатак для пчальніка</h2>
+<p>Алег (імя змененае) працуе інжынерам у Гродне, а па выхадных даглядае дваццаць вулляў пад горадам. Некалькі гадоў таму ён сам напісаў для сябе Android-дадатак: на кожны вулей картка, фота рамак, даты аглядаў, нататкі пра матку. Стары Android-тэлефон, на якім усё жыло, ужо ледзь працуе, а дома ёсць iPhone і iPad. APK у яго свой, зборка з уласнага праекта.</p>
+<h2>Адно пытанне перад усім: якая прылада?</h2>
+<p>На старонцы напісана проста: для платформы Android патрэбная ліцэнзія, яе можна атрымаць у дадатку або актываваць кодам актывацыі, і пасля атрымання яна дзейнічае толькі на гэтай прыладзе. Для платформы Linux ліцэнзія не патрэбная. Таму Алег спачатку падумаў, дзе дадатак будзе карысней.</p>
+<ul><li><strong>iPhone</strong> заўсёды ў кішэні на пчальніку. Дадаткі Android могуць карыстацца камерамі iPhone або iPad, так што фота рамкі трапляе адразу ў картку вулля.</li><li><strong>iPad</strong> зручней дома ўвечары: пры аўтапавароце карцінка падладжваецца пад большы экран, табліцы аглядаў відаць цалкам.</li></ul>
+<p>Ён выбраў iPhone: фатаграфаваць рамкі важней, чым чытаць табліцы на вялікім экране.</p>
+<h2>Як усталёўваў</h2>
+<p>TrollStore на яго iPhone не ўсталёўваецца, а ўліковы запіс Apple Developer у яго ёсць, бо ён часам робіць праекты на працы. Ён дадаў UDID тэлефона ў спіс прылад, у раздзеле Identifiers адзначыў для App ID дзве магчымасці (Extended Virtual Addressing і Increased Memory Limit), стварыў новы профіль і падпісаў пакет. Подпіс дзейнічае год. Старонка шчыра папярэджвае: без TrollStore няма перакладу ва ўласны код прылады, таму працуе павольней. Для картак вулляў гэтага хапае.</p>
+<h2>Дробязі, якія спатрэбіліся</h2>
+<ul><li><strong>Наладжвальнае сховішча</strong>: фота рамак за некалькі сезонаў займаюць шмат месца, таму ён павялічыў аб’ём сховішча Android у Наладах.</li><li><strong>Агульны буфер абмену</strong>: копіі нататак ён устаўляе ў iOS-паведамленні сябрам-пчалярам.</li><li><strong>Поўны экран і жэст «назад» ад краю</strong>: дадатак займае ўвесь экран, а вярнуцца да спісу вулляў можна свайпам ад краю.</li></ul>
+<h2>Што адпраўляецца ў сетку</h2>
+<p>Для яго гэта было важна. Паводле старонкі, тое, што ты ўводзіш, файлы і даныя дадаткаў застаюцца на прыладзе. Да license-plus.alinkgram.com дадатак падключаецца толькі, каб атрымаць, актываваць, падоўжыць або перанесці ліцэнзію Android, і адпраўляе ключ, створаны на прыладзе, подпіс і код актывацыі, калі ён быў уведзены. Уліковы запіс не патрэбны. Статыстыку і справаздачы пра збоі можна адключыць у Наладах, і ў іх не трапляюць увод, назвы файлаў і каманды.</p>
+<h2>Шчыра пра абмежаванні</h2>
+<p>Не кожны Android-дадатак абавязкова запрацуе, хоць з версіі 1.1.4 адкрываецца больш абароненых і змененых дадаткаў. Новыя версіі выходзяць толькі на старонцы сайта, не праз App Store. Калі нешта не працуе, пішыце на support@alinkgram.com або ў <a href="https://t.me/ALinkApps_chat">групу ў Telegram</a> і ўказвайце, што карыстаецеся ALink Apps+. Спосабы ўсталявання параўнаныя ў <a href="https://alinkgram.com/be/apps/plus/#install">раздзеле «Усталяванне»</a>.</p>
+<p>Аўтар: Chao Zhang, распрацоўшчык ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
