@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金沢の古書店主が Telegram の出品情報を見逃さない方法：キーワード通知と正規表現、Webhook でスタッフと共有、返信待ちとあとで通知（ALinkgram）</title>
+<meta name="description" content="金沢で小さな古書店を営む店主が、十数個の Telegram グループに流れる出品情報を ALinkgram のキーワード通知で追いかける実例。正規表現、Webhook 転送、フィルタ、返信待ちとリマインダーの使い方と注意点。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-kanazawa-kosho-ten-tenshu-telegram-kiwado-tsuchi-seiki-hyogen-webhook-de-staff-to-kyoyu-henshin-machi-ato-de-tsuchi-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>金沢の古書店主が Telegram の出品情報を見逃さない方法：キーワード通知と正規表現、Webhook でスタッフと共有、返信待ちとあとで通知（ALinkgram）</h1>
+<p>最初にお伝えします：私は ALinkgram の開発者 Chao Zhang で、この記事は自分のアプリについて書いたものです。ALinkgram は iPhone と iPad 向けの非公式サードパーティ製 Telegram クライアントで、Telegram とは提携していません。ご自身の Telegram アカウントでログインし、チャットは公式アプリと同期されたままです。機能の説明は <a href="https://alinkgram.com/ja/#features">alinkgram.com の機能紹介</a> に沿っています。</p>
+<h2>十数個のグループを毎晩見て回っていた</h2>
+<p>金沢で小さな古書店を営む森さん（仮名）は、仕入れの情報源として Telegram のグループを十数個使っています。古書好きの交流グループ、各地の古書即売会の告知グループ、個人の出品者が集まる売買グループなどです。探しているのは、泉鏡花や徳田秋聲の初版本、署名入りの本、地元の古い観光案内といった、お客さんから頼まれている本です。</p>
+<p>困っていたのは、良い出品ほどすぐに売れてしまうことでした。閉店後にグループを一つずつ開いてスクロールしても、気づいたときには「売約済み」になっている。店番のアルバイトに見てもらおうにも、グループの数が多すぎます。</p>
+<h2>キーワード通知を正規表現で設定する</h2>
+<p>ALinkgram のキーワード通知は、すべてのグループと個人チャットを対象に、指定した言葉が出てきた瞬間に通知します。チャンネルを対象に含めるかどうかは選べます。森さんは即売会の告知が流れるチャンネルも含めました。</p>
+<p>キーワードは正規表現に対応しています。森さんが登録したのは、たとえば次のようなものです。</p>
+<ul><li>`(泉鏡花|鏡花).*(初版|署名)`</li><li>`秋聲.*(初版|函)`</li><li>`金沢.*(観光案内|絵葉書)`</li></ul>
+<p>単語を一つずつ登録するより、「この作家で、しかも初版か署名入り」という条件をまとめて書けるので、関係のない話題で通知が鳴ることが減りました。</p>
+<h2>Webhook でスタッフにも届ける</h2>
+<p>通知は任意の Webhook に転送できます。森さんの店では、スタッフ同士の連絡に使っている業務用チャットに受信用の Webhook URL があったので、それを設定しました。これで、森さんが市場に出ていて手が離せないときでも、店にいるスタッフが同じ通知を見て、出品者に問い合わせるかどうかを判断できます。Webhook の受け口は自分で用意する必要がある点には注意してください。</p>
+<h2>問い合わせたあとの追いかけ</h2>
+<p>出品者に連絡したあとは「返信待ち」が役に立ちます。まだ返していない個人チャットと、グループで自分へのメンションや返信があったメッセージが自動で集まり、返信するとリストから消えます。スワイプで対応済みにすることもできます。「明日の朝、入金を確認してから返事しよう」というときは、あとで通知を設定しておけば、その時間に元のメッセージへ戻れます。</p>
+<p>即売会の告知グループで同じ宣伝が何度も流れる問題には、フィルタを使っています。キーワード（正規表現も可）に一致するメッセージを、非表示・折りたたみ・薄く表示から選べます。森さんは見落としを避けるため、非表示ではなく「薄く表示」にしています。</p>
+<h2>注意点</h2>
+<ul><li>キーワード通知は ALinkgram Pro の機能です。Pro では AI の無制限利用、広告の自動検出、複数の NAS、内蔵 Tailscale なども使えます。</li><li>通知が来ても、取引の判断や本の状態の確認は自分で行う必要があります。</li><li>正規表現を広くしすぎると通知が増えるので、最初は狭い条件から始めるのがおすすめです。</li></ul>
+<p>ほかの機能は <a href="https://alinkgram.com/ja/#more">「その他の機能」</a> にまとまっています。アプリは <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a> から入手できます。ご質問やご意見はコミュニティ <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> へどうぞ。</p>
+<p>改めて：ALinkgram は iPhone と iPad 向けの非公式サードパーティ製 Telegram クライアントで、Telegram とは提携していません。この記事は開発者 Chao Zhang が書きました。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
