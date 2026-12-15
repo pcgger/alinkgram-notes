@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una sviluppatrice di Trieste prova la sua app open source di promemoria in più fusi orari: fuso orario, data e ora per ogni ROM, lingua e zona, istantanee (ALink Space)</title>
+<meta name="description" content="Come una sviluppatrice di Trieste usa ALink Space 1.0.4 su iPhone per provare la sua app open source di promemoria con fusi orari, date e lingue diversi: una ROM per ogni scenario, fuso orario, data e ora solo per la ROM, lingua e zona, istantanee prima del cambio di data e i limiti indicati dalla pagina.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/it-sviluppatrice-a-trieste-prova-la-sua-app-open-source-di-promemoria-fuso-orario-data-e-ora-per-rom-lingua-e-zona-istantanee-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Una sviluppatrice di Trieste prova la sua app open source di promemoria in più fusi orari: fuso orario, data e ora per ogni ROM, lingua e zona, istantanee (ALink Space)</h1>
+<p>Trasparenza: sono lo sviluppatore di ALink Space, Chao Zhang, e scrivo della mia app. Funzioni, requisiti e limiti vengono dalla pagina <a href="https://alinkgram.com/it/space/">alinkgram.com/it/space/</a>.</p>
+<h2>Un'app che dipende dall'orologio</h2>
+<p>Elisa vive a Trieste e, nel tempo libero, mantiene un'app open source per iPhone che ricorda di prendere le medicine o di innaffiare le piante. L'app la compila lei dal proprio codice sorgente. Gli utenti sono sparsi: qualcuno in Slovenia, qualcuno in Argentina, un gruppo in Giappone. Le segnalazioni più difficili riguardano sempre il tempo: promemoria che suonano un'ora prima dopo il cambio dell'ora, date mostrate nel formato sbagliato, ripetizioni mensili che saltano a fine mese.</p>
+<p>Cambiare ogni volta fuso orario, data e lingua dell'iPhone per riprodurre questi casi era scomodo, e rischiava di mettere in disordine il suo calendario. Con ALink Space ha spostato le prove dentro le ROM.</p>
+<h2>Che cos'è una ROM</h2>
+<p>ALink Space esegue le app iOS su iPhone e iPad dentro le ROM. Ogni ROM è un dispositivo separato, con la propria Schermata Home, le proprie app e i propri dati. Non è una macchina virtuale: le app girano in modo nativo sul dispositivo. Le impostazioni del dispositivo di una ROM valgono solo per le app di quella ROM; le impostazioni dell'iPhone non vengono modificate.</p>
+<h2>Una ROM per ogni scenario</h2>
+<p>Elisa ha creato quattro ROM e ha installato in ognuna la stessa build dell'app con <strong>Importa da File</strong>, scegliendo il file .ipa. Siccome ogni ROM ha le proprie app e i propri dati, i promemoria di prova non si mescolano.</p>
+<ol>
+<li><strong>«Buenos Aires»</strong>: fuso orario argentino, lingua spagnola e zona Argentina. Qui controlla il formato della data e l'orario dei promemoria rispetto all'Italia.</li>
+<li><strong>«Tokyo»</strong>: fuso orario giapponese, lingua giapponese e zona Giappone, per vedere come l'app gestisce un fuso senza ora legale.</li>
+<li><strong>«Cambio ora»</strong>: fuso orario di Roma, con data e ora impostate poco prima della notte del cambio dell'ora. Imposta un promemoria per le 2:30 e osserva che cosa succede.</li>
+<li><strong>«Fine mese»</strong>: data impostata al 31 gennaio, per provare le ripetizioni mensili.</li>
+</ol>
+<p>Fuso orario, data e ora si impostano solo per la ROM, così come lingua e zona, anche se diverse da quelle del dispositivo.</p>
+<h2>Le istantanee come punto di partenza</h2>
+<p>Ogni prova sul cambio dell'ora parte dalla stessa situazione. Prima della prima prova, Elisa crea un'istantanea della ROM «Cambio ora»; dopo ogni tentativo torna a quell'istantanea e riparte da capo, con gli stessi promemoria e la stessa data. Quando trova un caso interessante, esporta l'intera ROM in un file e lo conserva insieme alla segnalazione.</p>
+<h2>Altri dettagli utili</h2>
+<ul><li>Ogni ROM ha il proprio Centro di Controllo e le proprie notifiche: le notifiche di prova restano nella ROM in cui sono nate.</li><li>Dà a ogni ROM un nome chiaro e sceglie il modello che mostra, così negli screenshot per le segnalazioni si capisce subito di quale scenario si tratta.</li><li>Per firmare usa il suo Apple ID personale; una volta configurato, le app vengono firmate all'interno di ALink Space.</li></ul>
+<h2>Detto chiaramente</h2>
+<ul><li>ALink Space non fornisce alcuna app: si installano pacchetti non cifrati che si ha il diritto di usare. Elisa installa la propria app, compilata dal suo codice.</li><li>Non tutte le app funzionano correttamente, e le app cifrate scaricate dall'App Store non possono essere eseguite.</li><li>Scadenza e altri limiti della firma seguono le regole del metodo di firma scelto.</li><li>Serve un iPhone o iPad con iOS 15 o successivo; le finestre sono una funzione di iPadOS.</li><li>La licenza è legata al dispositivo e si ottiene nelle Impostazioni di ALink Space.</li><li>Le ROM, le app e i dati restano sul dispositivo e non vengono raccolte statistiche di utilizzo. Secondo l'informativa sulla privacy, il registro di esecuzione di ALink Space viene inviato a log.alinkgram.com ed eliminato dopo 16 giorni; non contiene certificati, password, codici di licenza né dati delle app.</li></ul>
+<p>Download e dettagli sulla pagina di <a href="https://alinkgram.com/it/space/">ALink Space</a>.</p>
+<p>Questo testo è stato scritto dallo sviluppatore di ALink Space, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

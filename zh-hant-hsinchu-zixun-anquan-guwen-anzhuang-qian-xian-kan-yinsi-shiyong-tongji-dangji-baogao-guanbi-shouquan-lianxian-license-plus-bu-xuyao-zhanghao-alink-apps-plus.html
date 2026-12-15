@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新竹一位資安顧問在裝 ALink Apps+ 之前先看了什麼：資料留在裝置上、關閉使用統計與當機報告、授權只連 license-plus、不需要帳號（ALink Apps+）</title>
+<meta name="description" content="新竹一位資安顧問想在 iPhone 上執行客戶的內部 Android 應用程式，先照官網的隱私說明檢查 ALink Apps+ 1.2.5：輸入內容和檔案留在裝置上、使用統計和當機報告可在設定中關閉、只有處理 Android 授權時才連線、不需要帳號、授權僅限本機，以及官網直接發布新版本。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-hsinchu-zixun-anquan-guwen-anzhuang-qian-xian-kan-yinsi-shiyong-tongji-dangji-baogao-guanbi-shouquan-lianxian-license-plus-bu-xuyao-zhanghao-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>新竹一位資安顧問在裝 ALink Apps+ 之前先看了什麼：資料留在裝置上、關閉使用統計與當機報告、授權只連 license-plus、不需要帳號（ALink Apps+）</h1>
+<p>先說明：我是 ALink Apps+ 的開發者 Chao Zhang，這篇寫的是我自己的 App。以下關於功能、需求和限制的內容，都取自官網頁面 <a href="https://alinkgram.com/zh-hant/apps/plus/">alinkgram.com/zh-hant/apps/plus/</a>。</p>
+<h2>客戶的 App 只有 Android 版</h2>
+<p>陳先生在新竹做資安顧問，常駐一家小型製造業客戶。客戶有一個自己開發的 Android 應用程式，用來查詢產線工單，只給內部員工用，沒有上架任何商店。陳先生自己用的是 iPhone，客戶問他能不能直接在 iPhone 上用這個 App，省得另外帶一支 Android 手機。</p>
+<p>身為資安顧問，他不會先裝再說。他先把 ALink Apps+ 頁面上的「隱私」和「授權」兩段從頭讀完，再決定要不要裝。下面是他整理給客戶 IT 的重點。</p>
+<h2>一、資料留在哪裡</h2>
+<p>頁面寫得很直接：你輸入的內容、檔案和應用程式資料都只留在你的裝置上。對陳先生來說，這代表工單 App 裡的資料不會被 ALink Apps+ 送到別的地方。</p>
+<h2>二、使用統計和當機報告可以關</h2>
+<p>ALink Apps+ 會收集使用統計和當機報告來改進產品，但兩者都可以在設定中關閉。頁面也說明了內容範圍：不包含你輸入的內容、檔名和指令。陳先生裝好之後，他先到設定裡把兩項都關掉，並截圖附在給客戶的說明裡。</p>
+<h2>三、什麼時候會連線、送出什麼</h2>
+<p>這是他最在意的一段。頁面寫明，只有在領取、啟用、續期或轉移 Android 授權時，才會連線到 license-plus.alinkgram.com，傳送的是：</p>
+<ul><li>裝置上為授權產生的金鑰；</li><li>一個簽章；</li><li>你輸入的啟用碼（如果有輸入）。</li></ul>
+<p>整個過程不需要帳號。陳先生把 license-plus.alinkgram.com 這個網域記進客戶的防火牆說明，讓 IT 知道這是授權用的連線。</p>
+<h2>四、授權只限本機</h2>
+<p>Android 平台需要授權，可以在 App 內領取，或用啟用碼啟用；授權僅限本機使用。陳先生提醒客戶：如果之後要讓其他同事也這樣用，每台裝置都要各自處理授權。Linux 平台則不需要這個授權。</p>
+<h2>五、從官網取得</h2>
+<p>ALink Apps+ 是 ALink Apps 的官網發行版，不經過 App Store，新版本直接在官網頁面發布。版本 1.2.5，約 550 MB，需要 iOS 15 或更新版本，是紫色圖示的獨立 App。陳先生的做法是：每次有新版本，先在自己的 iPhone 上試，再告訴客戶。</p>
+<h2>裝起來之後</h2>
+<p>他的 iPhone 不能用 TrollStore，於是用自己的 Apple 開發者帳號簽署安裝（裝置要先加入開發者帳號的裝置清單，簽署一年有效），並照頁面的說明，為 App ID 勾選 Extended Virtual Addressing 和 Increased Memory Limit 兩項權限，再重新產生描述檔。少了這兩項也能執行，只是會改用相容模式，速度較慢。</p>
+<p>工單 App 以全螢幕顯示，底部有返回、主畫面、多工三個按鍵；掃描工單上的條碼時，App 可以直接使用 iPhone 的相機。附帶的 Linux 終端機他暫時用不到，但知道它在同一個 App 裡。</p>
+<h2>他寫給客戶的結論</h2>
+<ul><li>隱私說明寫清楚了連線的時機、目的地和內容，可以據此設定防火牆規則。</li><li>使用統計和當機報告建議關閉，這是使用者自己可以控制的。</li><li>有問題時寄信到 support@alinkgram.com，或加入 <a href="https://t.me/ALinkApps_chat">Telegram 群組</a>，並說明使用的是 ALink Apps+。</li></ul>
+<p>下載和完整說明請見 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+ 官網頁面</a>。</p>
+<p>本文由 ALink Apps+ 的開發者 Chao Zhang 撰寫。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
