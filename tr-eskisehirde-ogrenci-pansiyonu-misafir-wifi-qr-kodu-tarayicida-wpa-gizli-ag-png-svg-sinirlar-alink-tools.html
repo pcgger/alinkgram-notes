@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eskişehir’de bir öğrenci pansiyonu misafir Wi-Fi’sini QR koda dönüştürüyor: tarayıcıda çalışır, WPA, gizli ağ, PNG/SVG ve ALink Tools Wi-Fi QR Kod Oluşturucu’nun sınırları</title>
+<meta name="description" content="Eskişehir’de bir öğrenci pansiyonunun işletmecisi, ALink Tools Wi-Fi QR Kod Oluşturucu ile misafir ağının QR kodunu tarayıcıda hazırlıyor: yükleme yok, WPA/WEP/Açık, gizli ağ seçeneği, PNG ve SVG indirme ve sayfada yazan sınırlar.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/tr-eskisehirde-ogrenci-pansiyonu-misafir-wifi-qr-kodu-tarayicida-wpa-gizli-ag-png-svg-sinirlar-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Eskişehir’de bir öğrenci pansiyonu misafir Wi-Fi’sini QR koda dönüştürüyor: tarayıcıda çalışır, WPA, gizli ağ, PNG/SVG ve ALink Tools Wi-Fi QR Kod Oluşturucu’nun sınırları</h1>
+<p>Açıklama: Ben ALink Tools’un geliştiricisi Chao Zhang’ım ve bu yazı kendi projem hakkında. Araçla ilgili anlattığım her şey sayfasından alındı: <a href="https://tools.alinkgram.com/tr/wifi-qr-code-generator/">ALink Tools Wi-Fi QR Kod Oluşturucu</a>. Tüm araçların listesi <a href="https://tools.alinkgram.com/">tools.alinkgram.com</a> adresinde.</p>
+<h2>Durum</h2>
+<p>Ayşe Hanım, Eskişehir’de üniversiteye yürüme mesafesinde on iki odalı bir öğrenci pansiyonu işletiyor. Her dönem başında aynı sahne yaşanıyor: yeni gelen öğrenciler ve onları getiren aileler lobide “Wi-Fi şifresi neydi?” diye soruyor. Şifre uzun, büyük-küçük harf karışık; yarısı yanlış yazıyor, Ayşe Hanım da gününü şifre dikte ederek geçiriyor.</p>
+<p>Bu yıl misafirler için ayrı bir ağ kurdu ve ağın bilgilerini QR koda dönüştürmeye karar verdi.</p>
+<h2>Kodu hazırlamak</h2>
+<p>Sayfadaki üç adımı izledi:</p>
+<ol>
+<li><strong>Ağı girin</strong>: Ağ adını (SSID) yazdı, güvenlik olarak WPA / WPA2 / WPA3’ü seçti ve parolayı girdi. Sayfaya göre neredeyse tüm modern ev ve ofis ağları için doğru seçim bu; WEP yalnızca eski yönlendiriciler, Açık ise yalnızca parolasız ağlar için.</li>
+<li><strong>Önizlemeyi kontrol edin</strong>: QR kodu ve WIFI: metni o yazdıkça güncellendi.</li>
+<li><strong>İndirin</strong>: Lobideki çerçeve için PNG, matbaada büyük basılacak afiş için SVG indirdi.</li>
+</ol>
+<p>Ön plan ve arka plan renklerini de pansiyonun tabelasına uygun ayarladı. Araç tarayıcıda çalışıyor, yükleme yapılmıyor; sayfa, parolanın yalnızca o sekmede WIFI: dizesini oluşturmak için kullanıldığını ve hiçbir yere gönderilmediğini söylüyor.</p>
+<h2>Arka bahçedeki gizli ağ</h2>
+<p>Pansiyonun bahçesinde, adı yayınlanmayan ayrı bir ağ daha var. Onun için “Gizli ağ” kutusunu işaretledi; sayfa bunun koda H:true; eklediğini, böylece telefonların adını yayınlamayan bir ağa katılabildiğini açıklıyor. SSID gizli değilse bu seçenek kapalı kalmalı.</p>
+<h2>Biçim hakkında</h2>
+<p>Sayfa, yaygın WIFI:T:...;S:...;P:...;; dizesini oluşturduğunu ve QR Kod Oluşturucu’nun kullandığı aynı qrcode kütüphanesiyle çizdiğini yazıyor; iPhone ve çoğu Android kamerası bunu doğrudan okuyor. WPA, WPA2 ve WPA3 bu biçimde hep “WPA” türünü kullanır, telefon yine de erişim noktasının sunduğu güvenliği kullanır. Web bağlantısı için kod gerekiyorsa genel QR Kod Oluşturucu’ya geçmek gerekiyor.</p>
+<h2>Sınırlar</h2>
+<ul><li>Kod, yazdırılmış bir parola kadar gizlidir: tarayan ya da fotoğrafını çeken herkes ağ adını ve parolayı alır. Ayşe Hanım bu yüzden kodu ana ağ için değil, yalnızca misafir ağı için kullanıyor.</li><li>Eski telefonlar veya bazı uygulamaların içindeki kamera tarayıcıları WIFI: kodlarını anlamayabilir; o zaman misafir parolayı elle yazar.</li><li>Çok uzun bir SSID veya parola, küçük basıldığında taranması zor yoğun bir kod oluşturur.</li><li>Araç yönlendiriciye bağlanmaz ve parolanın doğru olup olmadığını test etmez; Ayşe Hanım afişi asmadan önce kendi telefonuyla denedi.</li></ul>
+<h2>Dönem sonunda</h2>
+<p>Kayıt haftası boyunca öğrenciler kameralarını lobideki koda tutup bağlandı, Ayşe Hanım da şifre dikte etmek yerine odaların anahtarlarıyla ilgilenebildi. Misafir ağının parolasını her dönem sonunda değiştirmeyi planlıyor. O zaman yapacağı şey belli: sayfaya yeni parolayı yazmak, yeni PNG ve SVG dosyalarını indirmek ve eski afişleri kaldırmak. Eski kod artık ağa bağlamayacağı için, telefonlarda kalmış eski fotoğraflar da sorun olmaktan çıkar.</p>
+<p>Diğer araçlar için: <a href="https://tools.alinkgram.com/">tools.alinkgram.com</a>.</p>
+<p>Bu yazıyı ALink Tools’un geliştiricisi Chao Zhang yazdı.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

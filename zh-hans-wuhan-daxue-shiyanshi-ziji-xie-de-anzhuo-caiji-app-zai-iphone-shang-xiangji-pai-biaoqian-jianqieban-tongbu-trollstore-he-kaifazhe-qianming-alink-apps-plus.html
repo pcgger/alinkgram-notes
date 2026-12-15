@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>武汉一间大学实验室把自己写的安卓采集 App 装到 iPhone 上：相机拍标签、剪贴板同步、TrollStore 和开发者签名怎么选（ALink Apps+ 1.2.5）</title>
+<meta name="description" content="武汉一间大学实验室用 ALink Apps+ 1.2.5，在组里的 iPhone 上运行自己写的安卓样品登记 App：相机拍样品标签、iOS 与安卓之间复制粘贴、全屏和三键，以及 TrollStore 与开发者签名的区别和限制。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hans-wuhan-daxue-shiyanshi-ziji-xie-de-anzhuo-caiji-app-zai-iphone-shang-xiangji-pai-biaoqian-jianqieban-tongbu-trollstore-he-kaifazhe-qianming-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>武汉一间大学实验室把自己写的安卓采集 App 装到 iPhone 上：相机拍标签、剪贴板同步、TrollStore 和开发者签名怎么选（ALink Apps+ 1.2.5）</h1>
+<p>声明：我是 ALink Apps+ 的开发者 Chao Zhang，这篇文章写的是我自己的 App。下面的功能、要求和限制都只取自官网页面：<a href="https://alinkgram.com/zh/apps/plus/">alinkgram.com/zh/apps/plus/</a>。</p>
+<h2>情况</h2>
+<p>武汉一所大学的环境化学实验室，每周要登记上百个水样。三年前，组里的博士生小周写了一个安卓 App：扫样品瓶上的标签，填采样点和时间，导出表格。APK 是实验室自己的。问题是，新来的几位同学用的都是 iPhone，实验室那台旧安卓手机经常要排队。</p>
+<p>导师的要求很简单：别换流程，让 iPhone 也能跑这个 App。小周决定试试 ALink Apps+。</p>
+<h2>两台设备，两种装法</h2>
+<p>ALink Apps+ 1.2.5 是一个紫色图标的独立 App，安装包约 550 MB，需要 iOS 15 或更高版本。官网写了三种安装方式，用的是同一个安装包。</p>
+<ul><li><strong>组里那台旧 iPhone</strong>：系统版本恰好在 TrollStore 支持范围内。下载安装包，在“文件”App 里用 TrollStore 打开安装。这种方式下程序会先翻译成设备自己的代码再运行，明显更快；不用签名，不会过期，可用内存也更多。</li><li><strong>同学们自己的 iPhone</strong>：装不了 TrollStore，就用实验室老师的 Apple 开发者帐号签名。先把设备加进开发者帐号的设备列表（UDID），在 developer.apple.com 的 Certificates, Identifiers &amp; Profiles › Identifiers 里为签名用的 App ID 勾选 Extended Virtual Addressing 和 Increased Memory Limit，保存后重新生成描述文件，再签名安装。签名一年有效，不用每周重签。</li></ul>
+<p>安卓平台需要授权，在 App 里领取或用激活码激活，仅限本机使用，不需要帐号。</p>
+<h2>在 iPhone 上登记水样</h2>
+<ul><li><strong>相机</strong>：安卓应用可以直接用 iPhone 的摄像头，小周的 App 照常拍样品瓶标签。</li><li><strong>剪贴板同步</strong>：在 iOS 的备忘录里复制采样点编号，粘贴到安卓 App；导出的批次号再复制回 iOS，发给组里的群。</li><li><strong>全屏显示</strong>：App 铺满屏幕，避开刘海和灵动岛，顶部仍是 iOS 的时间和状态图标。</li><li><strong>三键与多任务</strong>：底部有返回、主页、多任务三个键；也可以从屏幕左右边缘向内滑返回。</li><li><strong>存储空间可调</strong>：照片多了以后，在设置里把安卓的存储容量调大。</li></ul>
+<p>App 里还附带 Linux 终端，小周偶尔在里面看看导出的文件。</p>
+<h2>一周下来</h2>
+<p>采样回来的晚上，几位同学各自在 iPhone 上登记，不用再围着那台旧安卓手机排队。小周最在意的是数据：程序、文件和应用数据都只在设备上，导出的表格先存在本机，再由同学自己发到组里的群。那台装了 TrollStore 的旧 iPhone 留在实验室，专门用来集中登记；开发者签名的设备一年后到期，组里在共享日历上提前记下了续签的日子，免得哪天采样回来打不开。</p>
+<h2>实话实说</h2>
+<ul><li>开发者签名没有代码翻译加速，比 TrollStore 慢。</li><li>不勾那两项权限，或者用个人 Apple ID 签名，安卓应用会以兼容方式运行：速度更慢、可用内存更少，个人签名 7 天就过期。</li><li>TrollStore 只能用在它支持的 iOS 版本上。</li><li>使用统计和崩溃报告可以在设置里关闭，不包含输入内容、文件名和命令；只有领取、激活、续期或转移授权时才会连接 license-plus.alinkgram.com。</li><li>只安装自己有权使用的 APK，比如这里实验室自己写的 App。</li></ul>
+<p>下载和安装说明见 <a href="https://alinkgram.com/zh/apps/plus/">ALink Apps+ 官网页面</a>。有问题可以发邮件到 support@alinkgram.com，或加入 <a href="https://t.me/ALinkApps_chat">Telegram 交流群</a>。</p>
+<p>本文由 ALink Apps+ 的开发者 Chao Zhang 撰写。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
