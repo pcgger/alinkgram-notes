@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un arxiu d’història local de Banyoles recupera les fotos originals d’un programa de festa major en PDF: JPEG sense recodificar, PNG sense pèrdues i límits (ALink Tools)</title>
+<meta name="description" content="Com una voluntària d’una associació d’història local de Banyoles treu les fotografies originals d’un PDF antic amb l’eina Extreure imatges de PDF d’ALink Tools, al navegador i sense pujar res: duplicats, ZIP, formats i límits segons la pàgina.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ca-arxiu-historic-banyoles-fotos-originals-del-programa-de-festa-major-en-pdf-extreure-imatges-jpeg-sense-recodificar-png-limits-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Un arxiu d’història local de Banyoles recupera les fotos originals d’un programa de festa major en PDF: JPEG sense recodificar, PNG sense pèrdues i límits (ALink Tools)</h1>
+<p>Avís: soc el desenvolupador d’ALink Tools, Chao Zhang, i aquí parlo d’una eina del meu propi lloc web. Tot el que explico sobre el funcionament i els límits ve de la pàgina de l’eina.</p>
+<h2>Unes fotos que només existien dins d’un PDF</h2>
+<p>La Montse és voluntària d’una associació d’història local de Banyoles. Per a una exposició sobre les festes majors dels anys noranta, l’associació té el programa de festa d’un any concret, però només en PDF: algú el va escanejar fa temps i els fitxers originals de la impremta s’han perdut. Hi surten fotografies de la cercavila, de l’estany i dels gegants que volen imprimir en plafons.</p>
+<p>El primer que va fer la Montse va ser fer captures de pantalla de les pàgines. Tenien poca resolució i, a sobre, incloïen trossos de text i els marges. Una companya li va recomanar l’eina <a href="https://tools.alinkgram.com/ca/extract-images-from-pdf/">Extreure imatges de PDF</a> d’ALink Tools.</p>
+<h2>Com ho va fer</h2>
+<p>L’eina s’executa al navegador i el PDF no es puja enlloc: s’obre i es processa dins del navegador mateix.</p>
+<ol>
+<li>Va deixar anar el PDF a la pàgina. L’eina analitza totes les pàgines buscant imatges ràster incrustades.</li>
+<li>Va deixar marcada l’opció d’ometre les imatges incrustades duplicades. Al programa, l’escut de l’ajuntament i el logotip d’un patrocinador es repeteixen a cada pàgina, i així no li sortien vint còpies del mateix logotip.</li>
+<li>Va revisar les miniatures. Per a cada imatge, l’eina mostra les dimensions exactes en píxels, el format i el número de pàgina. Així va poder apuntar a quina pàgina del programa corresponia cada foto per a les cartel·les de l’exposició.</li>
+<li>Va baixar-ho tot en un ZIP. També es poden desar les imatges d’una en una.</li>
+</ol>
+<h2>Per què les fotos tenien més qualitat que les captures</h2>
+<p>Segons la pàgina, les imatges JPEG RGB o en escala de grisos sense màscares de transparència separades s’extreuen directament del flux del PDF, sense recodificar. És a dir, la Montse va obtenir exactament el JPEG que hi havia dins del fitxer, amb la resolució que tenia l’escaneig, no la de la pantalla. Altres tipus d’imatge —fluxos semblants a PNG, escanejos de fax/CCITT, JBIG2, JPEG 2000, paletes indexades o imatges emmascarades— es descodifiquen amb pdf.js i s’exporten com a PNG sense pèrdues.</p>
+<h2>Límits que val la pena saber</h2>
+<ul><li>Només s’extreuen imatges ràster incrustades. El mapa del recorregut de la cercavila estava dibuixat amb traçats vectorials, i per això l’eina no el va trobar. Per a aquest tipus de pàgines, la mateixa pàgina recomana PDF a PNG o PDF a JPG, que renderitzen la pàgina sencera.</li><li>Les imatges CMYK, JPEG 2000, CCITT i JBIG2 es converteixen a PNG RGB, perquè els navegadors no poden mostrar directament els espais de color del PDF en brut. Si la impremta demana CMYK, cal fer la conversió després amb un altre programa.</li><li>Els PDF protegits amb contrasenya no es poden obrir; primer cal treure’n la contrasenya amb Desbloquejar PDF.</li><li>Tot passa a la memòria del navegador. Els PDF molt grans (més de 100 MB o centenars de pàgines d’alta resolució) poden anar lents o quedar-se sense memòria al mòbil. La Montse ho va fer a l’ordinador de l’associació.</li><li>L’eina no augmenta la qualitat: si l’escaneig original era petit, la foto extreta també ho serà.</li></ul>
+<h2>El resultat</h2>
+<p>Van sortir vint-i-tres fotografies a la seva resolució original, amb el número de pàgina apuntat. Les més grans aniran als plafons; les petites, a una presentació en una pantalla de la sala.</p>
+<p>Eina: <a href="https://tools.alinkgram.com/ca/extract-images-from-pdf/">tools.alinkgram.com/ca/extract-images-from-pdf/</a>. Altres eines per a PDF, imatges i text: <a href="https://tools.alinkgram.com/">tools.alinkgram.com</a>.</p>
+<p>Aquest text l’ha escrit el desenvolupador d’ALink Tools, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

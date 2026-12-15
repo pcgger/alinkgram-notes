@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сямейная пякарня ў Брэсце: свой Android-дадатак для заказаў на iPad і iPhone — TrollStore, подпіс распрацоўшчыка, камера і буфер абмену (ALink Apps+)</title>
+<meta name="description" content="Як сям’я з Брэста запусціла свой Android-дадатак для заказаў на iPad праз TrollStore і на iPhone з подпісам уліковага запісу распрацоўшчыка ў ALink Apps+ 1.2.5: поўны экран, «Апошнія», камера, агульны буфер абмену, сховішча і абмежаванні.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/be-siamejnaja-piakarnia-u-bresce-svoj-android-dadatak-zakazau-na-ipad-i-iphone-trollstore-podpis-raspracoushchyka-kamera-bufer-abmenu-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Сямейная пякарня ў Брэсце: свой Android-дадатак для заказаў на iPad і iPhone — TrollStore, подпіс распрацоўшчыка, камера і буфер абмену (ALink Apps+)</h1>
+<p>Раскрыццё: я распрацоўшчык ALink Apps+, Chao Zhang, і ў гэтым тэксце пішу пра ўласны дадатак. Усё пра магчымасці, патрабаванні і абмежаванні ўзята са старонкі <a href="https://alinkgram.com/be/apps/plus/">alinkgram.com/be/apps/plus/</a>.</p>
+<h2>Адкуль узялася задача</h2>
+<p>У Брэсце ёсць невялікая сямейная пякарня: маці пячэ торты на заказ, а сын Андрэй працуе праграмістам. Некалькі гадоў таму ён напісаў для сям’і просты Android-дадатак: спіс заказаў, дата выдачы, фота ўзору торта і нататкі пра начынне. Дадатак жыў на старым Android-планшэце, які нарэшце зламаўся. На прылаўку цяпер стаіць iPad, а ў маці ў кішэні iPhone. Пераносіць дадатак на iOS Андрэю не было калі, а APK у яго, вядома, ёсць: ён сам яго сабраў.</p>
+<p>ALink Apps+ 1.2.5 — версія ALink Apps з сайта распрацоўшчыка. Яна ўсталёўвае Android-дадаткі на iPhone і iPad з вашых уласных APK і мае ў камплекце тэрмінал Linux. Пакет важыць каля 550 МБ, патрэбная iOS 15 або навейшая, на экране з’яўляецца асобны дадатак з фіялетавым значком.</p>
+<h2>Два спосабы ўсталявання на дзвюх прыладах</h2>
+<p><strong>iPad на прылаўку — TrollStore.</strong> На гэтым iPad версія iOS падтрымліваецца TrollStore, таму Андрэй спампаваў пакет, адкрыў яго праз TrollStore у дадатку «Файлы» і ўсталяваў. Так праграмы спачатку перакладаюцца ва ўласны код прылады, і працуе ўсё прыкметна хутчэй; няма подпісу, тэрміну дзеяння і перыядычнага пераўсталявання, а памяці даступна больш.</p>
+<p><strong>iPhone маці — подпіс распрацоўшчыка.</strong> На iPhone TrollStore не ўсталёўваецца, таму Андрэй падпісаў гэты ж пакет сваім уліковым запісам Apple Developer. Спачатку ён дадаў UDID тэлефона ў спіс прылад, потым на developer.apple.com у раздзеле Certificates, Identifiers &amp; Profiles › Identifiers адзначыў для App ID дзве магчымасці — Extended Virtual Addressing і Increased Memory Limit — і стварыў новы профіль забеспячэння. Подпіс дзейнічае год. Працуе павольней, чым праз TrollStore, бо перакладу ва ўласны код прылады няма, але для спісу заказаў гэтага хапае.</p>
+<p>З асабістым Apple ID таксама можна, але тады дадаткі Android працуюць у рэжыме сумяшчальнасці: павольней, з меншым аб’ёмам памяці, а подпіс трэба аднаўляць кожныя 7 дзён. Для штодзённай працы ў краме гэта нязручна.</p>
+<h2>Як гэта выглядае ў працы</h2>
+<ul><li><strong>Поўны экран.</strong> Дадатак займае ўвесь экран вакол Dynamic Island, уверсе відаць час і значкі стану iOS.</li><li><strong>Камера.</strong> Калі кліент прыносіць карцінку ўзору, маці фатаграфуе яе проста з дадатку: Android-дадаткі могуць карыстацца камерамі iPhone і iPad.</li><li><strong>Агульны буфер абмену.</strong> Адрас дастаўкі кліент дасылае ў мэсэнджары на iPhone. Маці капіюе яго ў iOS і ўстаўляе ў поле заказу ў Android-дадатку — і наадварот, калі трэба адправіць кліенту нумар заказу.</li><li><strong>Клавішы «Назад», «Дадому», «Апошнія».</strong> У «Апошніх» відаць фонавыя дадаткі, іх можна закрыць па адным або ўсе адразу. Вярнуцца назад можна і жэстам ад левага ці правага краю.</li><li><strong>iPad.</strong> На прылаўку iPad стаіць гарызантальна; карцінка падладжваецца пад большы экран.</li><li><strong>Сховішча.</strong> Фота ўзораў займаюць месца, таму Андрэй павялічыў аб’ём сховішча Android у наладах.</li></ul>
+<p>Тэрміналам Linux Андрэй карыстаецца, каб паглядзець файлы дадатку, калі нешта ідзе не так. Якія пакеты даступныя ў тэрмінале, старонка не пералічвае, таму тут я пра гэта не пішу.</p>
+<h2>Што варта ведаць</h2>
+<ul><li>TrollStore магчымы толькі на версіях iOS, якія ён падтрымлівае.</li><li>Платформа Android патрабуе ліцэнзіі; яна дзейнічае толькі на той прыладзе, дзе атрымана.</li><li>Статыстыку выкарыстання і справаздачы пра збоі можна адключыць у Наладах. Да license-plus.alinkgram.com дадатак падключаецца толькі дзеля ліцэнзіі Android. Уліковы запіс не патрэбны.</li><li>Усталёўвайце толькі тыя APK, якімі маеце права карыстацца. Андрэй ставіць свой уласны.</li></ul>
+<p>Падрабязнасці і спампоўка — на старонцы <a href="https://alinkgram.com/be/apps/plus/">ALink Apps+</a>. Пытанні можна задаць у групе <a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a>.</p>
+<p>Гэты тэкст напісаў распрацоўшчык ALink Apps+, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
