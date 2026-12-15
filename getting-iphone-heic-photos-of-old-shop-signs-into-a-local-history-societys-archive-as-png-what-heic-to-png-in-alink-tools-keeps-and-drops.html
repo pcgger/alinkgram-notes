@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting iPhone HEIC photos of old shop signs into a local history society archive as PNG: what HEIC to PNG in ALink Tools keeps and drops</title>
+<meta name="description" content="A volunteer archivist converts members&#x27; iPhone HEIC photos to PNG in the browser with the HEIC to PNG tool in ALink Tools: batch and ZIP, why the PNGs are larger, why location data is dropped, and what happens to Live Photos.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/getting-iphone-heic-photos-of-old-shop-signs-into-a-local-history-societys-archive-as-png-what-heic-to-png-in-alink-tools-keeps-and-drops.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Getting iPhone HEIC photos of old shop signs into a local history society archive as PNG: what HEIC to PNG in ALink Tools keeps and drops</h1>
+<p>Disclosure: I am Chao Zhang, the developer of ALink Tools, and this post is about a tool on my own site. Everything below about how the tool behaves and where it stops comes from the tool page itself.</p>
+<h2>The problem: photos that the archive PC will not open</h2>
+<p>Picture a volunteer, call her Ruth, who looks after the photo archive of a small local history society. This year the society asked members to photograph the painted shop signs and ghost signs still visible around town. Most members used their iPhones, and iPhones save photos as HEIC by default to save space. The society's archive runs on an older Windows PC with an image cataloguing program that cannot open HEIC files, and Ruth does not want to install extra codecs on a shared machine.</p>
+<p>She also wants a format that will not lose detail if someone later crops or straightens a photo of a faded sign. That points to PNG rather than JPG.</p>
+<h2>What the tool does</h2>
+<p>The <a href="https://tools.alinkgram.com/heic-to-png/">HEIC to PNG converter in ALink Tools</a> turns HEIC and HEIF photos from an iPhone, iPad or Mac into PNG files. According to the page, the conversion runs in the browser and the files are not uploaded: each photo is decoded on the device with libheif compiled to WebAssembly (through the heic-to library) and saved as PNG.</p>
+<p>Ruth's workflow is short:</p>
+<ol>
+<li>Copy the members' HEIC files from the shared folder onto the archive PC.</li>
+<li>Drop the whole batch onto the page; batches are supported.</li>
+<li>Download each PNG, or use Download All to get one ZIP, and import that into the catalogue.</li>
+</ol>
+<h2>What it keeps and what it drops</h2>
+<p>The tool page has a "Limits — please read" box, and it is worth reading before you convert a whole collection:</p>
+<ul><li><strong>Size.</strong> PNG is lossless, so the page says files are usually 3 to 6 times larger than the HEIC original. For an archive that is acceptable; for emailing a few snapshots, the page points to <a href="https://tools.alinkgram.com/heic-to-jpg/">HEIC to JPG</a> instead.</li><li><strong>Main image.</strong> The primary still image is what gets converted. Live Photo video, depth maps and burst frames are not included, and a multi-image HEIC gives you its primary image.</li><li><strong>Metadata.</strong> Location and other EXIF data are not copied into the PNG. For Ruth that is a mixed result: it protects members who photographed signs near their homes, but it means the society has to record where each sign is in its own catalogue notes, not rely on GPS tags.</li><li><strong>Speed and memory.</strong> Decoding runs in WebAssembly, and the page notes that very large photos (48 MP) take a few seconds each and need plenty of memory on phones. On a desktop that is rarely an issue; on a phone it is better to convert in smaller batches.</li></ul>
+<h2>Related tools that fit the same job</h2>
+<p>If the PNGs end up too heavy for the society's website, the <a href="https://tools.alinkgram.com/png-compressor/">PNG Compressor</a> can shrink them while keeping transparency. To hand the town council a single file with all the signs, <a href="https://tools.alinkgram.com/image-to-pdf/">Image to PDF</a> combines images into one PDF without uploading them. And if a member sends JPGs with location data that should be removed before sharing, the <a href="https://tools.alinkgram.com/exif-remover/">EXIF Remover</a> handles that.</p>
+<h2>In short</h2>
+<p>For an archive, lossless PNG is a sensible target, and doing the conversion in the browser means members' photos never leave the archive PC. Plan for larger files and keep your own record of where each photo was taken. The full list of converters and utilities is on the <a href="https://tools.alinkgram.com/">ALink Tools home page</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
