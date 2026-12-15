@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un docente di informatica a Torino mostra il progetto Android della classe su iPad con TrollStore: schermo intero, Recenti, fotocamera e appunti condivisi (ALink Apps+)</title>
+<meta name="description" content="Come un docente di un istituto tecnico di Torino installa con TrollStore l’APK del progetto Android dei suoi studenti su iPad con ALink Apps+ 1.2.5: schermo intero, tasti Android e Recenti, gesto dal bordo, fotocamera, rotazione, appunti condivisi, archiviazione regolabile e limiti dichiarati sulla pagina.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/it-docente-di-informatica-a-torino-il-progetto-android-della-classe-su-ipad-con-trollstore-schermo-intero-recenti-fotocamera-appunti-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Un docente di informatica a Torino mostra il progetto Android della classe su iPad con TrollStore: schermo intero, Recenti, fotocamera e appunti condivisi (ALink Apps+)</h1>
+<p>Trasparenza: sono lo sviluppatore di ALink Apps+, Chao Zhang, e in questo articolo parlo della mia app. Funzioni, requisiti e limiti sono presi dalla pagina <a href="https://alinkgram.com/it/apps/plus/">alinkgram.com/it/apps/plus/</a>.</p>
+<h2>Il problema della dimostrazione in classe</h2>
+<p>Marco insegna informatica in un istituto tecnico di Torino. Ogni anno la sua quarta sviluppa un’app Android come progetto di gruppo: quest’anno è un’app per prenotare le aule studio della scuola, con un lettore di codici QR per registrare l’ingresso. Gli studenti compilano l’APK da soli, ma il giorno della presentazione nessuno vuole consegnare il proprio telefono al proiettore, e l’iPad della cattedra non apriva gli APK.</p>
+<p>ALink Apps+ 1.2.5 è l’edizione di ALink Apps distribuita dal sito dello sviluppatore, non dall’App Store. Installa app Android su iPhone e iPad a partire dagli APK che hai, e include un terminale Linux. Il pacchetto pesa circa 550 MB, richiede iOS 15 o successivo e compare come app separata con l’icona viola.</p>
+<h2>Installazione con TrollStore</h2>
+<p>L’iPad di Marco ha una versione di iOS supportata da TrollStore. Ha scaricato il pacchetto dalla pagina ufficiale, l’ha aperto con TrollStore dall’app File e l’ha installato. Con TrollStore non c’è firma né scadenza e non serve reinstallare periodicamente; c’è più memoria a disposizione, quindi le app grandi sono più stabili. Sui dispositivi che permettono a un’app di generare codice durante l’esecuzione, programmi e app vengono prima tradotti nel codice del dispositivo, e girano più rapidamente che con la firma da sviluppatore.</p>
+<p>Se un iPad non può usare TrollStore, la pagina indica due alternative con lo stesso pacchetto: la firma con un account Apple Developer (dispositivo aggiunto tramite UDID, firma valida un anno) oppure un Apple ID personale, che però fa girare le app Android in modalità di compatibilità, più lenta e con meno memoria, e con una firma che scade dopo 7 giorni.</p>
+<h2>La presentazione</h2>
+<p>Gli studenti hanno passato l’APK a Marco tramite l’app File, e da lì è stato installato in ALink Apps+. Durante la presentazione:</p>
+<ol>
+<li>l’app occupava tutto lo schermo dell’iPad, con ora e icone di stato di iOS in alto;</li>
+<li>con i tasti Indietro, Home e Recenti in basso, il gruppo passava dall’app al browser Android e ritorno, e in Recenti chiudeva le app rimaste aperte;</li>
+<li>lo scorrimento dal bordo sinistro o destro funzionava come gesto “indietro”;</li>
+<li>il lettore QR usava la fotocamera dell’iPad, e il codice di prova era stampato su un foglio;</li>
+<li>ruotando l’iPad in orizzontale, la schermata si adattava allo schermo più grande;</li>
+<li>un testo copiato in Note su iOS veniva incollato nel campo “nome aula” dell’app, grazie agli appunti condivisi.</li>
+</ol>
+<p>Prima della lezione Marco aveva aumentato lo spazio di archiviazione di Android nelle Impostazioni, perché tre gruppi avevano consegnato tre APK diversi.</p>
+<h2>Cosa dire agli studenti, onestamente</h2>
+<ul><li>La piattaforma Android richiede una licenza, ottenuta nell’app o con un codice di attivazione, valida solo su quel dispositivo.</li><li>Il terminale Linux è incluso, ma la pagina non elenca quali programmi siano disponibili: Marco non l’ha presentato come ambiente di sviluppo completo.</li><li>Statistiche d’uso e segnalazioni di arresto anomalo si disattivano in Impostazioni e non contengono ciò che si digita, nomi di file o comandi. L’app si collega a license-plus.alinkgram.com solo per la licenza Android. Non serve alcun account.</li><li>Si installano solo APK che si ha il diritto di usare: in questo caso, il lavoro degli studenti stessi.</li></ul>
+<p>Download e dettagli sulla pagina di <a href="https://alinkgram.com/it/apps/plus/">ALink Apps+</a>. Domande: il gruppo Telegram <a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a> indicato sulla pagina.</p>
+<p>Questo testo è stato scritto dallo sviluppatore di ALink Apps+, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

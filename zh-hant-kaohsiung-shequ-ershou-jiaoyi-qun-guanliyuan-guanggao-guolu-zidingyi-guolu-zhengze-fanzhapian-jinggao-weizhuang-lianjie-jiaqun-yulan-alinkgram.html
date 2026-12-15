@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高雄社區二手交易群的志工管理員：廣告過濾、正規表示式自訂過濾、防詐騙分級提醒、偽裝連結提示、加群前預覽（ALinkgram）</title>
+<meta name="description" content="高雄一個社區二手交易群的志工管理員，用 iPhone 和 iPad 上的 ALinkgram 處理廣告和可疑私訊：邀請連結與跨群洗版偵測、相似文字和重壓縮圖片、關鍵字加正規表示式的過濾、防詐騙分級提醒、偽裝連結提示、加入群組前先預覽。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-kaohsiung-shequ-ershou-jiaoyi-qun-guanliyuan-guanggao-guolu-zidingyi-guolu-zhengze-fanzhapian-jinggao-weizhuang-lianjie-jiaqun-yulan-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>高雄社區二手交易群的志工管理員：廣告過濾、正規表示式自訂過濾、防詐騙分級提醒、偽裝連結提示、加群前預覽（ALinkgram）</h1>
+<p>先說明：我是 ALinkgram 的開發者 Chao Zhang，這篇寫的是我自己的 App。ALinkgram 是適用於 iPhone 和 iPad 的非官方第三方 Telegram 用戶端，與 Telegram 無關聯。下面提到的功能都以官網 <a href="https://alinkgram.com/zh-hant/#features">alinkgram.com/zh-hant 的功能介紹</a> 為準。</p>
+<h2>一個兩千多人的二手群</h2>
+<p>美玲住在高雄鳳山，退休後當起社區二手交易群的志工管理員。群裡有兩千多位鄰居，賣嬰兒車、換書、揪團買菜，氣氛一向不錯。麻煩的是廣告：有人一進群就貼邀請連結，有人把同一段話換幾個字，在附近好幾個社區群輪流洗版；還有人私訊鄰居，自稱「平台客服」，要對方點連結「驗證帳號」。</p>
+<p>她用的是自己的 Telegram 帳號，在 iPhone 上和家裡的 iPad 上都裝了 ALinkgram，聊天紀錄和官方 App 同步，群裡的鄰居不需要改用任何東西。</p>
+<h2>廣告過濾：標記一次，變體也認得</h2>
+<p>ALinkgram 的廣告過濾會偵測邀請連結、洗版、跨群洗版和一次性帳號，也能認出文字相似的內容和重新壓縮過的圖片。美玲最常用的是「標記一次」：把一則廣告標記起來，之後換了說法的版本和重新壓縮的同一張圖也會被抓到。以前她每天要手動刪十幾則，現在主要是確認過濾結果。</p>
+<p>自動廣告識別屬於 ALinkgram Pro 功能，這點要先說清楚。</p>
+<h2>自己寫規則：關鍵字加正規表示式</h2>
+<p>有些內容不算廣告，但她不想看到，例如「代購」「保證獲利」這類字眼。自訂過濾支援關鍵字和正規表示式，符合的訊息可以選擇隱藏、折疊或淡化。她把明顯的詐騙用語設成隱藏，把「團購」設成淡化：還看得到，但不會搶走注意力。</p>
+<h2>陌生人私訊時的提醒</h2>
+<p>真正讓她安心的是防詐騙提醒。陌生人自稱客服、冒用聯絡人的名字，或一開口就談付款、要驗證碼，ALinkgram 會依情況給出分級警告。文字和實際目的地不一致的偽裝連結，在打開之前就會被標出來。</p>
+<p>她在群公告裡也提醒鄰居：這些警告是輔助判斷，不能保證抓到每一種手法，看到要錢、要驗證碼的訊息，還是要先打電話問本人。</p>
+<h2>加群之前先看一眼</h2>
+<p>附近社區常常有人邀她加入「聯合二手群」。現在她會先用加群前預覽，看看成員數、活躍程度、廣告比例，以及裡面有沒有認識的人，再決定要不要加入。</p>
+<h2>和另一位管理員分工</h2>
+<p>群裡還有一位年輕的管理員阿哲，負責週末。為了交接順利，美玲在可疑帳號的私訊上加了私人備註，例如「自稱客服，已提醒鄰居」，再用彩色標籤標成紅色；需要追蹤的檢舉標成黃色。聊天列表可以依標籤篩選，她每天晚上只看紅色和黃色兩類，十分鐘就能處理完。私人備註只有她自己看得到，不會出現在群組裡。</p>
+<h2>她另外用到的幾個功能</h2>
+<ul><li>圖片文字搜尋：在截圖和照片裡找字，辨識在手機上完成，她用來找鄰居拍的物品清單。</li><li>快捷回覆範本：常回答的「面交地點在活動中心」存成範本，一點就送出。</li><li>iPad 分欄：在家用 iPad 時，左邊是聊天列表，右邊是對話。</li></ul>
+<p>更多功能請看 <a href="https://alinkgram.com/zh-hant/#more">官網的更多功能</a>。App Store 頁面：<a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram</a>。問題和建議歡迎到 ALinkgram 社群：<a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>。</p>
+<p>再說明一次：ALinkgram 是適用於 iPhone 和 iPad 的非官方第三方 Telegram 用戶端，與 Telegram 無關聯。本文作者是它的開發者 Chao Zhang。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

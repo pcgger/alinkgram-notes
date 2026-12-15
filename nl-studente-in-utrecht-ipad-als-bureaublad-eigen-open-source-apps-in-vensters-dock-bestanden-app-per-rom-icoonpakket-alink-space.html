@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een studente in Utrecht gebruikt haar iPad als bureaublad: zelfgebouwde open-source apps in vensters, Dock, Bestanden-app per ROM en een eigen icoonpakket (ALink Space)</title>
+<meta name="description" content="Hoe een informaticastudente in Utrecht met ALink Space 1.0.4 op haar iPad twee ROM’s inricht: apps in vensters, Dock met Appbibliotheek, iconen slepen met ongedaan maken, een eigen Bestanden-app per ROM, meldingen per ROM, een icoonpakket als .zip en de grenzen volgens de officiële pagina.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-studente-in-utrecht-ipad-als-bureaublad-eigen-open-source-apps-in-vensters-dock-bestanden-app-per-rom-icoonpakket-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Een studente in Utrecht gebruikt haar iPad als bureaublad: zelfgebouwde open-source apps in vensters, Dock, Bestanden-app per ROM en een eigen icoonpakket (ALink Space)</h1>
+<p>Openheid: ik ben de ontwikkelaar van ALink Space, Chao Zhang, en schrijf hier over mijn eigen app. Alles over functies, vereisten en grenzen komt van de pagina <a href="https://alinkgram.com/nl/space/">alinkgram.com/nl/space/</a>.</p>
+<h2>Twee werelden op één iPad</h2>
+<p>Fleur studeert informatica in Utrecht en doet bijna alles op haar iPad. Ze bouwt zelf een paar open-source apps uit de broncode: haar eigen notitie-app in Markdown, die ze voor een vak heeft geschreven, en een open-source RSS-lezer waarvan de licentie toestaat dat ze hem zelf compileert. Wat haar stoorde: studie en bijbaan liepen door elkaar. Meldingen van de RSS-feeds van haar bijbaan verschenen midden in een tentamenweek, en haar notities voor school stonden naast werknotities.</p>
+<p>Met ALink Space heeft ze twee ROM’s gemaakt: “Studie” en “Werk”. Elke ROM is een apart apparaat met een eigen beginscherm, eigen apps en eigen gegevens. ALink Space is geen virtuele machine en emuleert geen hardware: de apps in een ROM draaien native op de iPad.</p>
+<h2>Op de iPad is het een bureaublad</h2>
+<p>Op het grote scherm openen de apps in een ROM in vensters. Fleur zet in “Studie” de notitie-app links en de RSS-lezer rechts, verplaatst en schaalt de vensters en minimaliseert wat ze even niet nodig heeft. Terwijl een venster van grootte verandert, tekent de app zich opnieuw.</p>
+<p>Onderaan staat het Dock met haar vastgezette apps, de apps die ze net gebruikt heeft en de Appbibliotheek. Bij het inrichten van het beginscherm houdt ze een icoon ingedrukt en sleept het; elke stap kan ongedaan worden gemaakt en opnieuw worden uitgevoerd. Iconen mogen overal staan, ook met lege ruimte ertussen, en apps die bij elkaar horen zet ze in een map.</p>
+<p>De vensters en andere iPad-functies zijn er op iPadOS; op een iPhone werkt een ROM met een gewoon beginscherm.</p>
+<h2>Elke ROM zijn eigen Bestanden-app en meldingen</h2>
+<p>Elke ROM heeft een eigen Bestanden-app, met dezelfde navigatiekolom als de Bestanden-app van het systeem. De Markdown-bestanden voor school staan dus alleen in “Studie”. Elke ROM heeft ook een eigen bedieningspaneel en eigen meldingen; tijdens de tentamenweek opent ze “Werk” gewoon niet.</p>
+<p>Om de twee ROM’s in één oogopslag uit elkaar te houden, heeft ze voor “Werk” een icoonpakket als .zip geïmporteerd dat de app-icoontjes in die ROM verandert.</p>
+<h2>Installeren en back-ups</h2>
+<p>Haar zelfgebouwde, niet-versleutelde .ipa-bestanden kiest ze in Bestanden en installeert ze in een ROM. Ze ondertekent met een persoonlijke Apple ID; zodra dat is ingesteld, worden apps in ALink Space voor haar ondertekend. Vóór een update maakt ze een snapshot van de ROM, en aan het eind van het semester exporteert ze “Studie” naar een bestand als back-up.</p>
+<h2>Eerlijk gezegd</h2>
+<ul><li>Niet elke app werkt goed.</li><li>Versleutelde apps uit de App Store kunnen niet draaien.</li><li>ALink Space levert geen apps; je installeert alleen niet-versleutelde pakketten waarvoor je gebruiksrechten hebt.</li><li>Vereist een iPhone of iPad met iOS 15 of nieuwer en één manier van ondertekenen: persoonlijke Apple ID, ontwikkelaarscertificaat of TrollStore. Verloopdatum en andere beperkingen volgen de regels van die methode; met een persoonlijke Apple ID gelden dus de beperkingen die daarbij horen.</li><li>De licentie is gekoppeld aan het apparaat en wordt opgehaald in de instellingen van ALink Space.</li><li>ROM’s, apps en gegevens blijven op het apparaat; er worden geen gebruiksstatistieken verzameld. Volgens het privacybeleid gaat het eigen logboek van ALink Space naar log.alinkgram.com en wordt het na 16 dagen verwijderd, zonder certificaten, wachtwoorden, licentiecodes of appgegevens.</li></ul>
+<p>Download en meer informatie op de pagina van <a href="https://alinkgram.com/nl/space/">ALink Space</a>.</p>
+<p>Deze tekst is geschreven door de ontwikkelaar van ALink Space, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
