@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو ألعاب صغير في عمّان يختبر لعبته الأفقية على Android فوق iPad قديم: TrollStore والتدوير التلقائي ومساحة التخزين القابلة للضبط (ALink Apps+)</title>
+<meta name="description" content="تجربة عملية لفريق ألعاب مستقل في عمّان يثبّت لعبته على Android على iPad وiPhone باستخدام ALink Apps+ 1.2.5، مع طريقتي التثبيت والقيود كما وردت في الموقع الرسمي.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ar-studio-alaab-saghir-fi-amman-yakhtabir-luabat-android-alufuqiya-ala-ipad-qadim-trollstore-tadwir-tilqai-masahat-takhzin-qabila-lildabt-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>استوديو ألعاب صغير في عمّان يختبر لعبته الأفقية على Android فوق iPad قديم: TrollStore والتدوير التلقائي ومساحة التخزين القابلة للضبط (ALink Apps+)</h1>
+<p>إفصاح: أنا Chao Zhang، مطوّر ALink Apps+، وهذه المقالة عن تطبيقي. كل الميزات والمتطلبات والقيود أدناه مأخوذة من الصفحة الرسمية <a href="https://alinkgram.com/ar/apps/plus/">alinkgram.com/ar/apps/plus/</a> (الإصدار 1.2.5).</p>
+<h2>فريق من ثلاثة أشخاص ولعبة واحدة</h2>
+<p>في عمّان يعمل فريق صغير من ثلاثة أشخاص على لعبة ألغاز أفقية لنظام Android، كتبوها بأنفسهم. يملك الفريق هواتف Android للاختبار، لكن مصمّمة الواجهات تستخدم iPhone، وعندهم iPad قديم في المكتب. أرادوا أن يجرّبوا ملف APK الخاص باللعبة على هذين الجهازين أيضًا، خاصة على الشاشة الأكبر.</p>
+<p>ALink Apps+ هو إصدار ALink Apps من موقعنا الرسمي: يثبّت تطبيقات Android على iPhone من ملفات APK التي لديك، ومعه طرفية Linux. لا يمر عبر App Store، وتُنشر الإصدارات الجديدة على الموقع. حجم الحزمة نحو 550 MB ويحتاج iOS 15 أو أحدث.</p>
+<h2>جهازان، طريقتان للتثبيت، حزمة واحدة</h2>
+<p><strong>الـ iPad القديم عبر TrollStore.</strong> إصدار iOS على هذا الجهاز يدعمه TrollStore، فنزّلوا الحزمة وفتحوها بـ TrollStore من تطبيق «الملفات» وثبّتوها. هذه الطريقة هي الأسرع: تُترجم البرامج أولًا إلى شيفرة الجهاز نفسه ثم تُشغَّل، ولا توقيع ولا انتهاء صلاحية، والذاكرة المتاحة أكبر.</p>
+<p><strong>iPhone المصمّمة عبر حساب المطوّر.</strong> هذا الجهاز لا يشغّل TrollStore، فأضافوا معرّف UDID الخاص به إلى قائمة أجهزة حساب المطوّر، وفعّلوا لـ App ID صلاحيتي Extended Virtual Addressing وIncreased Memory Limit، ثم أنشأوا ملف تعريف تجهيز جديدًا ووقّعوا به الحزمة نفسها. التوقيع صالح لمدة سنة، لكن الأداء أبطأ لأنه لا توجد ترجمة إلى شيفرة الجهاز نفسه.</p>
+<h2>ما الذي اختبروه في اللعبة</h2>
+<ul><li><strong>التدوير التلقائي وiPad:</strong> تدور اللعبة الأفقية مع الجهاز، وعلى iPad يتلاءم العرض مع الشاشة الأكبر، فراجعوا توزيع الأزرار على مقاس مختلف.</li><li><strong>ملء الشاشة:</strong> على iPhone تملأ اللعبة الشاشة حول Dynamic Island، ويبقى الوقت وأيقونات الحالة من iOS ظاهرة في الأعلى.</li><li><strong>مساحة تخزين قابلة للضبط:</strong> رفعوا حجم تخزين Android من الإعدادات حتى تتّسع بيانات المراحل.</li><li><strong>أزرار Android والتطبيقات الأخيرة:</strong> أغلقوا اللعبة من قائمة التطبيقات الأخيرة لاختبار حفظ التقدّم عند الإغلاق.</li><li><strong>إيماءة الرجوع من الحافة:</strong> تأكّدوا أن السحب من الحافة لا يتعارض مع حركات اللعبة.</li><li><strong>الحافظة المشتركة:</strong> نسخوا رموز الاختبار من ملاحظات iOS ولصقوها داخل اللعبة.</li></ul>
+<h2>القيود كما هي</h2>
+<ul><li>TrollStore متاح فقط على إصدارات iOS التي يدعمها.</li><li>مع معرّف Apple ID شخصي تعمل تطبيقات Android في وضع توافق: أبطأ وبذاكرة أقل، وينتهي التوقيع بعد 7 أيام.</li><li>منصة Android تحتاج إلى ترخيص يعمل على الجهاز الذي استُلم عليه فقط.</li><li>يمكن إيقاف إحصاءات الاستخدام وتقارير الأعطال من الإعدادات، ولا تتضمن ما تكتبه أو أسماء الملفات. يتصل التطبيق بـ license-plus.alinkgram.com فقط لعمليات ترخيص Android، ولا حاجة إلى حساب.</li><li>ثبّت فقط ملفات APK التي يحق لك استخدامها؛ هنا كانت لعبة الفريق نفسه.</li></ul>
+<p>التفاصيل والحزمة: <a href="https://alinkgram.com/ar/apps/plus/">alinkgram.com/ar/apps/plus/</a>. للأسئلة: <a href="https://t.me/ALinkApps_chat">مجموعة Telegram</a>.</p>
+<p>أنا Chao Zhang، مطوّر ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
