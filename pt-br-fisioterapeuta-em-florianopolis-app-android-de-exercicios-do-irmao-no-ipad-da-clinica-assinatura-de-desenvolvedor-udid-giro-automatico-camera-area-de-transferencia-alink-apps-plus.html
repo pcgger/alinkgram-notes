@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma fisioterapeuta em Florianópolis usa no iPad da clínica o app Android de exercícios que o irmão programou: assinatura de desenvolvedor, UDID, giro automático, câmera e área de transferência (ALink Apps+)</title>
+<meta name="description" content="Como uma fisioterapeuta de Florianópolis abre no iPad e no iPhone o app Android de exercícios domiciliares feito pelo irmão, com o ALink Apps+ assinado pela conta de desenvolvedor dele: UDID, os dois recursos do App ID, tela cheia, giro automático, câmera, área de transferência e limites.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pt-br-fisioterapeuta-em-florianopolis-app-android-de-exercicios-do-irmao-no-ipad-da-clinica-assinatura-de-desenvolvedor-udid-giro-automatico-camera-area-de-transferencia-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Uma fisioterapeuta em Florianópolis usa no iPad da clínica o app Android de exercícios que o irmão programou: assinatura de desenvolvedor, UDID, giro automático, câmera e área de transferência (ALink Apps+)</h1>
+<p>Antes de tudo: sou Chao Zhang, desenvolvedor do ALink Apps+, e este texto é sobre o meu próprio app. Os recursos, as formas de instalar e os limites abaixo vêm da <a href="https://alinkgram.com/pt-br/apps/plus/">página do ALink Apps+ no nosso site</a>: versão 1.2.5, cerca de 550 MB, iOS 15 ou posterior, um app separado com ícone roxo.</p>
+<h2>Um app Android feito em casa</h2>
+<p>Camila (nome fictício) atende pacientes de joelho e coluna numa clínica pequena em Florianópolis. O irmão dela, Rafael, programa apps Android e fez para ela um app de exercícios domiciliares: vídeos curtos de cada exercício, séries e repetições, e uma tela para anotar a dor de 0 a 10. O app é deles. Na clínica, porém, a Camila usa um iPad, e no bolso um iPhone.</p>
+<p>O ALink Apps+ instala apps Android no iPhone e no iPad a partir dos APKs que você tem, com um terminal Linux incluído.</p>
+<h2>A forma de instalar que eles escolheram</h2>
+<p>A página mostra três caminhos com o mesmo pacote. O TrollStore é o recomendado, mas só funciona nas versões do iOS compatíveis com ele, e os aparelhos da Camila não estão entre elas. O Apple ID pessoal roda em modo de compatibilidade e a assinatura expira em 7 dias. Como o Rafael já tem conta Apple Developer, eles foram pela assinatura de desenvolvedor:</p>
+<ol>
+<li>O Rafael adicionou o iPad e o iPhone da Camila à lista de dispositivos da conta dele (UDID).</li>
+<li>Em Certificates, Identifiers &amp; Profiles › Identifiers, no App ID usado para assinar, marcou Extended Virtual Addressing e Increased Memory Limit e salvou.</li>
+<li>Criou um novo perfil de provisionamento para esse App ID e assinou o pacote com ele.</li>
+</ol>
+<p>A assinatura vale por um ano. Sem os dois recursos, os apps Android continuam funcionando, mas num modo de compatibilidade mais lento e com menos memória. Sem o TrollStore não há tradução para o código do próprio dispositivo, então roda mais devagar do que com ele. Para um app de exercícios, deu conta. Os detalhes estão em <a href="https://alinkgram.com/pt-br/apps/plus/#install">como instalar</a>.</p>
+<h2>Na consulta</h2>
+<ul><li><strong>Tela cheia:</strong> o app ocupa a tela inteira, contornando o notch e a Dynamic Island no iPhone.</li><li><strong>Giro automático e iPad:</strong> os vídeos na horizontal giram junto com o aparelho, e no iPad a imagem se adapta à tela maior. A Camila vira o iPad para o paciente acompanhar o movimento.</li><li><strong>Câmera:</strong> o app usa a câmera do iPad para fotografar a postura no começo e no fim do tratamento.</li><li><strong>Área de transferência compartilhada:</strong> ela copia a série do dia no app Android e cola numa mensagem no iOS para o paciente levar para casa.</li><li><strong>Armazenamento ajustável:</strong> os vídeos ocupam espaço, então ela aumentou o armazenamento do Android nos Ajustes.</li></ul>
+<h2>Licença e privacidade</h2>
+<p>A plataforma Android precisa de uma licença, obtida ou ativada com um código de ativação no app; depois de obtida, vale só para aquele dispositivo. Estatísticas de uso e relatórios de falhas podem ser desativados em Configurações e nunca incluem o que você digita, nomes de arquivos ou comandos. Não é preciso ter conta.</p>
+<h2>Com franqueza</h2>
+<ul><li>Nem todo app Android vai se comportar igual a um celular Android; teste o seu antes de depender dele.</li><li>A assinatura de desenvolvedor exige cadastrar cada aparelho pelo UDID.</li></ul>
+<p>Dúvidas ou problemas: support@alinkgram.com ou o <a href="https://t.me/ALinkApps_chat">grupo no Telegram</a>, avisando que você usa o ALink Apps+. Página oficial: <a href="https://alinkgram.com/pt-br/apps/plus/">ALink Apps+</a>.</p>
+<p>Escrito por Chao Zhang, desenvolvedor do ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
