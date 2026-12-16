@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studentka z Krakowa osadza małe ikony w pliku HTML jako data URL: narzędzie „Obraz na Base64” w ALink Tools działa w przeglądarce, bez wysyłania pliku, ale ma swoje ograniczenia</title>
+<meta name="description" content="Praktyczny przykład narzędzia Obraz na Base64 z ALink Tools: studentka zamienia małe ikony na data URL do jednego pliku HTML działającego offline; tryby wyjścia, limit 20 MB i dlaczego zdjęcia lepiej zostawić jako zwykłe pliki.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pl-studentka-z-krakowa-osadza-male-ikony-w-szablonie-html-jako-data-url-obraz-na-base64-w-przegladarce-bez-wysylania-i-ograniczenia-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Studentka z Krakowa osadza małe ikony w pliku HTML jako data URL: narzędzie „Obraz na Base64” w ALink Tools działa w przeglądarce, bez wysyłania pliku, ale ma swoje ograniczenia</h1>
+<p>Uczciwie na początek: Ten tekst napisał twórca ALink Tools, Chao Zhang, a opisane narzędzie jest moje. Wszystko o działaniu i ograniczeniach pochodzi ze strony <a href="https://tools.alinkgram.com/pl/image-to-base64/">Obraz na Base64</a>.</p>
+<h2>Sytuacja</h2>
+<p>Kasia (imię zmienione) studiuje informatykę w Krakowie. Na zaliczenie z technologii webowych przygotowała prostą stronę z planem zajęć koła naukowego. Prowadzący postawił warunek: wszystko ma być w jednym pliku HTML, który otworzy się na komputerze w sali bez internetu. Do tego potrzebowała kilku małych ikon: logo koła, strzałek i ikonki kalendarza.</p>
+<h2>Co robi narzędzie</h2>
+<p>Przeciągasz obraz, a dostajesz data URL, który można wkleić do HTML albo CSS, lub sam surowy ciąg Base64. Obsługiwane są pliki JPG, PNG, GIF, WebP, SVG, BMP, ICO i AVIF do 20 MB. Plik nie opuszcza karty przeglądarki: bajty są odczytywane przez FileReader i kodowane jako standardowe Base64. Nic nie jest wysyłane na serwer, zapisywane ani logowane.</p>
+<h2>Jak to wyglądało</h2>
+<ol>
+<li>Kasia przeciągnęła logo koła w formacie SVG.</li>
+<li>Wybrała tryb <strong>data URL</strong>. Taki ciąg zaczyna się od data:&lt;typ&gt;;base64, więc można go wstawić bezpośrednio do atrybutu src znacznika img albo do url() w CSS.</li>
+<li>Skopiowała wynik przyciskiem kopiowania i wkleiła go do arkusza stylów w swoim pliku.</li>
+<li>Dla ikon strzałek zrobiła to samo, a dłuższy wynik pobrała jako plik .txt, żeby nie zgubić go w schowku.</li>
+</ol>
+<p>Kolega z grupy potrzebował z kolei <strong>surowego Base64</strong> bez prefiksu, bo API, z którym pracował, oczekiwało właśnie takiego formatu. Narzędzie ma do tego osobny tryb.</p>
+<h2>Na co uważać</h2>
+<p>Strona mówi o tym wprost:</p>
+<ul><li><strong>Ciąg jest dłuższy niż plik.</strong> Base64 używa 4 znaków na każde 3 bajty, więc wynik jest o około 33% większy. Logo o rozmiarze 6 KB zajęło w CSS mniej więcej 8 KB.</li><li><strong>Zdjęcia lepiej zostawić jako zwykłe pliki.</strong> Duże zdjęcie osadzone w CSS rozdyma arkusz stylów i omija zwykłe buforowanie obrazów. Kasia chciała tak samo wstawić zdjęcie grupowe z wyjazdu, ale ostatecznie zrezygnowała.</li><li><strong>Narzędzie nie zmniejsza ani nie kompresuje obrazu.</strong> Jeśli potrzebny jest krótszy ciąg, najpierw trzeba użyć kompresora albo zmiany rozmiaru obrazu.</li><li><strong>Podgląd zależy od przeglądarki.</strong> AVIF czy HEIC mogą pokazać pusty podgląd, chociaż Base64 jest poprawne. HEIC lepiej najpierw zamienić na JPG.</li><li><strong>Pamięć telefonu.</strong> Pliki bliskie 20 MB albo kilka naraz mogą wyczerpać pamięć na telefonie.</li></ul>
+<h2>Efekt</h2>
+<p>Plik HTML otworzył się w sali bez sieci, ikony się wyświetliły, a zaliczenie Kasia dostała. Do odwrotnej operacji jest narzędzie Base64 na obraz, a pozostałe narzędzia są na <a href="https://tools.alinkgram.com/pl/">stronie głównej ALink Tools</a>.</p>
+<p>Autor: Chao Zhang, twórca ALink Tools.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
