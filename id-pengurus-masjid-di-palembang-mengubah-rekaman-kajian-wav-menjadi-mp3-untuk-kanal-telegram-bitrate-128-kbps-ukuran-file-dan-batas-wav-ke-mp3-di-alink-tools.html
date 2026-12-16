@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengurus masjid di Palembang mengubah rekaman kajian WAV menjadi MP3 untuk kanal Telegram: memilih bitrate, ukuran file, dan batas WAV ke MP3 di ALink Tools</title>
+<meta name="description" content="Contoh nyata Konverter WAV ke MP3 di ALink Tools: rekaman WAV dari perekam digital, bitrate 128 kbps untuk suara, perkiraan ukuran, encoder LAME di browser, satu file sekali konversi, dan batas yang tertulis di halaman.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/id-pengurus-masjid-di-palembang-mengubah-rekaman-kajian-wav-menjadi-mp3-untuk-kanal-telegram-bitrate-128-kbps-ukuran-file-dan-batas-wav-ke-mp3-di-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Pengurus masjid di Palembang mengubah rekaman kajian WAV menjadi MP3 untuk kanal Telegram: memilih bitrate, ukuran file, dan batas WAV ke MP3 di ALink Tools</h1>
+<p>Keterbukaan: Saya pengembangnya, Chao Zhang, dan tulisan ini membahas alat buatan saya sendiri. Semua detail di bawah diambil dari halaman <a href="https://tools.alinkgram.com/id/wav-to-mp3/">Konverter WAV ke MP3</a> di ALink Tools.</p>
+<h2>Rekaman yang terlalu besar</h2>
+<p>Pak Hendra (nama samaran) mengurus dokumentasi di sebuah masjid di Palembang. Setiap Ahad pagi ada kajian, dan ia merekamnya dengan perekam digital yang menyimpan file WAV. Satu kajian satu jam bisa mencapai ratusan megabyte. Jamaah yang tidak sempat hadir ingin mendengarkan ulang lewat kanal Telegram masjid, tetapi mengirim file sebesar itu menghabiskan kuota jamaah dan lama diunduh.</p>
+<h2>Langkah yang ia lakukan</h2>
+<ol>
+<li>Ia membuka alat di browser laptop masjid dan menjatuhkan satu file WAV. Halaman menyebut WAV PCM 16-bit, 24-bit, dan float 32-bit didukung, juga FLAC, OGG, dan M4A.</li>
+<li>Ia memilih 128 kbps. Halaman menyarankan 128 kbps sudah cukup untuk suara, 192 kbps sebagai pilihan umum untuk musik, dan 320 kbps untuk kualitas MP3 tertinggi.</li>
+<li>Ia menekan Konversi ke MP3, mendengarkan sebentar hasilnya, membandingkan ukuran, lalu mengunduh.</li>
+</ol>
+<h2>Berapa kecil hasilnya</h2>
+<p>Menurut halaman, WAV kualitas CD menyimpan sekitar 10 MB per menit. Pada 128 kbps, ukurannya mengecil sekitar 91%; pada 192 kbps sekitar 86%. Untuk rekaman ceramah, 128 kbps terdengar jelas bagi Pak Hendra, dan file satu jam menjadi jauh lebih ringan untuk kanal Telegram.</p>
+<p>Perekamnya menyimpan audio 96 kHz. Halaman menjelaskan bahwa MP3 mendukung laju sampel hingga 48 kHz, jadi laju sampel yang lebih tinggi diresample otomatis.</p>
+<h2>Kenapa pengurus masjid setuju</h2>
+<p>Alat ini membaca WAV dengan pustaka sumber terbuka mediabunny dan mengodekannya dengan LAME, encoder MP3 sumber terbuka, yang dikompilasi ke WebAssembly. Semuanya berjalan di browser, jadi rekaman tidak pernah diunggah. Beberapa kajian berisi sesi tanya jawab dengan suara jamaah, sehingga hal ini penting bagi pengurus.</p>
+<h2>Batas yang tertulis di halaman</h2>
+<ul><li>MP3 bersifat lossy. Pak Hendra tetap menyimpan WAV asli di hard disk masjid sebagai arsip.</li><li>Hanya mono dan stereo; WAV multisaluran (5.1) dicampur ke bawah.</li><li>Rekaman yang sangat panjang mungkin kehabisan memori di ponsel, jadi ia mengonversi di laptop, bukan di HP.</li><li>Halaman ini mengonversi satu file dalam satu waktu agar penggunaan memori tetap rendah.</li></ul>
+<p>Jika bagian awal rekaman berisi suara persiapan yang ingin dibuang, halaman yang sama menautkan alat <a href="https://tools.alinkgram.com/id/trim-audio/">Potong Audio</a>. Daftar lengkap alat ada di <a href="https://tools.alinkgram.com/id/">beranda ALink Tools</a>.</p>
+<p>Sekali lagi: tulisan ini dibuat oleh pengembang ALink Tools, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
