@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معلّمة في عمّان تحوّل تسجيلات الشاشة من WebM إلى MP4 لعرضها في PowerPoint: الوضع المتوافق والوضع السريع والحدود في أداة «WebM إلى MP4» من ALink Tools</title>
+<meta name="description" content="مثال عملي على أداة تحويل WebM إلى MP4 في ALink Tools: معلّمة تحوّل دروسًا سجّلتها في المتصفح إلى ملفات MP4 تعمل في PowerPoint وعلى iPhone، مع شرح الوضعين والجودة والحدود.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ar-muallima-fi-amman-tuhawwil-tasjilat-alshasha-min-webm-ila-mp4-li-powerpoint-alwad-almutawafiq-walsari-wal-hudud-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>معلّمة في عمّان تحوّل تسجيلات الشاشة من WebM إلى MP4 لعرضها في PowerPoint: الوضع المتوافق والوضع السريع والحدود في أداة «WebM إلى MP4» من ALink Tools</h1>
+<p>إفصاح في البداية: أنا Chao Zhang، مطوّر ALink Tools، وهذه المقالة عن أداة من أدواتي. كل ما يلي عن الخطوات والحدود مأخوذ من صفحة <a href="https://tools.alinkgram.com/ar/webm-to-mp4/">WebM إلى MP4</a> نفسها.</p>
+<h2>الموقف</h2>
+<p>تدرّس سلمى (اسم مستعار) الرياضيات للصف التاسع في مدرسة بعمّان. خلال أسابيع التعلّم عن بُعد سجّلت شروحات قصيرة بمسجّل الشاشة في المتصفح، وكلها خرجت بصيغة WebM. الآن تريد إدراج هذه المقاطع في عروض PowerPoint للفصل، وإرسال بعضها لزميلة تستخدم iPhone. المشكلة أن الملفات لا تُفتح في كل مكان.</p>
+<p>تشرح الصفحة السبب: ملف WebM يحمل عادةً فيديو VP8 أو VP9 مع صوت Opus أو Vorbis. المتصفحات تشغّله، لكن كثيرًا من الهواتف وبرامج التحرير والعروض تنتظر MP4 بفيديو H.264 وصوت AAC.</p>
+<h2>الخطوات</h2>
+<ol>
+<li>أفلتت ملفات ‎.webm‎ في الصفحة (تقبل أيضًا MKV)، ويمكن إضافة عدة ملفات معًا.</li>
+<li>اختارت الوضع.</li>
+<li>عاينت كل ملف MP4 ونزّلته.</li>
+</ol>
+<p>الملفات لا تُرفع إلى أي خادم؛ المعالجة تجري في المتصفح، والنتائج تبقى على جهازها.</p>
+<h2>أي وضع تختار؟</h2>
+<ul><li><strong>الوضع المتوافق (H.264 + AAC):</strong> يعيد الترميز إلى H.264 وAAC، وهو ما اختارته سلمى لأن الهدف تشغيل المقاطع في PowerPoint وعلى iPhone. يمكن اختيار الجودة: عالية جدًا (ملفات كبيرة)، عالية، متوسطة، منخفضة (ملفات صغيرة). اختارت «متوسطة» لأن الشروحات سبّورة بيضاء وخط يد.</li><li><strong>الوضع السريع:</strong> ينسخ فيديو VP9 أو AV1 وصوت Opus داخل MP4 دون إعادة ترميز. أسرع، لكنه لا يحلّ مشكلة البرامج التي لا تدعم VP9.</li></ul>
+<h2>حدود يجب معرفتها</h2>
+<ul><li>ملفات WebM التي سجّلها MediaRecorder تفتقد أحيانًا مدة المقطع، فيبقى شريط التقدم عند 0% حتى النهاية. هذا حدث مع أول تسجيلاتها، وانتهى التحويل بشكل طبيعي.</li><li>لا يمكن وضع VP8 داخل MP4، لذلك يعيد الوضع السريع ترميز فيديو VP8 على أي حال.</li><li>صوت Vorbis لا يوضع في MP4، فيُعاد ترميزه دائمًا إلى AAC.</li><li>تحتاج الأداة متصفحًا يدعم WebCodecs: ‏Chrome أو Edge 94 فما فوق، أو Safari 26 فما فوق، أو Firefox 130 فما فوق على الحاسوب. بعض متصفحات الهاتف لا تستطيع ترميز الفيديو.</li><li>يبقى الملف الناتج في الذاكرة حتى تنزيله؛ المقاطع الطويلة جدًا أو بدقة 4K (أكثر من نحو 2 غيغابايت) قد تتجاوز ذاكرة الهاتف أو التبويب.</li></ul>
+<h2>للملفات القديمة</h2>
+<p>في الصفحة قسم إضافي للتحويل مع دعم ترميزات قديمة، مثل ProRes MOV أو DivX/Xvid AVI أو HEVC MKV، بمرمّز برمجي محلي. حدوده: ملف واحد حتى 96 ميبيبايت ودقيقتان ودقة 1080p. استعملته سلمى لمقطع قديم من هاتف زميلة.</p>
+<h2>خلاصة</h2>
+<p>أداة واحدة حلّت مشكلة سلمى دون رفع دروسها إلى أي مكان. بقية الأدوات (الصور وPDF والصوت والنصوص) موجودة في <a href="https://tools.alinkgram.com/ar/">الصفحة الرئيسية لـ ALink Tools</a>.</p>
+<p>كتبها Chao Zhang، مطوّر ALink Tools.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

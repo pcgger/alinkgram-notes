@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een mbo-docent in Utrecht zet de Android-lesapp van zijn school op een iPad: ondertekenen met een eigen ontwikkelaarsaccount, UDID, camera en automatisch draaien (ALink Apps+ 1.2.6)</title>
+<meta name="description" content="Praktijkvoorbeeld van ALink Apps+ 1.2.6: een docent installeert de Android-lesapp (APK) die zijn school verspreidt op een iPad zonder TrollStore, via ondertekening met een eigen Apple-ontwikkelaarsaccount, en gebruikt camera, draaien en recente apps.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-mbo-docent-in-utrecht-zet-de-android-lesapp-van-school-op-een-ipad-ondertekenen-met-eigen-ontwikkelaarsaccount-udid-camera-en-draaien-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Een mbo-docent in Utrecht zet de Android-lesapp van zijn school op een iPad: ondertekenen met een eigen ontwikkelaarsaccount, UDID, camera en automatisch draaien (ALink Apps+ 1.2.6)</h1>
+<p>Eerst eerlijk: ik ben Chao Zhang, de ontwikkelaar van ALink Apps+, en dit stuk gaat over mijn eigen app. Alles wat hieronder over functies, installatie en beperkingen staat, komt van de <a href="https://alinkgram.com/nl/apps/plus/">pagina van ALink Apps+</a>.</p>
+<h2>De situatie</h2>
+<p>Bram (gefingeerde naam) geeft les in installatietechniek op een mbo in Utrecht. De school heeft een eigen Android-app laten maken waarmee studenten opdrachten bekijken, foto’s van hun werkstuk maken en checklists afvinken. De app wordt als APK-bestand verspreid. Bram heeft thuis geen Android-toestel, maar wel een iPad die hij in de werkplaats gebruikt.</p>
+<h2>Wat ALink Apps+ is</h2>
+<p>Volgens de pagina is ALink Apps+ de editie van ALink Apps die via onze eigen website wordt verspreid. Het installeert Android-apps op je iPhone of iPad vanuit APK-bestanden die je zelf hebt, en er zit een Linux-terminal in. De huidige versie is 1.2.6, ongeveer 555 MB, en vraagt iOS 15 of nieuwer. Het is een aparte app met een paars icoon; nieuwe versies verschijnen op de website, niet in de App Store.</p>
+<h2>Installeren zonder TrollStore</h2>
+<p>Brams iPad draait een iOS-versie waarop TrollStore niet werkt. Van de <a href="https://alinkgram.com/nl/apps/plus/#install">drie installatiemanieren</a> koos hij daarom ondertekening met een eigen Apple-ontwikkelaarsaccount (een betaald lidmaatschap, dat hij al had voor een schoolproject):</p>
+<ol>
+<li>De UDID van de iPad toevoegen aan de apparatenlijst van zijn ontwikkelaarsaccount.</li>
+<li>Op developer.apple.com bij Certificates, Identifiers &amp; Profiles › Identifiers voor zijn App ID de twee mogelijkheden Extended Virtual Addressing en Increased Memory Limit aanvinken en opslaan.</li>
+<li>Een nieuw provisioningprofiel voor die App ID maken en dat in zijn ondertekentool gebruiken.</li>
+<li>Het pakket ondertekenen en installeren, en daarna in ALink Apps+ de APK van school installeren.</li>
+</ol>
+<p>De handtekening blijft een jaar geldig, dus hij hoeft niet elke week opnieuw te ondertekenen. Wel staat op de pagina dat deze manier langzamer is dan TrollStore, omdat de apps niet eerst naar de eigen code van het apparaat worden vertaald.</p>
+<h2>Wat hij in de werkplaats gebruikt</h2>
+<p>Uit de <a href="https://alinkgram.com/nl/apps/plus/#features">functies</a>:</p>
+<ul><li><strong>Camera:</strong> de lesapp kan de camera van de iPad gebruiken, zodat studenten een foto van hun aansluiting maken en die bij de opdracht zetten.</li><li><strong>Automatisch draaien en iPad:</strong> in liggende stand past de weergave zich aan het grotere scherm aan; de technische tekeningen in de app zijn zo beter leesbaar.</li><li><strong>Volledig scherm:</strong> de app vult het hele scherm, bovenaan blijven de tijd en statusiconen van iOS zichtbaar.</li><li><strong>Android-toetsen en recente apps:</strong> onderaan staan Terug, Start en Recent; in Recent sluit hij de app als die vastloopt.</li></ul>
+<h2>Licentie en privacy</h2>
+<p>Het Android-platform heeft een licentie nodig die je in de app claimt of met een code activeert. Eenmaal geclaimd verloopt die niet, maar hij werkt alleen op dat ene apparaat. Volgens de pagina blijven wat je typt, je bestanden en de gegevens van je apps op het apparaat; gebruiksstatistieken en crashrapporten kun je in Instellingen uitzetten.</p>
+<h2>Beperkingen</h2>
+<ul><li>Niet elke Android-app werkt even goed. Bram heeft de lesapp eerst een week zelf getest voordat hij de iPad aan studenten gaf.</li><li>Zonder ontwikkelaarsaccount blijft alleen een persoonlijke Apple ID over: dan draaien Android-apps in compatibiliteitsmodus (trager, minder geheugen) en verloopt de handtekening na 7 dagen.</li><li>Installeer alleen APK’s die je mag gebruiken; hier is het de app van de school zelf.</li></ul>
+<p>Vragen kun je mailen naar support@alinkgram.com of stellen in de <a href="https://t.me/ALinkApps_chat">Telegramgroep</a>. Meer informatie: <a href="https://alinkgram.com/nl/apps/plus/">ALink Apps+</a>.</p>
+<p>Dit stuk is geschreven door Chao Zhang, de ontwikkelaar van ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
