@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un gimnasio de barrio en Monterrey pone su propia app Android de asistencia en el iPad de recepción: firma de desarrollador, UDID, dos capacidades, Recientes en el cambio de turno y licencia por dispositivo (ALink Apps+)</title>
+<meta name="description" content="El dueño de un gimnasio de barrio en Monterrey, que programó su propia app Android para registrar la asistencia de socios, la abre en el iPad de recepción con ALink Apps+: firma de desarrollador paso a paso, giro automático, cámara, botones de Android, Recientes en el cambio de turno, licencia ligada al dispositivo y límites.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/es-mx-gimnasio-de-barrio-en-monterrey-su-app-android-de-asistencia-en-el-ipad-de-recepcion-firma-de-desarrollador-udid-dos-capacidades-recientes-cambio-de-turno-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Un gimnasio de barrio en Monterrey pone su propia app Android de asistencia en el iPad de recepción: firma de desarrollador, UDID, dos capacidades, Recientes en el cambio de turno y licencia por dispositivo (ALink Apps+)</h1>
+<p>Aclaración antes de empezar: soy Chao Zhang, el desarrollador de ALink Apps+, así que este texto trata de mi propia app. Todo lo que cuento sobre funciones, instalación y límites sale de la <a href="https://alinkgram.com/es/apps/plus/">página oficial de ALink Apps+</a>: versión 1.2.5, unos 550 MB, iOS 15 o posterior, una app independiente con icono morado.</p>
+<h2>La recepción del gimnasio</h2>
+<p>Toño (nombre ficticio) tiene un gimnasio de barrio en Monterrey. Hace dos años programó una app Android sencilla para registrar la asistencia: el socio dice su número, la recepcionista lo busca y marca la entrada. El problema llegó cuando la vieja tablet Android de la recepción dejó de cargar y a mano solo quedaba el iPad que su hija ya no usa.</p>
+<p>ALink Apps+ instala apps de Android en iPhone y iPad a partir de los APK que tengas, con una terminal de Linux incluida. No pasa por el App Store: las nuevas versiones se publican en el sitio web.</p>
+<h2>Por qué la firma de desarrollador</h2>
+<p>Ese iPad no puede usar TrollStore, y Toño ya tiene una cuenta de Apple Developer. La página describe esta opción como «Firma de desarrollador, sin TrollStore»: funciona en cualquier iPhone o iPad con iOS 15 o posterior, funcionan las apps de Android y la terminal, y la firma dura un año.</p>
+<p>Sus pasos:</p>
+<ol>
+<li>Añadió el iPad a la lista de dispositivos de su cuenta (UDID).</li>
+<li>En developer.apple.com marcó para su App ID las <a href="https://alinkgram.com/es/apps/plus/#capabilities">dos capacidades recomendadas</a>: Extended Virtual Addressing e Increased Memory Limit.</li>
+<li>Creó un perfil de aprovisionamiento nuevo para ese App ID y lo usó en su herramienta de firma.</li>
+<li>Firmó e instaló el paquete descargado de la página.</li>
+</ol>
+<p>Sin esas dos capacidades la app funcionaría igual, pero en modo de compatibilidad, más lento y con menos memoria. Y con la firma de desarrollador no hay traducción al código propio del dispositivo, así que va más lento que con TrollStore.</p>
+<h2>Un turno en la recepción</h2>
+<ul><li><strong>Giro automático e iPad</strong>: el iPad queda en horizontal sobre el mostrador y la app se adapta a la pantalla grande.</li><li><strong>Cámara</strong>: la app de Toño toma una foto del socio nuevo para su ficha; las apps de Android pueden usar las cámaras del iPad.</li><li><strong>Botones de Android</strong>: Atrás, Inicio y Recientes abajo. La recepcionista vuelve de la ficha a la lista con Atrás.</li><li><strong>Recientes en el cambio de turno</strong>: a las tres de la tarde, quien entra abre Recientes, cierra la app y la vuelve a abrir con su usuario.</li><li><strong>Portapapeles compartido</strong>: copia en iOS el número de un socio que llegó por mensaje y lo pega en la búsqueda de la app.</li></ul>
+<h2>Licencia y privacidad</h2>
+<p>La plataforma Android necesita una licencia que se obtiene o se activa con un código en la app; no caduca y solo funciona en ese dispositivo, así que es la licencia del iPad de recepción. Lo que se escribe, los archivos y los datos de las apps se quedan en el dispositivo; las estadísticas de uso y los informes de fallos se pueden desactivar en Ajustes. Para la licencia se conecta a license-plus.alinkgram.com y no se necesita cuenta.</p>
+<h2>Lo que hay que tener presente</h2>
+<ul><li>La firma vence al año; Toño apuntó la fecha para volver a firmar.</li><li>No todas las apps de Android se comportan igual en el iPad; la suya es sencilla.</li><li>Los datos de los socios son responsabilidad del gimnasio, no de ALink Apps+.</li></ul>
+<p>Si algo falla, el grupo es <a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a>.</p>
+<p>Escrito por el desarrollador: soy Chao Zhang, el desarrollador de ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
