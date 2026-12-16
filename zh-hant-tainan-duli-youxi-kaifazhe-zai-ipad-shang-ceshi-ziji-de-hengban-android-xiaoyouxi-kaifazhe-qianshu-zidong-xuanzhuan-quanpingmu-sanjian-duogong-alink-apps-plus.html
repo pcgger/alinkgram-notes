@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台南獨立遊戲開發者在 iPad 上測自己的橫向 Android 小遊戲：開發者簽署、自動旋轉、全螢幕、三鍵與多工、可調整儲存空間（ALink Apps+）</title>
+<meta name="description" content="一位台南的獨立遊戲開發者，用 ALink Apps+ 把自己做的橫向 Android 小遊戲 APK 裝進 iPad 測試：用自己的 Apple 開發者帳號簽署、UDID 與兩項 App ID 權限、自動旋轉、全螢幕、三鍵與多工、邊緣返回、可調整儲存空間和剪貼簿同步，以及要注意的限制。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-tainan-duli-youxi-kaifazhe-zai-ipad-shang-ceshi-ziji-de-hengban-android-xiaoyouxi-kaifazhe-qianshu-zidong-xuanzhuan-quanpingmu-sanjian-duogong-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>台南獨立遊戲開發者在 iPad 上測自己的橫向 Android 小遊戲：開發者簽署、自動旋轉、全螢幕、三鍵與多工、可調整儲存空間（ALink Apps+）</h1>
+<p>先說清楚：我是 ALink Apps+ 的開發者 Chao Zhang，這篇寫的是我自己的 App。以下關於功能、安裝方式和限制的內容，都來自官網的 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+ 頁面</a>。</p>
+<h2>情境</h2>
+<p>阿哲（化名）在台南做獨立遊戲，最近完成一款橫向的 Android 解謎小遊戲，APK 是他自己編譯的。他想在週末的同好聚會上，讓朋友在一台 iPad 上試玩，順便看看大螢幕上的介面排版有沒有問題。手邊沒有 Android 平板，只有工作室那台 iPad。</p>
+<h2>ALink Apps+ 能做什麼</h2>
+<p>ALink Apps+ 是 ALink Apps 的官網發行版：用你手上的 APK 在 iPhone 或 iPad 上安裝 Android 應用程式，還附帶 Linux 終端機。它不經過 App Store，新版本直接在官網頁面發布。目前頁面上的版本是 1.2.5，安裝檔約 550 MB，需要 iOS 15 或更新版本。</p>
+<h2>為什麼選開發者簽署</h2>
+<p>這台 iPad 的 iOS 版本不在 TrollStore 支援範圍內，所以阿哲用自己的 Apple 開發者帳號（付費會員）簽署安裝。頁面寫得很清楚，這種方式的特點是：</p>
+<ol>
+<li>iOS 15 或更新版本的 iPhone、iPad 都能裝，Android 應用程式和 Linux 終端機都能用。</li>
+<li>簽署一年有效，不用每週重新簽署。</li>
+<li>裝置要先加入開發者帳號的裝置清單（UDID）。</li>
+<li>建議在 developer.apple.com 為簽署用的 App ID 勾選 Extended Virtual Addressing 和 Increased Memory Limit 兩項權限，再重新產生描述檔。少了這兩項也能執行，但會改用相容模式，速度較慢、可用記憶體較少。</li>
+<li>沒有程式碼轉譯加速，執行會比 TrollStore 慢。</li>
+</ol>
+<p>阿哲照著 <a href="https://alinkgram.com/zh-hant/apps/plus/#install">安裝說明</a> 把兩項權限都打開。對一款 2D 解謎遊戲來說，這個速度已經夠他做排版和操作測試。</p>
+<h2>實際測了什麼</h2>
+<ul><li><strong>自動旋轉</strong>：遊戲是橫向的，iPad 轉過來，畫面就跟著轉；在 iPad 上畫面會適應大螢幕，他正好藉此發現選單按鈕在寬螢幕上離得太遠。</li><li><strong>全螢幕顯示</strong>：遊戲鋪滿整個螢幕，頂部是 iOS 原生的時間和狀態圖示，上下兩條列是半透明的，他順便確認 UI 不會被遮住。</li><li><strong>三鍵與多工</strong>：底部有返回、主畫面、多工三個按鍵。朋友輪流試玩時，他在多工畫面把背景的遊戲關掉重開，從頭測新手教學。</li><li><strong>邊緣返回手勢</strong>：從螢幕左邊或右邊向內滑就是返回，他用這個確認遊戲有沒有正確處理 Android 的返回鍵。</li><li><strong>可調整的儲存空間</strong>：遊戲的關卡資源包不小，他在設定裡把 Android 的儲存容量調大。</li><li><strong>剪貼簿同步</strong>：遊戲的除錯畫面會顯示一段錯誤代碼，他在 Android 端複製，直接貼到 iOS 的備忘錄裡記錄。</li></ul>
+<h2>授權與隱私</h2>
+<p>Android 平台需要授權，可以在 App 內領取或用啟用碼啟用，僅限本機使用。程式、檔案和應用程式資料都留在裝置上；使用統計和當機報告不包含你輸入的內容、檔名和指令，隨時可以在設定中關閉。只有在處理 Android 授權時才會連線到 license-plus.alinkgram.com，不需要帳號。</p>
+<h2>限制要先知道</h2>
+<ul><li>不是每個 Android 應用程式都能執行，遊戲尤其要自己實測。</li><li>開發者簽署沒有 TrollStore 那樣的轉譯加速。</li><li>只安裝你自己有權使用的 APK，像阿哲這樣自己做的遊戲就沒問題。</li></ul>
+<p>有問題可以寄信到 support@alinkgram.com，並說明你用的是 ALink Apps+。詳細內容請看 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+ 頁面</a>。</p>
+<p>我是 ALink Apps+ 的開發者 Chao Zhang。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

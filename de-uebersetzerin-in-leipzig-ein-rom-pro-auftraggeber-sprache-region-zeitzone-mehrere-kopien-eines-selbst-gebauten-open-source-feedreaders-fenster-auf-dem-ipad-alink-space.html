@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eine Übersetzerin in Leipzig mit einem ROM pro Auftraggeber: eigene Sprache, Region und Zeitzone, mehrere Kopien eines selbst gebauten Open-Source-Feedreaders und Fenster auf dem iPad (ALink Space)</title>
+<meta name="description" content="Wie eine freiberufliche Übersetzerin in Leipzig ALink Space nutzt: ein ROM pro Auftraggeber mit eigener Sprache, Region und Zeitzone, derselbe selbst kompilierte Open-Source-Feedreader in mehreren ROMs mit getrennten Daten, Fenster und Dock auf dem iPad, Schnappschüsse und die Grenzen.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-uebersetzerin-in-leipzig-ein-rom-pro-auftraggeber-sprache-region-zeitzone-mehrere-kopien-eines-selbst-gebauten-open-source-feedreaders-fenster-auf-dem-ipad-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Eine Übersetzerin in Leipzig mit einem ROM pro Auftraggeber: eigene Sprache, Region und Zeitzone, mehrere Kopien eines selbst gebauten Open-Source-Feedreaders und Fenster auf dem iPad (ALink Space)</h1>
+<p>Vorweg, damit es klar ist: Ich bin Chao Zhang, der Entwickler von ALink Space, und schreibe hier über meine eigene App. Alle Angaben zu Funktionen, Installation und Grenzen stammen von der <a href="https://alinkgram.com/de/space/">Seite zu ALink Space</a> auf unserer Website.</p>
+<h2>Die Ausgangslage</h2>
+<p>Katrin (Name geändert) arbeitet als freiberufliche Übersetzerin in Leipzig. Sie hat zwei feste Auftraggeber: eine Agentur in Lyon, für die sie Pressemitteilungen aus dem Französischen überträgt, und ein Softwareunternehmen in Montréal, dessen Hilfetexte sie ins Deutsche bringt. Für beide verfolgt sie täglich Branchennachrichten in einem Feedreader, und genau dort ging es bisher durcheinander: französische Medien, kanadische Blogs und deutsche Fachseiten alle zusammen in derselben Liste.</p>
+<h2>Ein ROM pro Auftraggeber</h2>
+<p>ALink Space führt iOS-Apps auf dem iPhone und iPad in ROMs aus. Jedes ROM ist ein eigenes Gerät mit eigenem Home-Bildschirm, eigenen Apps und Daten. Es ist keine virtuelle Maschine: Die Apps laufen nativ auf dem Gerät. Katrin hat zwei ROMs angelegt und sie „Lyon“ und „Montréal“ genannt.</p>
+<h2>Dieselbe App, getrennte Daten</h2>
+<p>Als Feedreader nutzt sie eine Open-Source-App, die sie aus dem öffentlichen Quellcode selbst kompiliert hat. Diese .ipa hat sie in beide ROMs installiert. Weil jede Kopie ihre eigenen Daten behält, abonniert sie im ROM „Lyon“ nur französische Quellen und im ROM „Montréal“ nur kanadische. Die Leselisten, Markierungen und Ordner bleiben sauber getrennt.</p>
+<h2>Sprache, Region und Zeitzone</h2>
+<p>In den <a href="https://alinkgram.com/de/space/#environment">Geräteeinstellungen eines ROM</a> lassen sich Einstellungen festlegen, die nur für die Apps darin gelten; das iPad selbst bleibt unverändert:</p>
+<ol>
+<li>Sprache und Region: Das ROM „Lyon“ läuft auf Französisch mit Region Frankreich, „Montréal“ auf Französisch mit Region Kanada. Datums- und Zahlenformate in den Apps passen dadurch zum jeweiligen Markt.</li>
+<li>Zeitzone: Für „Montréal“ hat sie die Zeitzone von Québec eingestellt. So sieht sie in den Apps dieses ROM direkt die Ortszeit des Kunden, ohne nachzurechnen, wann dort Feierabend ist.</li>
+<li>Gerätename: Beide ROMs haben einen klaren Namen, damit sie in der ROM-Liste nichts verwechselt.</li>
+</ol>
+<h2>Auf dem iPad wird es zum Arbeitsplatz</h2>
+<p>Auf dem iPad öffnen sich die Apps eines ROM in Fenstern. Katrin hat den Feedreader links und die Dateien-App des ROM rechts, schiebt und skaliert die Fenster und minimiert sie, wenn sie Platz braucht. Im Dock liegen ihre angehefteten Apps, die zuletzt benutzten und die App-Mediathek. Jedes ROM hat außerdem eigene Mitteilungen, sodass Meldungen aus dem einen Projekt nicht im anderen auftauchen.</p>
+<h2>Schnappschuss vor dem Update</h2>
+<p>Bevor sie eine neue Version des Feedreaders einspielt, macht sie einen Schnappschuss des ROM. Läuft die neue Version nicht wie gewünscht, kehrt sie zu diesem Stand zurück. Zum Jahresende exportiert sie jedes ROM in eine Datei und sichert es.</p>
+<h2>Installation und Lizenz</h2>
+<p>ALink Space liefert keine Apps mit; installiert werden unverschlüsselte Pakete, die man nutzen darf. Katrin signiert mit ihrer persönlichen Apple ID; möglich sind auch ein Entwicklerzertifikat oder TrollStore. Ablauf und andere Einschränkungen richten sich nach der gewählten Signiermethode. Die aktuelle Version ist 1.0.5 (iOS 15 oder neuer), das Paket gibt es auf der Website. Die Lizenz ist an das Gerät gebunden und wird in den Einstellungen von ALink Space abgeholt.</p>
+<h2>Ehrlich gesagt</h2>
+<ul><li>Nicht jede App läuft einwandfrei.</li><li>Verschlüsselte Apps aus dem App Store lassen sich nicht ausführen.</li><li>Die Fensterfunktionen gibt es nur unter iPadOS.</li></ul>
+<p>Bei Problemen hilft support@alinkgram.com, mit dem Hinweis, dass es um ALink Space geht. Mehr auf der <a href="https://alinkgram.com/de/space/">Seite zu ALink Space</a>.</p>
+<p>Ich bin Chao Zhang, der Entwickler von ALink Space.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
