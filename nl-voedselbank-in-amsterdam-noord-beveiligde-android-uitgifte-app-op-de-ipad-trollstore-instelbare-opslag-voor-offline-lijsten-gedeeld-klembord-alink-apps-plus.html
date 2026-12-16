@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een voedselbank in Amsterdam-Noord zet haar beveiligde Android-uitgifte-app op de iPad: TrollStore, instelbare opslag voor offline lijsten en een gedeeld klembord (ALink Apps+)</title>
+<meta name="description" content="Hoe een vrijwilliger van een voedselbank in Amsterdam-Noord de eigen, beveiligde Android-app voor de uitgifte met ALink Apps+ op een iPad draait: installatie met TrollStore, instelbare Android-opslag, gedeeld klembord, volledig scherm, licentie per apparaat en de grenzen.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-voedselbank-in-amsterdam-noord-beveiligde-android-uitgifte-app-op-de-ipad-trollstore-instelbare-opslag-voor-offline-lijsten-gedeeld-klembord-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Een voedselbank in Amsterdam-Noord zet haar beveiligde Android-uitgifte-app op de iPad: TrollStore, instelbare opslag voor offline lijsten en een gedeeld klembord (ALink Apps+)</h1>
+<p>Eerst even eerlijk: ik ben Chao Zhang, de ontwikkelaar van ALink Apps+, dus dit stuk gaat over mijn eigen app. Alles hieronder over functies, installatie en grenzen komt van de <a href="https://alinkgram.com/nl/apps/plus/">ALink Apps+-pagina</a> op onze website.</p>
+<h2>De situatie</h2>
+<p>Ruud (naam verzonnen) is IT-vrijwilliger bij een uitgiftepunt van een voedselbank in Amsterdam-Noord. Een andere vrijwilliger, softwareontwikkelaar van beroep, heeft jaren geleden een Android-app gebouwd waarmee de uitgifte op zaterdag wordt afgevinkt: welk huishouden is geweest, welke pakketsamenstelling, welke allergieën. De app is beschermd met een obfuscatie- en integriteitscontrole, en hij bewaart de lijsten offline, omdat de wifi in de kerkzaal wegvalt. De oude Android-tablet is kapot; wat er wel ligt, is een gedoneerde iPad.</p>
+<h2>Waarom ALink Apps+</h2>
+<p>ALink Apps+ installeert Android-apps op een iPhone of iPad vanuit APK-bestanden die je zelf hebt, met een Linux-terminal erbij. Ruud heeft de APK van de eigen app, gebouwd door de vrijwilliger die hem beheert. Versie 1.1.4 bracht betere ondersteuning voor beveiligde en aangepaste Android-apps; de pagina zegt dat daardoor meer apps goed opstarten. Een garantie is dat niet, en Ruud heeft eerst een middag getest voordat de app op zaterdag werd gebruikt.</p>
+<h2>Installeren met TrollStore</h2>
+<p>Op deze iPad werkt TrollStore, de manier die de pagina aanraadt. Ruud downloadt het pakket (versie 1.2.5, ongeveer 550 MB, iOS 15 of nieuwer), opent het vanuit de Bestanden-app met TrollStore en installeert het. Er is dan geen ondertekening en geen verloopdatum, en programma's worden eerst vertaald naar de eigen code van het apparaat. Let op: dit kan alleen op iOS-versies die TrollStore ondersteunt. Zonder TrollStore kun je het pakket ondertekenen met je eigen Apple-ontwikkelaarsaccount (betaald lidmaatschap); dat is langzamer, de iPad moet via zijn UDID in de apparatenlijst staan en de pagina raadt twee mogelijkheden aan voor de App ID. Met een persoonlijke Apple ID draaien Android-apps in een compatibiliteitsmodus en verloopt de handtekening na 7 dagen. Het overzicht staat onder <a href="https://alinkgram.com/nl/apps/plus/#install">Installeren</a>.</p>
+<h2>Zo ziet een zaterdag eruit</h2>
+<ol>
+<li>Voor de opening start Ruud ALink Apps+ en opent de uitgifte-app. Die vult het hele scherm rond de camera; bovenaan staan de tijd en statusicoontjes van iOS.</li>
+<li>De offline database met alle huishoudens is flink gegroeid. In de instellingen zet Ruud de Android-opslag ruimer, zodat de app zijn lijsten kwijt kan.</li>
+<li>Aan de balie draaien vrijwilligers de iPad liggend; de app draait mee en past zich aan het grotere scherm aan.</li>
+<li>Het coördinatieteam mailt elke vrijdag een lijst met gewijzigde allergieën. Ruud kopieert die regels in iOS uit de mail en plakt ze in het notitieveld van de Android-app; het klembord wordt in beide richtingen gedeeld.</li>
+</ol>
+<h2>Licentie en privacy</h2>
+<p>Het Android-platform heeft een licentie nodig, die je in de app ophaalt of met een activeringscode activeert; die werkt alleen op dat ene apparaat. Voor de voedselbank was vooral belangrijk dat de gegevens van de app op de iPad blijven. Gebruiksstatistieken en crashrapporten bevatten volgens de pagina nooit wat je typt, bestandsnamen of opdrachten, en ze staan uit in Instellingen. Alleen voor de licentie maakt de app verbinding met license-plus.alinkgram.com. Er is geen account nodig.</p>
+<h2>Grenzen</h2>
+<ul><li>Niet elke beveiligde app start; testen voor gebruik blijft nodig.</li><li>Zonder TrollStore is het merkbaar trager.</li><li>De licentie hoort bij één apparaat.</li></ul>
+<p>Vragen of fouten kun je mailen naar support@alinkgram.com, met de vermelding dat je ALink Apps+ gebruikt. Meer op de <a href="https://alinkgram.com/nl/apps/plus/">ALink Apps+-pagina</a>.</p>
+<p>Ik ben Chao Zhang, de ontwikkelaar van ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
