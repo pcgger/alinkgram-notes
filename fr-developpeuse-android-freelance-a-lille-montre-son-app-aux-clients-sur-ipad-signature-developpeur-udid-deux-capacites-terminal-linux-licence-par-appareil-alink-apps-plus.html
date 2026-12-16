@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une développeuse Android freelance à Lille montre son app à ses clients sur iPad : signature développeur, UDID, deux capacités pour l’App ID, terminal Linux et licence liée à l’appareil (ALink Apps+)</title>
+<meta name="description" content="Cas pratique : installer ALink Apps+ 1.2.5 sur un iPad sans TrollStore, avec son propre compte développeur Apple, pour faire tourner son propre APK et le terminal Linux inclus. Étapes, limites et confidentialité, d’après la page officielle.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fr-developpeuse-android-freelance-a-lille-montre-son-app-aux-clients-sur-ipad-signature-developpeur-udid-deux-capacites-terminal-linux-licence-par-appareil-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Une développeuse Android freelance à Lille montre son app à ses clients sur iPad : signature développeur, UDID, deux capacités pour l’App ID, terminal Linux et licence liée à l’appareil (ALink Apps+)</h1>
+<p>Transparence : je suis le développeur, Chao Zhang, et cet article parle de mon propre logiciel. Toutes les informations ci-dessous viennent de la <a href="https://alinkgram.com/fr/apps/plus/">page officielle d’ALink Apps+</a> en français.</p>
+<h2>Le besoin</h2>
+<p>Camille (prénom d’emprunt) est développeuse Android indépendante à Lille. Elle vient de livrer une app de réservation pour un réseau de salles d’escalade, et ses interlocuteurs veulent voir les écrans en réunion. Elle se déplace avec un iPad, pas avec une tablette Android. Elle a donc installé ALink Apps+, l’édition d’ALink Apps proposée sur le site d’ALink : elle installe des apps Android à partir des fichiers APK que l’on possède, avec un terminal Linux inclus. L’APK de démonstration, c’est elle qui le compile ; elle n’installe rien dont elle n’a pas les droits.</p>
+<h2>Pourquoi la signature développeur</h2>
+<p>La page décrit <a href="https://alinkgram.com/fr/apps/plus/#install">trois façons de l’installer</a> avec le même paquet : TrollStore, la signature développeur et un Apple ID personnel. La version d’iOS de son iPad n’est pas prise en charge par TrollStore, et un Apple ID personnel ferait tourner les apps Android en mode de compatibilité, plus lent et avec moins de mémoire. Comme elle a déjà un compte développeur Apple (abonnement payant) pour son travail, elle choisit la signature développeur.</p>
+<p>Ce qu’elle a fait, dans l’ordre :</p>
+<ol>
+<li>Ajouter l’iPad à la liste d’appareils de son compte développeur (UDID).</li>
+<li>Sur developer.apple.com, dans Certificates, Identifiers &amp; Profiles › Identifiers, cocher Extended Virtual Addressing et Increased Memory Limit pour l’App ID utilisé, puis enregistrer.</li>
+<li>Générer un nouveau profil de provisionnement pour cet App ID et l’utiliser dans son outil de signature.</li>
+<li>Signer le paquet de la version 1.2.5 (environ 550 Mo, iOS 15 ou ultérieur) et l’installer. Elle apparaît comme une app distincte, avec une icône violette.</li>
+</ol>
+<p>La page est claire sur les contreparties : sans traduction dans le code propre de l’appareil, c’est plus lent qu’avec TrollStore. En échange, la signature est valable un an, et les apps Android comme le terminal Linux fonctionnent.</p>
+<h2>En réunion</h2>
+<p>Ce que la page liste dans les <a href="https://alinkgram.com/fr/apps/plus/#features">fonctionnalités</a> lui sert directement : l’app occupe tout l’écran, l’affichage s’adapte au grand écran de l’iPad, et les écrans en paysage pivotent avec l’appareil. Les touches Retour, Accueil et Applications récentes sont en bas, et le geste de retour depuis les bords fonctionne aussi. Grâce au presse-papiers partagé, elle copie un code de réservation de test depuis ses notes iOS et le colle dans son app. Elle a aussi agrandi le stockage Android dans les Réglages pour les images de son app.</p>
+<p>Entre deux rendez-vous, elle ouvre le terminal Linux inclus pour ses propres petits programmes en ligne de commande. La page ne promet rien de plus précis sur ce terminal, donc je n’en dirai pas plus ici.</p>
+<h2>Licence et confidentialité</h2>
+<ul><li>La plateforme Android nécessite une licence, à obtenir dans l’app ou à activer avec un code d’activation ; elle ne fonctionne que sur cet appareil. La plateforme Linux ne demande pas cette licence.</li><li>Les programmes, fichiers et données des apps restent sur l’appareil. Les statistiques d’utilisation et rapports d’incident se désactivent dans Paramètres. L’app se connecte à license-plus.alinkgram.com uniquement pour la licence Android. Aucun compte n’est nécessaire.</li></ul>
+<p>ALink Apps+ ne passe pas par l’App Store : les nouvelles versions sont publiées sur <a href="https://alinkgram.com/fr/apps/plus/">la page officielle</a>. Pour un problème, écris à support@alinkgram.com en précisant que tu utilises ALink Apps+.</p>
+<p>Transparence, encore une fois : je suis le développeur d’ALink Apps+, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
