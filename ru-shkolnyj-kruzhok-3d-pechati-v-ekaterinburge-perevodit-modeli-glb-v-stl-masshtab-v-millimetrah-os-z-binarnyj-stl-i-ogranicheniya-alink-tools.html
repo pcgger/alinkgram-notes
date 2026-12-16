@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Школьный кружок 3D-печати в Екатеринбурге переводит модели GLB в STL: масштаб в миллиметрах, ось Z вверх, двоичный STL и ограничения «GLB в STL» в ALink Tools</title>
+<meta name="description" content="Практический пример конвертера GLB в STL из ALink Tools: руководитель школьного кружка готовит GLB-модели учеников к печати, разбирается с масштабом, ориентацией осей и тем, что страница прямо называет ограничениями.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ru-shkolnyj-kruzhok-3d-pechati-v-ekaterinburge-perevodit-modeli-glb-v-stl-masshtab-v-millimetrah-os-z-binarnyj-stl-i-ogranicheniya-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Школьный кружок 3D-печати в Екатеринбурге переводит модели GLB в STL: масштаб в миллиметрах, ось Z вверх, двоичный STL и ограничения «GLB в STL» в ALink Tools</h1>
+<p>Сразу оговорюсь: я Chao Zhang, создатель ALink Tools, так что речь пойдёт о моём собственном инструменте. Все возможности и ограничения ниже взяты со страницы <a href="https://tools.alinkgram.com/ru/glb-to-stl/">«GLB в STL»</a>.</p>
+<h2>Задача</h2>
+<p>Ольга (имя изменено) ведёт кружок 3D-печати в школе в Екатеринбурге. Ученики делают модели в разных программах: кто-то собирает персонажа в 3D-редакторе и экспортирует в GLB, кто-то сканирует телефоном глиняную фигурку, кто-то скачивает модель с лицензией CC с Sketchfab. А слайсер кружкового принтера принимает STL.</p>
+<h2>Как она это делает</h2>
+<ol>
+<li>Открывает инструмент в браузере и перетаскивает файл. Поддерживаются двоичные .glb и файлы .gltf со встроенными буферами.</li>
+<li>В 3D-предпросмотре смотрит число треугольников и габариты. Модель можно вращать мышью, включить каркас и автоповорот.</li>
+<li>Оставляет включённым преобразование из Y-up в Z-up. Страница объясняет: файлы CAD и 3D-печати обычно ориентированы по оси Z вверх, а glTF и большинство игровых движков — по оси Y.</li>
+<li>Выбирает двоичный STL (он меньше, страница его рекомендует) и скачивает. ASCII STL она берёт, только когда хочет показать ученикам, как выглядят треугольники в текстовом виде.</li>
+</ol>
+<p>При конвертации все сетки внутри GLB объединяются в один STL с применением трансформаций узлов, так что руки и голова персонажа остаются на своих местах.</p>
+<h2>Почему модель такая крошечная</h2>
+<p>Первый вопрос учеников каждый раз один и тот же. В glTF нет фиксированных единиц, но обычно это метры, а слайсер читает STL в миллиметрах. Страница советует увеличить масштаб до 1000% (или 100000%) в слайсере либо отмасштабировать модель в 3D-редакторе до экспорта. Ольга повесила эту подсказку на стену кабинета.</p>
+<p>Ещё один плюс для школы: страница пишет, что файлы никогда не загружаются на сервер, а конвертация идёт в браузере.</p>
+<h2>Ограничения, о которых говорит страница</h2>
+<ul><li>STL хранит только треугольники: цвета, материалы, текстуры, UV и анимации теряются. Для многоцветной печати страница предлагает 3MF или OBJ из 3D-редактора.</li><li>Сетка не чинится: отверстия, пересечения и не-manifold рёбра остаются как есть, поэтому сканы Ольга проверяет в слайсере отдельно.</li><li>GLB со сжатием Draco или Meshopt и .gltf с отдельными .bin или текстурами не поддерживаются.</li></ul>
+<p>Чтобы просто показать модель классу до печати, она открывает <a href="https://tools.alinkgram.com/ru/3d-model-viewer/">просмотр 3D-моделей</a>. Остальные инструменты — на <a href="https://tools.alinkgram.com/ru/">главной странице ALink Tools</a>.</p>
+<p>Автор — Chao Zhang, создатель ALink Tools.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
