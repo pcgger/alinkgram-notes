@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>京都の個人ゲーム開発者が自作の横画面 Android ゲームを iPad で試す：TrollStore でのインストール、自動回転、ストレージ容量の調整、マルチタスクキー（ALink Apps+）</title>
+<meta name="description" content="京都で一人でゲームを作る開発者が、自分でビルドした横画面の Android パズルゲームを ALink Apps+ で iPad に入れて確認した手順：TrollStore でのインストール、自動回転と大画面表示、全画面表示、ストレージ容量の調整、マルチタスクキー、クリップボードの共有、ライセンスとプライバシー。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-kyoto-kojin-game-kaihatsusha-jisaku-yoko-gamen-android-game-wo-ipad-de-tamesu-trollstore-jido-kaiten-storage-yoryo-chosei-multitask-key-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>京都の個人ゲーム開発者が自作の横画面 Android ゲームを iPad で試す：TrollStore でのインストール、自動回転、ストレージ容量の調整、マルチタスクキー（ALink Apps+）</h1>
+<p>最初にお断りしておきます。私は ALink Apps+ の開発者 Chao Zhang で、これは自分のアプリについての記事です。以下の機能、インストール方法、制限は、すべて <a href="https://alinkgram.com/ja/apps/plus/">公式サイトの ALink Apps+ のページ</a> に書かれている内容に基づいています。バージョン 1.2.5、約 550 MB、iOS 15 以降で、紫色のアイコンの独立した App です。</p>
+<h2>自作ゲームを iPad の大きな画面で</h2>
+<p>京都で一人でゲームを作っている森さん（仮名）は、横画面のパズルゲームを Android 向けに開発しています。手元のテスト用 Android 端末は画面の小さいものだけで、「タブレットくらいの画面で遊ぶとどう見えるか」を確かめたいと思っていました。家にあるのは、以前から使っている iPad です。</p>
+<p>ALink Apps+ は、お手持ちの APK から iPhone や iPad に Android アプリをインストールできるアプリで、Linux ターミナルも付属しています。森さんの場合、APK は自分でビルドしたものなので、権利の面でも問題はありません。</p>
+<h2>インストール：TrollStore を選んだ理由</h2>
+<p>ページには 3 つのインストール方法があり、どれも同じパッケージを使います。森さんの iPad は TrollStore が対応する iOS バージョンだったので、ページで「おすすめ」とされている TrollStore を選びました。</p>
+<ol>
+<li>ページからパッケージをダウンロードする。</li>
+<li>「ファイル」App でパッケージを TrollStore で開き、インストールする。</li>
+<li>ALink Apps+ を起動し、自作ゲームの APK をインストールする。</li>
+</ol>
+<p>TrollStore の場合は署名不要で有効期限もなく、定期的に入れ直す必要もありません。プログラムやアプリをいったんデバイス自身のコードに変換してから実行し、使えるメモリも多いため、大きなアプリも安定して動作する、とページには書かれています。</p>
+<p>TrollStore が使えないデバイスなら、ご自身の Apple Developer アカウントで署名する方法もあります。事前に UDID の登録が必要で、デバイス自身のコードへの変換がないぶん TrollStore より遅くなりますが、署名は 1 年間有効です。</p>
+<h2>実際に確かめたこと</h2>
+<ul><li><strong>自動回転と iPad</strong>：iPad を横に持つと、ゲームがデバイスの向きに合わせて回転し、大きな画面に合わせて表示されました。縦に戻したときにレイアウトが崩れないかも見ておきます。</li><li><strong>全画面表示</strong>：ゲームは画面全体に表示され、上部には iOS の時刻とステータスアイコンが出ます。上下のバーは半透明なので、森さんはスコア表示がバーと重ならないかを確認しました。</li><li><strong>ストレージ容量の調整</strong>：ステージの画像や音声データが増えてきたので、設定で Android のストレージ容量を大きめにしました。大きなアプリやゲームのデータも保存できるようにするための設定です。</li><li><strong>マルチタスクキー</strong>：画面下には「戻る」「ホーム」「マルチタスク」の 3 つのキーがあります。新しいビルドを入れる前に、マルチタスクでバックグラウンドのアプリを確認して古いものを閉じています。</li><li><strong>クリップボードの共有</strong>：ゲーム内のデバッグ表示に出たメッセージを Android 側でコピーし、iOS のメモに貼り付けて記録しています。</li></ul>
+<h2>正直に書いておくこと</h2>
+<ul><li>Android プラットフォームにはライセンスが必要で、App の中で取得するか、アクティベーションコードで有効化します。ライセンスはそのデバイスでのみ使えます。</li><li>入力した内容、ファイル、アプリのデータはデバイスの中にとどまります。使用状況の統計とクラッシュレポートは設定でオフにできます。Android ライセンスの取得・有効化・更新・移行のときには license-plus.alinkgram.com に接続します。アカウントは不要です。</li><li>個人の Apple ID でインストールすると互換モードになり、速度が遅く、使えるメモリも少なくなります。署名も 7 日で期限が切れます。</li><li>iPad での確認は、Android タブレット実機でのテストの代わりにはなりません。森さんもリリース前には Android 端末でも確認しています。</li></ul>
+<p>インストール手順の詳細はページの <a href="https://alinkgram.com/ja/apps/plus/#install">インストールの項目</a> にあります。質問や要望は <a href="https://t.me/ALinkApps_chat">Telegram グループ</a> へどうぞ。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
