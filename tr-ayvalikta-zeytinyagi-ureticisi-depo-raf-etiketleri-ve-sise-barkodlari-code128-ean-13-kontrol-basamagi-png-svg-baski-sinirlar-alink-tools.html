@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayvalık’ta küçük bir zeytinyağı üreticisi depo raf etiketlerini ve şişe barkodlarını hazırlıyor: CODE128, EAN-13 kontrol basamağı, PNG/SVG ve sınırlar (ALink Tools Barkod Oluşturucu)</title>
+<meta name="description" content="Ayvalık’ta aile işletmesi bir zeytinyağı üreticisi, ALink Tools Barkod Oluşturucu ile depo rafları için CODE128 etiketleri ve şişeler için EAN-13 barkodları hazırlıyor: format seçimi, kontrol basamağı, PNG ve SVG indirme, baskı testi ve aracın sınırları.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/tr-ayvalikta-zeytinyagi-ureticisi-depo-raf-etiketleri-ve-sise-barkodlari-code128-ean-13-kontrol-basamagi-png-svg-baski-sinirlar-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Ayvalık’ta küçük bir zeytinyağı üreticisi depo raf etiketlerini ve şişe barkodlarını hazırlıyor: CODE128, EAN-13 kontrol basamağı, PNG/SVG ve sınırlar (ALink Tools Barkod Oluşturucu)</h1>
+<p>Önce açık olayım: ben ALink Tools’un geliştiricisi Chao Zhang’ım; bu yazı kendi aracım hakkında. Aşağıdaki tüm ayrıntılar ALink Tools’taki <a href="https://tools.alinkgram.com/tr/barcode-generator/">Barkod Oluşturucu</a> sayfasından alındı.</p>
+<h2>Depo, raflar ve yeni şişeler</h2>
+<p>Elif (gerçek adı değil) Ayvalık’ta ailesinin küçük zeytinyağı işletmesini yürütüyor. Bu kış iki iş üst üste geldi. Birincisi, depo rafları için etiket: “Erken hasat 2026 – teneke”, “Sızma – 500 ml cam” gibi içerikleri raf kodlarıyla eşleştirip el okuyucusuyla saymak istiyorlar. İkincisi, bir yerel market zincirine verilecek yeni 750 ml şişeler için barkod. İşletme EAN-13 numarasını GS1 üzerinden almış durumda; eksik olan, bu numaranın baskıya uygun bir görseli.</p>
+<h2>Raf etiketleri için CODE128</h2>
+<p>Sayfa, format seçimini sade anlatıyor: genel metin için CODE128, ürünler için EAN-13, EAN-8 veya UPC-A gibi perakende formatları. Raf kodları işletmenin kendi iç kodları olduğu için Elif CODE128 seçiyor ve “RAF-B3-SIZMA500” gibi harf, rakam ve sembol karışımı değerleri yazıyor. “Değeri çizgilerin altında göster” kutusunu işaretli bırakıyor; okuyucu bozulursa depodaki kişi kodu gözle de okuyabilsin.</p>
+<h2>Şişe için EAN-13 ve kontrol basamağı</h2>
+<p>Market barkodu için EAN-13’e geçiyor. Sayfaya göre perakende formatları tam basamak sayısı gerektiriyor; kontrol basamağını yazmazsanız sayfa ekliyor, yanlış bir kontrol basamağı ise reddediliyor. Elif önce GS1’den gelen numaranın ilk 12 basamağını giriyor ve sayfanın hesapladığı 13. basamağı GS1 belgesindekiyle karşılaştırıyor. Aynı çıkınca tam numarayı kayda geçiriyor. Ardından aynı işlemi 500 ml şişenin numarası için tekrarlıyor ve iki görseli dosya adlarına ürün hacmini yazarak ayrı klasörlerde saklıyor; böylece matbaaya yanlış dosya gitme ihtimali azalıyor.</p>
+<h2>PNG mi, SVG mi?</h2>
+<p>Raf etiketlerini ofis yazıcısında bastığı için PNG indiriyor. Şişe etiketini ise matbaa tasarlıyor; ölçeklenince bozulmasın diye onlara SVG gönderiyor. Barkodlar tarayıcıda, MIT lisanslı JsBarcode ile çiziliyor ve sayfanın SSS bölümüne göre yazılanlar ALink sunucularına gönderilmiyor.</p>
+<h2>Baskı testi</h2>
+<p>Sayfa burada dürüst: baskı kalitesi, boyut, boş kenar alanı ve kontrast bir okuyucunun barkodu okuyup okuyamayacağını belirliyor; site yazıcınızı test edemez. Elif bu yüzden ilk raf etiketini üç farklı boyutta basıp depodaki el okuyucusuyla deniyor. Koyu yeşil zemin üzerine siyah çizgili deneme okunmayınca beyaz zemine dönüyor.</p>
+<h2>Aracın yapmadıkları</h2>
+<ul><li>GS1 numarası vermez; geçerli bir barkod görseli, numaranın kayıtlı olduğu anlamına gelmez.</li><li>QR kod, Data Matrix, PDF417 ve Aztec üretmez; QR için sitedeki QR Kod Oluşturucu veya Wi-Fi QR Kod Oluşturucu kullanılmalı.</li><li>Bazı formatlar harfleri ya da yanlış uzunluğu reddeder; hata mesajı kuralı açıklar.</li><li>Ürün adlarını aramaz; yalnızca yazdığınızı çizer.</li></ul>
+<p>Sayfa, Elif’in yazdığı değerleri çizgiye çevirmekten fazlasını vaat etmiyor ve bu iş için yeterli. Diğer araçlar <a href="https://tools.alinkgram.com/">ALink Tools ana sayfasında</a> listeleniyor. Bu yazıdaki kullanım için kendi şişe numaranızı <a href="https://tools.alinkgram.com/tr/barcode-generator/">Barkod Oluşturucu</a> sayfasında aynı adımlarla deneyebilirsiniz.</p>
+<p>Yazar: ben ALink Tools’un geliştiricisi Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
