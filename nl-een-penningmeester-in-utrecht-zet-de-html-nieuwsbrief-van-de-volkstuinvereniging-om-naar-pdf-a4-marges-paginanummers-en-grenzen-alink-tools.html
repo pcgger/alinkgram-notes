@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een penningmeester in Utrecht zet de HTML-nieuwsbrief van de volkstuinvereniging om naar PDF: A4, marges, paginanummers en de grenzen van de tool „HTML naar PDF” in ALink Tools</title>
+<meta name="description" content="Praktijkvoorbeeld van de HTML naar PDF-converter in ALink Tools: een vrijwilliger maakt van een HTML-nieuwsbrief een tekstgebaseerde PDF om te archiveren en uit te printen, lokaal in de browser, met uitleg over instellingen en beperkingen.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-een-penningmeester-in-utrecht-zet-de-html-nieuwsbrief-van-de-volkstuinvereniging-om-naar-pdf-a4-marges-paginanummers-en-grenzen-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Een penningmeester in Utrecht zet de HTML-nieuwsbrief van de volkstuinvereniging om naar PDF: A4, marges, paginanummers en de grenzen van de tool „HTML naar PDF” in ALink Tools</h1>
+<p>Eerst even dit: ik ben Chao Zhang, de ontwikkelaar van ALink Tools, en dit stuk gaat over een van mijn eigen tools. Alles over de stappen en beperkingen komt van de pagina <a href="https://tools.alinkgram.com/nl/html-to-pdf/">HTML naar PDF</a> zelf.</p>
+<h2>De situatie</h2>
+<p>Henk (naam gewijzigd) is penningmeester van een volkstuinvereniging in Utrecht. Een ander lid stelt elke maand de nieuwsbrief samen in een eenvoudige HTML-editor: het rooster voor de gezamenlijke klusdag, de stand van de waterrekening, een tabel met wie welk perceel heeft. Een deel van de leden leest geen e-mail en wil de nieuwsbrief op papier in het clubhuis, en het bestuur wil elk nummer als PDF bewaren in het archief.</p>
+<p>Henk wilde de HTML niet naar een onbekende website sturen, omdat de tabel namen en perceelnummers bevat.</p>
+<h2>Wat de tool doet</h2>
+<p>Je plakt HTML in het tekstvak of sleept een .html- of .htm-bestand erin. De HTML wordt lokaal in je browser opgeschoond en omgezet naar een tekstgebaseerde PDF met de open-sourcebibliotheken html-to-pdfmake en pdfmake (MIT-licentie). Volgens de pagina wordt er niets geüpload. Omdat de PDF uit tekst bestaat en niet uit een afbeelding, kan Henk later in het archief op een naam of datum zoeken.</p>
+<h2>De instellingen die hij gebruikte</h2>
+<ul><li><strong>Paginaformaat:</strong> A4, Letter of Legal. Voor het clubhuis koos hij A4.</li><li><strong>Richting:</strong> staand voor de gewone tekst; de maand met de grote perceeltabel deed hij liggend.</li><li><strong>Marges:</strong> 36, 20, 54 of 0 punt. Hij koos 54 zodat de vellen in een ordner passen.</li><li><strong>Basislettergrootte:</strong> tussen 10 en 14 punt. Voor de oudere leden zette hij die op 13.</li><li><strong>Paginanummers</strong> in de voettekst, handig als de nieuwsbrief vier pagina’s telt.</li></ul>
+<p>Eén lid schrijft af en toe een stukje in het Chinees over moestuinieren. Voor CJK-tekst laadt de tool bij het eerste gebruik eenmalig een zelf gehost Noto Sans CJK-lettertype van ongeveer 5,5 tot 10,2 MB, dus de eerste keer duurde het iets langer.</p>
+<h2>De grenzen</h2>
+<p>De pagina is daar eerlijk over, en Henk liep er zelf tegenaan:</p>
+<ul><li>Flexbox, Grid, externe stylesheets, @font-face en scripts worden niet ondersteund. De nieuwsbrief met twee kolommen kwam als één kolom uit de PDF. Voor volledige CSS verwijst de tool naar afdrukken of opslaan via de browser.</li><li>Externe afbeeldingen worden geblokkeerd; afbeeldingen als data:-URL werken wel. Het logo van de vereniging zette hij daarom als data:-afbeelding in de HTML.</li><li>Arabisch, Hebreeuws, Hindi en Thai worden bij directe export niet ondersteund.</li></ul>
+<h2>Resultaat</h2>
+<p>Elke maand kost het Henk nu een paar minuten: HTML plakken, instellingen controleren, PDF opslaan, printen voor het clubhuis. De andere tools staan op de <a href="https://tools.alinkgram.com/nl/">startpagina van ALink Tools</a>.</p>
+<p>Geschreven door Chao Zhang, ontwikkelaar van ALink Tools.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
