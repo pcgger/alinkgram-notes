@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une association lyonnaise extrait l’audio de ses conférences filmées en MP3, directement dans le navigateur et sans envoi : Vidéo vers MP3 d’ALink Tools</title>
+<meta name="description" content="Exemple d’usage de l’outil Vidéo vers MP3 d’ALink Tools : une bénévole transforme des captations vidéo en fichiers audio pour les adhérents, avec débit, fréquence et canaux réglables, et des limites indiquées honnêtement.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fr-une-association-lyonnaise-extrait-l-audio-de-ses-conferences-filmees-en-mp3-dans-le-navigateur-sans-envoi-video-vers-mp3-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Une association lyonnaise extrait l’audio de ses conférences filmées en MP3, directement dans le navigateur et sans envoi : Vidéo vers MP3 d’ALink Tools</h1>
+<p>Transparence d’abord : Je suis Chao Zhang, le développeur d’ALink Tools, et cet article parle de mon propre outil. Les fonctions et limites ci-dessous viennent de la page <a href="https://tools.alinkgram.com/fr/video-to-mp3/">Vidéo vers MP3</a>.</p>
+<h2>La situation</h2>
+<p>Claire (prénom modifié) est bénévole dans une association d’histoire locale à Lyon. Chaque mois, l’association organise une conférence sur le patrimoine de la Croix-Rousse ou des traboules, filmée avec un téléphone posé sur un trépied. Beaucoup d’adhérents âgés préfèrent écouter la conférence en marchant ou en voiture plutôt que regarder une vidéo d’une heure et demie. Claire voulait donc des fichiers audio, sans installer de logiciel sur l’ordinateur partagé de l’association et sans envoyer les enregistrements sur un site inconnu.</p>
+<h2>Ce que fait l’outil</h2>
+<p>D’après la page, le convertisseur vidéo vers MP3 enregistre l’audio d’un cours, d’un clip, d’un entretien ou d’une capture d’écran en MP3 lisible partout. Il s’exécute dans le navigateur, et les fichiers ne sont jamais envoyés.</p>
+<ul><li><strong>Entrées :</strong> MP4, MOV, M4V, MKV et WebM, en lot.</li><li><strong>Débit binaire :</strong> de 64 kbps (voix) à 320 kbps.</li><li><strong>Fréquence d’échantillonnage :</strong> conserver l’original ou choisir entre 48 kHz et 8 kHz.</li><li><strong>Canaux :</strong> conserver l’original, stéréo ou mono.</li><li><strong>Résultats :</strong> écouter chaque MP3, le télécharger, ou tout récupérer en ZIP.</li></ul>
+<p>La page explique aussi pourquoi c’est rapide : la piste vidéo est entièrement ignorée ; seul l’audio est décodé puis réencodé en MP3 au débit choisi. Le MP3 utilise l’encodeur du navigateur s’il est disponible, sinon l’encodeur LAME compilé en WebAssembly (LGPL).</p>
+<h2>Comment Claire s’en sert</h2>
+<p>Elle dépose les trois vidéos de la saison dans l’outil. Pour une conférence parlée, elle choisit 128 kbps en mono, comme le suggère la FAQ pour des fichiers légers de conférences ; 192 kbps convient bien à la voix et à la majorité des musiques. Elle récupère le tout en ZIP et dépose les MP3 dans l’espace partagé des adhérents.</p>
+<p>Pour la soirée musicale de fin d’année, elle garde la stéréo et monte le débit.</p>
+<h2>Les limites, telles que la page les donne</h2>
+<ul><li>Les vidéos sans piste audio produisent une erreur.</li><li>Seule la première piste audio est extraite.</li><li>Le décodage dépend du navigateur : MP3, AAC/M4A, WAV, FLAC, Ogg Vorbis et Opus fonctionnent dans les versions récentes de Chrome, Edge, Firefox et Safari ; WMA, AC-3, DTS, AMR et ALAC ne sont pas pris en charge par certains navigateurs.</li><li>Chaque fichier est traité en mémoire ; au-delà d’environ 1 Go ou de plusieurs heures, la mémoire d’un téléphone peut saturer.</li><li>L’outil ne lit pas les liens YouTube, uniquement des fichiers.</li></ul>
+<h2>Pour finir</h2>
+<p>Ce qui comptait pour Claire, c’est que les enregistrements restent sur l’ordinateur de l’association. D’autres outils pour l’image, le PDF et l’audio sont sur <a href="https://tools.alinkgram.com/fr/">ALink Tools</a>.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
