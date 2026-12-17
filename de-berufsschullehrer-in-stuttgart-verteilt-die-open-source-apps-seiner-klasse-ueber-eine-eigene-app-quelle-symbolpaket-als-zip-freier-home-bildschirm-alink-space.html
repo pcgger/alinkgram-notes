@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Berufsschullehrer in Stuttgart verteilt die Open-Source-Apps seiner Klasse über eine eigene App-Quelle: ein ROM pro Kurs, Symbolpaket als .zip, frei angeordneter Home-Bildschirm (ALink Space)</title>
+<meta name="description" content="Wie ein Informatiklehrer an einer Stuttgarter Berufsschule die selbst gebauten Open-Source-Apps seiner Auszubildenden in ALink Space auf iPhone und iPad testet: eigene App-Quelle, ein ROM pro Kurs, Symbolpakete, Ordner, Entwicklerzertifikat und die Grenzen laut offizieller Seite.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-berufsschullehrer-in-stuttgart-verteilt-die-open-source-apps-seiner-klasse-ueber-eine-eigene-app-quelle-symbolpaket-als-zip-freier-home-bildschirm-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Ein Berufsschullehrer in Stuttgart verteilt die Open-Source-Apps seiner Klasse über eine eigene App-Quelle: ein ROM pro Kurs, Symbolpaket als .zip, frei angeordneter Home-Bildschirm (ALink Space)</h1>
+<p>Offenlegung: Ich bin Chao Zhang, der Entwickler von ALink Space, und schreibe hier über meine eigene App. Alle Angaben zu Funktionen, Installation und Grenzen stammen von der <a href="https://alinkgram.com/de/space/#features">deutschen Seite zu ALink Space</a>. ALink Space gibt es als .ipa auf der offiziellen Website, nicht im App Store.</p>
+<h2>Zwölf Projekte, ein Testgerät</h2>
+<p>Herr Albrecht (Name geändert) unterrichtet an einer Berufsschule in Stuttgart angehende Fachinformatiker. Im dritten Lehrjahr bauen seine Kurse kleine iOS-Apps: einen Vertretungsplan, eine Mensa-Übersicht, einen Lernkarten-Trainer. Alle Projekte stehen unter einer Open-Source-Lizenz, und die Auszubildenden liefern am Ende eine .ipa ab.</p>
+<p>Bisher hat er jede Abgabe einzeln installiert und danach wieder gelöscht, damit sich die Daten nicht vermischen. Mit zwei Kursen und zwölf Gruppen war das kaum noch zu überblicken.</p>
+<h2>Ein ROM pro Kurs</h2>
+<p>In ALink Space ist jedes ROM ein eigenes Gerät mit eigenem Home-Bildschirm, eigenen Apps und eigenen Daten. Es ist keine virtuelle Maschine; die Apps laufen nativ auf dem iPad. Herr Albrecht legt ein ROM für den Montagskurs und eines für den Donnerstagskurs an. Weil zwei Gruppen denselben Bundle-Namen verwendet haben, hilft ihm außerdem, dass dieselbe App in mehreren ROMs liegen kann und jede Kopie ihre eigenen Daten behält.</p>
+<h2>Die eigene App-Quelle</h2>
+<p>Die Abgaben sammelt er nicht mehr per USB-Stick. Er pflegt auf dem Schulserver eine eigene App-Quelle mit den .ipa-Dateien der Gruppen und fügt sie in ALink Space hinzu. Laut der <a href="https://alinkgram.com/de/space/#privacy">Datenschutzerklärung</a> lädt ALink Space beim Öffnen von „Apps“ die hinzugefügten Quellen und die darin aufgeführten Symbole direkt von ihren Adressen; beim Holen einer App kommt das Paket direkt von der in der Quelle angegebenen Adresse. Die Nutzungsbedingungen stellen auch klar: Quellen werden von ihren Eigentümern betrieben, nicht vom Entwickler, und die Apps darin werden nicht geprüft. Für den Inhalt seiner Schulquelle ist also Herr Albrecht selbst verantwortlich.</p>
+<p>Einzelne Nachzügler installiert er wie gewohnt: .ipa in der Dateien-App auswählen und in ein ROM installieren, oder per URL.</p>
+<h2>Signieren mit dem Entwicklerzertifikat</h2>
+<p>Die Schule hat ein Entwicklerkonto, deshalb signiert er mit einem Entwicklerzertifikat. Nach der Einrichtung signiert ALink Space die Apps in der App. Alternativ wären eine persönliche Apple ID oder TrollStore möglich; Gültigkeitsdauer und andere Einschränkungen richten sich nach den Regeln der gewählten Methode.</p>
+<h2>Ordnung auf dem Home-Bildschirm</h2>
+<p>Damit die Bewertung zügig geht, nutzt er die <a href="https://alinkgram.com/de/space/#features">Funktionen</a>, die ein ROM wie ein echtes iPhone wirken lassen:</p>
+<ul><li>Symbole frei anordnen, auch mit Lücken: eine Reihe pro Gruppe.</li><li>Ordner für „abgegeben“ und „nachgereicht“, alles andere in der App-Mediathek.</li><li>Ein eigenes Symbolpaket als .zip, damit jede Gruppe ihre Farbe hat.</li><li>Beim Bearbeiten des Home-Bildschirms jeden Schritt widerrufen und wiederholen.</li></ul>
+<p>Auf dem iPad öffnet er zwei Abgaben nebeneinander in Fenstern, um Oberflächen zu vergleichen.</p>
+<h2>Ehrliche Grenzen</h2>
+<p>Nicht jede App läuft einwandfrei, und verschlüsselte Apps aus dem App Store lassen sich nicht ausführen. Fenster gibt es nur unter iPadOS. Das Laufprotokoll von ALink Space wird an log.alinkgram.com gesendet und nach 16 Tagen gelöscht; Zertifikate, Passwörter, Lizenzcodes und App-Daten sind nicht enthalten. Die Lizenz ist an das Gerät gebunden. Alle Voraussetzungen stehen im Abschnitt <a href="https://alinkgram.com/de/space/#install">Installation</a>.</p>
+<p>Fragen beantworte ich unter support@alinkgram.com. Noch einmal zur Klarheit: Ich bin der Entwickler von ALink Space.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

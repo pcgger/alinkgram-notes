@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名古屋の大学生が、授業で作ったAndroid単語帳アプリを個人のApple IDでiPhoneに入れてみた：互換モード、7日ごとの再署名、クリップボード共有と戻るジェスチャー（ALink Apps+）</title>
+<meta name="description" content="名古屋の大学生がALink Apps+を個人のApple IDでiPhoneにインストールし、自作のAndroid単語帳アプリを動かした記録。互換モードの制約、7日で切れる署名、クリップボード共有、画面端からの戻るジェスチャー、ライセンスとプライバシーを公式サイトの記載どおりにまとめました。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-nagoya-daigakusei-jisaku-android-tangocho-app-wo-kojin-apple-id-de-iphone-ni-gokan-mode-7-nichi-clipboard-kyoyu-modoru-gesture-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>名古屋の大学生が、授業で作ったAndroid単語帳アプリを個人のApple IDでiPhoneに入れてみた：互換モード、7日ごとの再署名、クリップボード共有と戻るジェスチャー（ALink Apps+）</h1>
+<p>開示：筆者はALink Apps+の開発者、Chao Zhangです。この記事は自分のAppについて書いています。機能、インストール方法、制限はすべて<a href="https://alinkgram.com/ja/apps/plus/#install">ALink Apps+の日本語ページ</a>の記載にもとづいています。ALink Apps+はApp Storeではなく公式サイトで配布しているAppで、手元のAPKファイルからiPhoneやiPadにAndroidアプリをインストールできます。</p>
+<h2>課題で作ったアプリを、自分のiPhoneで</h2>
+<p>名古屋の大学に通う美咲さん（仮名）は、モバイルアプリ開発の授業でAndroid向けの英単語帳アプリを作りました。ビルドしたAPKは手元にありますが、ふだん使っているのはiPhoneだけ。通学中の地下鉄で自分のアプリを使って単語を覚えたい、というのが今回の目的です。</p>
+<p>TrollStoreが使える端末ではなく、Apple Developerアカウントも持っていないため、選んだのは三つ目の方法、個人のApple IDでの署名でした。</p>
+<h2>個人のApple IDでのインストール</h2>
+<p>公式サイトでは、TrollStore、開発者署名、個人のApple IDのどれでも同じパッケージを使うと書かれています。美咲さんはパッケージをダウンロードし、サイドロードツールと自分のApple IDで署名してインストールしました。</p>
+<p>ここで事前に知っておきたいのが互換モードです。個人のApple IDでは、App IDの「Extended Virtual Addressing」と「Increased Memory Limit」の2項目を有効にできません。そのためAndroidアプリは互換モードで動作し、TrollStoreや開発者署名と比べて速度が遅く、使えるメモリも少なくなります。大きなアプリでは動作が不安定になることもあると明記されています。</p>
+<p>単語帳アプリは画面数が少なく、データも小さいので、美咲さんの用途では互換モードでも困ることはありませんでした。逆に、大きな3Dゲームを試したいならこの方法は向いていない、ということでもあります。</p>
+<h2>7日ごとの再署名</h2>
+<p>もう一つの注意点は署名の期限です。個人のApple IDでの署名は7日で切れるので、定期的に再署名が必要です。美咲さんは毎週日曜の夜に再署名する、と決めてカレンダーに入れました。</p>
+<h2>実際に使った機能</h2>
+<p><a href="https://alinkgram.com/ja/apps/plus/#features">機能の一覧</a>のうち、今回役に立ったのは次の三つです。</p>
+<ul><li><strong>クリップボードの共有</strong>：講義資料のPDFをiOS側でコピーし、単語帳アプリの入力欄に貼り付けられます。逆方向もできます。</li><li><strong>画面端からの戻るジェスチャー</strong>：画面の左端か右端から内側にスワイプすると戻れます。Android実機で作ったときの操作感のまま確認できました。</li><li><strong>ナビゲーションキーとマルチタスク</strong>：下部の「戻る」「ホーム」「マルチタスク」の3つのキーで、テスト用に入れた別のAPKとの切り替えも簡単です。</li></ul>
+<p>全画面表示ではノッチやダイナミックアイランドを避けて表示されるので、レイアウト崩れのチェックにも使えました。ただし、iPhone上での確認は、Android実機でのテストの代わりにはなりません。</p>
+<h2>ライセンスとプライバシー</h2>
+<p>Androidプラットフォームを使うにはライセンスが必要で、App内で取得するかアクティベーションコードで有効化します。ライセンスはそのデバイスでのみ使えます。プライバシーについては、入力した内容やファイル、アプリのデータはデバイスの中にとどまり、使用状況の統計とクラッシュレポートは設定でオフにできます。ネットワークに接続するのは、ライセンスの取得・有効化・更新・移行のときに license-plus.alinkgram.com とやりとりする場合だけです。</p>
+<h2>まとめ</h2>
+<p>小さな自作アプリを手元のiPhoneで動かすだけなら、個人のApple IDでも十分試せます。もっと速く、もっと大きなアプリを動かしたい場合は、公式サイトにある開発者署名かTrollStoreを検討してください。困ったときは<a href="https://alinkgram.com/ja/apps/plus/#support">サポート欄</a>にあるとおり、support@alinkgram.com かTelegramグループ（<a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a>）に、ALink Apps+を使っていることを添えて連絡してください。</p>
+<p>改めて、筆者はALink Apps+の開発者です。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
