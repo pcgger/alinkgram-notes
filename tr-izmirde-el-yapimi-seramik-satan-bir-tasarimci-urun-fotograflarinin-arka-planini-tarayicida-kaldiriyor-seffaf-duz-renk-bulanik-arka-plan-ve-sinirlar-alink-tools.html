@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İzmir’de el yapımı seramik satan bir tasarımcı ürün fotoğraflarının arka planını tarayıcıda kaldırıyor: şeffaf, düz renk veya bulanık arka plan ve sınırlar (ALink Tools)</title>
+<meta name="description" content="ALink Tools Arka Plan Kaldırma aracının pratik bir örneği: küçük bir seramik atölyesi ürün fotoğraflarını yüklemeden, cihazda çalışan bir modelle temizliyor; sınırlar da sayfadaki gibi yazıldı.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/tr-izmirde-el-yapimi-seramik-satan-bir-tasarimci-urun-fotograflarinin-arka-planini-tarayicida-kaldiriyor-seffaf-duz-renk-bulanik-arka-plan-ve-sinirlar-alink-tools.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>İzmir’de el yapımı seramik satan bir tasarımcı ürün fotoğraflarının arka planını tarayıcıda kaldırıyor: şeffaf, düz renk veya bulanık arka plan ve sınırlar (ALink Tools)</h1>
+<p>Önce bir açıklama: ben ALink Tools’un geliştiricisi Chao Zhang’ım ve bu yazı kendi araçlarımdan biri hakkında. Kullanım ve sınırlarla ilgili her şey <a href="https://tools.alinkgram.com/tr/remove-background/">Arka Plan Kaldırma</a> sayfasının kendisinden alındı.</p>
+<h2>Durum</h2>
+<p>Elif (gerçek adı değil) İzmir’de, Alsancak’ta küçük bir seramik atölyesi işletiyor. Kupalar, tabaklar ve küçük vazolar yapıp bunları kendi web sitesinde ve bir pazar yerinde satıyor. Fotoğrafları atölyedeki tezgâhta telefonla çekiyor; arkada raflar, boya kavanozları ve fırının bir köşesi görünüyor. Ürün sayfalarında ise sade, tutarlı görseller istiyor.</p>
+<h2>Araç ne yapıyor</h2>
+<p>Sayfaya göre araç, U²-Net (U2-Netp) adlı açık bir modeli ONNX Runtime Web ile doğrudan tarayıcıda çalıştırıyor. Model yaklaşık 4,6 MB; bir kez indiriliyor ve önbelleğe alınıyor. Fotoğraf cihazdan çıkmıyor, yüklenmiyor; filigran ya da hesap da yok. Model, görseldeki en belirgin konu için yumuşak bir maske tahmin ediyor ve bu maskeye göre arka plan değiştiriliyor.</p>
+<h2>Elif nasıl kullanıyor</h2>
+<ol>
+<li><strong>Fotoğrafları ekliyor:</strong> JPG, PNG veya WebP dosyalarını sürükleyip bırakıyor. Bir akşamda yirmiye yakın kupa fotoğrafını sırayla işliyor.</li>
+<li><strong>Arka planı seçiyor:</strong> Pazar yeri için “Düz renk” seçip açık gri bir zemin kullanıyor; sonuç bu renkle doldurulmuş PNG olarak dışa aktarılıyor. Kendi sitesindeki koleksiyon sayfası için “Şeffaf” seçiyor. Instagram için ise “Orijinal arka planı bulanıklaştır” seçeneğiyle atölye havasını koruyup ürünü öne çıkarıyor; bulanıklaştırma görüntünün tam boyutunu koruyor.</li>
+<li><strong>Konuya kırpıyor:</strong> “Konuya kırp” ile kupanın etrafındaki boşluğu azaltıyor.</li>
+<li><strong>Kenarı ayarlıyor:</strong> Sırlı kupaların kenarı biraz pürüzlü görünürse kenar yumuşaklığını artırıyor, daha keskin bir kesim için azaltıyor.</li>
+<li><strong>İndiriyor:</strong> Tek tek PNG olarak kaydediyor ya da hepsini ZIP olarak indiriyor.</li>
+</ol>
+<p>Ürün fotoğraflarında ayrıca küçük bir lekeyi silmek isterse, aynı sayfadaki nesne kaldırma bölümünü de kullanabiliyor; ilk düzenlemede yaklaşık 28 MB model verisi yükleniyor ve tek seferde görselin en fazla yarısı seçilebiliyor.</p>
+<h2>Neden tarayıcıda</h2>
+<p>Elif için önemli olan bir nokta da yeni ürünlerin fotoğraflarını satışa çıkmadan önce bir sunucuya göndermemek. Araç her şeyi cihazında yaptığı için koleksiyon tanıtımından önce görseller atölyenin bilgisayarından çıkmıyor. Bilgisayarı yanında değilse aynı sayfayı telefonundan da açabiliyor; ALink Tools ana ekrana eklenip bir uygulama gibi açılabiliyor.</p>
+<h2>Sınırlar, açıkça</h2>
+<ul><li>Kompakt model, belirgin bir arka plan önünde tek ve net bir konuyla (kişi, ürün, evcil hayvan) iyi çalışıyor. Kalabalık sahneler, cam, duman ve çok ince saç elle rötuş isteyebilir. Elif’in cam vazoları bu yüzden zaman zaman ek düzeltme istiyor.</li><li>Maske 320 × 320’de tahmin edilip büyütüldüğü için çok büyük görsellerde kenarlar biraz yumuşak görünebilir.</li><li>Bulanıklaştırma en fazla 12 megapiksellik görüntüleri destekliyor.</li><li>İşlem dizüstü bilgisayarda görsel başına birkaç saniye, eski telefonlarda daha uzun sürüyor.</li><li>Sayfanın hatırlattığı gibi, yalnızca size ait ya da düzenleme izniniz olan görselleri düzenleyin.</li></ul>
+<p>Diğer görsel, PDF ve metin araçları için <a href="https://tools.alinkgram.com/tr/">ALink Tools ana sayfasına</a> bakabilirsiniz.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

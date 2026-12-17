@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成都一位开源项目志愿者：用关键词提醒和 Webhook 盯住项目名的讨论，再用反诈骗警告和伪装链接提示保护新人（ALinkgram）</title>
+<meta name="description" content="ALinkgram 在 iPhone 和 iPad 上的一个实际用法：开源社区志愿者用关键词提醒（Pro）把各群里对项目的提及转发到自己的 Webhook，同时借助反诈骗分级警告、伪装链接提示和加群前预览照看社区。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hans-chengdu-kaiyuan-xiangmu-zhiyuanzhe-guanjianci-tixing-webhook-fanzhapian-jinggao-weizhuang-lianjie-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>成都一位开源项目志愿者：用关键词提醒和 Webhook 盯住项目名的讨论，再用反诈骗警告和伪装链接提示保护新人（ALinkgram）</h1>
+<p>先说明身份：我是 ALinkgram 的开发者 Chao Zhang，这篇写的是我自己的 App。ALinkgram 是一款非官方的第三方 Telegram 客户端，支持 iPhone 和 iPad，与 Telegram 无关联。你用自己的 Telegram 账号登录，聊天和官方 App 保持同步。下文提到的功能都来自 alinkgram.com 的<a href="https://alinkgram.com/zh/#features">功能介绍</a>和<a href="https://alinkgram.com/zh/#more">更多功能</a>。</p>
+<h2>场景</h2>
+<p>小林（化名）在成都做后端开发，业余维护一个开源的命令行工具。项目有自己的中文交流群和英文群，但真正的问题常常出现在别处：某个技术群里有人问“这个工具在 ARM 上编译报错怎么办”，某个私聊里朋友转来一条使用反馈。他加了几十个群，不可能每个都翻一遍。</p>
+<p>另一件让他头疼的事，是有人冒充“项目官方客服”在群里私聊新人，说可以“帮忙激活高级版”，要对方报验证码。项目本来就没有付费版本，但新人不一定知道。</p>
+<h2>关键词提醒 + Webhook（Pro 功能）</h2>
+<p>小林在 ALinkgram 里开了关键词提醒，这是 ALinkgram Pro 的功能。官网写得很清楚：它覆盖所有群组和私聊，频道可以选择是否包含，支持正则表达式，还能把命中的消息转发到任意 Webhook。</p>
+<p>他写了一条正则，同时匹配项目的英文名、中文昵称和常见拼错写法。命中的消息转发到他自己服务器上的一个小接口，接口再把内容整理成待办，第二天早上统一处理。这样他不用守着手机，也不会漏掉散落在各个群里的反馈。</p>
+<h2>反诈骗警告和伪装链接提示</h2>
+<p>对冒充客服这件事，ALinkgram 有两项内置保护。一项是反诈骗分级警告：陌生人自称客服、复制熟人的名字，或者一上来就谈钱、要验证码，App 会按风险等级给出提醒。另一项是伪装链接提示：链接显示的文字和实际目的地不一致时，会在打开之前标出来。</p>
+<p>小林在群公告里建议新人遇到这类提醒先停一下，再到群里确认。他自己也开着这两项，碰到可疑私聊能先看清楚再回复。</p>
+<h2>加群前先预览</h2>
+<p>有人邀请他去一个“开源工具交流大群”帮忙答疑。加入之前，ALinkgram 的加群前预览能看到成员数、活跃度、广告比例，以及群里有没有他认识的人。那个群广告比例偏高，他就没有加入，而是把常见问题整理好发到自己的群。</p>
+<h2>顺手用到的几个功能</h2>
+<ul><li>自定义过滤：关键词加正则，把重复的推广消息设为折叠，聊天列表清爽很多。</li><li>图片文字搜索（OCR）：用户常发报错截图，ALinkgram 在手机上识别图片里的文字，之后搜错误码就能找到那张截图。</li><li>收藏夹二级文件夹：“问题反馈 › 编译”这样的分类经自己的 Telegram 云同步到 iPad，无需额外服务器。</li></ul>
+<h2>需要注意的地方</h2>
+<p>关键词提醒属于 Pro；Webhook 接收端需要你自己准备。反诈骗警告和伪装链接提示是提醒，不能代替自己的判断。所有功能以官网描述为准。</p>
+<p>想试的话可以在 <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a> 下载 ALinkgram，有问题欢迎来 <a href="https://t.me/ALinkgram_chat">Telegram 交流群</a> 讨论。</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

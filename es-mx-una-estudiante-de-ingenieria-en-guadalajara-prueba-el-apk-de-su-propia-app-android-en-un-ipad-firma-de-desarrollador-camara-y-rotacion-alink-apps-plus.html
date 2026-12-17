@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una estudiante de ingeniería en Guadalajara prueba el APK de su propia app de Android en un iPad: firma de desarrollador, dos capacidades, cámara y rotación (ALink Apps+ 1.2.6)</title>
+<meta name="description" content="Ejemplo práctico de ALink Apps+ 1.2.6: una estudiante firma la app con su cuenta de desarrollador de Apple, activa dos capacidades y prueba en un iPad el APK de su proyecto escolar, con sus límites explicados con honestidad.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/es-mx-una-estudiante-de-ingenieria-en-guadalajara-prueba-el-apk-de-su-propia-app-android-en-un-ipad-firma-de-desarrollador-camara-y-rotacion-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Una estudiante de ingeniería en Guadalajara prueba el APK de su propia app de Android en un iPad: firma de desarrollador, dos capacidades, cámara y rotación (ALink Apps+ 1.2.6)</h1>
+<p>Aviso antes de empezar: soy Chao Zhang, el desarrollador de ALink Apps+, y este texto trata de mi propia app. Todo lo que cuento sobre funciones, instalación y límites viene de la <a href="https://alinkgram.com/es-mx/apps/plus/">página de ALink Apps+</a>.</p>
+<h2>La situación</h2>
+<p>Daniela (nombre cambiado) estudia Ingeniería en Computación en Guadalajara. Para su proyecto de semestre programó, con dos compañeros, una app de Android para registrar la asistencia a un taller de robótica usando códigos QR. El APK lo generan ellos mismos. El problema: el día de la presentación, el profesor quiere verla funcionando y en el laboratorio solo hay un iPad disponible.</p>
+<h2>Qué es ALink Apps+</h2>
+<p>Según la página, ALink Apps+ es la edición de ALink Apps que se distribuye desde nuestro propio sitio. Instala apps de Android en iPhone y iPad a partir de los APK que tú tengas e incluye una terminal de Linux. La versión actual es la 1.2.6, pesa unos 555 MB y requiere iOS 15 o posterior. Es una app independiente con icono morado y sus versiones nuevas salen en el sitio, no en la App Store.</p>
+<h2>Instalación con firma de desarrollador</h2>
+<p>En ese iPad no se puede usar TrollStore, así que Daniela eligió la segunda de las <a href="https://alinkgram.com/es-mx/apps/plus/#install">tres formas de instalar</a>: firmarla con una cuenta de Apple Developer (membresía de pago), que ya tenía el laboratorio. Los pasos que siguió, tal como los describe la página:</p>
+<ol>
+<li>Agregar el iPad a la lista de dispositivos de la cuenta de desarrollador (UDID).</li>
+<li>En Certificates, Identifiers &amp; Profiles › Identifiers de developer.apple.com, marcar dos capacidades para el App ID con el que firma: Extended Virtual Addressing e Increased Memory Limit.</li>
+<li>Crear un perfil de aprovisionamiento nuevo para ese App ID, firmar el paquete con su herramienta de firma e instalarlo.</li>
+</ol>
+<p>La firma dura un año, así que no tiene que volver a firmar cada semana. Con este método funcionan las apps de Android y la terminal de Linux.</p>
+<h2>Lo que usaron en la demostración</h2>
+<p>De la sección de <a href="https://alinkgram.com/es-mx/apps/plus/#features">funciones</a>:</p>
+<ul><li><strong>Cámara:</strong> las apps de Android pueden usar las cámaras del iPhone o del iPad, que era clave para leer los códigos QR.</li><li><strong>Rotación automática e iPad:</strong> la app gira con el dispositivo y en iPad la pantalla se ajusta al tamaño mayor.</li><li><strong>Portapapeles compartido:</strong> copiaron la lista de asistentes desde la app y la pegaron en Notas de iOS para mostrársela al profesor.</li><li><strong>Teclas de Android y recientes:</strong> Atrás, Inicio y Recientes abajo; desde Recientes cerraron una versión anterior de prueba.</li><li><strong>Terminal de Linux:</strong> uno de los compañeros revisó ahí un archivo de registro de la app.</li></ul>
+<h2>Límites, con honestidad</h2>
+<ul><li>Con firma de desarrollador no hay traducción al código propio del dispositivo, por lo que funciona más lento que con TrollStore.</li><li>No todas las apps de Android funcionan; la página habla de más apps compatibles, incluidas apps protegidas o modificadas, no de compatibilidad total.</li><li>La plataforma Linux no requiere licencia; la plataforma Android necesita una licencia que se reclama o se activa con un código dentro de la app y queda ligada a ese dispositivo.</li><li>Sus programas, archivos y los datos de las apps se quedan en el dispositivo; las estadísticas de uso y los informes de fallos se pueden desactivar en Ajustes.</li></ul>
+<p>Si algo falla, escribe a support@alinkgram.com o entra al grupo de Telegram y menciona que usas ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
