@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El encargado de TI de una clínica dental en Mérida revisa privacidad y licencia antes de poner la app Android de citas en el iPad de recepción: qué se queda en el dispositivo, firma de desarrollador y límites (ALink Apps+)</title>
+<meta name="description" content="Cómo el encargado de TI de una clínica dental en Mérida revisa la sección de privacidad y la licencia de ALink Apps+ antes de instalar en el iPad de recepción la app Android de citas hecha para la clínica, y cómo la firma con la cuenta de desarrollador de la clínica.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/es-mx-encargado-de-ti-de-una-clinica-dental-en-merida-revisa-privacidad-y-licencia-antes-de-poner-la-app-android-de-citas-en-el-ipad-de-recepcion-firma-de-desarrollador-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>El encargado de TI de una clínica dental en Mérida revisa privacidad y licencia antes de poner la app Android de citas en el iPad de recepción: qué se queda en el dispositivo, firma de desarrollador y límites (ALink Apps+)</h1>
+<p>Aviso desde el principio: soy Chao Zhang, el desarrollador de ALink Apps+, y este texto trata de mi propia app. Todo lo técnico viene de la <a href="https://alinkgram.com/es/apps/plus/">página de ALink Apps+</a> en alinkgram.com.</p>
+<h2>La situación</h2>
+<p>Rodrigo (nombre cambiado) se encarga de la parte de TI de una clínica dental en Mérida. Hace dos años, un desarrollador local les hizo una app Android para la agenda de citas, y la clínica tiene el APK y el derecho de usarla. Ahora la recepción trabaja con un iPad, y la dueña le pidió a Rodrigo que la app de citas funcione ahí. Antes de instalar nada en un equipo que ve datos de pacientes, Rodrigo quiere saber qué hace la herramienta con la información.</p>
+<h2>Qué es ALink Apps+</h2>
+<p>Es la edición de ALink Apps que se descarga desde nuestro sitio, no desde el App Store. Instala apps de Android en iPhone o iPad a partir de los APK que tengas e incluye una terminal de Linux. La página indica la versión 1.2.6, unos 555 MB, iOS 15 o posterior.</p>
+<h2>Primero, la privacidad</h2>
+<p>Rodrigo lee la sección de <a href="https://alinkgram.com/es/apps/plus/#privacy">privacidad</a> completa. Lo que anota:</p>
+<ul><li>Lo que escribes, tus archivos y los datos de tus apps permanecen en tu dispositivo.</li><li>Las estadísticas de uso y los informes de fallos se pueden desactivar en Ajustes, y nunca incluyen lo que escribes, nombres de archivo ni comandos. Él los desactiva desde el primer día.</li><li>La app solo se conecta a license-plus.alinkgram.com para obtener, activar, renovar o transferir la licencia de Android, y envía una clave generada en el dispositivo, una firma y el código de activación si se introdujo uno. No se necesita cuenta.</li></ul>
+<p>También anota algo que no depende de ALink Apps+: lo que la app de citas envíe a su propio servidor depende de cómo la programó su desarrollador, igual que en un teléfono Android.</p>
+<h2>La licencia</h2>
+<p>La plataforma Android necesita una licencia que se obtiene en la app o se activa con un código. Según la página, una vez obtenida no caduca y solo funciona en ese dispositivo. Rodrigo lo apunta en el inventario del iPad de recepción.</p>
+<h2>La instalación</h2>
+<p>TrollStore no es una opción en ese iPad, así que usa la <a href="https://alinkgram.com/es/apps/plus/#install">firma de desarrollador</a> con la cuenta de Apple Developer de la clínica. Primero agrega el UDID del iPad a la lista de dispositivos. Luego, en Certificates, Identifiers &amp; Profiles › Identifiers, marca para el App ID las dos <a href="https://alinkgram.com/es/apps/plus/#capabilities">capacidades recomendadas</a>, Extended Virtual Addressing e Increased Memory Limit, crea un perfil de aprovisionamiento nuevo y firma. La firma dura un año. La página también es clara en el límite: sin traducción al código propio del dispositivo, va más lento que con TrollStore.</p>
+<h2>En el día a día</h2>
+<p>En el iPad, la app de citas ocupa toda la pantalla y gira con el dispositivo, y la imagen se adapta a la pantalla más grande. Abajo están los botones Atrás, Inicio y Recientes. La recepcionista copia en iOS la hora que un paciente confirma por mensaje y la pega en la app de citas gracias al portapapeles compartido.</p>
+<h2>Antes de decidir</h2>
+<ul><li>Conviene probar la app propia antes de ponerla en producción: no todas se comportan igual.</li><li>Los requisitos y las tres formas de instalar están en la sección de <a href="https://alinkgram.com/es/apps/plus/#support">soporte</a>.</li><li>Si algo falla, escribe a support@alinkgram.com o al grupo de Telegram e indica que usas ALink Apps+.</li></ul>
+<p>De nuevo: soy Chao Zhang, el desarrollador de ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
