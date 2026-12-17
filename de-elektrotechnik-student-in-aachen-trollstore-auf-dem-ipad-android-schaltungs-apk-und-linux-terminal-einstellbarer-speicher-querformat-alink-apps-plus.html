@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Elektrotechnik-Student in Aachen nutzt ALink Apps+ per TrollStore auf dem iPad: Android-APK für Schaltpläne und Linux-Terminal in einer App</title>
+<meta name="description" content="Wie ein Student auf einem TrollStore-fähigen iPad ALink Apps+ 1.2.7 installiert, ein Open-Source-Android-APK neben dem Linux-Terminal betreibt und Speicher sowie Querformat nutzt.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-elektrotechnik-student-in-aachen-trollstore-auf-dem-ipad-android-schaltungs-apk-und-linux-terminal-einstellbarer-speicher-querformat-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Ein Elektrotechnik-Student in Aachen nutzt ALink Apps+ per TrollStore auf dem iPad: Android-APK für Schaltpläne und Linux-Terminal in einer App</h1>
+<p>Offenlegung: Ich bin Chao Zhang, der Entwickler von ALink Apps+, und dieser Beitrag beschreibt meine eigene App. Alle Angaben zu Funktionen, Installation und Grenzen stammen direkt von der <a href="https://alinkgram.com/de/apps/plus/#install">deutschsprachigen ALink-Apps+-Website</a>. ALink Apps+ wird nicht über den App Store verteilt, sondern als eigenständige App mit violettem Symbol direkt über unsere Website bereitgestellt.</p>
+<h2>Ein älteres iPad im Labor, zwei Werkzeuge in einer App</h2>
+<p>Lukas (fiktiver Name) studiert Elektrotechnik in Aachen. Im Praktikum nimmt er ein älteres iPad mit, das eine von TrollStore unterstützte iOS-Version nutzt. Für Messreihen braucht er ein kleines Python-Skript im Linux-Terminal, und zum schnellen Nachschlagen von Bauteilwerten verwendet er eine Open-Source-Android-App, deren APK-Datei er aus dem Projekt-Repository gesichert hat.</p>
+<p>Statt ein zweites Telefon mitzunehmen, installiert er <a href="https://alinkgram.com/de/apps/plus/#install">ALink Apps+ (Version 1.2.7, ca. 505 MB, iOS 15 oder neuer)</a>. Die App bündelt Android-Apps aus eigenen APK-Dateien und ein Linux-Terminal in einer Anwendung.</p>
+<h2>Warum er den Installationsweg über TrollStore wählt</h2>
+<p>Die Website beschreibt drei Installationswege, die alle dasselbe Paket verwenden: TrollStore, ein eigenes Apple-Entwicklerkonto oder eine persönliche Apple ID. Da auf Lukas’ iPad TrollStore läuft, lädt er das Paket herunter, öffnet es in der Dateien-App mit TrollStore und installiert es ohne eigenes Signieren.</p>
+<p>Für seinen Laboralltag zählen vor allem drei technische Eigenschaften dieser Methode:</p>
+<ul><li><strong>Übersetzung in eigenen Gerätecode:</strong> Auf Geräten, auf denen eine App während der Ausführung Code erzeugen darf, übersetzt ALink Apps+ Programme und Apps zuerst in den eigenen Code des Geräts. Dadurch reagieren sowohl die Schaltungs-App als auch Terminal-Werkzeuge spürbar flotter als bei einer Signatur ohne Code-Übersetzung.</li><li><strong>Kein Ablaufdatum:</strong> Im Gegensatz zur 7-Tage-Signatur einer persönlichen Apple ID oder der einjährigen Entwickler-Signatur muss die App nicht regelmäßig neu signiert werden.</li><li><strong>Mehr verfügbarer Arbeitsspeicher:</strong> Größere Android-Apps laufen dadurch zuverlässiger.</li></ul>
+<p>Die klare Grenze steht ebenfalls auf der <a href="https://alinkgram.com/de/apps/plus/#install">Installationsseite</a>: TrollStore funktioniert ausschließlich auf unterstützten iOS-Versionen. Wer ein neueres iPhone oder iPad nutzt, weicht auf ein Apple-Entwicklerkonto (mit UDID-Eintrag sowie den Capabilities Extended Virtual Addressing und Increased Memory Limit) oder auf eine persönliche Apple ID im langsameren Kompatibilitätsmodus aus.</p>
+<h2>Einstellbarer Speicher, iPad-Darstellung und Zwischenablage</h2>
+<p>Auf dem größeren Bildschirm des iPads passt sich die Darstellung im Querformat automatisch an. Über die <a href="https://alinkgram.com/de/apps/plus/#features">Funktionen von ALink Apps+</a> nutzt Lukas vor allem drei Details:</p>
+<ul><li><strong>Einstellbarer Speicher:</strong> In den Einstellungen legt er die Speichergröße für Android selbst fest, sodass Datenblätter und Bibliotheken seiner Schaltungs-App Platz finden.</li><li><strong>Gemeinsame Zwischenablage:</strong> Messwerte aus einer iOS-Notiz kopiert er direkt in die Android-App – und Ergebnisse aus der Android-App wieder zurück in iOS.</li><li><strong>Android-Navigation:</strong> Unten stehen die Tasten Zurück, Home und Übersicht bereit, über die er Hintergrund-Apps einzeln schließen oder gesammelt beenden kann; zusätzlich funktioniert die Zurück-Geste vom linken oder rechten Bildschirmrand.</li></ul>
+<h2>Lizenz, Datenschutz und Grenzen</h2>
+<p>Auf der <a href="https://alinkgram.com/de/apps/plus/#support">Support-Seite von ALink Apps+</a> sind Voraussetzungen und Datenschutz festgehalten. Für die Android-Plattform ist eine Lizenz nötig, die in der App bezogen oder per Aktivierungscode aktiviert wird und an das jeweilige Gerät gebunden ist. Programme, Dateien und App-Daten bleiben auf dem Gerät; Nutzungsstatistiken und Absturzberichte lassen sich in den Einstellungen abschalten und enthalten weder Eingaben noch Dateinamen oder Befehle. Nur für Lizenzvorgänge (Abholen, Aktivieren, Verlängern oder Übertragen) stellt die App eine Verbindung zu `license-plus.alinkgram.com` her; ein Konto ist nicht erforderlich. Bei Fragen helfen `support@alinkgram.com` oder die Telegram-Gruppe auf der Website weiter.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
