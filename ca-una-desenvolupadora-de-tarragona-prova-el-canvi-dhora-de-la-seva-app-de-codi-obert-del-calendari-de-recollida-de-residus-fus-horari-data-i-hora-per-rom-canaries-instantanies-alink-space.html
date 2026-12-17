@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una desenvolupadora de Tarragona prova el canvi d’hora a la seva app de codi obert del calendari de recollida de residus: fus horari, data i hora per a cada ROM, una ROM per a les Canàries i instantànies (ALink Space)</title>
+<meta name="description" content="Com una desenvolupadora de Tarragona fa servir ALink Space per comprovar els avisos de la seva app de codi obert de recollida de residus abans i després del canvi d’hora: una ROM per moment, fus horari de les Canàries, notificacions per ROM, instal·lació des d’una URL i instantànies.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ca-una-desenvolupadora-de-tarragona-prova-el-canvi-dhora-de-la-seva-app-de-codi-obert-del-calendari-de-recollida-de-residus-fus-horari-data-i-hora-per-rom-canaries-instantanies-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Una desenvolupadora de Tarragona prova el canvi d’hora a la seva app de codi obert del calendari de recollida de residus: fus horari, data i hora per a cada ROM, una ROM per a les Canàries i instantànies (ALink Space)</h1>
+<p>Divulgació: soc Chao Zhang, el desenvolupador d’ALink Space, i aquest article parla de la meva pròpia app. Tot el que hi ha sobre funcions i límits surt de la <a href="https://alinkgram.com/ca/space/">pàgina d’ALink Space en català</a>. Ara mateix hi consta la versió 1.0.7, per a iOS 15 o posterior, a l’iPhone i a l’iPad.</p>
+<h2>Què és ALink Space</h2>
+<p>ALink Space executa apps d’iOS dins de ROM. Cada ROM és un dispositiu independent, amb la seva pròpia pantalla d’inici, apps i dades. La pàgina ho deixa clar: no és una màquina virtual; les apps s’executen de manera nativa al dispositiu.</p>
+<h2>Un avís que arriba una hora tard</h2>
+<p>La Marta (nom canviat) manté a Tarragona una petita app de codi obert que avisa els veïns la nit abans de cada recollida: orgànica, envasos, voluminosos. Cada any, el cap de setmana del canvi d’hora, algú es queixa que l’avís ha arribat una hora tard o dues vegades. Provar-ho de debò vol dir esperar fins a finals de març o canviar la data de tot l’iPhone.</p>
+<h2>Una ROM per a cada moment</h2>
+<p>A l’apartat <a href="https://alinkgram.com/ca/space/#environment">Ajustos del dispositiu</a> hi diu que cada ROM pot tenir el seu propi fus horari, data i hora, i que aquests ajustos només s’apliquen a les apps d’aquella ROM. Els ajustos de l’iPhone no canvien.</p>
+<p>La Marta crea tres ROM:</p>
+<ol>
+<li>«Abans del canvi»: data fixada al dissabte 27 de març de 2027 a la nit, amb fus horari de Madrid.</li>
+<li>«Després del canvi»: diumenge 28 de març de 2027 al matí, el mateix fus horari.</li>
+<li>«Canàries»: fus horari de les illes Canàries, per a la família que fa servir l’app des de Tenerife.</li>
+</ol>
+<p>A cada ROM hi ha la mateixa app amb les seves pròpies dades, perquè cada ROM conserva les dades de les seves apps per separat. Cada ROM també té el seu propi Centre de control i les seves notificacions, i la Marta veu quins avisos rep cada «dispositiu».</p>
+<h2>Instal·lar la versió de proves</h2>
+<p>L’app és seva i de codi obert, així que pot instal·lar-la sense problemes. ALink Space no ofereix cap app: tu hi instal·les paquets sense xifrar que tens dret a fer servir. A l’apartat <a href="https://alinkgram.com/ca/space/#install">Instal·lació</a> hi ha dues opcions: triar un .ipa a Fitxers o introduir l’adreça d’un paquet perquè ALink Space el baixi i l’instal·li. La Marta fa servir l’adreça on el seu servidor de compilació publica cada versió de proves.</p>
+<p>Per signar, tria un Apple ID personal. La pàgina diu que la caducitat i altres límits depenen de les regles de la manera de signar que facis servir.</p>
+<h2>Instantànies abans de cada prova</h2>
+<p>Abans de provar una versió nova, la Marta fa una instantània de cada ROM. Si el canvi trenca alguna cosa, torna a la instantània i les dades de prova queden com abans. Quan troba un error, exporta la ROM sencera a un fitxer per guardar-la com a còpia.</p>
+<h2>Siguem sincers</h2>
+<ul><li>No totes les apps funcionen correctament, i les apps xifrades baixades de l’App Store no es poden executar.</li><li>Les funcions d’iPad, com les finestres, són a iPadOS.</li><li>Algunes funcions necessiten una llicència, que està lligada al dispositiu.</li><li>ALink Space envia el seu registre d’execució a log.alinkgram.com per corregir errors; s’esborra al cap de 16 dies i no conté certificats, contrasenyes, codis de llicència ni dades de les apps.</li></ul>
+<p>Dubtes o errors: escriu a support@alinkgram.com o mira l’apartat <a href="https://alinkgram.com/ca/space/#support">Suport</a>.</p>
+<p>Divulgació final: aquest article l’ha escrit Chao Zhang, el desenvolupador d’ALink Space.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
