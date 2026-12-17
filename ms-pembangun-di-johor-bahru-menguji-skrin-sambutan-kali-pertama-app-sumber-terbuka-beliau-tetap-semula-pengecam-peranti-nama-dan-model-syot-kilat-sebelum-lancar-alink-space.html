@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembangun di Johor Bahru menguji skrin sambutan kali pertama app sumber terbuka beliau: tetap semula pengecam peranti, nama dan model ROM, serta syot kilat sebelum app dilancarkan (ALink Space)</title>
+<meta name="description" content="Bagaimana seorang pembangun di Johor Bahru menggunakan ALink Space 1.0.7 untuk menguji aliran kali pertama app senarai semak sumber terbuka beliau: ROM baharu, pasang .ipa daripada Fail, syot kilat sebelum pelancaran pertama, tetap semula pengecam peranti, nama dan model, serta had yang dinyatakan.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ms-pembangun-di-johor-bahru-menguji-skrin-sambutan-kali-pertama-app-sumber-terbuka-beliau-tetap-semula-pengecam-peranti-nama-dan-model-syot-kilat-sebelum-lancar-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Pembangun di Johor Bahru menguji skrin sambutan kali pertama app sumber terbuka beliau: tetap semula pengecam peranti, nama dan model ROM, serta syot kilat sebelum app dilancarkan (ALink Space)</h1>
+<p>Pendedahan: saya Chao Zhang, pembangun ALink Space, dan tulisan ini tentang app saya sendiri. Semua butiran tentang fungsi, keperluan dan had di bawah diambil daripada <a href="https://alinkgram.com/ms/space/">halaman ALink Space dalam bahasa Melayu</a>.</p>
+<h2>Masalah skrin “kali pertama”</h2>
+<p>Hafiz (bukan nama sebenar) ialah pembangun di Johor Bahru. Pada hujung minggu, beliau menyelenggara app iOS sumber terbuka untuk senarai semak gotong-royong persatuan penduduk: siapa membawa apa, kawasan mana dibersihkan, dan jam berapa berkumpul. Pengguna baharu selalu tersangkut pada skrin sambutan kali pertama: soalan kebenaran pemberitahuan, pilihan bahasa dan langkah memasukkan nama kawasan.</p>
+<p>Untuk menguji skrin itu, Hafiz terpaksa memadam dan memasang semula app pada iPhone setiap kali. Data ujian lain ikut hilang, dan beliau tidak pernah pasti sama ada app benar-benar melihat dirinya sebagai “baharu”.</p>
+<h2>ROM khas untuk aliran kali pertama</h2>
+<p>Menurut halaman, ALink Space menjalankan app iOS dalam ROM. Setiap ROM ialah peranti berasingan dengan Skrin Utama, app dan datanya sendiri; ini bukan mesin maya, dan app berjalan secara natif. Hafiz membuat ROM bernama “Kali Pertama” khas untuk tujuan ini, manakala ROM lain menyimpan salinan app yang sudah penuh dengan data ujian. Halaman menyatakan bahawa app yang sama dalam beberapa ROM menyimpan datanya sendiri, jadi kedua-dua salinan tidak bercampur.</p>
+<h2>Pasang, ambil syot kilat, kemudian lancarkan</h2>
+<p>Di bahagian <a href="https://alinkgram.com/ms/space/#install">Pasang</a>, halaman menerangkan dua cara: pilih fail .ipa dalam Fail, atau masukkan alamat pakej supaya ALink Space memuat turun dan memasangnya. Hafiz memilih .ipa binaan beliau sendiri daripada Fail. Untuk menandatangani, halaman memberi tiga pilihan — Apple ID peribadi, sijil pembangun atau TrollStore — dan setelah disediakan, app ditandatangani untuk anda dalam ALink Space. Hafiz menggunakan sijil pembangunnya.</p>
+<p>Langkah yang paling berguna datang selepas itu: sebelum membuka app buat kali pertama, beliau mengambil syot kilat ROM. Selepas melalui skrin sambutan dan mencatat masalah, beliau kembali kepada syot kilat itu dan mengulang aliran yang sama, sekali lagi dan sekali lagi, tanpa memasang semula.</p>
+<h2>Tetapan peranti dalam ROM</h2>
+<p>Halaman <a href="https://alinkgram.com/ms/space/#environment">Tetapan peranti</a> menyenaraikan tetapan yang hanya terpakai pada app dalam ROM itu, tanpa mengubah tetapan peranti sendiri. Hafiz menggunakan tiga:</p>
+<ol>
+<li><strong>Tetap semula pengecam peranti</strong> — memberi ROM satu set pengecam peranti yang baharu. Hafiz mahu melihat sama ada app beliau menganggapnya peranti baharu dan memaparkan skrin sambutan semula.</li>
+<li><strong>Nama dan model peranti</strong> — beliau menamakan ROM dan memilih model lain, kerana app memaparkan nama peranti pada senarai ahli.</li>
+<li><strong>Bahasa dan rantau</strong> — satu ROM dalam bahasa Melayu dan satu dalam bahasa Inggeris, untuk memeriksa teks skrin sambutan dalam kedua-dua bahasa.</li>
+</ol>
+<p>Setiap ROM juga mempunyai Pusat Kawalan dan pemberitahuannya sendiri, jadi soalan kebenaran pemberitahuan dapat diuji tanpa mengganggu iPhone itu sendiri.</p>
+<h2>Terus terang tentang had</h2>
+<ul><li>Halaman sendiri berkata: tidak semua app berfungsi dengan baik, dan app tersulit yang dimuat turun daripada App Store tidak boleh dijalankan. Hafiz hanya memasang binaan app beliau sendiri.</li><li>Tarikh luput dan had tandatangan lain mengikut peraturan cara tandatangan yang dipilih.</li><li>Lesen terikat pada peranti dan dituntut dalam Tetapan ALink Space.</li><li>Untuk membaiki masalah, ALink Space menghantar log berjalannya sendiri ke log.alinkgram.com, dan log dipadam selepas 16 hari; ia tidak mengandungi sijil, kata laluan, kod lesen atau data app.</li></ul>
+<p>Keperluan: iPhone atau iPad dengan iOS 15 atau lebih baharu, serta satu cara menandatangani. Soalan boleh dihantar ke support@alinkgram.com dengan menyebut ALink Space.</p>
+<p>Sekali lagi: tulisan ini ditulis oleh pembangun ALink Space, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

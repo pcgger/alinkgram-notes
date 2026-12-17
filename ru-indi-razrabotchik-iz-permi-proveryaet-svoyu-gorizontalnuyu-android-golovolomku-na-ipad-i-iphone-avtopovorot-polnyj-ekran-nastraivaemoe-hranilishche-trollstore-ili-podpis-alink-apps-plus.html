@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Инди-разработчик из Перми проверяет свою горизонтальную Android-головоломку на iPad и iPhone: автоповорот, полный экран, настраиваемое хранилище и выбор между TrollStore и подписью аккаунтом разработчика (ALink Apps+)</title>
+<meta name="description" content="Как инди-разработчик из Перми запускает APK своей горизонтальной игры в ALink Apps+ 1.2.6 на iPad через TrollStore и на iPhone с подписью своим аккаунтом Apple Developer: автоповорот, полный экран, хранилище, кнопки Android и честные ограничения.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ru-indi-razrabotchik-iz-permi-proveryaet-svoyu-gorizontalnuyu-android-golovolomku-na-ipad-i-iphone-avtopovorot-polnyj-ekran-nastraivaemoe-hranilishche-trollstore-ili-podpis-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Инди-разработчик из Перми проверяет свою горизонтальную Android-головоломку на iPad и iPhone: автоповорот, полный экран, настраиваемое хранилище и выбор между TrollStore и подписью аккаунтом разработчика (ALink Apps+)</h1>
+<p>Раскрытие: я — Chao Zhang, разработчик ALink Apps+, и это текст о моём собственном приложении. Всё о возможностях, требованиях и ограничениях ниже взято с <a href="https://alinkgram.com/ru/apps/plus/">русской страницы ALink Apps+</a>.</p>
+<h2>Игра есть, а планшета на Android нет</h2>
+<p>Дмитрий (имя изменено) — инди-разработчик из Перми. По вечерам он делает небольшую горизонтальную головоломку для Android; сборка APK у него есть, а тестировал он её на старом Android-телефоне. Друзья попросили показать игру на большом экране, но планшета на Android у Дмитрия нет — есть iPad и iPhone. Ему нужно было понять, как интерфейс выглядит на широком экране, не теряются ли кнопки и хватает ли места под сохранения.</p>
+<h2>Что такое ALink Apps+ по описанию на странице</h2>
+<p>ALink Apps+ — версия ALink Apps с сайта: она устанавливает приложения Android на iPhone из имеющихся у вас файлов APK, а терминал Linux уже в комплекте. На странице указаны версия 1.2.6, около 555 МБ и iOS 15 или новее. Это отдельное приложение с фиолетовым значком; новые версии выходят на самой странице, без App Store.</p>
+<h2>Установка: два способа для двух устройств</h2>
+<p>Дмитрий прочитал раздел <a href="https://alinkgram.com/ru/apps/plus/#install">«Установка»</a> и решил так:</p>
+<ul><li>На старый iPad TrollStore ставится. Пакет открывается через TrollStore из приложения «Файлы». Подписи и срока действия нет, памяти доступно больше, а программы и приложения сначала транслируются в собственный код устройства, поэтому работают заметно быстрее.</li><li>На iPhone TrollStore не ставится, и Дмитрий подписал тот же пакет своим аккаунтом Apple Developer. Сначала он добавил устройство в список устройств аккаунта (UDID), у App ID включил две рекомендуемые возможности — Extended Virtual Addressing и Increased Memory Limit — и создал новый профиль обеспечения. Подпись действует год, но трансляции в собственный код нет, поэтому игра идёт медленнее, чем на iPad.</li></ul>
+<p>Есть и третий путь — личный Apple ID, но тогда приложения Android работают в режиме совместимости, медленнее и с меньшим объёмом памяти, а подпись надо продлевать каждые 7 дней. Для игры Дмитрий его не выбрал.</p>
+<h2>Что он проверял</h2>
+<ol>
+<li><strong>Автоповорот и iPad.</strong> По <a href="https://alinkgram.com/ru/apps/plus/#features">описанию возможностей</a> игры и видео в горизонтальной ориентации поворачиваются вместе с устройством, а на iPad изображение подстраивается под большой экран. На iPad подсказки в углу оказались мелковаты, и в следующей сборке Дмитрий их увеличил.</li>
+<li><strong>Полный экран.</strong> Приложение Android занимает весь экран, обходя вырез и Dynamic Island; вверху видны время и значки состояния iOS. На iPhone он убедился, что кнопка паузы не уходит под Dynamic Island.</li>
+<li><strong>Хранилище.</strong> Размер хранилища Android задаётся в настройках, чтобы поместились большие приложения и данные игр. Дмитрий выделил место с запасом под сохранения и кэш уровней.</li>
+<li><strong>Кнопки и жест «назад».</strong> Внизу есть «Назад», «Домой» и «Недавние», а свайп от края тоже возвращает назад. Так он проверил, как игра реагирует на системное «назад» посреди уровня.</li>
+</ol>
+<h2>Ограничения, о которых стоит знать</h2>
+<ul><li>Нужен iPhone или iPad с iOS 15 или новее и одно из трёх: TrollStore, аккаунт Apple Developer или личный Apple ID.</li><li>Для платформы Android нужна лицензия; после получения она действует только на этом устройстве. У Дмитрия два устройства — значит, и лицензия нужна на каждом.</li><li>К license-plus.alinkgram.com приложение подключается только для операций с лицензией Android; статистику использования и отчёты о сбоях можно отключить в настройках.</li><li>Страница не обещает, что запустится любое приложение. Если что-то пошло не так, напишите на support@alinkgram.com или в группу <a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a> и укажите, что используете ALink Apps+.</li></ul>
+<p>Ещё раз: этот текст написал разработчик ALink Apps+, Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
