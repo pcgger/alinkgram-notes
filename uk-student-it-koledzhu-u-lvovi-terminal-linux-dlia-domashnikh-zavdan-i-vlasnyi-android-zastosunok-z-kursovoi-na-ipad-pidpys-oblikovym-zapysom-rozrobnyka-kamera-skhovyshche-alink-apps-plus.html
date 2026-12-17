@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студент IT-коледжу у Львові: термінал Linux для домашніх завдань і власний Android-застосунок із курсової на iPad — підпис обліковим записом розробника, камера, регульоване сховище (ALink Apps+)</title>
+<meta name="description" content="Як студент зі Львова встановлює ALink Apps+ на навчальний iPad через підпис обліковим записом розробника коледжу, тренується в терміналі Linux і запускає власний APK із курсової з камерою та регульованим сховищем.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/uk-student-it-koledzhu-u-lvovi-terminal-linux-dlia-domashnikh-zavdan-i-vlasnyi-android-zastosunok-z-kursovoi-na-ipad-pidpys-oblikovym-zapysom-rozrobnyka-kamera-skhovyshche-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Студент IT-коледжу у Львові: термінал Linux для домашніх завдань і власний Android-застосунок із курсової на iPad — підпис обліковим записом розробника, камера, регульоване сховище (ALink Apps+)</h1>
+<p>Одразу кажу: я Chao Zhang, розробник ALink Apps+, і цей текст про мій власний застосунок. Усі технічні подробиці нижче взято зі <a href="https://alinkgram.com/uk/apps/plus/">сторінки ALink Apps+</a> на alinkgram.com.</p>
+<h2>Що таке ALink Apps+</h2>
+<p>ALink Apps+ — версія ALink Apps, яку завантажують із нашого сайту, а не з App Store. Вона встановлює на iPhone чи iPad застосунки Android із наявних у тебе файлів APK, а термінал Linux уже в комплекті. Зараз на сторінці версія 1.2.6, пакет близько 555 МБ, потрібна iOS 15 або новіша.</p>
+<h2>Остап і його курсова</h2>
+<p>Остап (ім’я змінене) вчиться на другому курсі IT-коледжу у Львові. Ноутбук у нього старий і важкий, тому на пари він часто бере лише iPad. Йому потрібні дві речі: термінал Linux, щоб робити домашні завдання з командного рядка, і можливість показати викладачеві власний Android-застосунок для курсової — облік відвідування гуртка, який сканує QR-коди учасників.</p>
+<h2>Установлення: підпис обліковим записом розробника</h2>
+<p>TrollStore на його iPad не встановлюється, тож Остап пішов шляхом, який сторінка описує як <a href="https://alinkgram.com/uk/apps/plus/#install">підпис обліковим записом розробника</a>. У коледжу є платне членство Apple Developer, і викладач додав UDID iPad до списку пристроїв. Далі все за інструкцією:</p>
+<ol>
+<li>У розділі Certificates, Identifiers &amp; Profiles › Identifiers для App ID позначили два дозволи: Extended Virtual Addressing і Increased Memory Limit.</li>
+<li>Створили новий профіль забезпечення (provisioning profile) і підписали ним пакет.</li>
+<li>Установили застосунок на iPad.</li>
+</ol>
+<p>Сторінка чесно попереджає: без цих двох дозволів застосунки Android усе одно працюють, але в режимі сумісності — повільніше й з меншим обсягом пам’яті. А з підписом розробника немає трансляції у власний код пристрою, тому все працює повільніше, ніж через TrollStore. Зате підпис діє рік, і перепідписувати щотижня не треба. Для платформи Android потрібна ліцензія: її отримують у застосунку або активують кодом активації.</p>
+<h2>Термінал Linux на парі</h2>
+<p>За такого підпису, як пише сторінка, працюють і застосунки Android, і термінал Linux. На практичних з операційних систем Остап відкриває термінал просто на iPad і виконує ті самі вправи з командним рядком, що й однокурсники на комп’ютерах. Окремо нічого встановлювати не треба: термінал Linux уже в комплекті.</p>
+<h2>Власний APK із камерою</h2>
+<p>Свій застосунок обліку Остап збирає сам і переносить APK на iPad. Застосунки Android можуть користуватися камерами iPhone або iPad, тож на захисті курсової він сканує QR-код учасника задньою камерою iPad. Для тестових даних з фотографіями він збільшив обсяг сховища Android у налаштуваннях, а список учасників копіює з «Нотаток» в iOS і вставляє у свій застосунок: <a href="https://alinkgram.com/uk/apps/plus/#capabilities">спільний буфер обміну</a> працює в обидва боки між iOS і застосунком Android. Унизу є кнопки «Назад», «Додому» та «Нещодавні», а в «Нещодавніх» можна закрити застосунки у фоні по одному або всі разом.</p>
+<h2>Що варто знати заздалегідь</h2>
+<ul><li>ALink Apps+ не має застосунків Android у комплекті: ти встановлюєш власні APK або ті, які маєш право використовувати.</li><li>Статистику використання та звіти про збої можна вимкнути в налаштуваннях; програми, файли й дані застосунків залишаються на пристрої.</li><li>Якщо щось не працює, сторінка радить писати на support@alinkgram.com або в групу в Telegram і вказати, що користуєшся ALink Apps+.</li></ul>
+<p>Повний опис способів установлення й вимог — на <a href="https://alinkgram.com/uk/apps/plus/">сторінці ALink Apps+</a>.</p>
+<p>Автор: Chao Zhang, розробник ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

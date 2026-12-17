@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Распрацоўшчык з Брэста тэстуе свой адкрыты дадатак раскладу транспарту: асобны ROM на кожны горад з віртуальным месцазнаходжаннем, часавым поясам, мовай і рэгіёнам і ўсталяванне па URL (ALink Space)</title>
+<meta name="description" content="Як распрацоўшчык з Брэста правярае свой open-source дадатак раскладу ў ALink Space: ROM для Брэста, Варшавы і Вільнюса са сваімі наладамі прылады, ўсталяванне зборкі па URL, здымкі і экспарт.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/be-raspracouchyk-z-bresta-testue-svoj-adkryty-dadatak-raskladu-transpartu-asobny-rom-na-kozhny-horad-virtualnae-mestaznakhodzhanne-chasavy-pojas-mova-i-rehijon-ustaliavanne-pa-url-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Распрацоўшчык з Брэста тэстуе свой адкрыты дадатак раскладу транспарту: асобны ROM на кожны горад з віртуальным месцазнаходжаннем, часавым поясам, мовай і рэгіёнам і ўсталяванне па URL (ALink Space)</h1>
+<p>Адразу скажу: я Chao Zhang, распрацоўшчык ALink Space, і гэты тэкст пра мой уласны дадатак. Усе падрабязнасці ніжэй узятыя са <a href="https://alinkgram.com/be/space/">старонкі ALink Space</a> на alinkgram.com.</p>
+<h2>Што такое ALink Space</h2>
+<p>ALink Space запускае дадаткі iOS на iPhone і iPad у ROM. Кожны ROM — асобная прылада са сваім дамашнім экранам, дадаткамі і данымі. Гэта не віртуальная машына: дадаткі працуюць натыўна на прыладзе. Зараз на старонцы версія 1.0.7, патрэбная iOS 15 або навейшая, а пакет .ipa спампоўваецца з самой старонкі.</p>
+<h2>Дадатак, які залежыць ад месца і часу</h2>
+<p>Андрэй (імя зменена) жыве ў Брэсце і ў вольны час піша адкрыты дадатак для iPhone, які паказвае раклад прыгарадных цягнікоў і аўтобусаў. Дадатак сам вызначае бліжэйшы прыпынак і паказвае час адпраўлення ў мясцовым часе. Карыстальнікі пішуць яму з Брэста, Варшавы і Вільнюса, і памылкі часта звязаныя менавіта з горадам: не той прыпынак, не той часавы пояс, не той фармат даты.</p>
+<h2>Адзін ROM — адзін горад</h2>
+<p>Андрэй стварыў тры ROM і назваў іх «Брэст», «Варшава» і «Вільнюс». У кожнага ROM <a href="https://alinkgram.com/be/space/#environment">свае налады прылады</a>, і яны дзейнічаюць толькі для дадаткаў у гэтым ROM, а налады самога iPhone не змяняюцца:</p>
+<ul><li><strong>Віртуальнае месцазнаходжанне:</strong> у кожным ROM ён абраў на карце кропку каля вакзала, і дадатак у ROM лічыць яе бягучым месцазнаходжаннем.</li><li><strong>Часавы пояс, дата і час:</strong> для «Варшавы» і «Вільнюса» — свае часавыя паясы. Так ён правярае, ці правільна дадатак пералічвае час адпраўлення.</li><li><strong>Мова і рэгіён:</strong> беларуская, польская і літоўская з адпаведнымі рэгіёнамі, каб убачыць фарматы дат і назвы дзён тыдня.</li><li><strong>Назва і мадэль прылады:</strong> у кожнага ROM свая мадэль, таму ў журнале адладкі адразу відаць, з якога ROM прыйшоў запіс.</li></ul>
+<h2>Новая зборка па URL</h2>
+<p>Кожная зборка дадатка выкладаецца як незашыфраваны .ipa на яго ўласны сервер зборак. У ALink Space ёсць <a href="https://alinkgram.com/be/space/#install">усталяванне па URL</a>: Андрэй уводзіць адрас пакета, і ALink Space сам спампоўвае і ўсталёўвае яго ў ROM. Падпісвае ён сертыфікатам распрацоўшчыка; пасля наладжвання дадаткі падпісваюцца аўтаматычна ўнутры ALink Space. Адзін і той жа дадатак стаіць ва ўсіх трох ROM, і кожная копія захоўвае свае даныя: улюбёныя прыпынкі ў «Варшаве» не трапляюць у «Брэст».</p>
+<h2>Здымак перад рызыкоўнай зменай</h2>
+<p>Перад тым як усталяваць зборку з новай схемай базы даных, Андрэй робіць здымак кожнага ROM. Калі міграцыя ламае даныя, ён вяртаецца да здымка і правярае зноў. Перад пераходам на новы iPhone ён экспартуе ўвесь ROM у файл.</p>
+<h2>Што варта ведаць</h2>
+<ul><li>ALink Space не прапануе ніякіх дадаткаў: усталёўваюцца толькі незашыфраваныя пакеты, на выкарыстанне якіх у цябе ёсць права. Зашыфраваныя дадаткі, спампаваныя з App Store, запусціць нельга.</li><li>Не кожны дадатак працуе як мае быць, а тэрмін дзеяння подпісу і іншыя абмежаванні залежаць ад правілаў твайго спосабу подпісу.</li><li>Для некаторых функцый патрэбная ліцэнзія, прывязаная да прылады; яе атрымліваюць у Наладах ALink Space.</li></ul>
+<p>Падрабязнасці пра ROM, налады і спосабы подпісу — на <a href="https://alinkgram.com/be/space/">старонцы ALink Space</a>.</p>
+<p>Аўтар: Chao Zhang, распрацоўшчык ALink Space.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
