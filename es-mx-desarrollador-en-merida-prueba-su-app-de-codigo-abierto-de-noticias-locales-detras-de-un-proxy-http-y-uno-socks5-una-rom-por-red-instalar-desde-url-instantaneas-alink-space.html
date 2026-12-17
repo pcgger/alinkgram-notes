@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un desarrollador en Mérida prueba su app de noticias locales de código abierto detrás de un proxy HTTP y uno SOCKS5: una ROM por red, instalar desde una URL e instantáneas (ALink Space)</title>
+<meta name="description" content="Cómo un desarrollador independiente en Mérida, Yucatán, usa ALink Space en su iPhone y iPad para probar su propia app de código abierto con distintas configuraciones de red: proxy HTTP o SOCKS5 por ROM, instalación desde una URL de su servidor de compilación, instantáneas y los límites que indica el sitio oficial.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/es-mx-desarrollador-en-merida-prueba-su-app-de-codigo-abierto-de-noticias-locales-detras-de-un-proxy-http-y-uno-socks5-una-rom-por-red-instalar-desde-url-instantaneas-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Un desarrollador en Mérida prueba su app de noticias locales de código abierto detrás de un proxy HTTP y uno SOCKS5: una ROM por red, instalar desde una URL e instantáneas (ALink Space)</h1>
+<p>Aviso: soy Chao Zhang, el desarrollador de ALink Space, y este texto trata de mi propia app. Todo lo que cuento sobre funciones, instalación y límites viene de la <a href="https://alinkgram.com/es/space/#environment">página de ALink Space en español</a>. ALink Space se distribuye desde el sitio oficial, no desde el App Store. Ejecuta apps de iOS dentro de ROM: cada ROM es un dispositivo independiente con su propia pantalla de inicio, sus apps y sus datos. No es una máquina virtual; las apps corren de forma nativa en el iPhone o iPad.</p>
+<h2>El problema: "en mi red sí funciona"</h2>
+<p>Iván (nombre ficticio) mantiene en Mérida una app de código abierto que reúne noticias de medios locales de la península. Varios usuarios le escribieron que la app se quedaba cargando en la red de su oficina, que pasa todo por un proxy. En su casa, con internet directo, nunca lograba reproducir el fallo.</p>
+<p>Necesitaba probar la misma compilación con distintos caminos de red sin cambiar la configuración de su propio iPhone cada vez.</p>
+<h2>Una ROM por tipo de red</h2>
+<p>En los ajustes de dispositivo de cada ROM, el sitio menciona un proxy de red HTTP o SOCKS5 que solo afecta a las apps de esa ROM; los ajustes del propio dispositivo no cambian. Iván armó tres ROM:</p>
+<ol>
+<li>"Directa", sin proxy, como referencia.</li>
+<li>"Oficina", con un proxy HTTP que levantó en una computadora de su casa para imitar la red corporativa.</li>
+<li>"Túnel", con un proxy SOCKS5.</li>
+</ol>
+<p>Con eso encontró el error en un par de tardes: una librería de descargas ignoraba la configuración de proxy en una ruta concreta. Corrigió el código, compiló y repitió la prueba en las tres ROM.</p>
+<h2>Instalar desde una URL</h2>
+<p>Para no copiar cada .ipa a mano, Iván usa "Instalar desde una URL": escribe la dirección del paquete en su servidor de compilación y ALink Space lo descarga y lo instala en la ROM. La política de privacidad del sitio aclara que el paquete se descarga directamente desde la dirección indicada. Las apps se firman automáticamente con el método que configuró; él usa su certificado de desarrollador, aunque el sitio también menciona Apple ID personal y TrollStore.</p>
+<h2>Instantáneas antes de cada ronda</h2>
+<p>Antes de cada ronda de pruebas toma una instantánea de la ROM "Oficina" y, al terminar, vuelve a ella. Así cada prueba empieza desde el mismo estado de datos.</p>
+<h2>Lo que hay que saber</h2>
+<p>El sitio lo dice con franqueza en <a href="https://alinkgram.com/es/space/#support">soporte</a>: no todas las apps funcionan correctamente, las apps cifradas descargadas del App Store no se pueden ejecutar, y la caducidad de la firma depende del método que uses. ALink Space no ofrece apps; tú instalas paquetes sin cifrar que tienes derecho a usar, como en este caso tu propio proyecto. La licencia está vinculada al dispositivo. Además, el proxy de una ROM sirve para probar tu app, pero no sustituye una prueba final en la red real del usuario.</p>
+<h2>Enlaces</h2>
+<ul><li><a href="https://alinkgram.com/es/space/#environment">Ajustes de dispositivo por ROM: proxy, idioma, zona horaria</a></li><li><a href="https://alinkgram.com/es/space/#install">Instalación y firma</a></li><li><a href="https://alinkgram.com/es/space/#support">Soporte, licencia y privacidad</a></li></ul>
+<p>Recordatorio: soy el desarrollador de ALink Space.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
