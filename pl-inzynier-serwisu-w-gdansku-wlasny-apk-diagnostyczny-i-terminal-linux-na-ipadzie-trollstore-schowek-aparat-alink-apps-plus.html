@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inżynier serwisu z Gdańska uruchamia własny plik APK diagnostyczny i terminal Linux na iPadzie przez ALink Apps+ 1.2.7: TrollStore, aparat, wspólny schowek i ograniczenia</title>
+<meta name="description" content="Praktyczny scenariusz użycia ALink Apps+ 1.2.7 na iPadzie i iPhonie: własny plik APK, terminal Linux, instalacja przez TrollStore lub konto Apple Developer oraz uczciwe ograniczenia.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pl-inzynier-serwisu-w-gdansku-wlasny-apk-diagnostyczny-i-terminal-linux-na-ipadzie-trollstore-schowek-aparat-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Inżynier serwisu z Gdańska uruchamia własny plik APK diagnostyczny i terminal Linux na iPadzie przez ALink Apps+ 1.2.7: TrollStore, aparat, wspólny schowek i ograniczenia</h1>
+<p><em>Ujawnienie: jestem autorem aplikacji, Chao Zhang. Opisane funkcje, wymagania i ograniczenia pochodzą bezpośrednio z oficjalnej strony produktu.</em></p>
+
+<p>Marek pracuje w Gdańsku jako inżynier serwisu elektroniki pokładowej. W terenie nosi ze sobą iPada ze schematami PDF, ale do odczytu logów z jednego ze starszych sterowników używa wewnętrznej aplikacji Androida, którą jego zespół zbudował jako własny plik APK, oraz krótkich skryptów powłoki do parsowania plików tekstowych. Zamiast wozić drugie urządzenie tylko dla tego jednego narzędzia, zainstalował <a href="https://alinkgram.com/pl/apps/plus/">ALink Apps+</a> (wersja 1.2.7, około 505 MB, iOS 15 lub nowszy, osobna aplikacja z fioletową ikoną dostępna bezpośrednio na stronie projektu).</p>
+
+<h2>Własny APK diagnostyczny, aparat i wspólny schowek na iPadzie</h2>
+<p>Po zainstalowaniu posiadanego pliku APK aplikacja diagnostyczna otwiera się na pełnym ekranie, z automatycznym obracaniem do poziomu i dopasowaniem obrazu do większego wyświetlacza iPada. Na dole widoczne są klawisze nawigacji Androida (Wstecz, Ekran główny i Ostatnie), a od lewej i prawej krawędzi działa gest cofania. Podczas przeglądu Marek korzysta z <a href="https://alinkgram.com/pl/apps/plus/#features">dostępu aplikacji Androida do aparatu iPada</a>, aby skanować etykiety numerów seryjnych bezpośrednio w formularzu serwisowym.</p>
+<p>Równie przydatny okazuje się wspólny schowek między iOS a środowiskiem Androida oraz wbudowany terminal Linux. Numer błędu skopiowany z notatek w iPadOS można wkleić prosto do aplikacji APK albo do terminala Linux w celu szybkiego filtrowania logów. Ponieważ pliki diagnostyczne zajmują sporo miejsca, w ustawieniach Marek ręcznie zwiększył rozmiar wewnętrznej pamięci Androida.</p>
+
+<h2>Instalacja: TrollStore, podpis developerski i osobisty Apple ID</h2>
+<p>Na służbowym iPadzie z wersją systemu obsługującą TrollStore Marek wybrał instalację opisaną w sekcji <a href="https://alinkgram.com/pl/apps/plus/#install">sposobów instalacji ALink Apps+</a>. Pobrał pakiet ze strony, otworzył go z aplikacji Pliki przez TrollStore i zainstalował bez konieczności odnawiania podpisu. W tym wariancie kod jest tłumaczony na natywny kod urządzenia przed uruchomieniem, a aplikacja ma do dyspozycji więcej pamięci.</p>
+<p>Na nowszym iPhonie, gdzie TrollStore nie jest dostępny, używa własnego konta Apple Developer. Aby uniknąć spowolnień, dla wybranego App ID w panelu Certificates, Identifiers &amp; Profiles na developer.apple.com włączył dwie wymagane funkcje: <strong>Extended Virtual Addressing</strong> oraz <strong>Increased Memory Limit</strong>, a następnie wygenerował nowy profil aprowizacji zgodnie z <a href="https://alinkgram.com/pl/apps/plus/#capabilities">instrukcją uprawnień</a>. Instalacja przy użyciu osobistego Apple ID również jest możliwa, jednak bez tych dwóch funkcji aplikacje Androida działają w trybie zgodności — wolniej, z mniejszą ilością pamięci, z mniejszą stabilnością dużych aplikacji oraz z wygasaniem podpisu co 7 dni.</p>
+
+<h2>Prywatność i uczciwe ograniczenia</h2>
+<p>Wszystkie pliki APK, dane aplikacji i komendy terminala pozostają lokalnie na urządzeniu. Statystyki użycia oraz raporty o awariach można w każdej chwili wyłączyć w Ustawieniach, a połączenie z <code>license-plus.alinkgram.com</code> służy wyłącznie do obsługi licencji Androida bez zakładania konta. Należy pamiętać, że TrollStore działa jedynie na wybranych wersjach iOS, a aplikacja nie jest dystrybuowana przez App Store — aktualizacje pobiera się z oficjalnej strony produktu.</p>
+</article>
+<footer>
+<p>Autor: Chao Zhang. Oficjalna strona produktu: https://alinkgram.com/pl/apps/plus/</p>
+</footer>
+</body>
+</html>
