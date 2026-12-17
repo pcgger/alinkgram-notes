@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Школьны інфарматык з Віцебска ставіць два адкрытыя Android-дадаткі на класны iPad: подпіс уліковым запісам распрацоўшчыка, «Апошнія», жэст «назад» і адключаная статыстыка (ALink Apps+)</title>
+<meta name="description" content="Як школьны інфарматык з Віцебска ўсталёўвае ALink Apps+ 1.2.6 на класны iPad без TrollStore — подпісам свайго ўліковага запісу Apple Developer — і рыхтуе два адкрытыя Android-дадаткі для ўрокаў: «Апошнія», жэст ад краю, аўтапаварот, налады прыватнасці і ліцэнзія на прыладу.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/be-shkolny-infarmatyk-z-viciebska-stavic-dva-adkrytyja-android-dadatki-na-klasny-ipad-podpis-ulikovym-zapisam-raspracoushchyka-aposhnija-dadatki-zhest-nazad-statystyka-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.list { list-style: none; padding: 0; }
+.list li { margin: 0 0 1rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Школьны інфарматык з Віцебска ставіць два адкрытыя Android-дадаткі на класны iPad: подпіс уліковым запісам распрацоўшчыка, «Апошнія», жэст «назад» і адключаная статыстыка (ALink Apps+)</h1>
+<p>Раскрыццё: я — Chao Zhang, распрацоўшчык ALink Apps+, і гэты тэкст пра мой уласны дадатак. Усё пра магчымасці, патрабаванні і абмежаванні ніжэй узята з <a href="https://alinkgram.com/be/apps/plus/">беларускай старонкі ALink Apps+</a>.</p>
+<h2>Два дадаткі для ўрокаў і адзін iPad</h2>
+<p>Павел (імя зменена) вядзе інфарматыку ў адной з віцебскіх школ і заадно даглядае тэхніку. У кабінеце пачатковых класаў ёсць iPad, на якім дзеці працуюць на ўроках. Настаўніцы папрасілі два адкрытыя дадаткі, якія яны раней выкарыстоўвалі на Android-планшэце: трэнажор для табліцы множання і просты ілюстраваны слоўнік. Абодва распаўсюджваюцца ў выглядзе APK з адкрытым кодам. Android-планшэт зламаўся, а iPad застаўся.</p>
+<p>ALink Apps+ паводле старонкі — версія ALink Apps з сайта распрацоўшчыка: яна ўсталёўвае дадаткі Android на iPhone і iPad з файлаў APK, якія ў цябе ёсць, і ўключае тэрмінал Linux. Актуальная версія — 1.2.6, каля 555 МБ, патрэбна iOS 15 або навейшая. Праз App Store яна не распаўсюджваецца: новыя версіі выходзяць на самой старонцы.</p>
+<h2>Усталяванне без TrollStore</h2>
+<p>На гэтым iPad TrollStore не ўсталёўваецца, таму Павел выбраў другі з <a href="https://alinkgram.com/be/apps/plus/#install">трох спосабаў усталявання</a> — подпіс уласным уліковым запісам Apple Developer (гэта платны ўдзел у праграме; у Паўла ён ёсць, бо ён піша невялікія школьныя дадаткі). Па кроках:</p>
+<ol>
+<li>Дадаў UDID класнага iPad у спіс прылад свайго ўліковага запісу.</li>
+<li>На developer.apple.com у Certificates, Identifiers &amp; Profiles › Identifiers адзначыў для App ID дзве магчымасці — Extended Virtual Addressing і Increased Memory Limit — і захаваў.</li>
+<li>Стварыў для гэтага App ID новы профіль забеспячэння і падпісаў ім пакет у сваім інструменце.</li>
+<li>Усталяваў падпісаны пакет на iPad.</li>
+</ol>
+<p>Подпіс дзейнічае год, так што перападпісваць кожны тыдзень не трэба. Старонка шчыра папярэджвае: без перакладу ва ўласны код прылады дадатак працуе павольней, чым праз TrollStore. Для трэнажора і слоўніка гэтага хапае. Варыянт з асабістым Apple ID Павел адкінуў: там толькі рэжым сумяшчальнасці і подпіс на 7 дзён, што для школьнай прылады нязручна.</p>
+<h2>Што правярае Павел перад урокам</h2>
+<p>Ён ішоў па спісе з <a href="https://alinkgram.com/be/apps/plus/#features">раздзела магчымасцей</a>:</p>
+<ul><li><strong>«Апошнія».</strong> Унізе ёсць клавішы «Назад», «Дадому» і «Апошнія». Паміж трэнажорам і слоўнікам дзеці пераключаюцца праз спіс апошніх, а ў канцы ўрока Павел ачышчае ўсе фонавыя дадаткі адразу.</li><li><strong>Жэст «назад» ад краю.</strong> Дзецям, што раней карысталіся Android, правесці пальцам ад краю прывычна.</li><li><strong>Аўтапаварот і iPad.</strong> Слоўнік з малюнкамі зручней у гарызантальнай арыентацыі, і карцінка падладжваецца пад большы экран.</li><li><strong>Поўны экран.</strong> Дадаткі запаўняюць увесь экран, уверсе відаць час і значкі стану iOS.</li></ul>
+<p>Ці кожны APK будзе працаваць аднолькава, старонка не абяцае; Павел праверыў абодва дадаткі сам, перш чым аддаць iPad настаўніцам.</p>
+<h2>Прыватнасць і ліцэнзія</h2>
+<p>Для школы важна, што праграмы, файлы і даныя дадаткаў застаюцца на прыладзе. Статыстыку выкарыстання і справаздачы пра збоі Павел адключыў у Наладах; паводле старонкі, у іх і так не трапляе тое, што ўводзіцца, назвы файлаў і каманды. Да license-plus.alinkgram.com дадатак звяртаецца толькі для дзеянняў з ліцэнзіяй Android.</p>
+<p>Ліцэнзія на платформу Android дзейнічае толькі на той прыладзе, дзе яе атрымалі. Калі школа захоча другі iPad, для яго спатрэбіцца асобная ліцэнзія. Падрабязнасці — у раздзеле <a href="https://alinkgram.com/be/apps/plus/#support">падтрымкі</a>, а пытанні можна задаць у групе <a href="https://t.me/ALinkApps_chat">t.me/ALinkApps_chat</a>.</p>
+<p>Яшчэ раз: я — Chao Zhang, распрацоўшчык ALink Apps+.</p>
+</article>
+<footer>
+<p>Published by ALink. Questions: <a href="https://t.me/ALinkgram">t.me/ALinkgram</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
