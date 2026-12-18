@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como um engenheiro de campo em Belo Horizonte roda um APK Android próprio e o terminal Linux no iPad e no iPhone com o ALink Apps+ 1.2.9</title>
+<meta name="description" content="Exemplo prático em Belo Horizonte: instalar e usar um APK Android interno e o terminal Linux no iPhone e no iPad com o ALink Apps+ 1.2.9 via TrollStore ou conta Apple Developer.">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 740px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.68; }
+nav { margin-bottom: 1.5rem; font-size: .95rem; }
+h1 { font-size: 1.75rem; line-height: 1.25; }
+h2 { font-size: 1.25rem; margin-top: 1.8rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram Notes</a></nav>
+<article>
+<h1>Como um engenheiro de campo em Belo Horizonte roda um APK Android próprio e o terminal Linux no iPad e no iPhone com o ALink Apps+ 1.2.9</h1>
+<p>Um engenheiro de campo em Belo Horizonte que faz manutenção de sensores industriais costuma carregar um iPad na mochila para consultar plantas e registrar ordens de serviço, além do iPhone no bolso. O obstáculo aparecia sempre que precisava abrir um utilitário de diagnóstico da fábrica distribuído apenas em formato APK para Android, ou rodar pequenos scripts de rede em um terminal Linux sem tirar o notebook da mala.</p>
+<p>Para reunir as duas rotinas no mesmo aparelho, ele passou a usar o <a href="https://alinkgram.com/pt-br/apps/plus/">ALink Apps+</a> (versão 1.2.9, cerca de 552 MB, para iPhone e iPad com iOS 15 ou posterior, identificado por um ícone roxo). Divulgação: sou o desenvolvedor, Chao Zhang.</p>
+<h2>APK Android e terminal Linux no mesmo aplicativo</h2>
+<p>O ALink Apps+ é a edição distribuída diretamente pelo site oficial. Ele instala apps Android no iPhone e no iPad a partir dos próprios arquivos APK que o usuário já possui e inclui um terminal Linux completo no mesmo ambiente. Os programas, arquivos e dados dos apps permanecem armazenados localmente no dispositivo; estatísticas de uso e relatórios de falhas podem ser desativados a qualquer momento em Configurações.</p>
+<p>No uso em campo, o app Android ocupa a tela cheia contornando o notch e a Dynamic Island, mantendo a hora e os ícones de status do iOS no topo com barras translúcidas. Na parte inferior ficam os botões Voltar, Início e Recentes do Android, além do gesto de voltar pela borda esquerda ou direita e armazenamento ajustável.</p>
+<h2>Como instalar: TrollStore ou assinatura própria</h2>
+<p>Como não passa pela App Store, o pacote é baixado diretamente da página oficial do <a href="https://alinkgram.com/pt-br/apps/plus/">ALink Apps+</a> e instalado de uma destas formas:</p>
+<ul>
+<li><strong>TrollStore</strong>: em versões do iOS compatíveis, basta baixar o pacote e abrir com o TrollStore pelo app Arquivos. Como o sistema permite gerar código em execução, programas e apps são traduzidos para o código do próprio dispositivo e rodam mais rápido, com mais memória disponível e sem expiração semanal.</li>
+<li><strong>Conta Apple Developer própria</strong>: funciona em qualquer iPhone ou iPad com iOS 15 ou posterior, com assinatura válida por um ano após registrar o UDID do aparelho. Para evitar o modo de compatibilidade, recomenda-se ativar <em>Extended Virtual Addressing</em> e <em>Increased Memory Limit</em> no App ID em <code>developer.apple.com</code> antes de gerar o perfil de provisionamento.</li>
+<li><strong>Apple ID pessoal</strong>: permite assinar com ferramenta de sideload, mas entra em modo de compatibilidade, com menos memória, execução mais lenta e renovação a cada 7 dias.</li>
+</ul>
+<h2>Limites práticos a considerar</h2>
+<p>Sem o TrollStore, não há tradução para o código nativo do dispositivo, então apps Android pesados rodam mais devagar. Em modo de compatibilidade com Apple ID pessoal, apps grandes podem ficar menos estáveis por causa do limite de memória. Para utilitários internos de diagnóstico e tarefas rápidas no terminal Linux, porém, ter tudo no iPad já evita depender de um segundo aparelho em campo.</p>
+</article>
+<footer>
+<p>Published in ALinkgram Notes. Questions: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

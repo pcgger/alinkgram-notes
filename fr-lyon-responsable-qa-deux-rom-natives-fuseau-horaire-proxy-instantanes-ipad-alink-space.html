@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comment une responsable QA à Lyon teste deux comptes de la même app iOS dans deux ROM natives sur iPad et iPhone avec ALink Space 1.0.10</title>
+<meta name="description" content="Cas pratique à Lyon : exécuter la même app iOS non chiffrée dans deux ROM natives isolées avec langue, fuseau horaire, proxy et instantanés dans ALink Space 1.0.10.">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 740px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.68; }
+nav { margin-bottom: 1.5rem; font-size: .95rem; }
+h1 { font-size: 1.75rem; line-height: 1.25; }
+h2 { font-size: 1.25rem; margin-top: 1.8rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram Notes</a></nav>
+<article>
+<h1>Comment une responsable QA à Lyon teste deux comptes de la même app iOS dans deux ROM natives sur iPad et iPhone avec ALink Space 1.0.10</h1>
+<p>Dans une équipe produit à Lyon, une responsable QA doit vérifier chaque semaine le comportement d’une application iOS interne sous deux profils distincts : un compte français en heure de Paris et un compte de test configuré sur un autre fuseau horaire, avec une langue et un serveur proxy différents. Se déconnecter sans cesse ou modifier les réglages système de l’iPad finissait par mélanger les caches et fausser les captures de bugs.</p>
+<p>Elle utilise désormais <a href="https://alinkgram.com/fr/space/">ALink Space</a> 1.0.10 (pour iPhone et iPad sous iOS 15 ou version ultérieure ; les fenêtres sur iPad fonctionnent sous iPadOS). Transparence : je suis le développeur, Chao Zhang.</p>
+<h2>Deux ROM natives, pas une machine virtuelle</h2>
+<p>Dans ALink Space, chaque ROM se comporte comme un appareil distinct avec son propre écran d’accueil, sa propre app Fichiers, son Centre de contrôle, ses notifications et ses données. Il ne s’agit pas d’une machine virtuelle et aucun matériel n’est émulé : les apps installées dans une ROM tournent en natif directement sur l’iPhone ou l’iPad.</p>
+<p>Elle importe le même paquet <code>.ipa</code> non chiffré depuis Fichiers (ou depuis une adresse interne) dans deux ROM différentes. Chaque copie garde ses propres identifiants et ses données isolées. Pour reproduire les conditions de test sans toucher aux réglages système de l’iPad, chaque ROM reçoit sa propre configuration : nom et modèle d’appareil, langue, fuseau horaire, position virtuelle et proxy.</p>
+<h2>Instantanés avant chaque campagne et export complet</h2>
+<p>Avant de lancer un scénario qui modifie la base locale de l’app, elle prend un instantané de la ROM. Si un test échoue ou corrompt un état, elle revient à l’instantané en quelques secondes au lieu de tout reconfigurer. En fin de sprint, elle peut aussi exporter une ROM entière dans un fichier pour la sauvegarder ou la transférer vers un autre appareil. Toutes les ROM, données, captures et certificats (conservés dans le trousseau système) restent sur l’appareil, et aucune statistique d’utilisation n’est collectée.</p>
+<h2>Installation et limites à connaître</h2>
+<p>Le paquet unique d’<a href="https://alinkgram.com/fr/space/">ALink Space</a> se télécharge depuis le site officiel. Il s’installe directement avec TrollStore, ou après signature avec un certificat de développeur ou un Apple ID personnel. Une fois la méthode de signature configurée dans l’app, ALink Space signe les paquets importés pour chaque ROM.</p>
+<p>Deux limites doivent rester claires dès le départ : ALink Space ne fournit aucune app, et les apps chiffrées téléchargées depuis l’App Store ne peuvent pas être exécutées — seuls les paquets <code>.ipa</code> non chiffrés que vous avez le droit d’utiliser sont pris en charge. De plus, toutes les apps ne fonctionnent pas forcément correctement, et la durée de validité suit les règles de votre méthode de signature.</p>
+</article>
+<footer>
+<p>Published in ALinkgram Notes. Questions: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
