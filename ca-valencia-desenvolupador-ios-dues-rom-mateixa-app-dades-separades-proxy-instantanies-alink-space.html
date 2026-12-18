@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Com un desenvolupador iOS a València executa dues còpies d'una mateixa app en ROM separades amb ALink Space 1.0.10</title>
+<meta name="description" content="Cas pràctic d'ús d'ALink Space 1.0.10 en iPhone i iPad: dues ROM natives amb dades aïllades, proxy, ubicació virtual i instantànies.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ca-valencia-desenvolupador-ios-dues-rom-mateixa-app-dades-separades-proxy-instantanies-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Com un desenvolupador iOS a València executa dues còpies d'una mateixa app en ROM separades amb ALink Space 1.0.10</h1>
+<p>Un desenvolupador independent d'aplicacions iOS a València manté una app interna de gestió de bitllets i validació d'horaris per a rutes regionals. Cada setmana ha de comprovar com interactuen dos rols diferents dins de la mateixa compilació: un perfil de passatger i un perfil d'inspector. Tancar sessió repetidament o portar dos telèfons al damunt dificultava reproduir errors d'estat. Per organitzar aquestes proves en un sol iPhone i iPad va començar a treballar amb <a href="https://alinkgram.com/ca/space/">ALink Space</a> (versió 1.0.10, per a iOS 15 o posterior).</p>
+
+<h2>Dues ROM natives amb dades completament separades</h2>
+<p>ALink Space permet crear diverses ROM dins d'un mateix iPhone o iPad. Cada ROM funciona com un dispositiu independent amb la seva pròpia pantalla d'inici, carpeta d'aplicacions, app Fitxers, Centre de control, notificacions i emmagatzematge aïllat. No és una màquina virtual ni emula maquinari: les aplicacions s'executen de manera nativa sobre el dispositiu.</p>
+<p>En la pràctica, el desenvolupador instal·la el seu paquet <code>.ipa</code> sense xifrar dins de dues ROM diferents. A la primera ROM hi inicia sessió amb el compte de passatger; a la segona, amb el compte d'inspector. Totes dues instàncies mantenen les seves dades i sessions separades sense interferir entre elles. A l'iPad amb iPadOS, a més, l'escriptori de la ROM ofereix finestres redimensionables, Dock i organització lliure d'icones, cosa que facilita comparar pantalles mentre revisa registres.</p>
+
+<h2>Configuració de dispositiu per ROM, instantànies i exportació</h2>
+<p>Cada ROM disposa de paràmetres propis que s'apliquen només a les aplicacions que hi conté, sense alterar la configuració general de l'iPhone o l'iPad:</p>
+<ul>
+<li>Nom i model de dispositiu simulat, idioma i regió independents.</li>
+<li>Fus horari, data i hora propis per provar canvis de franja horària o caducitat de tiquets.</li>
+<li>Ubicació virtual seleccionada sobre el mapa per comprovar rutes i parades.</li>
+<li>Proxy de xarxa HTTP o SOCKS5 dedicat per inspeccionar trànsit de proves.</li>
+</ul>
+<p>Abans d'executar una prova destructiva de migració de dades, el desenvolupador desa una instantània de la ROM. Si cal repetir l'escenari des de zero, torna a aquella instantània en segons. També pot exportar una ROM sencera a un fitxer per fer-ne còpia de seguretat o traslladar l'entorn de proves a un altre dispositiu.</p>
+
+<h2>Instal·lació, signatura i límits reals</h2>
+<p>ALink Space no proporciona aplicacions: l'usuari importa paquets <code>.ipa</code> sense xifrar que tingui dret a utilitzar des de Fitxers o mitjançant una URL. El paquet principal i les apps internes es poden signar mitjançant TrollStore, un certificat de desenvolupador o un Apple ID personal, seguint els passos de la <a href="https://alinkgram.com/ca/space/#install">secció d'instal·lació d'ALink Space</a>.</p>
+<p>Convé tenir presents els límits documentats: les aplicacions xifrades descarregades de l'App Store no es poden executar, no totes les aplicacions funcionen correctament dins d'una ROM i la durada de la signatura depèn del mètode escollit. Totes les ROM, dades, instantànies i certificats (desats al clauer del sistema) romanen al dispositiu i no es recullen estadístiques d'ús; només es connecta per verificar la llicència vinculada al dispositiu o descarregar un paquet quan s'usa la instal·lació per URL.</p>
+
+<p><em>Avís: sóc el desenvolupador, Chao Zhang.</em></p>
+</article>
+<footer><a href="./">ALinkgram notes</a> · 2026-12-18</footer>
+</body>
+</html>
