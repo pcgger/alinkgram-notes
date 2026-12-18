@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akustiktechniker in Augsburg nutzt eigene Android-Mess-APK und Linux-Terminal auf iPhone und iPad mit ALink Apps+ 1.2.8</title>
+<meta name="description" content="Praxisbeispiel zu ALink Apps+ 1.2.8 auf iPhone und iPad: eigene Android-APK-Dateien ausführen, integriertes Linux-Terminal nutzen und ehrliche Einordnung von TrollStore, Entwicklerkonto und persönlicher Apple ID.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-akustiktechniker-augsburg-eigene-android-mess-apk-linux-terminal-iphone-ipad-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.7rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { font-size: .92rem; padding: .75rem 1rem; border-left: 3px solid currentColor; opacity: .9; margin: 1.25rem 0; }
+footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid rgba(127,127,127,.35); font-size: .9rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram notes</a></nav>
+<article>
+<h1>Akustiktechniker in Augsburg nutzt eigene Android-Mess-APK und Linux-Terminal auf iPhone und iPad mit ALink Apps+ 1.2.8</h1>
+<p class="disclosure">Hinweis zur Transparenz: Ich bin der Entwickler, Chao Zhang.</p>
+<p>Wer als Akustiktechniker regelmäßig in Konzertsälen, Werkhallen und Hörsälen rund um Augsburg unterwegs ist, kennt ein typisches Problem: Die interne Mess- und Kalibrierungssoftware eines Hardware-Herstellers liegt oft nur als Android-APK vor, während Protokolle, Raumpläne und Kundenkommunikation längst auf dem eigenen iPhone und iPad laufen. Ein zusätzliches Zweitgerät nur für ein einzelnes Diagnosetool mitzunehmen, ist im Alltag unpraktisch.</p>
+<p>Mit <a href="https://alinkgram.com/de/apps/plus/">ALink Apps+</a> (aktuelle Version 1.2.8, ca. 505 MB, ab iOS 15) lassen sich Android-Apps aus eigenen APK-Dateien direkt auf dem iPhone oder iPad installieren und ausführen – ein integriertes Linux-Terminal ist ebenfalls an Bord. Die App erscheint direkt über unsere Website als eigenständige App mit violettem Symbol, nicht über den App Store.</p>
+<h2>Mess-APK und Linux-Auswertung in einem Arbeitsablauf</h2>
+<p>In der Praxis wird die vom Hersteller bereitgestellte APK-Datei lokal in ALink Apps+ installiert. Auf dem iPad passt sich die Darstellung dem größeren Bildschirm an, und Querformat-Ansichten drehen sich automatisch mit dem Gerät. Im Vollbildmodus füllt die Android-App den gesamten Bildschirm rund um Notch oder Dynamic Island aus; unten stehen die vertrauten Android-Tasten Zurück, Home und Übersicht bereit, und vom linken oder rechten Rand lässt sich per Wischgeste zurücknavigieren.</p>
+<p>Wird vor Ort ein Typenschild oder eine Messanordnung dokumentiert, können Android-Apps auf die Kameras von iPhone und iPad zugreifen. Messwerte oder Konfigurationszeilen lassen sich über die gemeinsame Zwischenablage direkt zwischen iOS und Android kopieren. Anschließend öffnet der Techniker im selben Paket das Linux-Terminal, wertet exportierte CSV-Messreihen mit eigenen Shell- oder Python-Skripten aus und behält alle Dateien lokal auf dem Gerät. Bei umfangreichen Projektdateien lässt sich die Speichergröße von Android in den Einstellungen flexibel anpassen. Nutzungsstatistiken und Absturzberichte enthalten niemals Eingaben, Dateinamen oder Befehle und lassen sich in den Einstellungen vollständig deaktivieren.</p>
+<h2>Installationswege und realistische Grenzen</h2>
+<p>Auf der Produktseite von <a href="https://alinkgram.com/de/apps/plus/">ALink Apps+ 1.2.8</a> stehen drei Wege für dasselbe Paket zur Auswahl, die sich spürbar in Leistung und Pflegeaufwand unterscheiden:</p>
+<ul>
+<li><strong>TrollStore (am schnellsten):</strong> Auf Geräten mit einer iOS-Version, die TrollStore unterstützt, dürfen Programme zur Laufzeit in eigenen Gerätecode übersetzt werden. Das sorgt für die höchste Ausführungsgeschwindigkeit, mehr verfügbaren Arbeitsspeicher für große Apps und dauerhafte Installation ohne Ablaufdatum oder Neusignieren.</li>
+<li><strong>Eigenes Apple-Entwicklerkonto:</strong> Wenn TrollStore auf dem Gerät nicht verfügbar ist, lässt sich die IPA-Datei mit einem eigenen Apple-Entwicklerkonto signieren und auf jedem iPhone oder iPad ab iOS 15 installieren. Die Signatur gilt ein Jahr, das Gerät muss per UDID im Konto registriert sein. Wichtig ist, für die verwendete App ID auf developer.apple.com die beiden Capabilities <em>Extended Virtual Addressing</em> und <em>Increased Memory Limit</em> zu aktivieren und ein frisches Provisioning-Profil zu erstellen. Ohne Übersetzung in Gerätecode bleibt die Ausführung langsamer als mit TrollStore, doch sowohl Android-Apps als auch das Linux-Terminal laufen zuverlässig.</li>
+<li><strong>Persönliche Apple ID (Kompatibilitätsmodus):</strong> Auch ohne Entwicklerkonto lässt sich das Paket per Sideloading-Tool signieren. Da die beiden Speicher-Capabilities dabei nicht aktivierbar sind, arbeiten Android-Apps im Kompatibilitätsmodus: spürbar langsamer, mit weniger Arbeitsspeicher und potenziell geringerer Stabilität bei sehr großen Apps. Zudem läuft diese Signatur nach 7 Tagen ab und muss regelmäßig erneuert werden.</li>
+</ul>
+<p>Zur Lizenzierung: Die Linux-Plattform benötigt keine separate Aktivierung, während die Android-Plattform eine gerätegebundene Lizenz verwendet, die direkt in der App oder per Aktivierungscode freigeschaltet wird. Wer vor der Installation prüfen möchte, welcher Weg zum eigenen iPhone oder iPad passt, findet alle technischen Voraussetzungen und aktuellen Hinweise direkt auf der oben verlinkten Produktseite.</p>
+</article>
+<footer>
+<p>Published on 2026-12-17 · <a href="index.html">ALinkgram notes</a></p>
+</footer>
+</body>
+</html>

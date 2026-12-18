@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>京都の古書店オーナーがiPhoneとiPadで複数Telegramアカウントを整理：ALinkgramの画像OCR検索・NAS保存・AI要約</title>
+<meta name="description" content="iPhoneとiPadで複数のTelegramアカウントを使い分ける古書店の現場例。ALinkgramのNeeds Reply、端末内画像OCR検索、NAS連携とTailscale内蔵、BYOK対応AI要約の活用法を紹介します。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-kyoto-vintage-bookshop-multi-account-ocr-nas-tailscale-ai-byok-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.7rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { font-size: .92rem; padding: .75rem 1rem; border-left: 3px solid currentColor; opacity: .9; margin: 1.25rem 0; }
+footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid rgba(127,127,127,.35); font-size: .9rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram notes</a></nav>
+<article>
+<h1>京都の古書店オーナーがiPhoneとiPadで複数Telegramアカウントを整理：ALinkgramの画像OCR検索・NAS保存・AI要約</h1>
+<p class="disclosure">開示：私は開発者の Chao Zhang です。ALinkgram は非公式のサードパーティ製 Telegram クライアントであり、Telegram 公式とは提携していません。</p>
+<p>京都で古書と版画を扱う小さな書店を営んでいると、仕入れ業者とのやり取り、国内の常連客からの問い合わせ、海外コレクター向けの発送連絡など、Telegram のアカウントを用途ごとに分ける場面が増えてきます。ただ、アカウントを行き来するうちに返信漏れが起きたり、撮影して送られた書籍の奥付や目録の写真から目的のタイトルを探し出せなくなったりするのは日常茶飯事です。</p>
+<p>こうした業務を iPhone と iPad の両方でまとめて扱うために設計したのが <a href="https://alinkgram.com/ja/#features">ALinkgram</a> です。自分の Telegram アカウントでそのままサインインでき、チャット履歴は公式アプリと同期されます。iPad では分欄表示に対応しているため、店頭のカウンターで目録を確認しながら右側のペインで返信を書くといった運用も自然に行えます。</p>
+<h2>複数アカウントの返信漏れを防ぐ一覧とリマインダー</h2>
+<p>アカウントごとにタブを切り替えなくても、未読チャットやグループ、チャンネルを横断して表示できます。特に役立つのが「Needs Reply」です。自分がまだ返事をしていない個人チャットや、グループ内でメンション・返信されたメッセージを自動でまとめてくれるため、開店前の数分で優先度の高い連絡だけを拾い上げられます。蔵書確認や梱包の後で返事したいメッセージには「Remind Me」を設定しておけば、指定時刻に該当メッセージへ直接戻れます。</p>
+<h2>撮影した目録や領収書を端末内OCRで検索</h2>
+<p>古書店のチャットには、手書きのメモや本の奥付、発送伝票の写真が頻繁に届きます。ALinkgram には端末内で文字を認識する画像 OCR 検索があり、スクリーンショットや撮影した表・ポスターの中の語句から元のメッセージを掘り起こせます。海外の購入者とのやり取りではメッセージ翻訳や音声メッセージの文字起こしを組み合わせることで、英語やフランス語の問い合わせも移動中に内容を把握しやすくなります。</p>
+<h2>NASへの自動アーカイブとWebページ書き出し</h2>
+<p>高解像度の書籍写真や梱包動画をすべて端末内に残すと容量を圧迫します。ALinkgram は WebDAV と SMB 経由で自宅や店舗の NAS に接続でき、自己署名証明書にも対応しています。特定のチャットを自動保存の対象に指定すれば、新しく届いた写真・動画・ファイルがチャット別・月別で NAS に整理されます。保存した動画は NAS からそのままストリーミング再生が可能です。なお、複数の NAS 登録や、外出先から別アプリなしで自宅 NAS へ接続できる内蔵 Tailscale 機能は ALinkgram Pro に含まれます。取引記録をまとめて保管したい場合は、写真や動画・ファイル付きの Web ページ形式でチャットを書き出し、そのまま NAS へ保存することもできます。</p>
+<h2>BYOK対応のAI要約と自然言語検索</h2>
+<p>オークション前後に大量のメッセージが流れたグループでは、未読の要約機能や普段の言葉で探せる自然言語検索が作業時間を短縮してくれます。自分で選んだ AI プロバイダーの API キーを設定する BYOK（キーは端末内にのみ保持）に対応しており、無制限の AI 利用や自動広告検出、キーワード監視（Webhook 転送対応）といった拡張機能は ALinkgram Pro の一部として提供しています。</p>
+<p>iPhone と iPad で複数アカウントの業務連絡と資料管理を一本化したい方は、<a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store の ALinkgram ページ</a>から詳細を確認できます。機能に関する質問やフィードバックは、<a href="https://t.me/ALinkgram_chat">ALinkgram コミュニティグループ</a>までお気軽にお寄せください。</p>
+</article>
+<footer>
+<p>Published on 2026-12-17 · <a href="index.html">ALinkgram notes</a></p>
+</footer>
+</body>
+</html>
