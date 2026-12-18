@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名古屋の設備点検エンジニアが iPhone・iPad で社内 Android APK と Linux ターミナルを併用する実務手順（ALink Apps+ 1.2.9）</title>
+<meta name="description" content="名古屋の設備点検エンジニアが ALink Apps+ 1.2.9 を使い、iPhone と iPad で自社 Android APK と Linux ターミナルを併用する手順とインストール方法の解説。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-nagoya-setsubi-tenken-ipad-android-apk-linux-terminal-trollstore-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>名古屋の設備点検エンジニアが iPhone・iPad で社内 Android APK と Linux ターミナルを併用する実務手順（ALink Apps+ 1.2.9）</h1>
+<p>名古屋市内の工場や商業施設を回る設備点検エンジニアは、現場で使う計測器の多くが Android 向けの独自 APK アプリしか提供していないという課題を抱えています。一方で、点検報告書の作成や図面の閲覧は普段持ち歩いている iPad と iPhone で完結させたい場面が少なくありません。そこで <a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+</a>（バージョン 1.2.9・約 552 MB・iOS 15 以降対応、紫色のアイコンの独立した App）を導入すると、手持ちの APK から Android アプリを iPhone や iPad にインストールして動かしつつ、付属の Linux ターミナルも同じアプリ内で利用できます。</p>
+<h2>現場作業で役立つ画面表示と操作まわりの機能</h2>
+<p>工場内の制御盤を前に片手で操作する場面では、Android スマートフォンに近い操作感が重要になります。ALink Apps+ には以下の機能が備わっています。</p>
+<ul>
+<li><strong>全画面表示と 3 キーナビゲーション</strong>：ノッチやダイナミックアイランドを避けて全画面で表示され、下部には「戻る」「ホーム」「マルチタスク」の 3 つのキーが配置されます。画面の左端または右端から内側へスワイプする戻るジェスチャーにも対応し、マルチタスク画面からバックグラウンドのアプリを個別または一括で終了できます。</li>
+<li><strong>カメラ連携・自動回転・iPad 大画面対応</strong>：Android アプリから iPhone や iPad のカメラを直接呼び出して機器の銘板や QR コードを読み取れます。横向き表示のアプリは本体の向きに合わせて自動回転し、iPad では広い画面に合わせた表示に切り替わります。</li>
+<li><strong>共有クリップボードとストレージ容量の調整</strong>：iOS 側でコピーしたシリアル番号を Android アプリへ貼り付けたり、逆に Android 側で出力したログを iPad の報告書へ貼り付けたりできます。設定から Android 用のストレージ容量を調整できるため、大きめの点検データや保護・改変が施されたアプリを扱う際にも余裕を確保しやすくなっています。</li>
+<li><strong>Linux ターミナルの併用</strong>：同じアプリ内に Linux ターミナルが含まれており、現場で取得した CSV ログの整形や簡単なスクリプト確認を別の端末へ移さずに行えます。</li>
+</ul>
+<h2>インストール方法の選び方と正直な制限事項</h2>
+<p>ALink Apps+ は App Store 経由ではなく公式サイトから配布されており、3 つのインストール方法のどれを選んでも同じパッケージを使用します。詳細は <a href="https://alinkgram.com/ja/apps/plus/#install">ALink Apps+ のインストール手順</a>にまとめられています。</p>
+<ul>
+<li><strong>TrollStore（対応 iOS 端末向け）</strong>：実行時にコードをデバイス自身のコードへ変換して動かすため高速に動作し、署名切れや定期的な再署名が不要です。利用できるメモリも多く、規模の大きいアプリでも安定しやすい一方、TrollStore が対応する iOS バージョンでのみ利用できます。</li>
+<li><strong>Apple Developer アカウントでの署名</strong>：TrollStore が使えない iOS 15 以降の iPhone・iPad でも導入でき、署名は 1 年間有効です。あらかじめ端末の UDID を登録したうえで、developer.apple.com の Identifiers 設定で <code>Extended Virtual Addressing</code> と <code>Increased Memory Limit</code> の 2 項目を有効化し、プロビジョニングプロファイルを再生成して署名します。コード変換による高速化がないため TrollStore より動作は控えめになります。</li>
+<li><strong>個人の Apple ID でのサイドロード（互換モード）</strong>：上記 2 項目を有効にできないため Android アプリは互換モードで動作し、動作速度が低下するほか、使えるメモリが少なく大きなアプリでは不安定になる場合があります。また署名は 7 日間で期限が切れるため定期的な再署名が必要です。</li>
+</ul>
+<p>プログラムやファイル、アプリ内のデータはすべてお使いのデバイス内にとどまり、使用状況の統計やクラッシュレポートは設定からいつでもオフにできます。Linux プラットフォームと Android プラットフォームの利用条件やライセンスの仕組みについても公式サイトの案内を事前に確認してください。開示：本記事の筆者は開発者の Chao Zhang です。</p>
+</article>
+<footer><p><a href="./">ALinkgram notes</a></p></footer>
+</body>
+</html>
