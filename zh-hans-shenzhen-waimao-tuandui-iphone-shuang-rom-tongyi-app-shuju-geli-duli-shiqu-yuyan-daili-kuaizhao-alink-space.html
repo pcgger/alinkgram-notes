@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深圳外贸运营如何用一台 iPhone 跑两个隔离环境：ALink Space 1.0.8 双 ROM 同 App 多开、独立时区语言代理与快照备份</title>
+<meta name="description" content="ALink Space 1.0.8（iPhone 与 iPad，iOS 15+）实操案例：非虚拟机原生运行、同一未加密 App 多开且数据隔离、独立机型语言时区定位与代理、快照导出及三种签名方式说明。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hans-shenzhen-waimao-tuandui-iphone-shuang-rom-tongyi-app-shuju-geli-duli-shiqu-yuyan-daili-kuaizhao-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.7rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { font-size: .92rem; padding: .75rem 1rem; border-left: 3px solid #8886; background: #8881; margin: 1.25rem 0; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram notes</a></nav>
+<article>
+<h1>深圳外贸运营如何用一台 iPhone 跑两个隔离环境：ALink Space 1.0.8 双 ROM 同 App 多开、独立时区语言代理与快照备份</h1>
+<p class="disclosure">声明：我是开发者 Chao Zhang。本文介绍的所有功能、安装方式和限制均以 <a href="https://alinkgram.com/zh/space/">ALink Space 官网页面</a> 为准。ALink Space 的 .ipa 安装包直接从官网下载，不经过 App Store。</p>
+
+<p>在深圳负责跨境运营的林先生同时对接欧洲仓与亚太仓两个团队，日常需要在一台 iPhone 上登录同一款自研内部巡检 App 的两套环境，分别查看不同区域的库存与时区排班。过去来回切换账号、改系统语言和代理既耗时，又容易把缓存混在一起。改用 <a href="https://alinkgram.com/zh/space/">ALink Space</a>（版本 1.0.8，支持 iOS 15 或更高版本的 iPhone 与 iPad）后，他在同一台手机里建了两个独立的 ROM，把两套工作彻底隔开。</p>
+
+<h2>原生运行的独立 ROM，而非虚拟机</h2>
+<p>在 ALink Space 里新建一个 ROM，就像多出一台独立设备：各自有独立的主屏幕、独立的 App 和独立的数据，彼此互不影响。它不是虚拟机，也不模拟硬件，ROM 里的 App 直接在你的 iPhone 或 iPad 上原生运行。</p>
+<ul>
+  <li><strong>同一 App 多开且数据隔离</strong>：林先生把团队授权的未加密 .ipa 分别装进“欧洲仓 ROM”和“亚太仓 ROM”，两份实例各自保存登录态与本地缓存，不需要反复登出。</li>
+  <li><strong>按 ROM 定制设备环境</strong>：每个 ROM 可以单独设置设备名称和显示机型、语言与地区、时区以及日期和时间，还可以用地图选点设置虚拟定位，或单独配置 HTTP / SOCKS5 网络代理，必要时还能为该 ROM 还原一套新的设备标识。这些改动只对当前 ROM 生效，不会改到手机本身的系统设置。</li>
+  <li><strong>贴近真实系统的日常操作</strong>：每个 ROM 都支持自由摆放主屏幕图标（中间可以留空）、文件夹与 App 资源库、各自独立的控制中心与通知，以及内置的“文件”App；如果想一眼区分两套环境，还能导入 .zip 自定义图标包给不同 ROM 换上不同外观。</li>
+  <li><strong>快照与整机导出</strong>：配置完环境和常用工具后，先给 ROM 拍一张快照，日后测试误改了配置可以随时回到那一刻；也可以把整个 ROM 导出成文件备份，或带到另一台设备继续用。</li>
+</ul>
+
+<h2>安装方法、签名方式与真实限制</h2>
+<p>ALink Space 本身不提供任何第三方 App，你需要安装自己有权使用、且未加密的 .ipa 安装包：既可以从系统“文件”App 导入，也可以输入安装包网址直接下载安装。安装 ALink Space 本体以及在 ROM 内自动签名都支持三种方式：TrollStore 直接安装、个人 Apple ID 自签，或使用开发者证书签名；配置好后，ROM 内装 App 会自动完成签名。</p>
+<p>使用前有几条限制需要如实了解：第一，不是每个 App 都能在 ROM 里正常运行；第二，从 App Store 下载的加密 App 无法运行；第三，签名的有效期与重签规则严格遵循你所选签名方式本身的限制（例如个人 Apple ID 与开发者证书的有效期不同）；第四，iPad 窗口化与 Dock 等桌面特性适用于 iPadOS。</p>
+<p>隐私方面，ROM、App 与业务数据都只保存在你的本机设备，不收集使用统计；只有在验证设备绑定授权时才会联网，仅发送本机生成的设备公钥、授权码和 App 版本号。遇到问题可将使用情况发送至 support@alinkgram.com 反馈。</p>
+</article>
+<footer><a href="./">ALinkgram notes</a></footer>
+</body>
+</html>

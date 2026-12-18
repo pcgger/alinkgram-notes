@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie ein Solarteur in Freiburg seine Android-Wechselrichter-APK und ein Linux-Terminal mit ALink Apps+ auf iPhone und iPad nutzt</title>
+<meta name="description" content="Praxisbericht zu ALink Apps+ (Version 1.2.7) auf iPhone und iPad: eigene Android-APK installieren, Linux-Terminal, Vollbild, gemeinsame Zwischenablage, TrollStore, Entwickler-Signatur und persönliche Apple ID.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-solarteur-in-freiburg-eigene-android-wechselrichter-apk-und-linux-terminal-auf-iphone-und-ipad-trollstore-entwicklerkonto-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.7rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { font-size: .92rem; padding: .75rem 1rem; border-left: 3px solid #8886; background: #8881; margin: 1.25rem 0; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram notes</a></nav>
+<article>
+<h1>Wie ein Solarteur in Freiburg seine Android-Wechselrichter-APK und ein Linux-Terminal mit ALink Apps+ auf iPhone und iPad nutzt</h1>
+<p class="disclosure">Transparenzhinweis: Ich bin der Entwickler, Chao Zhang. Alle hier genannten Funktionen, Installationswege und Einschränkungen stammen direkt von der offiziellen Seite von <a href="https://alinkgram.com/de/apps/plus/">ALink Apps+</a>. ALink Apps+ wird direkt über die Website bereitgestellt und nicht über den App Store vertrieben.</p>
+
+<p>Martin arbeitet als Solarteur im Raum Freiburg und betreut Photovoltaik-Anlagen auf Wohnhäusern und Gewerbedächern. Im Alltag trägt er ein iPhone und ein iPad bei sich, doch ein älteres Diagnosetool für einen bestimmten Wechselrichter liegt nur als Android-APK vor. Zusätzlich braucht er gelegentlich ein kleines Shell-Skript, um exportierte CSV-Messprotokolle vor Ort zu prüfen. Mit <a href="https://alinkgram.com/de/apps/plus/">ALink Apps+</a> (Version 1.2.7, ca. 505 MB, ab iOS 15, eigenständige App mit violettem Symbol) bündelt er die Android-App aus seiner eigenen APK-Datei und das integrierte Linux-Terminal auf denselben iOS-Geräten.</p>
+
+<h2>Alltag auf dem Dach und im Technikraum</h2>
+<p>Auf dem iPhone nutzt Martin die Diagnose-App im Vollbildmodus rund um Notch und Dynamic Island; Uhrzeit und iOS-Statussymbole bleiben oben sichtbar, während die obere und untere Leiste durchscheinend dargestellt werden. Unten stehen die vertrauten Android-Tasten für Zurück, Home und Übersicht bereit, sodass er Hintergrund-Apps einzeln schließen oder gemeinsam beenden kann. Vom linken oder rechten Bildschirmrand wischt er mit der Zurück-Geste durch verschachtelte Menüs.</p>
+<ul>
+  <li><strong>Kamera und gemeinsame Zwischenablage</strong>: Die Android-App greift auf die Kamera von iPhone oder iPad zu, etwa um Seriennummern-Etiketten zu erfassen. Über die gemeinsame Zwischenablage kopiert Martin einen Messwert aus der Android-App und fügt ihn direkt in sein iOS-Wartungsprotokoll ein – oder umgekehrt.</li>
+  <li><strong>Automatische Drehung und iPad-Ansicht</strong>: Auf dem iPad dreht sich die Oberfläche im Querformat mit und passt sich dem größeren Display an, was beim Lesen langer Spannungskurven hilft.</li>
+  <li><strong>Einstellbarer Speicher und breitere App-Unterstützung</strong>: In den Einstellungen lässt sich der Speicherplatz für Android selbst festlegen. Zudem laufen mehr geschützte und modifizierte Android-Apps zuverlässiger.</li>
+  <li><strong>Linux-Terminal an Bord</strong>: Exportierte Logdateien prüft Martin direkt im enthaltenen Linux-Terminal, ohne ein separates Notebook aus dem Fahrzeug holen zu müssen.</li>
+</ul>
+
+<h2>Drei Installationswege und realistische Grenzen</h2>
+<p>Für TrollStore, Entwickler-Signatur und persönliche Apple ID wird dasselbe Paket verwendet. Welcher Weg passt, hängt vom jeweiligen Gerät ab:</p>
+<ol>
+  <li><strong>TrollStore</strong>: Auf Geräten, auf denen TrollStore läuft (nur bestimmte iOS-Versionen), werden Programme und Apps zuerst in den eigenen Code des Geräts übersetzt. Das sorgt für spürbar höhere Geschwindigkeit, mehr verfügbaren Arbeitsspeicher und erspart das regelmäßige Neusignieren. Das Paket wird einfach heruntergeladen und über die Dateien-App mit TrollStore installiert.</li>
+  <li><strong>Eigenes Apple-Entwicklerkonto</strong>: Auf neueren iOS-Versionen ohne TrollStore signiert man das Paket mit einer Entwickler-Mitgliedschaft. Das Gerät wird per UDID eingetragen, und die Signatur gilt ein Jahr. Wichtig: Auf developer.apple.com sollten bei der verwendeten App ID die beiden Capabilities <em>Extended Virtual Addressing</em> und <em>Increased Memory Limit</em> aktiviert und danach ein neues Provisioning-Profil erstellt werden. Ohne Code-Übersetzung läuft die Ausführung langsamer als unter TrollStore, doch sowohl Android-Apps als auch das Linux-Terminal funktionieren.</li>
+  <li><strong>Persönliche Apple ID (Kompatibilitätsmodus)</strong>: Mit einer persönlichen Apple ID und einem Sideloading-Tool lassen sich die beiden genannten Capabilities nicht aktivieren. Android-Apps starten dann im Kompatibilitätsmodus: langsamer, mit weniger Arbeitsspeicher, bei großen Apps teils weniger stabil, und die Signatur muss alle 7 Tage erneuert werden.</li>
+</ol>
+<p>Programme, Dateien und App-Daten verbleiben lokal auf dem Gerät. Nutzungsstatistiken und Absturzberichte lassen sich in den Einstellungen jederzeit deaktivieren.</p>
+</article>
+<footer><a href="./">ALinkgram notes</a></footer>
+</body>
+</html>
