@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разработчик складского учёта из Екатеринбурга запускает собственный APK-сканер и терминал Linux на iPhone и iPad через ALink Apps+ 1.2.9</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ru-ekaterinburg-razrabotchik-sklada-sobstvennyi-apk-skanera-i-terminal-linux-na-iphone-i-ipad-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Разработчик складского учёта из Екатеринбурга запускает собственный APK-сканер и терминал Linux на iPhone и iPad через ALink Apps+ 1.2.9</h1>
+<p>На небольшом распределительном складе в Екатеринбурге инженер поддерживает внутреннее Android-приложение для приёмки паллет и проверки штрихкодов. Когда он выезжает в зону отгрузки с iPhone или iPad, раньше приходилось носить второе устройство ради тестирования свежей сборки APK и запуска проверочных скриптов. С помощью <a href="https://alinkgram.com/ru/apps/plus/">ALink Apps+</a> (версия 1.2.9, около 552 МБ, для iOS 15 и новее) он устанавливает собственный файл APK прямо на iPhone и пользуется встроенным терминалом Linux в том же приложении.</p>
+
+<h2>Рабочий сценарий: собственный APK, камера и общий буфер обмена</h2>
+<p>После сборки тестового APK инженер переносит файл на iPhone и открывает его в отдельном приложении с фиолетовым значком. Внутри Android-приложение занимает весь экран, аккуратно обходя вырез и Dynamic Island, при этом сверху остаются время и значки состояния iOS. Для перехода между экранами заказа доступны нижние кнопки Android («Назад», «Домой», «Недавние») и жест «назад» от левого или правого края экрана.</p>
+<p>При проверке накладных задействуется доступ к камере iPhone, а считанные коды или фрагменты логов удобно переносить через общий буфер обмена между Android-средой и iOS-заметками. Если нужно быстро прогнать утилиту проверки CSV или сетевой запрос к локальному серверу учёта, инженер переключается на встроенный терминал Linux, не покидая приложение. На iPad интерфейс подстраивается под крупный экран и поддерживает автоповорот, а объём и расположение хранилища можно настроить под рабочие файлы. Все программы, файлы и данные приложений остаются на устройстве; при желании отправку статистики использования и отчётов о сбоях можно отключить в настройках.</p>
+
+<h2>Способы установки и практические ограничения</h2>
+<p>ALink Apps+ распространяется напрямую с сайта и не публикуется в App Store; все три варианта установки используют один и тот же установочный пакет со страницы <a href="https://alinkgram.com/ru/apps/plus/#install">установки ALink Apps+</a>:</p>
+<ul>
+<li><strong>TrollStore</strong>: вариант с максимальной скоростью работы, так как программы и приложения сначала транслируются в собственный код устройства, доступно больше памяти, а переподписывать пакет не требуется. Ограничение — работает только на версиях iOS, поддерживающих TrollStore.</li>
+<li><strong>Подпись аккаунтом Apple Developer</strong>: подходит для любого iPhone или iPad с iOS 15 и новее, если TrollStore недоступен. Нужно добавить UDID устройства в аккаунт разработчика; подпись действует год, работают и Android-приложения, и терминал Linux, однако без трансляции кода на лету скорость ниже, чем при установке через TrollStore.</li>
+<li><strong>Личный Apple ID</strong>: установка через инструмент сайдлоадинга переводит Android-приложения в режим совместимости с меньшим объёмом памяти и более низкой скоростью, а подпись требует продления каждые 7 дней, поэтому тяжёлые приложения могут работать менее стабильно.</li>
+</ul>
+<p>Подробное описание возможностей и актуальный пакет для загрузки размещены на официальной странице <a href="https://alinkgram.com/ru/apps/plus/">ALink Apps+</a>. Разработчик: Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALinkgram. Questions: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

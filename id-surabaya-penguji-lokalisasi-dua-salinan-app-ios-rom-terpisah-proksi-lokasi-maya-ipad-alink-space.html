@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penguji Lokalisasi di Surabaya Menjalankan Dua Salinan App iOS Internal di ROM Terpisah pada iPad dengan ALink Space 1.0.10</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/id-surabaya-penguji-lokalisasi-dua-salinan-app-ios-rom-terpisah-proksi-lokasi-maya-ipad-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Penguji Lokalisasi di Surabaya Menjalankan Dua Salinan App iOS Internal di ROM Terpisah pada iPad dengan ALink Space 1.0.10</h1>
+<p>Di sebuah studio perangkat lunak ritel di Surabaya, seorang penguji lokalisasi harus memeriksa tampilan bahasa, format tanggal, zona waktu, dan alur cabang regional untuk satu paket <code>.ipa</code> internal sebelum rilis. Menggunakan satu lingkungan iOS membuat data login dan pengaturan wilayah saling bercampur. Dengan <a href="https://alinkgram.com/id/space/">ALink Space</a> (versi 1.0.10, untuk iPhone dan iPad dengan iOS 15 atau lebih baru), ia membuat beberapa ROM di satu iPad—masing-masing bekerja seperti perangkat terpisah dengan Layar Utama, app, dan data sendiri.</p>
+
+<h2>Berjalan native dan pengaturan perangkat per ROM</h2>
+<p>ALink Space bukan mesin virtual dan tidak melakukan emulasi perangkat keras; app di dalam ROM berjalan secara native di iPhone atau iPad. Penguji memasang salinan paket <code>.ipa</code> internal yang sama ke dua ROM berbeda: satu ROM memakai bahasa Indonesia dan zona waktu WIB, sementara ROM kedua memakai bahasa Inggris, zona waktu lain, serta titik lokasi virtual khusus di peta untuk memeriksa layar pemilihan cabang.</p>
+<p>Setiap ROM juga mendukung pengaturan nama dan model perangkat sendiri, proksi jaringan HTTP atau SOCKS5 tersendiri untuk menguji rute server pengujian, serta opsi menyetel ulang pengenal perangkat tanpa mengubah pengaturan utama iPad. Karena data tiap ROM terpisah sepenuhnya, sesi pengujian kedua akun tidak saling menimpa.</p>
+
+<h2>Ruang kerja multi-jendela di iPad, snapshot, dan ekspor</h2>
+<p>Di iPadOS, app di dalam ROM terbuka dalam jendela yang bisa dipindahkan, diubah ukurannya, diminimalkan, atau diperbesar, lengkap dengan Dock, Pusat Kontrol, pemberitahuan, serta app File tersendiri di tiap ROM. Penguji dapat menyandingkan dua jendela untuk membandingkan tata letak teks panjang secara langsung. Sebelum mencoba pembaruan skema data, ia membuat snapshot ROM agar bisa kembali ke kondisi awal kapan saja, dan mengekspor seluruh ROM ke satu file saat perlu memindahkan lingkungan uji ke iPad lain.</p>
+
+<h2>Cara pemasangan dan batasan yang perlu diperhatikan</h2>
+<p>ALink Space tidak menyediakan app apa pun; pengguna memasang paket <code>.ipa</code> tanpa enkripsi yang berhak mereka gunakan, baik dengan mengimpor dari app File maupun langsung dari URL. Detail paket dan panduan lengkap tersedia di halaman <a href="https://alinkgram.com/id/space/#install">instalasi ALink Space</a>:</p>
+<ul>
+<li><strong>Penandatanganan</strong>: mendukung TrollStore, sertifikat developer, atau Apple ID pribadi; setelah dikonfigurasi, app ditandatangani otomatis di dalam ALink Space, sementara masa berlaku dan batasan lainnya mengikuti metode penandatanganan yang dipilih.</li>
+<li><strong>Batasan teknis</strong>: tidak semua app berjalan dengan baik di dalam ROM, dan app terenkripsi yang diunduh dari App Store tidak dapat dijalankan. Fitur jendela desktop tersedia di iPadOS.</li>
+<li><strong>Privasi</strong>: ROM, app, dan data tetap tersimpan di perangkat, tanpa pengumpulan statistik penggunaan; koneksi internet hanya digunakan untuk pemeriksaan lisensi.</li>
+</ul>
+<p>Informasi versi terbaru dan tautan unduhan paket resmi tersedia di <a href="https://alinkgram.com/id/space/">halaman ALink Space</a>. Pengembang: Chao Zhang.</p>
+</article>
+<footer>
+<p>Published by ALinkgram. Questions: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
