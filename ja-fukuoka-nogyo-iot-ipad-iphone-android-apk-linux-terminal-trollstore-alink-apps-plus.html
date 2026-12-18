@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>福岡の農業IoT保守担当者がiPhoneとiPadで手持ちのAndroid APKとLinuxターミナルを使う手順（ALink Apps+ 1.2.9）</title>
+<meta name="description" content="福岡県のビニールハウス向けIoT保守担当者が、iPhoneとiPadでALink Apps+ 1.2.9を使い、手持ちのAndroid設定用APKとLinuxターミナルを現場で運用する実践手順。">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-fukuoka-nogyo-iot-ipad-iphone-android-apk-linux-terminal-trollstore-alink-apps-plus.html">
+<style>
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.7; max-width: 740px; margin: 2rem auto; padding: 0 1.25rem; color: #1b1b1b; }
+nav { margin-bottom: 1.5rem; font-size: .95rem; }
+h1 { line-height: 1.3; margin-bottom: 1rem; }
+h2 { margin-top: 1.8rem; line-height: 1.35; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>福岡の農業IoT保守担当者がiPhoneとiPadで手持ちのAndroid APKとLinuxターミナルを使う手順（ALink Apps+ 1.2.9）</h1>
+<p>福岡県内でビニールハウスの温度・湿度センサーや自動灌水コントローラーを保守している現場担当者にとって、持ち歩く端末をどこまで減らせるかは日々の負担に直結します。点検報告書や図面の確認には iPad と iPhone を使っている一方で、一部のセンサー設定ツールは Android 向けの APK ファイルでしか配布されていません。さらに、現場ルーターの死活確認やログ確認のために Linux のコマンドラインを少し使いたい場面も頻繁にあります。そこで2台持ちをやめ、手持ちの iPhone と iPad だけで完結させるために導入したのが、公式サイト配信版の <a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+</a>（バージョン 1.2.9、約 552 MB、iOS 15以降対応、紫色のアイコンの独立したApp）です。</p>
+
+<h2>手元のAPKからAndroidアプリを入れ、Linuxターミナルと併用する</h2>
+<p>ALink Apps+ 1.2.9 では、手元にある Android の APK ファイルから iPhone や iPad 上に Android アプリをインストールでき、同じアプリの中に Linux ターミナルも備わっています。福岡の保守現場では、まず Android 側の設定アプリを全画面表示で起動し、ノッチやダイナミックアイランドを避けた見やすいレイアウトでセンサーのしきい値を確認します。下部の「戻る」「ホーム」「マルチタスク」の3つのナビゲーションキーや、画面左右の端から内側へスワイプする戻るジェスチャーが使えるため、普段 Android 端末を操作する感覚と大きく変わりません。</p>
+<p>また、iPhone や iPad のカメラを Android アプリから直接呼び出せるため、制御盤の銘板や配線の記録写真をそのまま取り込めます。クリップボードの共有にも対応しているので、Android アプリ上でコピーした機器のシリアル番号を iOS 側の点検メモへ貼り付けたり、逆に iOS 側で控えたコマンドを付属の Linux ターミナルへ渡してネットワーク疎通を確認したりする流れがスムーズです。大きなログや設定データを扱う場合は、設定から Android のストレージ容量を調整でき、iPad では横向き表示と大画面レイアウトに合わせて快適に作業できます。プログラム、ファイル、アプリのデータはいずれもデバイス内にとどまり、使用状況の統計やクラッシュレポートも設定からいつでもオフにできます。</p>
+
+<h2>3つのインストール方法と正直な制約</h2>
+<p>インストール方法は <a href="https://alinkgram.com/ja/apps/plus/#install">ALink Apps+ のインストール案内</a> にまとめられている3通りから、端末の環境に合わせて選びます。パッケージはいずれの方法でも共通です。</p>
+<ul>
+<li><strong>TrollStore</strong>：対応する iOS バージョンの端末であれば、実行中にコードをデバイス自身のコードへ変換して動かすため最も高速に動作します。署名の有効期限がなく定期的に入れ直す手間もありませんが、TrollStore が利用できる iOS バージョンに限られます。</li>
+<li><strong>開発者署名（Apple Developer アカウント）</strong>：TrollStore が使えない iOS 15 以降の iPhone・iPad でも利用でき、署名は1年間有効です。端末の UDID をあらかじめ登録したうえで、署名に使う App ID で <code>Extended Virtual Addressing</code> と <code>Increased Memory Limit</code> の2項目を有効にし、プロビジョニングプロファイルを作り直して署名します。なお、デバイス自身のコードへの変換による高速化はないため、TrollStore 環境と比べると動作速度は控えめになります。</li>
+<li><strong>個人の Apple ID（互換モード）</strong>：サイドロードツールで署名して導入できますが、上記の2項目を有効にできないため互換モードでの動作となり、速度が遅く使えるメモリも少なくなります。規模の大きいアプリでは動作が不安定になることがあり、署名は7日ごとに更新が必要です。</li>
+</ul>
+<p>なお、Linux プラットフォームと Android プラットフォームの扱いについては公式ページのサポート欄に記載の通りで、Android プラットフォームにはデバイス単位のライセンスが必要（アプリ内での取得またはアクティベーションコードで有効化）です。現場での導入前に、自分の端末がどのインストール方法に該当するかを確認しておくと手順に迷いません。</p>
+
+<p><em>開示：本記事の筆者は開発者の Chao Zhang です。</em></p>
+</article>
+<footer>
+<p>Published by ALinkgram · <a href="https://alinkgram.com/">alinkgram.com</a></p>
+</footer>
+</body>
+</html>

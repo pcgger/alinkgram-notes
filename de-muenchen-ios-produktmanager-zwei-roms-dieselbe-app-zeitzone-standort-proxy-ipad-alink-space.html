@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie ein iOS-Produktmanager in München zwei Konten derselben App in getrennten ROMs auf iPhone und iPad testet (ALink Space 1.0.10)</title>
+<meta name="description" content="Praxisbericht aus München: Ein iOS-Produktmanager betreibt zwei Instanzen derselben unverschlüsselten .ipa mit getrennten Daten, Zeitzonen, Proxy und Schnappschüssen in ALink Space 1.0.10.">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-muenchen-ios-produktmanager-zwei-roms-dieselbe-app-zeitzone-standort-proxy-ipad-alink-space.html">
+<style>
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.7; max-width: 740px; margin: 2rem auto; padding: 0 1.25rem; color: #1b1b1b; }
+nav { margin-bottom: 1.5rem; font-size: .95rem; }
+h1 { line-height: 1.3; margin-bottom: 1rem; }
+h2 { margin-top: 1.8rem; line-height: 1.35; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Wie ein iOS-Produktmanager in München zwei Konten derselben App in getrennten ROMs auf iPhone und iPad testet (ALink Space 1.0.10)</h1>
+<p>Ein iOS-Produktmanager in München begleitet eine Buchungs-App, bei der Kundenansicht und Anbieteransicht im selben App-Paket stecken. Bei wöchentlichen Abnahmen musste er bisher entweder zwei Testgeräte mitnehmen oder sich auf einem Gerät ständig ab- und anmelden, wodurch lokale Entwürfe, Push-Zustände und Cache-Daten verlorengingen. Um beide Rollen sauber getrennt auf demselben iPhone und iPad zu prüfen, arbeitet er mit <a href="https://alinkgram.com/de/space/">ALink Space</a> in Version 1.0.10 (iOS 15 oder neuer).</p>
+
+<h2>Zwei eigenständige ROMs ohne virtuelle Maschine</h2>
+<p>Das Grundprinzip von ALink Space ist schnell erklärt: Jedes ROM verhält sich wie ein eigenes iOS-Gerät mit eigenem Home-Bildschirm, eigenen Apps, eigenen Mitteilungen, eigenem Kontrollzentrum und einer eigenen Dateien-App. Entscheidend für flüssige Abnahmen ist dabei, dass ALink Space keine virtuelle Maschine und keine emulierte Hardware einsetzt – die installierten Apps laufen nativ direkt auf dem iPhone oder iPad. Der Produktmanager legt zwei ROMs an: eines für ein Kundenkonto in Deutschland und eines für ein Partnerkonto in einer anderen Zeitzone. In beiden ROMs installiert er dieselbe unverschlüsselte <code>.ipa</code>-Testdatei; jede Kopie speichert ihre eigenen Sitzungen und lokalen Daten vollkommen getrennt.</p>
+
+<h2>Geräteeinstellungen pro ROM und Fensterbetrieb auf dem iPad</h2>
+<p>Für internationale Freigaben lassen sich pro ROM eigene Geräteeinstellungen festlegen, ohne die Systemeinstellungen des eigentlichen iPhone oder iPad anzutasten: Gerätename und Modellbezeichnung, Sprache und Region, Zeitzone sowie Datum und Uhrzeit, ein virtueller Standort auf der Karte und ein eigener HTTP- oder SOCKS5-Proxy. Bei Bedarf lassen sich die Gerätekennungen eines ROM gezielt zurücksetzen. Auf dem iPad öffnet ALink Space die Apps eines ROM in frei verschiebbaren, skalierbaren Fenstern mit Dock und App-Mediathek, sodass sich zwei Abläufe übersichtlich nebeneinander beobachten lassen. Vor größeren Tests erstellt er einen Schnappschuss des eingerichteten ROM, um nach dem Versuch mit einem Schritt zum Ausgangszustand zurückzukehren, oder exportiert das gesamte ROM als Datei zur Sicherung oder Übertragung auf ein zweites Gerät.</p>
+
+<h2>Installation, Signiermethoden und ehrliche Grenzen</h2>
+<p>ALink Space liefert keine Apps mit. Installiert werden ausschließlich unverschlüsselte <code>.ipa</code>-Pakete, die man selbst nutzen darf – entweder direkt aus der Dateien-App oder per URL. Für die Einrichtung stehen laut der <a href="https://alinkgram.com/de/space/#download">Download- und Installationsübersicht von ALink Space</a> drei Signiermethoden bereit: TrollStore, ein eigenes Entwicklerzertifikat oder eine persönliche Apple ID. Sobald eine Methode eingerichtet ist, übernimmt ALink Space das Signieren der installierten Pakete innerhalb der App. Alle ROMs, Apps, Schnappschüsse und Einstellungen bleiben lokal auf dem Gerät; Nutzungsstatistiken werden nicht erfasst.</p>
+<p>Wichtig für eine realistische Planung sind die klaren Grenzen: Nicht jede App läuft in einem ROM einwandfrei, und verschlüsselte Apps aus dem App Store lassen sich nicht ausführen. Außerdem richten sich Gültigkeitsdauer und sonstige Signierbeschränkungen immer nach der gewählten Signiermethode (etwa kürzere Ablaufzeiten bei einer persönlichen Apple ID gegenüber Entwicklerzertifikat oder TrollStore). Für eigene Test-Builds und getrennte Kontoumgebungen auf iPhone und iPad spart der Ansatz im Alltag dennoch spürbar Zeit und Zweitgeräte.</p>
+
+<p><em>Hinweis zur Offenlegung: Ich bin der Entwickler, Chao Zhang.</em></p>
+</article>
+<footer>
+<p>Published by ALinkgram · <a href="https://alinkgram.com/">alinkgram.com</a></p>
+</footer>
+</body>
+</html>
