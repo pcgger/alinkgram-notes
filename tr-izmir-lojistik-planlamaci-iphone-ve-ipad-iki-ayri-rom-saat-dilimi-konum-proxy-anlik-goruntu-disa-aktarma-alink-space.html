@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İzmir'deki bir lojistik planlamacısı iPhone ve iPad'inde aynı uygulamayı iki ayrı ROM'da ALink Space 1.0.8 ile nasıl ayırıyor?</title>
+<meta name="description" content="ALink Space 1.0.8 ile iPhone ve iPad'de aynı uygulamayı farklı veriler, dil, saat dilimi, sanal konum ve proxy ayarlarıyla ayrı ROM'larda çalıştırma, anlık görüntü alma ve dışa aktarma rehberi.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/tr-izmir-lojistik-planlamaci-iphone-ve-ipad-iki-ayri-rom-saat-dilimi-konum-proxy-anlik-goruntu-disa-aktarma-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.7rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { font-size: .92rem; padding: .75rem 1rem; border-left: 3px solid #8886; background: #8881; margin: 1.25rem 0; }
+footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #8884; font-size: .88rem; }
+</style>
+</head>
+<body>
+<nav><a href="./index.html">← All notes</a></nav>
+<article>
+<h1>İzmir'deki bir lojistik planlamacısı iPhone ve iPad'inde aynı uygulamayı iki ayrı ROM'da ALink Space 1.0.8 ile nasıl ayırıyor?</h1>
+<div class="disclosure">Açıklama: Geliştirici benim, Chao Zhang.</div>
+
+<p>İzmir'de uluslararası kara ve deniz taşımacılığı planlayan bir operasyon sorumlusu, saha takip uygulamasını iki ayrı bölge için kullanmak zorunda kalır: biri Türkiye çıkışlı seferler, diğeri ise Avrupa aktarma deposu içindir. Her iki hesabın bildirimleri, yerel önbelleği ve saat dilimi ayarları aynı telefonda karıştığında, yanlış depoya ait bir sevkiyat penceresi kolayca gözden kaçabilir.</p>
+
+<p>İkinci bir telefon taşımak yerine, iOS 15 veya üzeri çalışan iPhone ve iPad üzerinde <a href="https://alinkgram.com/tr/space/">ALink Space</a> (sürüm 1.0.8) ile iki bağımsız ROM oluşturmak pratik bir ayrım sağlar. ALink Space bir sanal makine değildir; uygulamalar cihazınızda yerel olarak çalışır, ancak her ROM kendi Ana Ekranı, uygulamaları, bildirimleri, Denetim Merkezi ve Dosyalar uygulamasıyla ayrı bir cihaz gibi davranır.</p>
+
+<h2>Aynı uygulama, iki ROM, tamamen ayrı veriler</h2>
+<p>Planlamacı önce «İzmir Liman» ve «Rotterdam Aktarma» adında iki ROM oluşturur. Kullanma hakkına sahip olduğu şifrelenmemiş <code>.ipa</code> paketini Dosyalar uygulamasından veya bir indirme adresinden her iki ROM'a ayrı ayrı yükler. ALink Space herhangi bir uygulama sağlamaz; yalnızca kullanıcının kendi eklediği şifrelenmemiş paketleri çalıştırır. Böylece aynı uygulama iki ROM'da birden çalışır, oturumlar ve yerel veriler birbirine karışmaz.</p>
+
+<h2>ROM başına dil, saat dilimi, konum ve ağ proxy'si</h2>
+<p>Her ROM'un cihaz ayarları yalnızca o ROM içindeki uygulamaları etkiler ve telefonun kendi sistem ayarlarına dokunmaz:</p>
+<ul>
+  <li><strong>Dil, bölge ve saat dilimi:</strong> Rotterdam ROM'u farklı saat dilimi ve bölge biçimiyle çalışırken, ana iPhone ayarları Türkiye saatinde kalır.</li>
+  <li><strong>Sanal konum ve HTTP/SOCKS5 proxy:</strong> Harita tabanlı rota testi veya bölgesel ağ kontrolü gerektiğinde ilgili ROM'a özel sanal konum ya da HTTP/SOCKS5 proxy tanımlanabilir; istenirse cihaz adı, modeli veya cihaz tanımlayıcıları o ROM için sıfırlanabilir.</li>
+  <li><strong>iPad'de masaüstü düzeni:</strong> Ofiste iPad kullanıldığında, bir ROM içindeki uygulamalar taşınabilir ve yeniden boyutlandırılabilir pencerelerde açılır; Dock ve ROM'a özel Dosyalar uygulaması ile iki tablo yan yana incelenebilir.</li>
+</ul>
+
+<h2>Anlık görüntüler ve dışa aktarma</h2>
+<p>Büyük bir sürüm güncellemesi veya yapılandırma değişikliği öncesinde ROM'un anlık görüntüsü (snapshot) alınabilir. Bir ayar beklenmedik bir soruna yol açarsa tek adımda önceki duruma dönülür. Ayrıca bir ROM'un tamamı tek bir dosya olarak dışa aktarılıp yedeklenebilir ya da aynı kurulum başka bir cihaza taşınabilir.</p>
+
+<h2>Kurulum yöntemleri ve sınırlar</h2>
+<p>Kurulum paketi doğrudan <a href="https://alinkgram.com/tr/space/">ALink Space resmi sayfasından</a> indirilir. TrollStore destekleyen cihazlarda paket doğrudan kurulabilir; diğer iOS 15+ cihazlarda kendi geliştirici sertifikanız veya kişisel Apple ID'niz ile imzalanarak yüklenir. Kurulum tamamlandıktan sonra ROM içine eklenen uygulamalar seçilen imzalama yöntemine göre uygulama içinde imzalanır. Geçerlilik süresi ve imza sınırları seçilen yöntemin kurallarına tabidir (örneğin kişisel Apple ID imzalarının düzenli yenilenmesi gerekir). Ayrıca ALink Space cihazınıza bağlı bir lisans kullanır ve yalnızca şifrelenmemiş <code>.ipa</code> paketlerini destekler.</p>
+
+</article>
+<footer>
+<p>Published in alinkgram-notes. Questions: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

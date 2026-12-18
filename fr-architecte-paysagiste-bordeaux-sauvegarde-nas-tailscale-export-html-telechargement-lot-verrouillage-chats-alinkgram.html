@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment un architecte paysagiste à Bordeaux archive ses chantiers Telegram sur NAS depuis iPhone et iPad avec ALinkgram</title>
+<meta name="description" content="Exemple concret d'archivage de chantiers Telegram sur iPhone et iPad : sauvegarde NAS WebDAV/SMB avec Tailscale intégré (Pro), export HTML, téléchargement par lot et verrouillage des discussions dans ALinkgram.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fr-architecte-paysagiste-bordeaux-sauvegarde-nas-tailscale-export-html-telechargement-lot-verrouillage-chats-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.7rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { font-size: .92rem; padding: .75rem 1rem; border-left: 3px solid #8886; background: #8881; margin: 1.25rem 0; }
+footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #8884; font-size: .88rem; }
+</style>
+</head>
+<body>
+<nav><a href="./index.html">← All notes</a></nav>
+<article>
+<h1>Comment un architecte paysagiste à Bordeaux archive ses chantiers Telegram sur NAS depuis iPhone et iPad avec ALinkgram</h1>
+<div class="disclosure">Divulgation : je suis le développeur, Chao Zhang. ALinkgram est un client Telegram tiers non officiel et n'est pas affilié à Telegram FZ-LLC.</div>
+
+<p>Sur un projet d'aménagement paysager autour de Bordeaux, les échanges quotidiens passent souvent par Telegram : relevés photo pris sous la pluie, plans annotés par les pépiniéristes, notes vocales des conducteurs de travaux et validations des propriétaires. Le problème apparaît six mois plus tard, lorsqu'il faut retrouver un plan précis ou transmettre un dossier complet de fin de chantier sans dépendre uniquement de l'historique défilant sur téléphone.</p>
+
+<p>Sur iPhone et iPad, <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram</a> permet d'organiser et d'archiver ces échanges tout en conservant le compte Telegram existant. L'objectif ici n'est pas de changer les habitudes des artisans, mais de structurer la conservation des fichiers côté bureau et chantier.</p>
+
+<h2>Archivage sur NAS via WebDAV ou SMB, même loin du bureau</h2>
+<p>Au retour d'une visite de terrain, l'architecte connecte directement son serveur NAS local en WebDAV ou en SMB afin de transférer les dossiers photos, vidéos de drainage et PDF de plantations. Pour les déplacements hors de l'agence, ALinkgram propose une connexion à plusieurs NAS et un client Tailscale intégré, tous deux réservés à ALinkgram Pro. Une fois le lien privé actif, l'envoi vers le NAS du cabinet fonctionne depuis l'iPhone sur chantier ou l'iPad à l'hôtel, sans ouvrir de port public sur la box du bureau. Les détails techniques de cette organisation figurent dans la section <a href="https://alinkgram.com/fr/#features">fonctionnalités d'ALinkgram</a>.</p>
+
+<h2>Export de discussion en page web et téléchargement par lot</h2>
+<p>Lorsqu'un lot de travaux s'achève, il est utile de conserver une trace lisible hors ligne. L'export en page web (HTML) transforme un fil de discussion en archive consultable dans n'importe quel navigateur, pratique pour joindre un historique de validations à un dossier client. Quand un sous-traitant publie une trentaine de photos d'exécution dans un même groupe, le téléchargement par lot évite d'enregistrer chaque image individuellement.</p>
+
+<h2>Dossiers enregistrés à deux niveaux, traduction et voix en texte</h2>
+<p>Pour classer les références végétales et fiches techniques, les dossiers enregistrés sur deux niveaux (dossier puis sous-dossier) permettent de séparer par exemple « Arrosage / Goutte-à-goutte » et « Minéral / Pavés ». Les messages vocaux reçus en conduisant ou sur un site bruyant peuvent être transcrits en texte afin d'être relus rapidement, tandis que la traduction intégrée aide lorsque des fournisseurs européens écrivent en espagnol ou en italien.</p>
+
+<h2>Verrouillage des discussions sensibles et affichage iPad</h2>
+<p>Comme l'iPad sert aussi à montrer des esquisses en réunion chez des clients, le verrouillage individuel des chats par code ou Face ID protège les discussions contenant des devis fournisseurs ou des coordonnées privées. Sur iPad, la mise en page adaptée au grand écran facilite la relecture côte à côte des messages et des plans. D'autres outils complémentaires sont détaillés sur la page <a href="https://alinkgram.com/fr/#more">plus de fonctions d'ALinkgram</a>.</p>
+
+<h2>Limites à garder en tête</h2>
+<p>Certaines options mentionnées ci-dessus — notamment plusieurs NAS, Tailscale intégré, le mode vidéo courte, la détection automatique de publicité, les alertes par mots-clés et l'IA illimitée — font partie d'ALinkgram Pro. Les discussions restent hébergées sur Telegram et l'application demeure un client tiers indépendant. Pour échanger sur des cas d'usage ou signaler un comportement inattendu, la communauté se retrouve sur <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>.</p>
+
+</article>
+<footer>
+<p>Published in alinkgram-notes. Questions: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

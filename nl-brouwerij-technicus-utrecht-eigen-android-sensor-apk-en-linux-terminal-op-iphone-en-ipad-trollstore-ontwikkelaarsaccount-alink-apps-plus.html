@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een brouwerijtechnicus in Utrecht draait een eigen Android-sensor-APK en Linux-terminal op iPhone en iPad met ALink Apps+ 1.2.8</title>
+<meta name="description" content="Praktijkvoorbeeld van ALink Apps+ 1.2.8 op iPhone en iPad: eigen Android-APK voor sensoren, Linux-terminal, volledig scherm, gedeeld klembord en eerlijke uitleg over installatie via TrollStore of ontwikkelaarsaccount.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-brouwerij-technicus-utrecht-eigen-android-sensor-apk-en-linux-terminal-op-iphone-en-ipad-trollstore-ontwikkelaarsaccount-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.7rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { font-size: .92rem; padding: .75rem 1rem; border-left: 3px solid #8886; background: #8881; margin: 1.25rem 0; }
+footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #8884; font-size: .88rem; }
+</style>
+</head>
+<body>
+<nav><a href="./index.html">← All notes</a></nav>
+<article>
+<h1>Een brouwerijtechnicus in Utrecht draait een eigen Android-sensor-APK en Linux-terminal op iPhone en iPad met ALink Apps+ 1.2.8</h1>
+<div class="disclosure">Openbaarmaking: ik ben de ontwikkelaar, Chao Zhang.</div>
+
+<p>In een middelgrote ambachtelijke brouwerij in Utrecht wordt de temperatuur van vergistingstanks uitgelezen met een intern gebouwde Android-app. De fabrikant van de sensoren levert alleen een APK-bestand voor Android en een klein uitleesscript voor Linux, terwijl de technicus voor de rest van zijn werkdag een iPhone en een iPad met iOS 15 of nieuwer gebruikt. In plaats van een tweede telefoon mee te slepen langs natte vloeren, gebruikt hij <a href="https://alinkgram.com/nl/apps/plus/">ALink Apps+</a> (versie 1.2.8, ongeveer 505 MB, herkenbaar aan het aparte paarse icoon) rechtstreeks vanaf de officiële website.</p>
+
+<h2>Eigen APK-bestanden en een Linux-terminal in één app</h2>
+<p>Met ALink Apps+ installeert de technicus de sensor-APK uit zijn eigen bestanden direct op de iPhone of iPad. Daarnaast beschikt dezelfde app over een Linux-terminal, waarin hij korte logbestanden inspecteert of exporteert zonder eerst naar een laptop op kantoor te lopen. Alle programma's, bestanden en app-gegevens blijven lokaal op het apparaat staan; gebruiksstatistieken en crashrapporten kunnen op elk moment in de instellingen worden uitgeschakeld.</p>
+
+<h2>Werkbaar op zowel iPhone als iPad</h2>
+<p>Tijdens de rondgang langs de ketels helpen een paar dagelijkse functies uit de nieuwere versies merkbaar mee:</p>
+<ul>
+  <li><strong>Volledig scherm en Android-navigatie:</strong> de sensor-app vult het volledige scherm rond de notch of het Dynamic Island, met onderaan de knoppen Terug, Home en Recent, plus terugvegen vanaf de linker- of rechterrand.</li>
+  <li><strong>Camera en gedeeld klembord:</strong> QR-codes op de tanks worden via de camera van de iPhone gescand binnen de Android-app, en serienummers worden via het gedeelde klembord gekopieerd naar een iOS-notitie.</li>
+  <li><strong>Automatisch draaien en instelbare opslagruimte:</strong> op de iPad past een brede grafiek zich automatisch aan het grotere liggende scherm aan, en via de instellingen kan de Android-opslaggrootte worden verruimd voor grotere logdatabases.</li>
+</ul>
+
+<h2>Installatiemethoden en duidelijke beperkingen</h2>
+<p>ALink Apps+ verschijnt niet in de App Store; alle drie de installatieroutes gebruiken hetzelfde pakket van de <a href="https://alinkgram.com/nl/apps/plus/">officiële ALink Apps+-pagina</a>:</p>
+<ol>
+  <li><strong>TrollStore:</strong> op iOS-versies die TrollStore ondersteunen is dit de snelste route. Code wordt vertaald naar de eigen code van het apparaat, de app verloopt niet en er is meer geheugen beschikbaar voor zwaardere apps. De beperking is dat het toestel op een door TrollStore ondersteunde iOS-versie moet draaien.</li>
+  <li><strong>Eigen Apple-ontwikkelaarsaccount:</strong> werkt op elke iPhone of iPad met iOS 15 of nieuwer. Het apparaat (UDID) moet aan het ontwikkelaarsaccount worden toegevoegd en de handtekening blijft een jaar geldig. Omdat er geen vertaling naar eigen apparaatcode plaatsvindt, draaien apps merkbaar trager dan onder TrollStore. Op developer.apple.com wordt aangeraden om voor de gebruikte App ID zowel <em>Extended Virtual Addressing</em> als <em>Increased Memory Limit</em> in te schakelen en daarna een nieuw provisioning-profiel te maken.</li>
+  <li><strong>Persoonlijke Apple ID (compatibiliteitsmodus):</strong> hiermee zijn die twee geheugenopties niet beschikbaar. Android-apps draaien dan trager, met minder geheugen en mogelijke instabiliteit bij grote apps, en de handtekening moet elke 7 dagen opnieuw worden vernieuwd.</li>
+</ol>
+
+<p>Houd er tot slot rekening mee dat het Android-platform binnen de app een apparaatgebonden licentie vereist (op te halen in de app of te activeren met een activeringscode). Wie vooraf de juiste installatiemethode kiest voor zijn iOS-versie, krijgt een overzichtelijke manier om eigen APK-tools en Linux-opdrachten op een bestaande iPhone of iPad bij de hand te houden.</p>
+
+</article>
+<footer>
+<p>Published in alinkgram-notes. Questions: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
