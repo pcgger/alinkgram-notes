@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成都商业摄影团队在 iPhone 和 iPad 上管理多个 Telegram 账号：待回复列表、图片 OCR 搜索与 NAS 归档（ALinkgram）</title>
+<meta name="description" content="成都独立商业摄影与后期团队在 iPhone 和 iPad 上使用 ALinkgram 统一多账号对话、Needs Reply、Remind Me、图片 OCR 搜索与 NAS 内置 Tailscale 归档的实务记录。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hans-chengdu-shangye-sheying-tuandui-duozhanghao-needs-reply-ocr-nas-tailscale-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.7rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { font-size: .92rem; padding: .75rem 1rem; border-left: 3px solid currentColor; opacity: .9; margin: 1.25rem 0; }
+footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid rgba(127,127,127,.35); font-size: .9rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram notes</a></nav>
+<article>
+<h1>成都商业摄影团队在 iPhone 和 iPad 上管理多个 Telegram 账号：待回复列表、图片 OCR 搜索与 NAS 归档（ALinkgram）</h1>
+<div class="disclosure">声明：我是 ALinkgram 的开发者 Chao Zhang。ALinkgram 是一款面向 iPhone 和 iPad 的非官方第三方 Telegram 客户端，与 Telegram 官方无隶属或合作关系。</div>
+<p>在成都经营一家小型商业摄影与修图工作室时，日常沟通往往分散在三个不同的 Telegram 账号里：一个负责与品牌方对接拍摄档期和报价，一个用来订阅灯光与胶片色调参考频道，另一个专门和外包修图师交接样片。过去在 iPhone 和 iPad 之间来回切换账号，经常漏掉某位客户的修改意见，或者在几十张聊天截图里翻半天找不到上周确认的拍摄清单。</p>
+<p>换成 <a href="https://alinkgram.com/zh/">ALinkgram</a> 之后，团队把这三个账号放进了同一个统一的多账号对话列表里。不需要反复登出或切换工作区，哪条消息来自哪个账号一眼就能分辨。在 iPad 上展开分栏布局时，左侧保留所有账号的对话列表，右侧直接核对分镜说明和原图附件，外拍现场看片比在手机小屏上顺手许多。</p>
+
+<h2>用 Needs Reply 和 Remind Me 守住客户交付节点</h2>
+<p>外拍期间手机经常静音，收工回棚里时三个账号往往攒了几十条未读消息。ALinkgram 的 <strong>Needs Reply（待回复）</strong> 视图会把对方已经发来消息、而我方尚未回复的对话集中筛出来，避免在大量频道通知里漏回品牌方的档期确认。对于暂时拿不准、需要等灯光师核对后再答复的询盘，直接给该消息设一个 <strong>Remind Me（定时提醒）</strong>，到点再回到对应对话处理，不用靠脑子硬记。</p>
+<p>遇到长串未读的项目群讨论，可以先用内置的 AI 未读摘要和自然语言搜索快速定位“背景板尺寸”或“交付比例”之类的关键信息，也可以接入自己的 API 密钥（BYOK）按需使用（注：无限次 AI 调用属于 Pro 功能）。</p>
+
+<h2>图片 OCR 搜索与聊天锁：找回报价截图并隔离未公开样片</h2>
+<p>摄影行业大量沟通都靠手机截图完成，比如手写通告单、器材租赁清单、成片修改批注。ALinkgram 支持在设备端对聊天图片进行 <strong>OCR 文字搜索</strong>，输入型号编号或场地名称，就能直接跳到包含该文字的截图所在消息，省去逐张翻看相册的时间。</p>
+<p>针对尚未上市的新品样张，团队会为对应客户对话启用 <strong>聊天锁（Chat Lock）</strong>，在棚内把 iPad 递给助理查看参考图时，敏感客户对话仍保持锁定状态，降低误点风险。</p>
+
+<h2>NAS（WebDAV / SMB）与内置 Tailscale：外拍收工直接归档</h2>
+<p>客户在 Telegram 里发来的高分辨率参考视频和 RAW 压缩包很容易占满手机存储。通过 ALinkgram 的 NAS 连接功能，可以直接把 Telegram 中的批量下载文件写入工作室自己的 WebDAV 或 SMB 存储；如果需要同时挂载多台 NAS（例如棚内素材盘与异地备份盘），或在外景地不额外折腾系统代理、直接通过内置 Tailscale 访问工作室存储，这两项能力在 Pro 版本中提供（注：多 NAS 挂载与内置 Tailscale 均为 Pro 功能）。</p>
+<p>如果某个项目结案需要留档备查，还可以把指定对话导出为网页记录，连同下载的素材一起放进项目文件夹。日常在 iPhone 和 iPad 上有类似多账号协作与素材留档需求的朋友，可以在 <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store 查看 ALinkgram</a>，或加入 <a href="https://t.me/ALinkgram_chat">ALinkgram 中文与英文交流群</a> 反馈使用问题。</p>
+</article>
+<footer>开发者披露：本文由 ALinkgram 开发者 Chao Zhang 撰写。ALinkgram 为非官方第三方 Telegram 客户端，与 Telegram 无关。</footer>
+</body>
+</html>

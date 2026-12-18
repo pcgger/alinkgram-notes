@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo un técnico de mantenimiento en Monterrey ejecuta su propia APK de Android y una terminal Linux en iPhone y iPad con ALink Apps+ 1.2.8</title>
+<meta name="description" content="Caso práctico en Monterrey con ALink Apps+ 1.2.8 en iPhone y iPad: instalar archivos APK propios de Android, usar la terminal Linux incluida y elegir entre TrollStore, firma con cuenta de desarrollador o Apple ID personal.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/es-mx-tecnico-mantenimiento-monterrey-apk-android-propia-terminal-linux-iphone-ipad-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.7rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { font-size: .92rem; padding: .75rem 1rem; border-left: 3px solid currentColor; opacity: .9; margin: 1.25rem 0; }
+footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid rgba(127,127,127,.35); font-size: .9rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram notes</a></nav>
+<article>
+<h1>Cómo un técnico de mantenimiento en Monterrey ejecuta su propia APK de Android y una terminal Linux en iPhone y iPad con ALink Apps+ 1.2.8</h1>
+<div class="disclosure">Aviso de transparencia: soy Chao Zhang, el desarrollador de ALink Apps+.</div>
+<p>En plantas industriales de Monterrey es común que el equipo de mantenimiento lleve un iPhone o un iPad para reportes fotográficos y planos, pero al mismo tiempo dependa de una utilidad interna en Android distribuida únicamente como archivo APK para consultar tablas de sensores o leer registros locales. Cargar dos equipos todo el turno resulta incómodo, especialmente cuando también hace falta abrir una terminal Linux rápida para revisar scripts o archivos de configuración.</p>
+<p>Para ese escenario existe <a href="https://alinkgram.com/es/apps/plus/">ALink Apps+</a> (versión 1.2.8, aproximadamente 505 MB, compatible con iOS 15 o posterior, identificada como una app independiente con ícono morado). Se distribuye directamente desde el sitio web oficial, no a través de la App Store, y permite instalar aplicaciones de Android a partir de tus propios archivos APK en iPhone y iPad, además de incluir una terminal Linux dentro de la misma aplicación.</p>
+
+<h2>Trabajo diario: APK propia en pantalla completa y terminal Linux en el mismo equipo</h2>
+<p>Cuando el técnico abre su APK de diagnóstico en el iPad o el iPhone, la interfaz aprovecha toda la pantalla alrededor del notch o Dynamic Island, manteniendo visibles la hora y los íconos de estado de iOS con barras superior e inferior translúcidas. En la parte inferior aparecen los botones clásicos de navegación de Android (Atrás, Inicio y Recientes) para ver las apps en segundo plano, cerrarlas una por una o limpiarlas todas de golpe. También funciona el gesto de deslizar desde el borde izquierdo o derecho para regresar, y el almacenamiento asignado es ajustable según el peso de las herramientas y datos de planta.</p>
+<p>El hecho de tener la terminal Linux integrada en la misma app evita cambiar de entorno al inspeccionar archivos exportados por la APK. Tanto tus programas como tus archivos y los datos de tus aplicaciones permanecen en el dispositivo. Las estadísticas de uso y los informes de fallos se pueden desactivar en Ajustes en cualquier momento y nunca incluyen lo que escribes, nombres de archivos ni comandos. Para reclamar, activar, renovar o mover la licencia de la plataforma Android, la app se conecta a <code>license-plus.alinkgram.com</code> sin requerir cuenta.</p>
+
+<h2>Métodos de instalación y límites que conviene conocer antes de empezar</h2>
+<p>Antes de instalar <a href="https://alinkgram.com/es/apps/plus/">ALink Apps+ desde la página oficial</a>, conviene elegir el método adecuado según tu versión de iOS y tus herramientas:</p>
+<ul>
+<li><strong>TrollStore:</strong> es la opción con mayor velocidad porque los programas y aplicaciones se traducen primero al código nativo del dispositivo antes de ejecutarse. No requiere firma, no caduca y dispone de más memoria, por lo que las apps grandes resultan más estables. Su límite es que solo funciona en versiones de iOS compatibles con TrollStore.</li>
+<li><strong>Cuenta de Apple Developer (firma propia):</strong> funciona en cualquier iPhone o iPad con iOS 15 o posterior y la firma dura un año. Es necesario registrar primero el UDID del equipo en tu cuenta de desarrollador y activar dos capacidades en el App ID (<em>Extended Virtual Addressing</em> e <em>Increased Memory Limit</em>) antes de generar un nuevo perfil de aprovisionamiento. Sin traducción a código nativo, el rendimiento es menor que con TrollStore.</li>
+<li><strong>Apple ID personal con herramienta de sideloading:</strong> permite instalar el paquete <code>.ipa</code>, pero una cuenta personal no puede habilitar esas dos capacidades. Como resultado, las apps de Android corren en modo de compatibilidad (menor velocidad, menos memoria disponible y posible inestabilidad en apps pesadas) y la firma vence cada 7 días, por lo que requiere renovación periódica.</li>
+</ul>
+<p>Si necesitas llevar tus propias utilidades Android y una terminal Linux en el mismo iPhone o iPad de trabajo, revisa los requisitos y pasos actualizados directamente en el sitio oficial y ten presentes estas diferencias de rendimiento desde el primer día.</p>
+</article>
+<footer>Divulgación: artículo escrito por Chao Zhang, desarrollador de ALink Apps+.</footer>
+</body>
+</html>
