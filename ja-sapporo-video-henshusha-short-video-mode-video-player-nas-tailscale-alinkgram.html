@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>札幌の映像編集者が iPhone と iPad の ALinkgram で素材動画と NAS 保管を整理する手順</title>
+<meta name="description" content="札幌を拠点とするフリーランス映像編集者が、iPhone と iPad の ALinkgram でショート動画モード、動画プレーヤー、一括ダウンロード、NAS・Tailscale 連携を使う実践例。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-sapporo-video-henshusha-short-video-mode-video-player-nas-tailscale-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>札幌の映像編集者が iPhone と iPad の ALinkgram で素材動画と NAS 保管を整理する手順</h1>
+<p>札幌を拠点に旅番組や企業の記録映像を手がけるフリーランス編集者にとって、撮影現場から Telegram 経由で届く素材クリップや参考カットの確認は毎日の作業です。複数の制作チームや撮影班が別々のチャンネルやグループに動画を投稿するため、移動中に iPhone で目を通し、宿や作業机に戻って iPad の大画面で見直す流れが定着しています。このワークフローをまとめるために使っているのが、iPhone と iPad 向けの非公式サードパーティ Telegram クライアントである <a href="https://alinkgram.com/ja/">ALinkgram</a> です。</p>
+
+<h2>ショート動画モードと動画プレーヤーで撮影素材を素早く確認</h2>
+<p>ロケ先から数十本の短いテストカットが届いたとき、チャット画面を何度もスクロールして再生ボタンを押し直すのは手間がかかります。ALinkgram のショート動画モード（Pro 機能）を使うと、チャット内の動画を縦送りの連続再生ビューに切り替えられ、構図や露出の当たり外れをテンポよく見分けられます。また、購読している映像制作系チャンネルの更新は Channel Feed でまとめて追いかけられるため、参考表現の確認漏れが減りました。</p>
+<p>長尺のインタビュー素材や仮編集版を確認するときは、内蔵の動画プレーヤーが役立ちます。ピクチャ・イン・ピクチャ再生や再生速度の調整、外部字幕の読み込みに対応しており、作業部屋のテレビへ DLNA で映してクライアントと一緒に画質を確認する場面でもそのまま使えます。iPad の分割レイアウトなら、左側にチャット一覧、右側に再生画面やメモを並べられるため、タイムコードの指摘を書き起こす作業が途切れません。</p>
+
+<h2>一括ダウンロードと NAS・内蔵 Tailscale による自動保存</h2>
+<p>編集機に取り込む前の素材は、端末の容量を圧迫しないよう自宅の NAS に退避させています。ALinkgram ではチャット内のメディアを一括ダウンロードできるほか、選んだチャットのメディアを WebDAV や SMB 経由で NAS に保存できます。複数台の NAS 登録と内蔵 Tailscale 接続は Pro 機能ですが、外出先のホテル回線からでも自宅スタジオの NAS へ直接つながるため、札幌市内のロケ帰りや道東への出張中でもその日のうちに素材をまとめられます。</p>
+<p>さらに、差し替え指示が入った重要なカットや連絡先は Saved Folders に整理し、納品前の未公開映像を扱うチャットにはチャットロックをかけています。撮影スタッフからの長い音声メモは音声文字起こしでテキスト化し、海外のクライアントとのやり取りはその場で翻訳機能にかけて内容を確認しています。詳しい機能一覧は <a href="https://alinkgram.com/ja/#features">ALinkgram の機能ページ</a> でも確認できます。</p>
+
+<h2>利用時の注意点と導入先</h2>
+<p>NAS への自動保存はアプリが起動している間に動作する仕組みのため、大量の動画を転送するときは iPad を電源につないでアプリを開いたままにしておくと確実です。iPhone と iPad へのインストールは <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store の ALinkgram ページ</a> から行えます。使い方の相談やフィードバックは公式コミュニティ <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> で受け付けています。</p>
+
+<p><strong>免責事項・開示：</strong>ALinkgram は非公式のサードパーティ製 Telegram クライアントであり、Telegram とは提携していません。開示：私は ALinkgram の開発者、Chao Zhang です。</p>
+</article>
+<footer>
+<p><a href="./">ALinkgram notes</a></p>
+</footer>
+</body>
+</html>
