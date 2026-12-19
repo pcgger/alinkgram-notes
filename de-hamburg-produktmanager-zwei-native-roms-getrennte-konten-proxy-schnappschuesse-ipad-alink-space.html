@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie ein Produktmanager in Hamburg dieselbe iOS-App mit zwei getrennten Konten in nativen ROMs auf iPad und iPhone nutzt (ALink Space 1.0.11)</title>
+<meta name="description" content="Praxisbeispiel mit ALink Space 1.0.11 für iPhone und iPad (iOS 15+): mehrere eigenständige ROMs ohne virtuelle Maschine, getrennte App-Daten, Proxy, Standort, Schnappschüsse und ROM-Export.">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.75; color: #1f2937; max-width: 760px; margin: 0 auto; padding: 28px 18px 64px; background: #ffffff; }
+  h1 { font-size: 1.75rem; line-height: 1.3; margin-bottom: 0.5rem; color: #111827; }
+  h2 { font-size: 1.25rem; margin-top: 2rem; color: #111827; }
+  p { margin: 1rem 0; }
+  ul { padding-left: 1.3rem; }
+  li { margin: 0.45rem 0; }
+  a { color: #1d4ed8; text-decoration: underline; }
+  .meta { font-size: 0.9rem; color: #6b7280; margin-bottom: 1.5rem; }
+  .disclosure { margin-top: 2rem; padding: 14px 16px; background: #f8fafc; border-left: 3px solid #94a3b8; font-size: 0.95rem; color: #334155; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.9rem; color: #6b7280; }
+</style>
+</head>
+<body>
+<article>
+<h1>Wie ein Produktmanager in Hamburg dieselbe iOS-App mit zwei getrennten Konten in nativen ROMs auf iPad und iPhone nutzt (ALink Space 1.0.11)</h1>
+<div class="meta">2026-12-18 · ALink Space 1.0.11 · iPhone & iPad · Deutsch</div>
+
+<p>Ein Produktmanager in Hamburg betreut eine mobile Anwendung, die sowohl für den deutschsprachigen Markt als auch für ein internationales Testprofil gepflegt wird. Im Alltag bedeutet das: dieselbe iOS-App muss mit zwei völlig getrennten Konten, unterschiedlichen Spracheinstellungen und abweichenden Netzwerkpunkten geprüft werden. Das ständige Ab- und Anmelden auf dem Hauptgerät kostet Zeit und führt schnell dazu, dass lokale Zwischenspeicher oder Benachrichtigungen durcheinandergeraten.</p>
+
+<h2>Mehrere eigenständige ROMs – nativ statt virtueller Maschine</h2>
+<p>Mit <a href="https://alinkgram.com/de/space/">ALink Space</a> (Version 1.0.11 für iOS 15 oder neuer auf iPhone und iPad) lassen sich auf einem einzigen Gerät mehrere voneinander getrennte ROMs anlegen. Jedes ROM verhält sich wie ein eigenes Gerät mit eigenem Home-Bildschirm, eigenen Apps, eigenen Daten, eigenem Kontrollzentrum, eigenen Mitteilungen und einer eigenen Dateien-App. Dabei handelt es sich ausdrücklich nicht um eine virtuelle Maschine und nicht um emulierte Hardware: Die Apps laufen direkt und nativ auf dem iPhone oder iPad.</p>
+<p>Dadurch kann dieselbe App in zwei oder mehr ROMs parallel eingerichtet werden, während jede Instanz ihre Daten strikt getrennt hält. Auf dem iPad öffnet sich das ROM wie eine kompakte Desktop-Umgebung mit Dock und verschiebbaren, skalierbaren Fenstern, sodass sich mehrere Apps gleichzeitig nebeneinander prüfen lassen.</p>
+
+<h2>Geräteeinstellungen pro ROM, Schnappschüsse und Export</h2>
+<p>Für jedes ROM stehen eigene Einstellungen bereit, die ausschließlich innerhalb dieses ROMs greifen und die Systemeinstellungen des eigentlichen iPhones oder iPads unberührt lassen:</p>
+<ul>
+  <li><strong>Gerätename, Modell und Kennungen:</strong> Jedes ROM kann einen eigenen Namen und ein wählbares Gerätemodell führen; bei Bedarf lassen sich die Gerätekennungen im ROM zurücksetzen.</li>
+  <li><strong>Sprache, Region, Zeitzone und virtueller Standort:</strong> Sprache, Region, Datum, Uhrzeit und ein Punkt auf der Karte lassen sich je ROM getrennt festlegen.</li>
+  <li><strong>Netzwerk-Proxy:</strong> Ein HTTP- oder SOCKS5-Proxy kann gezielt für ein einzelnes ROM hinterlegt werden.</li>
+  <li><strong>Schnappschüsse und ROM-Export:</strong> Vor einem größeren Testlauf lässt sich ein Schnappschuss anlegen, zu dem man später zurückkehren kann. Außerdem lässt sich ein komplettes ROM als Datei exportieren, um es zu sichern oder auf ein anderes Gerät zu übertragen.</li>
+</ul>
+
+<h2>Installation und ehrliche Grenzen</h2>
+<p>Die IPA-Datei wird direkt über die <a href="https://alinkgram.com/de/space/">offizielle ALink-Space-Seite</a> bezogen und anschließend über TrollStore installiert oder mit dem eigenen Apple-Entwicklerkonto signiert und per Sideloading auf das Gerät gebracht. Wichtig für die Praxis: Aufgrund der Rahmenbedingungen von iOS und einzelner Drittanbieter-Apps lässt sich nicht zusichern, dass jede App reibungslos funktioniert oder dass niemals Daten verloren gehen. Wichtige Zustände sollten daher regelmäßig per Schnappschuss oder ROM-Export gesichert werden. ALink Space steht in keiner Verbindung zu Apple Inc. und wird nicht von Apple Inc. unterstützt.</p>
+
+<div class="disclosure">
+<strong>Offenlegung:</strong> Ich bin der Entwickler, Chao Zhang. Alle genannten Angaben stammen aus der offiziellen Produktseite zu ALink Space 1.0.11.
+</div>
+
+</article>
+<footer>
+<p><a href="index.html">← Zurück zur Übersicht</a></p>
+</footer>
+</body>
+</html>

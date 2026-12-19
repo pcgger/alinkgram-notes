@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大阪のネットワーク運用担当がiPadとiPhoneで手元のAndroid APKとLinuxターミナルを動かす実践記録（ALink Apps+ 1.2.10）</title>
+<meta name="description" content="iPhone・iPad向けALink Apps+ 1.2.10の実践例。手元のAPKファイルからAndroidアプリを実行し、内蔵Linuxターミナルを活用する方法、TrollStoreと開発者アカウント署名の違い、制限事項を整理。">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.75; color: #1f2937; max-width: 760px; margin: 0 auto; padding: 28px 18px 64px; background: #ffffff; }
+  h1 { font-size: 1.75rem; line-height: 1.3; margin-bottom: 0.5rem; color: #111827; }
+  h2 { font-size: 1.25rem; margin-top: 2rem; color: #111827; }
+  p { margin: 1rem 0; }
+  ul { padding-left: 1.3rem; }
+  li { margin: 0.45rem 0; }
+  a { color: #1d4ed8; text-decoration: underline; }
+  .meta { font-size: 0.9rem; color: #6b7280; margin-bottom: 1.5rem; }
+  .disclosure { margin-top: 2rem; padding: 14px 16px; background: #f8fafc; border-left: 3px solid #94a3b8; font-size: 0.95rem; color: #334155; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.9rem; color: #6b7280; }
+</style>
+</head>
+<body>
+<article>
+<h1>大阪のネットワーク運用担当がiPadとiPhoneで手元のAndroid APKとLinuxターミナルを動かす実践記録（ALink Apps+ 1.2.10）</h1>
+<div class="meta">2026-12-18 · ALink Apps+ 1.2.10 · iPhone・iPad · 日本語</div>
+
+<p>大阪で中小オフィス向けのネットワーク保守を担当していると、現地作業に持ち歩く端末はなるべく軽くしたいものの、業務用の設定ツールがAndroid向けのAPKでしか配布されていない場面に遭遇します。普段のドキュメント確認や図面閲覧はiPadとiPhoneで完結しているため、Android端末をもう1台持ち歩く代わりに、手元のAPKファイルをそのままiOSデバイス上で動かせると現場での取り回しがぐっと楽になります。</p>
+
+<h2>1つのアプリにAndroid環境とLinuxターミナルを統合</h2>
+<p><a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+</a>（バージョン 1.2.10・約 552 MB・iOS 15以降対応、紫色のアイコンの独立したアプリ）は、ALink Appsの公式サイト配信版です。手持ちのAPKファイルを読み込んでiPhoneやiPad上でAndroidアプリを実行できるうえ、Linuxターミナルも最初から同梱されています。</p>
+<p>実際の操作感もスマートフォン向けのAndroidに近く、ノッチやDynamic Islandを避けた全画面表示、下部の「戻る・ホーム・マルチタスク」ナビゲーションキー、画面端からのスワイプによる戻るジェスチャーに対応しています。iPadの大きな画面に合わせて表示が最適化されるほか、縦横の自動回転、iOSとAndroid間でのクリップボード共有、カメラ利用、設定画面からのAndroidストレージ容量の調整にも対応しています。現場で機器のシリアル番号をカメラで読み取ったり、Linuxターミナルで確認したログをそのままiOS側のメモへ貼り付けたりする流れが1台の中で完結します。</p>
+
+<h2>インストール方法と動作速度の違い</h2>
+<p>公式サイトから配信されるパッケージの導入方法は2通りあります。</p>
+<ul>
+  <li><strong>TrollStoreでインストールする方法：</strong>実行中にコード生成が許可される環境では、アプリやプログラムをデバイス自身のコードへ変換してから実行するため、動作速度の面で最も有利です。</li>
+  <li><strong>自身のApple Developerアカウントで署名してインストールする方法：</strong>TrollStoreを利用できないiPhoneやiPadでも、自分の開発者アカウントでIPAに署名してサイドロードすれば、AndroidアプリとLinuxターミナルをそのまま利用できます。</li>
+</ul>
+
+<h2>データ管理と事前に知っておきたい制限事項</h2>
+<p>入力内容やファイル、インストールしたアプリのデータは端末内に保存され、使用状況の統計やクラッシュレポートは設定からいつでもオフにできます。なお、Androidライセンスの取得・有効化・更新・移行を行う際のみ、端末側で生成されたライセンス用キーや署名、入力した有効化コードが <code>license-plus.alinkgram.com</code> へ送信されます（アカウント作成は不要です）。</p>
+<p>制限事項も正直に押さえておく必要があります。保護や改変が施されたアプリへの対応はバージョンを重ねて広がっていますが、すべてのAndroidアプリが同じように起動・動作するわけではありません。また、APKファイルは利用者自身が用意する必要があり、TrollStore環境と開発者アカウント署名環境では実行速度に差が出ます。最新の対応状況や導入手順の詳細は、<a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+ 公式サイト</a>で確認してください。</p>
+
+<div class="disclosure">
+<strong>開示事項：</strong>本記事の執筆者は ALink Apps+ の開発者である Chao Zhang です。記載内容はバージョン 1.2.10 の公式サイト情報に基づいています。
+</div>
+
+</article>
+<footer>
+<p><a href="index.html">← 記事一覧に戻る</a></p>
+</footer>
+</body>
+</html>
