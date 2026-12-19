@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>南京一位独立开发者如何在 iPad 上用 ALink Space 1.0.11 的 ROM 窗口、程序坞和文件 App 测试自己开发的应用，并用快照和导出保留状态</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hans-nanjing-duli-kaifazhe-ipad-rom-duochuangkou-dock-wenjian-app-tubiaobao-kuaizhao-daochu-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>南京一位独立开发者如何在 iPad 上用 ALink Space 1.0.11 的 ROM 窗口、程序坞和文件 App 测试自己开发的应用，并用快照和导出保留状态</h1>
+<p><em>2026-12-19 · ALink Space 1.0.11 · iPhone 和 iPad · 简体中文</em></p>
+<p>南京一位独立开发者在做一款自己编写的阅读类 iOS 应用。每次改完界面，他都想看看应用在不同语言、不同地区格式下的样子，也想在一台干净的环境里从头走一遍首次启动流程。他不想为这些检查反复改动自己日常使用的 iPad 设置，于是在 iPad 上使用 <a href="https://alinkgram.com/zh/space/">ALink Space</a>（1.0.11 版，安装包从官网下载）。ALink Space 可以在一台 iPhone 或 iPad 里建立多个 ROM，每个 ROM 都像一台单独的“设备”，有自己的主屏幕、应用和数据。它不是虚拟机：ROM 里的应用直接在本机上原生运行。</p>
+
+<h2>在 iPad 上用窗口同时打开几个 ROM 里的应用</h2>
+<p>在 iPad 的大屏幕上，ROM 里的应用以窗口形式打开，可以同时使用多个。窗口可以移动、调整大小、最小化和缩放，窗口变化时应用会重新绘制。这样他可以把同一种语言的版本和一个改成其他语言的 ROM 并排查看，对照按钮文字是否被截断。程序坞里放着固定的应用、最近使用的应用和应用资源库。每个 ROM 还有自己的文件 App，侧边栏布局和系统的文件 App 相同，方便把测试用的文档放进对应的 ROM。</p>
+
+<h2>为每个 ROM 单独设置语言、地区和设备型号</h2>
+<p>每个 ROM 可以使用自己的语言和地区，即使和设备本身的设置不同；也可以单独设置时区、日期和时间，以及 ROM 显示的设备名称和型号。这些设置只作用于该 ROM 里的应用，不会改变设备本身的设置。开发者据此准备了几个 ROM：一个保持中文，一个改为英文，一个把日期调到活动开始的那一天，用来检查应用里按日期显示的内容。需要时还可以重置 ROM 的设备标识符。</p>
+
+<h2>安装自己的应用，并整理主屏幕</h2>
+<p>ALink Space 本身不提供任何应用。他把自己构建的未加密 ipa 通过“文件”导入，安装到指定的 ROM；也可以输入安装包地址，由 ALink Space 下载并安装。ROM 内的应用由应用内部签名，签名方式可选个人 Apple ID 自签、开发者证书或 TrollStore 三者之一。主屏幕上的图标可以随意摆放，包括留空；图标可以分组放进文件夹，也可以导入 .zip 格式的图标包来更换 ROM 里的图标。在 iPad 上编辑主屏幕时，每一步都可以撤销和重做。</p>
+
+<h2>快照与导出</h2>
+<p>在改动较大的版本之前，他会给 ROM 拍一个快照，出现问题时回到这个状态。整个 ROM 也可以导出为一个文件，用来备份或移到另一台设备。更多说明见官网的 <a href="https://alinkgram.com/zh/space/">ALink Space 产品页</a>。</p>
+
+<h2>iPhone 上的日常检查</h2>
+<p>出门在外时，他也会在 iPhone 上打开同一个 ROM 做快速检查。iPhone 和 iPad 上都支持自由排列主屏幕、文件夹和应用资源库，每个 ROM 也有自己的控制中心和通知。ROM 列表里每个 ROM 都是一台单独的设备，切换 ROM 不会影响其他 ROM 里的应用和数据。如果某个 ROM 需要通过代理访问测试服务器，可以为这个 ROM 单独设置 HTTP 或 SOCKS5 代理。</p>
+
+<h2>需要知道的限制</h2>
+<p>ALink Space 需要 iOS 15 或更高版本的 iPhone 或 iPad，窗口等 iPad 功能在 iPadOS 上提供；另外需要一种签名方式。并非所有应用都能正常运行，从 App Store 下载的加密应用无法运行。安装包必须是自己有权使用的，例如自己开发的应用。签名有效期等限制取决于所用的签名方式。ROM、应用及其数据都保留在设备上。</p>
+</article>
+<footer>
+<p>披露：我是开发者 Chao Zhang。</p>
+</footer>
+</body>
+</html>
