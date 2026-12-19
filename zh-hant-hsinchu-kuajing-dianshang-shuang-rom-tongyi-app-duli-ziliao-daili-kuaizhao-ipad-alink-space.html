@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新竹跨境電商營運如何在 iPhone 與 iPad 上用 ALink Space 1.0.11 以雙 ROM 分離同一個 App 的帳號與資料</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-hsinchu-kuajing-dianshang-shuang-rom-tongyi-app-duli-ziliao-daili-kuaizhao-ipad-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>新竹跨境電商營運如何在 iPhone 與 iPad 上用 ALink Space 1.0.11 以雙 ROM 分離同一個 App 的帳號與資料</h1>
+<p><em>2026-12-19 · ALink Space 1.0.11 · iPhone 與 iPad · 繁體中文</em></p>
+
+<p>在新竹經營跨境電商商店，日常工作常需要同時顧及台灣站與海外站的後台通知、客服回覆與行銷活動檢查。問題在於，許多 iOS 商店管理或社群操作 App 並不支援同時登入多組帳號，或是切換帳號後會混用快取、語言與地區設定。過去為了避免帳號資料互相干擾，往往得隨身攜帶兩支 iPhone，出差或在咖啡廳用 iPad 處理訂單時既占空間又不方便。</p>
+
+<h2>在同一台 iPhone 或 iPad 上建立彼此獨立的原生 ROM</h2>
+<p><a href="https://alinkgram.com/zh-hant/space/">ALink Space</a>（目前版本 1.0.11，支援 iOS 15 或以上版本的 iPhone 與 iPad）的做法，是在同一台裝置裡建立多個彼此隔離的 ROM。每建立一個新 ROM，就像擁有一台獨立裝置：它有自己的主畫面、自己安裝的 App 與獨立儲存空間，彼此資料完全分開。</p>
+<p>與傳統模擬環境不同，ALink Space 並不是虛擬機，也沒有模擬硬體，ROM 內的 iOS App 是直接在你的 iPhone 或 iPad 上原生執行。因此你可以把同一個商店管理 App 分別安裝到「台灣門市」與「海外站點」兩個 ROM 裡，兩份 App 各自保留登入狀態、通知與本機資料，不需要反覆登出再重新驗證。</p>
+
+<h2>每個 ROM 獨立調整語言、時區、虛擬位置與代理伺服器</h2>
+<p>跨境營運經常需要確認不同市場看到的活動時間、語系格式與在地內容。在 ALink Space 中，每個 ROM 都能單獨設定裝置參數，且只會套用到該 ROM 內的 App，不會改動主機本身系統設定：</p>
+<ul>
+<li><strong>裝置名稱與機型：</strong>為每個營運環境命名並指定回報的裝置機型。</li>
+<li><strong>語言與地區、時區與日期時間：</strong>例如在海外站 ROM 指定目標市場語系與當地時區，直接核對限時活動倒數是否正確。</li>
+<li><strong>虛擬位置與網路代理：</strong>在地圖上選定位置，或為單一 ROM 設定專屬的 HTTP／SOCKS5 代理伺服器，也能在需要時重設該 ROM 的裝置識別碼。</li>
+</ul>
+
+<h2>iPad 視窗多工、檔案 App 與快照匯出</h2>
+<p>回到辦公桌改用 iPad 時，ROM 內的 App 可以用視窗模式開啟，自由移動、縮放、最小化並同時操作多個視窗；底部 Dock 支援釘選常用 App、最近使用項目與 App 資料庫，每個 ROM 也內建與系統風格一致的獨立「檔案」App，方便整理各站點的素材與出貨報表。更實用的是快照與匯出功能：在大檔期促銷或更新 App 前先替 ROM 拍一份快照，一旦設定出錯就能還原；也能將整個 ROM 匯出成檔案備份，或移轉到另一台 iOS 裝置接續工作。</p>
+
+<h2>安裝方式與使用前須知</h2>
+<p>ALink Space 需從<a href="https://alinkgram.com/zh-hant/space/">官方網站下載安裝包</a>（ipa），再透過 TrollStore 安裝，或以自己的開發者帳號簽署後側載到裝置上。請注意，ALink Space 本身不提供任何第三方 App，使用者需自行透過「檔案」App 匯入或以網址下載自己有權使用的未加密 ipa 套件，並在 App 內選擇個人 Apple ID 自簽、開發者憑證或 TrollStore 完成簽署。若你需要的是把多個工作環境的資料明確切開，而非反覆切換帳號，這種原生 ROM 隔離架構能讓日常流程單純許多。</p>
+
+</article>
+<footer>
+<p>揭露：我是開發者 Chao Zhang。</p>
+</footer>
+</body>
+</html>

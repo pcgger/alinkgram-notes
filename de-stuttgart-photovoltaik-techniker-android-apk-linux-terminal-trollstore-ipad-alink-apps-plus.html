@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie ein Photovoltaik-Techniker in Stuttgart eigene Android-APKs und das Linux-Terminal auf iPad und iPhone mit ALink Apps+ 1.2.10 nutzt</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-stuttgart-photovoltaik-techniker-android-apk-linux-terminal-trollstore-ipad-alink-apps-plus.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Wie ein Photovoltaik-Techniker in Stuttgart eigene Android-APKs und das Linux-Terminal auf iPad und iPhone mit ALink Apps+ 1.2.10 nutzt</h1>
+<p><em>2026-12-19 · ALink Apps+ 1.2.10 · iPhone & iPad · Deutsch</em></p>
+
+<p>Im Kundendienst für gewerbliche Photovoltaikanlagen rund um Stuttgart gehören Wechselrichter-Diagnosen, Protokollprüfungen und Netzwerkmessungen auf dem Dach zum Alltag. Viele kleinere Hersteller liefern ihre Wartungs- und Ausleseprogramme ausschließlich als Android-APK-Datei aus, während für die Dokumentation, Baupläne und Kundenberichte im Betrieb iPads und iPhones im Einsatz sind. Zwei getrennte Mobilgeräte dauerhaft geladen mitzuführen, ist auf Leitern und in engen Technikräumen unpraktisch.</p>
+
+<h2>Eigene APK-Dateien und Linux-Terminal in einer App auf iPhone und iPad</h2>
+<p>Mit <a href="https://alinkgram.com/de/apps/plus/">ALink Apps+</a> (Version 1.2.10, ca. 552 MB, für iOS 15 oder neuer, erkennbar als eigenständige App mit violettem Symbol) lassen sich Android-Apps direkt aus den eigenen APK-Dateien auf dem iPhone und iPad installieren. Zusätzlich bringt die Anwendung ein Linux-Terminal mit. Für einen Servicetechniker bedeutet das: Das Android-Diagnoseprogramm des Wechselrichter-Herstellers läuft direkt auf dem Arbeits-iPad, und im integrierten Linux-Terminal lassen sich CSV-Exportdateien oder Log-Ausgaben unmittelbar vor Ort mit Kommandozeilen-Werkzeugen filtern.</p>
+
+<h2>Bedienung im Arbeitsalltag auf dem iPad</h2>
+<p>Gerade bei Tabellen, Schaltplänen und Diagnosewerten spielt die Darstellung auf dem größeren Bildschirm eine wichtige Rolle. ALink Apps+ unterstützt Vollbilddarstellung rund um Notch und Dynamic Island, die klassischen Android-Navigationstasten (Zurück, Start, Letzte Apps) am unteren Rand sowie die Wischgeste vom linken oder rechten Bildschirmrand zum Zurücknavigieren. Auf dem iPad passt sich die Anzeige an das Querformat und die Bildschirmgröße an. Über die gemeinsame Zwischenablage können Seriennummern, Fehlermeldungen oder IP-Adressen direkt zwischen iOS-Berichtsformularen und der Android-Diagnose-App kopiert werden. Außerdem lässt sich die Größe des Android-Speichers in den Einstellungen selbst anpassen, und Android-Apps können bei Bedarf auf die Kamera von iPhone oder iPad zugreifen — etwa zum Scannen von Typenschildern oder QR-Codes auf Modulen.</p>
+
+<h2>Installationswege und realistische Grenzen</h2>
+<p>Das Installationspaket stammt direkt von der offiziellen Website und wird nicht über den App Store verteilt. Auf der <a href="https://alinkgram.com/de/apps/plus/">ALink Apps+ Produktseite</a> sind die Installationswege klar beschrieben:</p>
+<ul>
+<li><strong>TrollStore (empfohlen für höchste Geschwindigkeit):</strong> Auf Geräten mit einer von TrollStore unterstützten iOS-Version werden Programme und Apps vor der Ausführung in den eigenen Code des Geräts übersetzt. Das sorgt für spürbar schnellere Ausführung, mehr nutzbaren Arbeitsspeicher und eine Installation ohne Ablaufdatum oder wiederkehrendes Signieren.</li>
+<li><strong>Signieren mit eigenem Apple-Entwicklerkonto:</strong> Wenn TrollStore auf dem vorhandenen iPhone oder iPad nicht verfügbar ist, kann die IPA-Datei mit einem eigenen Apple-Entwicklerkonto signiert werden. Dazu wird das Gerät (UDID) im Entwicklerkonto registriert, und für die verwendete App ID sollten die beiden Berechtigungen <em>Extended Virtual Addressing</em> und <em>Increased Memory Limit</em> aktiviert werden, bevor ein neues Provisioning Profile erzeugt wird. Die Signatur gilt ein Jahr; allerdings entfällt die Code-Übersetzung, weshalb Apps langsamer laufen als unter TrollStore.</li>
+<li><strong>Persönliche Apple-ID (Kompatibilitätsmodus):</strong> Eine Installation per Sideloading-Tool mit persönlicher Apple-ID ist technisch ebenfalls möglich, unterliegt jedoch spürbaren Einschränkungen: Die beiden genannten Speicher-Berechtigungen lassen sich dort nicht aktivieren, sodass Android-Apps im langsameren Kompatibilitätsmodus mit weniger Speicher laufen, große Apps instabiler sein können und die Signatur alle sieben Tage erneuert werden muss.</li>
+</ul>
+
+<h2>Datenhaltung und Praxis-Fazit</h2>
+<p>Programme, Dateien und App-Daten verbleiben lokal auf dem Gerät; Nutzungsstatistiken und Absturzberichte lassen sich in den Einstellungen jederzeit abschalten. Wer auf dem iPad oder iPhone gelegentlich eigene Android-Werkzeuge neben einem Linux-Terminal benötigt, sollte vorab prüfen, ob TrollStore oder ein eigenes Entwicklerkonto zur Verfügung steht, um die passende Leistungsklasse realistisch einzuplanen.</p>
+
+</article>
+<footer>
+<p>Hinweis: Ich bin der Entwickler, Chao Zhang.</p>
+</footer>
+</body>
+</html>
