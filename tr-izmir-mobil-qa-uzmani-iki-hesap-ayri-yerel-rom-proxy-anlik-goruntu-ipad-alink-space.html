@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İzmir'de bir mobil QA uzmanı ALink Space 1.0.11 ile aynı iOS uygulamasında iki hesabı ayrı yerel ROM'larda nasıl çalıştırıyor</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/tr-izmir-mobil-qa-uzmani-iki-hesap-ayri-yerel-rom-proxy-anlik-goruntu-ipad-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>İzmir'de bir mobil QA uzmanı ALink Space 1.0.11 ile aynı iOS uygulamasında iki hesabı ayrı yerel ROM'larda nasıl çalıştırıyor</h1>
+<p><em>2026-12-19 · ALink Space 1.0.11 · iPhone ve iPad · Türkçe</em></p>
+
+<p>İzmir'de mobil uygulamaların sürüm öncesi doğrulamasını yapan bir QA uzmanı, aynı iOS uygulamasını gün içinde iki farklı kullanıcı hesabıyla paralel olarak test etmek zorunda kalabiliyor: biri yerel Türkçe ayarlı müşteri hesabı, diğeri farklı saat dilimi ve ağ koşullarına sahip bir bölge hesabı. Sürekli çıkış yapıp önbellek temizlemek ya da cihazın ana ayarlarını değiştirmek yerine uzman, iPhone ve iPad (iOS 15 veya üzeri) için geliştirilen <a href="https://alinkgram.com/tr/space/">ALink Space</a> (sürüm 1.0.11) uygulamasını kullanıyor. ALink Space tek bir cihazda birden çok ROM oluşturur; her ROM kendi Ana Ekranı, kendi uygulamaları ve kendi verileriyle ayrı bir cihaz gibi davranır. Sanal makine ya da taklit edilen donanım yoktur: uygulamalar doğrudan iPhone veya iPad üzerinde yerel olarak çalışır.</p>
+
+<h2>Aynı uygulamayı iki ayrı hesapla veri karıştırmadan çalıştırma</h2>
+<p>Uzman, biri «TR-Sürüm» diğeri «Bölge-Test» adında iki ayrı ROM oluşturuyor ve kullanma hakkına sahip olduğu şifrelenmemiş .ipa paketini Dosyalar uygulamasından veya bir indirme adresinden her iki ROM'a ayrı ayrı yüklüyor. Her kopya kendi oturumunu, yerel veritabanını, bildirimlerini, Denetim Merkezi'ni ve Dosyalar uygulamasını bağımsız biçimde tutuyor. Böylece aynı uygulamanın iki kopyası arasında veri karışmıyor ve ana cihaz ayarları hiç değişmiyor.</p>
+
+<h2>ROM bazında cihaz modeli, dil, konum, proxy ve iPad pencereleri</h2>
+<p>Her ROM için ayrı cihaz adı ve modeli, dil ve bölge, saat dilimi, harita üzerinden sanal konum, HTTP veya SOCKS5 ağ proxy'si belirlenebiliyor; gerektiğinde cihaz tanımlayıcıları sıfırlanabiliyor. iPad üzerinde çalışırken ROM içindeki uygulamalar masaüstü benzeri pencerelerde açılıyor; pencereler taşınabiliyor, yeniden boyutlandırılabiliyor, küçültülüp büyütülebiliyor ve Dock ile Uygulama Arşivi tek ekranda düzenlenebiliyor. Bir hata yakalandığında uzman o ROM'un anlık görüntüsünü (snapshot) alıyor, test sonrasında önceki duruma geri dönüyor ya da ROM'un tamamını dışa aktararak başka bir test cihazına taşıyor. Tüm özelliklerin ve teknik gereksinimlerin ayrıntıları <a href="https://alinkgram.com/tr/space/">ALink Space 1.0.11 resmi sayfasında</a> yer alıyor.</p>
+
+<h2>Kurulum yöntemleri ve dürüst sınırlar</h2>
+<p>ALink Space paketi resmi siteden indirilir ve TrollStore ile doğrudan kurulabilir ya da kendi Apple geliştirici sertifikanız veya kişisel Apple ID'nizle imzalanıp yüklenebilir; kurulum tamamlandıktan sonra ROM içindeki uygulamalar uygulama içinde imzalanır. Sınırlar nettir: ALink Space kendi içinde uygulama sunmaz, yalnızca kullanma hakkınız olan şifrelenmemiş .ipa paketlerini yükleyebilirsiniz. App Store'dan indirilen şifreli uygulamalar çalışamaz ve bazı uygulamalar düzgün çalışmayabilir. Geçerlilik süresi ile diğer imzalama sınırları seçilen imzalama yöntemine bağlıdır. ROM'lar, uygulamalar ve veriler cihazda kalır; kullanım istatistikleri toplanmaz, yalnızca lisans doğrulaması için çevrimiçi bağlantı kurulur.</p>
+
+</article>
+<footer>
+<p>Açıklama: Uygulamanın geliştiricisiyim, Chao Zhang.</p>
+</footer>
+</body>
+</html>
