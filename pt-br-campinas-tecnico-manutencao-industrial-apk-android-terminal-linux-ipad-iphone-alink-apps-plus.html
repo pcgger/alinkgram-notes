@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como um técnico de manutenção industrial em Campinas usa APKs Android e terminal Linux no iPad e iPhone com o ALink Apps+</title>
+<meta name="description" content="Fluxo prático de campo em Campinas usando o ALink Apps+ 1.2.9 no iPhone e iPad para rodar APKs Android de inspeção e terminal Linux local, com métodos de instalação e limites reais.">
+<meta name="robots" content="index, follow">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 740px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.72; }
+h1 { font-size: 1.65rem; line-height: 1.3; }
+h2 { font-size: 1.2rem; margin-top: 1.7rem; }
+.meta { opacity: 0.72; font-size: 0.92rem; margin-bottom: 1.5rem; }
+.note { border-left: 3px solid currentColor; padding-left: 0.9rem; opacity: 0.85; font-size: 0.94rem; margin-top: 1.8rem; }
+a { word-break: break-word; }
+</style>
+</head>
+<body>
+<article>
+<h1>Como um técnico de manutenção industrial em Campinas usa APKs Android e terminal Linux no iPad e iPhone com o ALink Apps+</h1>
+<p class="meta">2026-12-18 · ALink Apps+ 1.2.9 · iPhone / iPad · Cenário prático</p>
+<p>Em rotinas de manutenção preventiva em plantas industriais na região de Campinas, é comum carregar um iPad para consultar diagramas elétricos e preencher relatórios, mas ainda depender de um aparelho secundário apenas porque o utilitário de leitura de sensores ou o aplicativo de ordens de serviço de um fornecedor existe somente em formato APK para Android. Para reunir essas ferramentas no mesmo equipamento, o <a href="https://alinkgram.com/pt-br/apps/plus/">ALink Apps+</a> (versão 1.2.9, cerca de 552 MB, para iOS 15 ou posterior) permite instalar aplicativos Android a partir dos seus próprios arquivos APK no iPhone e no iPad, junto com um terminal Linux integrado em um app independente de ícone roxo.</p>
+
+<h2>Uso prático no chão de fábrica: APK de inspeção e terminal Linux lado a lado</h2>
+<p>Durante uma inspeção de painéis, o técnico pode abrir o APK de diagnóstico de campo em tela cheia — a interface contorna o notch e a Dynamic Island mantendo a hora e os ícones de status do iOS no topo — e navegar com os botões Voltar, Início e Recentes na parte inferior ou pelo gesto de voltar deslizando pela borda esquerda ou direita. Quando precisa registrar o número de série de um inversor ou ler um código de barras na etiqueta do equipamento, o app Android consegue acessar a câmera do próprio iPhone ou iPad. No iPad, a tela se adapta ao formato maior e gira automaticamente quando gráficos ou tabelas horizontais exigem visualização em paisagem.</p>
+<p>Outro ponto útil em campo é a área de transferência compartilhada: dá para copiar um log de erro gerado no aplicativo Android e colar diretamente no terminal Linux incluído no mesmo app para filtrar linhas com scripts locais, ou colar o resumo no sistema de chamados do iOS. Nos Ajustes, também é possível definir manualmente o tamanho do armazenamento dedicado ao ambiente Android, o que ajuda quando o APK acumula catálogos técnicos ou bases offline maiores. Todos os seus programas, arquivos e dados dos apps permanecem no próprio dispositivo; estatísticas de uso e relatórios de falha podem ser desativados a qualquer momento em Configurações.</p>
+
+<h2>Como instalar e quais limites considerar antes de começar</h2>
+<p>O pacote do <a href="https://alinkgram.com/pt-br/apps/plus/">ALink Apps+</a> é distribuído diretamente no site oficial e oferece três caminhos de instalação usando o mesmo arquivo:</p>
+<ul>
+<li><strong>TrollStore (recomendado em versões compatíveis do iOS):</strong> baixe o pacote, abra no TrollStore pelo app Arquivos e instale. Como o dispositivo permite traduzir programas e apps para o código nativo enquanto rodam, o desempenho é sensivelmente mais rápido, há mais memória disponível para apps pesados e não existe expiração de assinatura. A limitação é funcionar apenas nas versões de iOS compatíveis com o TrollStore.</li>
+<li><strong>Assinatura com sua própria conta Apple Developer:</strong> funciona em qualquer iPhone ou iPad com iOS 15 ou posterior, com validade de um ano após registrar o UDID do aparelho na conta. Sem a tradução para código nativo, a execução é mais lenta do que via TrollStore. Para evitar o modo de compatibilidade reduzido, recomenda-se marcar <em>Extended Virtual Addressing</em> e <em>Increased Memory Limit</em> no App ID em <code>developer.apple.com</code> antes de gerar o perfil de provisionamento.</li>
+<li><strong>Apple ID pessoal (modo de compatibilidade):</strong> assinado com ferramenta de sideload, mas sem acesso aos dois recursos extras de memória acima. Os apps Android rodam mais devagar, com menos memória, apps grandes podem ficar menos estáveis e a assinatura expira a cada 7 dias, exigindo renovação periódica.</li>
+</ul>
+<p>Também vale notar que o ambiente Android exige uma licença ativada no próprio app (vinculada ao dispositivo). Testar seus APKs específicos antes de depender deles em campo é a forma mais segura de confirmar compatibilidade no seu modelo de iPhone ou iPad.</p>
+
+<p class="note"><strong>Divulgação:</strong> eu sou o desenvolvedor, Chao Zhang.</p>
+</article>
+</body>
+</html>
