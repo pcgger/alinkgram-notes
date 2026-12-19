@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie ein mobiler Softwaretester in München mit ALink Space 1.0.11 zwei Konten derselben iOS-App in getrennten nativen ROMs auf iPad und iPhone betreibt</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-muenchen-app-tester-zwei-konten-native-roms-proxy-schnappschuesse-ipad-alink-space.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Wie ein mobiler Softwaretester in München mit ALink Space 1.0.11 zwei Konten derselben iOS-App in getrennten nativen ROMs auf iPad und iPhone betreibt</h1>
+<p><em>2026-12-19 · ALink Space 1.0.11 · iPhone und iPad · Deutsch</em></p>
+
+<p>Wer in München als mobiler Softwaretester für internationale Kunden arbeitet, kennt ein wiederkehrendes Problem: Dieselbe iOS-App muss am selben Tag mit einem deutschen Testkonto und einem zweiten Konto aus einer anderen Region geprüft werden, ohne dass sich lokale Daten, Sitzungen oder Systemeinstellungen vermischen. Genau für solche Trennungen wurde <a href="https://alinkgram.com/de/space/">ALink Space</a> (Version 1.0.11 für iPhone und iPad ab iOS 15) entwickelt. Die App legt mehrere eigenständige ROMs auf einem Gerät an. Jedes ROM verhält sich wie ein eigenes Gerät mit eigenem Home-Bildschirm, eigenen Apps und getrennten Daten — ohne virtuelle Maschine und ohne emulierte Hardware, denn alle Apps laufen nativ direkt auf dem iPhone oder iPad.</p>
+
+<h2>Dieselbe App parallel in zwei ROMs mit getrennten Daten</h2>
+<p>Im Alltag richtet der Tester ein ROM für das europäische Produktiv-Testprofil und ein zweites ROM für ein regionales Staging-Profil ein. Beide ROMs enthalten dieselbe unverschlüsselte iOS-App, doch jede Kopie speichert ihre eigenen Anmeldedaten, Caches und Dateien in der jeweiligen Dateien-App des ROMs. Für jedes ROM lassen sich eigene Geräteeinstellungen festlegen, ohne die Haupteinstellungen des eigenen iPhone oder iPad zu verändern: Gerätename und angezeigtes Modell, Sprache und Region, Zeitzone samt Datum und Uhrzeit, ein virtueller Standort auf der Karte sowie ein eigener HTTP- oder SOCKS5-Proxy. Bei Bedarf lassen sich auch die Gerätekennungen eines ROMs zurücksetzen.</p>
+
+<h2>Fenster-Desktop auf dem iPad sowie Schnappschüsse und Export</h2>
+<p>Auf dem iPad unter iPadOS öffnet ein ROM seine Apps in verschiebbaren, skalierbaren und minimierbaren Fenstern mit eigenem Dock. So lassen sich im Testalltag eine App und die zugehörige Dateien-App nebeneinander anordnen. Besonders hilfreich vor einem größeren Funktions- oder Migrationstest sind Schnappschüsse: Vor dem Test wird der Zustand des ROMs gesichert, um später genau zu diesem Stand zurückzukehren. Alternativ kann ein komplettes ROM als Datei exportiert werden, um es zu sichern oder auf ein anderes Gerät zu übertragen.</p>
+
+<h2>Installation, Signierung und offene Einschränkungen</h2>
+<p>Das Installationspaket von ALink Space 1.0.11 wird direkt über die <a href="https://alinkgram.com/de/space/">offizielle ALink-Space-Seite</a> geladen. Es steht ein gemeinsames Paket für drei Installationswege bereit: Direktinstallation über TrollStore, Signierung mit einem eigenen Apple-Entwicklerzertifikat oder Selbstsignierung mit einer persönlichen Apple-ID. Eigene unverschlüsselte .ipa-Pakete, für die Nutzungsrechte bestehen, werden anschließend aus der Dateien-App oder per URL in ein ROM installiert; ALink Space selbst liefert keine Apps mit. Wichtig ist eine realistische Erwartungshaltung: Nicht jede App funktioniert fehlerfrei, verschlüsselte Apps aus dem App Store lassen sich nicht ausführen, und Gültigkeitsdauer sowie Signierungsgrenzen richten sich stets nach der gewählten Signierungsmethode.</p>
+
+</article>
+<footer>
+<p>Hinweis: Ich bin der Entwickler, Chao Zhang.</p>
+</footer>
+</body>
+</html>
