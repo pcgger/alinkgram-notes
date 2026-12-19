@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comment un ingénieur électrotechnique à Nantes exécute un APK Android interne et un terminal Linux sur iPhone et iPad avec ALink Apps+ 1.2.10</title>
+<meta name="description" content="Scénario terrain sur iPhone et iPad avec ALink Apps+ 1.2.10 : exécuter un APK Android et un terminal Linux, installation via TrollStore ou compte développeur Apple.">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fr-nantes-ingenieur-electrotechnique-apk-android-terminal-linux-trollstore-ipad-iphone-alink-apps-plus.html">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.75; color: #1f2937; max-width: 760px; margin: 0 auto; padding: 28px 18px 64px; background: #fff; }
+  h1 { font-size: 1.75rem; line-height: 1.3; margin-bottom: 0.75rem; color: #111827; }
+  h2 { font-size: 1.25rem; margin-top: 1.8rem; margin-bottom: 0.5rem; color: #111827; }
+  p { margin: 0.85rem 0; }
+  ul { padding-left: 1.3rem; }
+  li { margin: 0.45rem 0; }
+  a { color: #1d4ed8; }
+  .note { background: #f3f4f6; border-left: 4px solid #374151; padding: 12px 14px; margin: 1.2rem 0; font-size: 0.95rem; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.9rem; color: #4b5563; }
+</style>
+</head>
+<body>
+<article>
+<h1>Comment un ingénieur électrotechnique à Nantes exécute un APK Android interne et un terminal Linux sur iPhone et iPad avec ALink Apps+ 1.2.10</h1>
+<p class="note"><strong>Mention :</strong> je suis le développeur, Chao Zhang.</p>
+
+<p>Lors des interventions sur des armoires de commande et des variateurs industriels autour de Nantes, beaucoup d’utilitaires de diagnostic constructeurs ne sont distribués que sous forme de fichiers APK Android. Pour un technicien dont l’équipement quotidien repose sur un iPhone et un iPad, transporter un second téléphone uniquement pour lire des journaux de défaut ou exécuter quelques scripts réseau alourdit vite la sacoche d’intervention.</p>
+
+<p><a href="https://alinkgram.com/fr/apps/plus/">ALink Apps+</a> (version 1.2.10, paquet d’environ 552 Mo, compatible iOS 15 ou version ultérieure) répond à ce besoin précis : c’est l’édition d’ALink Apps publiée directement sur le site officiel, reconnaissable à son icône violette distincte. Elle permet d’installer des applications Android à partir de vos propres fichiers APK sur iPhone et iPad, tout en intégrant un terminal Linux dans la même application.</p>
+
+<h2>Un scénario concret : APK de terrain et terminal Linux côte à côte</h2>
+<p>Sur site, l’ingénieur importe son fichier APK de lecture de capteurs directement dans ALink Apps+. Grâce à l’affichage plein écran qui s’adapte autour de l’encoche ou de la Dynamic Island, l’interface Android reste lisible. Les touches de navigation Android (Retour, Accueil, Applications récentes) et le geste de retour depuis les bords gauche ou droit rendent l’usage familier, tandis que sur iPad l’affichage s’adapte au grand écran avec rotation automatique en mode paysage.</p>
+
+<p>Lorsque l’utilitaire Android génère un export texte ou une capture de trame, le presse-papiers partagé entre iOS et Android permet de copier un extrait et de le coller dans le terminal Linux intégré pour filtrer les lignes avec des outils classiques en ligne de commande. L’application Android peut également accéder aux appareils photo de l’iPhone ou de l’iPad pour scanner un code QR sur une plaque signalétique. Si les paquets et données prennent de la place, la taille du stockage Android est réglable dans les Réglages.</p>
+
+<h2>Méthodes d’installation et performances</h2>
+<p>Le paquet <code>.ipa</code> se télécharge depuis la page officielle d’<a href="https://alinkgram.com/fr/apps/plus/">ALink Apps+</a> et fonctionne selon trois méthodes d’installation sur un appareil sous iOS 15 ou ultérieur :</p>
+<ul>
+  <li><strong>TrollStore :</strong> sur les appareils compatibles permettant la génération de code à l’exécution, les programmes et applications sont traduits dans le code propre de l’appareil, ce qui procure une exécution nettement plus rapide.</li>
+  <li><strong>Compte développeur Apple :</strong> lorsque TrollStore n’est pas disponible sur l’appareil, il est possible de signer et d’installer le même paquet avec son propre compte développeur Apple ; les applications Android et le terminal Linux restent fonctionnels.</li>
+  <li><strong>Apple ID personnel :</strong> le même paquet peut aussi être signé avec un Apple ID personnel, selon les règles de validité habituelles de signature.</li>
+</ul>
+
+<h2>Limites et confidentialité à connaître avant de commencer</h2>
+<p>ALink Apps+ n’est pas distribuée sur l’App Store et ne fournit pas de fichiers APK : vous devez disposer de vos propres fichiers APK autorisés. Les fichiers, programmes et données des applications restent sur l’appareil ; les statistiques d’utilisation et rapports d’incident peuvent être désactivés dans Paramètres et n’incluent pas ce que vous saisissez ni vos noms de fichiers. La plateforme Android nécessite une licence à obtenir dans l’application ou à activer avec un code d’activation (l’application contacte uniquement <code>license-plus.alinkgram.com</code> pour l’activation, le renouvellement ou le transfert de cette licence, sans créer de compte). Comme toujours avec des outils mobiles hors magasin officiel, testez vos APK métiers avant une intervention critique.</p>
+</article>
+<footer>
+<p><a href="./index.html">All notes</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Com una analista de QA a Girona executa dos comptes de la mateixa app d’iOS en dues ROM natives a l’iPad i l’iPhone amb ALink Space 1.0.10</title>
+<meta name="description" content="Com provar dos comptes de la mateixa app d’iOS en dues ROM natives a l’iPad i l’iPhone amb ALink Space 1.0.10, ajustos per ROM, proxy i instantànies.">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ca-girona-analista-qa-dos-rom-natius-mateixa-app-proxi-instantanies-ipad-iphone-alink-space.html">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.75; color: #1f2937; max-width: 760px; margin: 0 auto; padding: 28px 18px 64px; background: #fff; }
+  h1 { font-size: 1.75rem; line-height: 1.3; margin-bottom: 0.75rem; color: #111827; }
+  h2 { font-size: 1.25rem; margin-top: 1.8rem; margin-bottom: 0.5rem; color: #111827; }
+  p { margin: 0.85rem 0; }
+  ul { padding-left: 1.3rem; }
+  li { margin: 0.45rem 0; }
+  a { color: #1d4ed8; }
+  .note { background: #f3f4f6; border-left: 4px solid #374151; padding: 12px 14px; margin: 1.2rem 0; font-size: 0.95rem; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.9rem; color: #4b5563; }
+</style>
+</head>
+<body>
+<article>
+<h1>Com una analista de QA a Girona executa dos comptes de la mateixa app d’iOS en dues ROM natives a l’iPad i l’iPhone amb ALink Space 1.0.10</h1>
+<p class="note"><strong>Avís:</strong> en soc el desenvolupador, Chao Zhang.</p>
+
+<p>En proves d’aplicacions mòbils per a comerç electrònic i serveis locals a Girona, un problema habitual és haver de comprovar la mateixa aplicació d’iOS amb dos perfils completament separats: per exemple, un compte de comprador en un fus horari europeu i un compte de revisió configurat per a un altre mercat, amb un servidor intermediari de proves diferent. Tancar sessió i tornar a iniciar-la contínuament barreja memòries cau i fa perdre l’estat exacte d’un error reproduït.</p>
+
+<p><a href="https://alinkgram.com/ca/space/">ALink Space</a> (versió 1.0.10, per a iOS 15 o posterior a iPhone i iPad) aborda aquest flux de treball executant aplicacions d’iOS dins de ROM independents. Cada ROM funciona com un dispositiu separat dins del mateix terminal, amb la seva pròpia pantalla d’inici, les seves aplicacions i les seves dades aïllades. No és una màquina virtual ni emula maquinari: les aplicacions s’executen de manera nativa directament a l’iPhone o a l’iPad.</p>
+
+<h2>Dues còpies de la mateixa app, dades i ajustos separats</h2>
+<p>En el dia a dia de QA, l’analista crea dues ROM a l’iPad: una ROM «Producció-EU» i una ROM «Staging-Proves». Instal·la el mateix paquet <code>.ipa</code> de l’aplicació que té dret a provar a totes dues ROM. Cada còpia conserva els seus propis fitxers, sessions i preferències sense interferir amb l’altra.</p>
+
+<p>Cada ROM disposa dels seus propis ajustos de dispositiu: model de dispositiu, idioma, fus horari, ubicació i servidor intermediari (proxy). Aquests ajustos només afecten les aplicacions que s’executen dins d’aquella ROM concreta i no modifiquen la configuració general de l’iPhone ni de l’iPad. Així es pot validar el comportament regional d’una pantalla de pagament o d’un calendari de lliurament sense alterar l’hora ni la xarxa del dispositiu principal.</p>
+
+<h2>Instantànies i exportació per a proves repetibles</h2>
+<p>Abans d’executar una bateria de proves destructives —com esborrar dades locals o forçar una migració de versió—, l’analista fa una instantània de la ROM. Si cal repetir el cas des del punt inicial, hi torna en pocs segons. També pot exportar una ROM sencera a un fitxer per guardar-ne una còpia de seguretat o traslladar el mateix entorn preparat a un altre iPhone o iPad.</p>
+
+<h2>Instal·lació i limitacions que cal tenir presents</h2>
+<p>El paquet <code>.ipa</code> d’<a href="https://alinkgram.com/ca/space/">ALink Space</a> es baixa directament des del lloc web oficial i s’instal·la mitjançant TrollStore o signant-lo al dispositiu amb el vostre propi compte de desenvolupador Apple, certificat o Apple ID personal. Abans d’adoptar-lo en un entorn de treball, convé tenir clars els seus límits:</p>
+<ul>
+  <li>ALink Space no proporciona cap aplicació; cada <code>.ipa</code> que instal·leu ha de ser propi, de codi obert permès o autoritzat pel titular.</li>
+  <li>Les regles i la vigència de la signatura depenen del mètode que utilitzeu (TrollStore, certificat o Apple ID).</li>
+  <li>Per les limitacions d’iOS i de cada aplicació, no es pot garantir que totes les apps funcionin en tots els casos; convé fer còpies de seguretat amb instantànies i exportació de ROM.</li>
+  <li>Algunes funcions requereixen una llicència vinculada al dispositiu.</li>
+</ul>
+</article>
+<footer>
+<p><a href="./index.html">All notes</a></p>
+</footer>
+</body>
+</html>
