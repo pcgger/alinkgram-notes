@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une dentellière au Puy-en-Velay utilise deux ROM sur son iPad avec ALink Space 1.0.11 : la même app open source de fiches de motifs pour ses propres créations et pour les commandes, données séparées, langue et fuseau horaire, fenêtres et instantanés</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fr-dentelliere-au-puy-en-velay-deux-rom-sur-ipad-alink-space-meme-app-open-source-fiches-motifs-commandes-donnees-separees-langue-fuseau-horaire-fenetres-instantanes.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Une dentellière au Puy-en-Velay utilise deux ROM sur son iPad avec ALink Space 1.0.11 : la même app open source de fiches de motifs pour ses propres créations et pour les commandes, données séparées, langue et fuseau horaire, fenêtres et instantanés</h1>
+<p><em>2026-12-20 · ALink Space 1.0.11 · iPhone et iPad · Français</em></p>
+<p>Au Puy-en-Velay, une dentellière tient un petit atelier où elle crée ses propres pièces et accepte aussi des commandes de particuliers. Pour noter ses motifs, ses fils et l’avancement de chaque ouvrage, elle utilise une app open source de fiches, installée à partir d’un paquet non chiffré qu’elle a le droit d’utiliser. Les fiches de ses créations personnelles et celles des commandes se retrouvaient pourtant dans la même liste, et elle devait sans cesse trier. Avec <a href="https://alinkgram.com/fr/space/">ALink Space</a> sur son iPad, elle a réparti les deux usages dans deux ROM. La version actuelle est la 1.0.11 et demande iOS 15 ou une version ultérieure.</p>
+
+<h2>Chaque ROM est un appareil à part</h2>
+<p>Créer une nouvelle ROM revient à recevoir un nouvel appareil : son propre écran d’accueil, ses propres apps et ses propres données, séparés des autres. ALink Space n’est pas une machine virtuelle : il n’y a ni machine virtuelle ni matériel émulé, et les apps d’une ROM s’exécutent directement sur l’iPhone ou l’iPad. Chaque ROM garde ses apps et ses données ; si la même app est placée dans plusieurs ROM, chaque copie conserve ses propres données.</p>
+<p>La dentellière a donc installé la même app de fiches dans deux ROM. Dans la première, elle range ses motifs personnels et ses essais de fils. Dans la seconde, elle suit les commandes, avec les mesures et les délais de chaque client. Les deux copies ne mélangent pas leurs données, et elle sait toujours dans quel contexte elle travaille en regardant simplement quelle ROM est ouverte.</p>
+
+<h2>Des réglages propres à chaque ROM</h2>
+<p>Chaque ROM possède ses propres réglages d’appareil, qui ne s’appliquent qu’aux apps de cette ROM ; les réglages de l’iPad lui-même ne changent pas. On peut nommer la ROM et choisir le modèle qu’elle affiche, lui donner sa propre langue et sa propre région, et régler un fuseau horaire, une date et une heure pour elle seule. Une position virtuelle peut être choisie sur la carte, et un proxy HTTP ou SOCKS5 peut être défini pour la ROM. Il est aussi possible de donner à la ROM un nouvel ensemble d’identifiants d’appareil.</p>
+<p>Pour elle, l’usage le plus simple est le nom et la langue : une ROM s’appelle « Atelier » et reste en français, tandis que la ROM des commandes peut être réglée dans une autre langue lorsqu’elle prépare une fiche destinée à un client étranger, sans toucher à la langue de l’iPad.</p>
+
+<h2>Sur iPad, des fenêtres</h2>
+<p>Sur le grand écran de l’iPad, les apps d’une ROM s’ouvrent dans des fenêtres, ce qui permet d’en utiliser plusieurs à la fois. Les fenêtres se déplacent, se redimensionnent, se réduisent et se zooment, et l’app se redessine quand la fenêtre change. Le Dock contient les apps épinglées, les apps utilisées récemment et la bibliothèque d’apps. Chaque ROM possède aussi sa propre app Fichiers, avec la même barre latérale que l’app Fichiers du système. Elle peut ainsi garder la fiche d’un motif ouverte à côté d’une photo de l’ouvrage en cours.</p>
+
+<h2>Instantanés et export</h2>
+<p>Un instantané d’une ROM permet d’y revenir plus tard si besoin. Une ROM entière peut aussi être exportée dans un fichier, pour la sauvegarder ou la déplacer vers un autre appareil. Avant une série de modifications dans les fiches de commandes, elle prend un instantané de cette ROM ; si une modification ne lui convient pas, elle peut revenir à l’état précédent.</p>
+
+<h2>Installation et limites</h2>
+<p>Le paquet d’ALink Space se télécharge depuis le site officiel. Il s’installe tel quel avec TrollStore, ou se signe avec un Apple ID personnel ou un certificat de développeur ; les limites, comme la durée de validité, suivent les règles de la méthode de signature choisie. ALink Space ne fournit aucune app. On peut importer un fichier .ipa depuis Fichiers ou l’installer depuis une URL, et les apps sont signées dans l’app elle-même, par auto-signature avec un Apple ID personnel, avec un certificat de développeur ou avec TrollStore.</p>
+<p>Toutes les apps ne fonctionnent pas correctement. Les apps chiffrées téléchargées depuis l’App Store ne peuvent pas s’exécuter. Les fonctions propres à l’iPad, comme les fenêtres, sont disponibles sur iPadOS. Certaines fonctions nécessitent une licence liée à l’appareil. Plus de détails sur la <a href="https://alinkgram.com/fr/space/">page officielle d’ALink Space</a>.</p>
+<p>Divulgation : je suis le développeur, Chao Zhang.</p>
+</article>
+<footer>
+<p>Divulgation : je suis le développeur, Chao Zhang.</p>
+</footer>
+</body>
+</html>
