@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>扬州一位社区阅览室志愿者在 iPhone 和 iPad 上用 ALinkgram 把活动照片和讲座录像存到家里的 NAS：指定聊天自动保存、内置 Tailscale、从 NAS 流式播放、批量下载与聊天导出</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hans-yangzhou-shequ-yuelanshi-zhiyuanzhe-nas-neijian-tailscale-zidong-baocun-liushi-bofang-piliang-xiazai-liaotian-daochu-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>扬州一位社区阅览室志愿者在 iPhone 和 iPad 上用 ALinkgram 把活动照片和讲座录像存到家里的 NAS：指定聊天自动保存、内置 Tailscale、从 NAS 流式播放、批量下载与聊天导出</h1>
+<p><em>2026-12-19 · ALinkgram · iPhone 和 iPad · 简体中文</em></p>
+<p>扬州有一位社区阅览室的志愿者，负责记录每周的读书会、亲子绘本时间和每月一次的社区讲座。活动结束后，大家会把照片和录像发到阅览室的 Telegram 群里，有时还有讲者提供的讲义文件。一年下来，群里积累了大量图片和视频，手机存储越来越紧，而她希望这些资料能长期留在自己家里的存储上，方便以后做年终回顾。她在 iPhone 和 iPad 上使用 <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram</a>。ALinkgram 是面向 iPhone 和 iPad 的非官方第三方 Telegram 客户端，与 Telegram 无关联。</p>
+
+<h2>把阅览室的群设为自动保存</h2>
+<p>ALinkgram 可以连接 NAS，支持 WebDAV 和 SMB，也接受自签名证书。她家里的 NAS 用的是自签名证书，这一点对她很重要。可以把某一条消息或整个聊天一键保存到 NAS，也可以把 NAS 设为默认存储，按聊天和月份归档。对于阅览室的群，她更在意之后还会不断出现的新内容，所以使用了“指定聊天的新照片、视频和文件自动保存”。设置以后，群里新发的照片、讲座录像和讲义会自动存到 NAS 上，按聊天和月份分开，她不用每次手动挑。</p>
+<p>多个 NAS 属于 ALinkgram Pro 的功能。她目前只用一台家里的 NAS，按聊天和月份归档已经够用。</p>
+
+<h2>在外面也能连回家里的 NAS</h2>
+<p>志愿者不一定在家。阅览室在社区中心，有时她在那里整理上周的活动记录。ALinkgram 内置 Tailscale，在外也能连回家中的 NAS，不需要另外安装 App。内置 Tailscale 属于 ALinkgram Pro 的功能。</p>
+<p>如果 NAS 连不上，官网的常见问题里给出的检查方向是：确认手机和 NAS 在同一网络，并确认 ALinkgram 已获得“本地网络”权限；不在同一网络时，可以用 Tailscale。她把这几项记在阅览室的工作笔记里，遇到连接问题时按顺序检查。</p>
+
+<h2>录像直接从 NAS 播放</h2>
+<p>保存到 NAS 的视频可以直接从 NAS 流式播放，边下载边播放。这样回顾某一次讲座时，她不必先把整段录像下载回手机。ALinkgram 的视频播放器支持边下载边播放、倍速、外挂字幕、画中画和 DLNA 投屏。讲座录像如果附带了字幕文件，可以加载外挂字幕；需要放给阅览室的其他人看时，可以用 DLNA 投到支持的电视上。</p>
+<p>在 iPad 上可以使用分栏显示，一边是聊天列表，一边是正在看的内容，整理活动记录时来回切换更方便。</p>
+
+<h2>年终整理：批量下载与聊天导出</h2>
+<p>到了年底，她要为社区做一份活动回顾。批量下载可以按类型和日期一次下载多年的文件，比如只取某一季度的视频，或者只取讲义文件。聊天导出可以把一个聊天导出为网页，包含照片、视频和文件，可以存到 NAS 或分享到其他地方。她把读书会群导出成网页存到 NAS，作为这一年的完整记录，和按月份自动归档的文件放在一起。</p>
+<p>如果某次活动的通知是拍下来的纸质海报，图片文字搜索可以在截图、海报和拍摄的表格里查找文字，识别在手机上完成。她用活动名称里的关键词找到那张海报，再核对日期。</p>
+
+<h2>使用前需要知道的</h2>
+<p>ALinkgram 用自己的 Telegram 账号登录，聊天与官方 App 保持同步。部分高级功能属于 ALinkgram Pro：Short Video Mode（短视频模式）、无限 AI、自动广告检测、关键词提醒、多个 NAS 和内置 Tailscale 都属于 Pro。功能说明见 <a href="https://alinkgram.com/zh/#features">ALinkgram 功能介绍</a>，视频播放器、批量下载等见 <a href="https://alinkgram.com/zh/#more">更多功能</a>。有问题可以在 <a href="https://t.me/ALinkgram_chat">Telegram 上的 ALinkgram 聊天群</a>里提问。</p>
+</article>
+<footer>
+<p>说明：ALinkgram 是面向 iPhone 和 iPad 的非官方第三方 Telegram 客户端，与 Telegram 无关联。披露：我是开发者 Chao Zhang。</p>
+</footer>
+</body>
+</html>
