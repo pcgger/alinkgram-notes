@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小樽のガラス工房の店長が Telegram の注文グループで受け取った写真や動画を NAS に保管する：ALinkgram を iPhone と iPad で使い、WebDAV と SMB、自動保存、内蔵 Tailscale、NAS からのストリーミング再生、チャットのウェブページ書き出し、一括ダウンロードを活用する</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-otaru-garasu-kobo-no-tencho-ga-telegram-no-chuumon-group-de-uketotta-shashin-to-douga-wo-nas-ni-hokan-webdav-smb-jidou-hozon-naizou-tailscale-nas-kara-no-streaming-saisei-chatto-no-web-page-export-ikkatsu-download-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>小樽のガラス工房の店長が Telegram の注文グループで受け取った写真や動画を NAS に保管する：ALinkgram を iPhone と iPad で使い、WebDAV と SMB、自動保存、内蔵 Tailscale、NAS からのストリーミング再生、チャットのウェブページ書き出し、一括ダウンロードを活用する</h1>
+<p><em>2026-12-20 · ALinkgram · iPhone と iPad · 日本語</em></p>
+<p>小樽で吹きガラスの器やランプシェードを作る小さな工房では、名入れの注文や修復の相談を Telegram のグループと個人チャットで受けています。お客様は、贈りたい相手の名前を書いたメモ、割れた器の写真、以前に買った品の動画などを送ってきます。作品の色合いや傷の位置をあとから確認できるよう、こうした写真や動画は工房の NAS に残しておきたいところです。店長は iPhone と iPad で <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram</a> を使い、受け取ったファイルの保管をまとめています。ALinkgram は iPhone と iPad 向けの非公式サードパーティ製 Telegram クライアントで、Telegram とは関係ありません。</p>
+
+<h2>WebDAV と SMB で NAS につなぐ</h2>
+<p>ALinkgram は WebDAV と SMB に対応しており、自己署名証明書の NAS にも接続できます。店長は工房の奥に置いた NAS を SMB で登録し、注文に関するチャットの保存先にしました。接続の設定は最初に一度行えば、そのあとは普段のチャット画面から保存できます。</p>
+<p>ALinkgram では、メッセージひとつ、またはチャット全体をワンタップで NAS に保存できます。NAS を既定の保存先にすると、ファイルはチャットごと、月ごとに整理されて保存されます。店長は「名入れ注文」「修復相談」のチャットをそれぞれ別の場所に残し、月ごとに見返せるようにしています。</p>
+
+<h2>選んだチャットの新しいファイルを自動で保存する</h2>
+<p>選んだチャットに新しく届いた写真、動画、ファイルは、自動で NAS に保存するよう設定できます。店長は名入れ注文のグループを自動保存の対象にしました。お客様が名前のメモや器の写真を送ると、手で保存しなくても NAS に残ります。</p>
+<p>自動保存は、忙しい日に保存を忘れるのを防ぐためのものです。ただし、保存されたファイルの中身は店長が自分で確認します。関係のない画像が届いた場合は、NAS 側で整理しています。</p>
+
+<h2>内蔵 Tailscale で外出先から工房の NAS へ</h2>
+<p>ALinkgram には Tailscale が内蔵されており、別のアプリを入れなくても外出先から工房の NAS に届きます。店長は週末に市場の催事へ出店することがあり、その場でお客様から「前に頼んだ品と同じ色にできるか」と聞かれることがあります。iPad から NAS に保存した過去の写真を開き、色を見比べて答えます。</p>
+<p>NAS につながらないときは、スマートフォンと NAS が同じネットワークにあるか、ALinkgram にローカルネットワークへのアクセスが許可されているか、外出先なら Tailscale の接続を確認するよう案内されています。複数の NAS を使う機能は ALinkgram Pro に含まれます。内蔵 Tailscale も ALinkgram Pro の機能です。</p>
+
+<h2>NAS に保存した動画をそのまま再生する</h2>
+<p>保存した動画は NAS から直接ストリーミング再生でき、読み込みながら再生されます。修復の相談で届いた、器を回しながら撮った動画は容量が大きくなりがちです。店長は iPad に全部をダウンロードせずに、NAS から再生して傷の位置を確かめます。</p>
+<p>ALinkgram の動画プレーヤーは、ダウンロードしながらの再生、再生速度の変更、外部字幕、ピクチャ・イン・ピクチャ、DLNA でのキャストに対応しています。工房の大きな画面で作業の様子を見せるときは、DLNA でテレビに映すこともあります。</p>
+
+<h2>チャットをウェブページとして書き出す</h2>
+<p>チャットは、写真、動画、ファイルを含めてウェブページとして書き出せます。書き出したページは NAS や、共有したい場所に置けます。店長は、大きな名入れの注文が終わったときに、やり取りと写真をまとめてウェブページにし、NAS の注文フォルダーに保管しています。あとで同じお客様から追加の注文があったとき、以前の内容をブラウザで読み返せます。</p>
+
+<h2>種類と日付でまとめてダウンロードする</h2>
+<p>ALinkgram では、何年分ものファイルを種類と日付でまとめてダウンロードできます。工房を開いた頃のチャットに残っている作品写真を整理するとき、店長は写真だけを期間で絞って取り出し、NAS に移しました。「Saved」タブでは、フォルダー内の写真や動画を全画面で見られ、添付ファイルの種類ごとに書き出すこともできます。</p>
+
+<h2>使う前に知っておきたいこと</h2>
+<p>ログインには自分の Telegram アカウントを使い、チャットは公式アプリと同期されます。一部の高度な機能は ALinkgram Pro に含まれます。具体的には、ショート動画モード、無制限の AI、自動広告検出、キーワードアラート、複数の NAS、内蔵 Tailscale です。ALinkgram は iPhone と iPad 向けです。</p>
+<p>NAS と Tailscale の説明は <a href="https://alinkgram.com/ja/#features">ALinkgram の機能紹介</a> に、動画プレーヤーや一括ダウンロードの説明は <a href="https://alinkgram.com/ja/#more">ALinkgram のその他の機能</a> にあります。ALinkgram は <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store の ALinkgram ページ</a> から入手でき、質問は <a href="https://t.me/ALinkgram_chat">Telegram の ALinkgram チャット</a> で受け付けています。</p>
+<p>ALinkgram は iPhone と iPad 向けの非公式サードパーティ製 Telegram クライアントで、Telegram とは関係ありません。開示：私は開発者の Chao Zhang です。</p>
+</article>
+<footer>
+<p>ALinkgram は iPhone と iPad 向けの非公式サードパーティ製 Telegram クライアントで、Telegram とは関係ありません。開示：私は開発者の Chao Zhang です。 <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a> · <a href="https://alinkgram.com/ja/#features">機能紹介</a> · <a href="https://t.me/ALinkgram_chat">Telegram チャット</a></p>
+</footer>
+</body>
+</html>
