@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un facteur d’orgues à Colmar utilise deux ROM sur son iPad avec ALink Space 1.0.11 : la même app open source de relevés pour la restauration d’un orgue et pour les visites guidées, données séparées, apps en fenêtres, langue par ROM, instantanés et export</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fr-facteur-dorgues-a-colmar-deux-rom-sur-lipad-avec-alink-space-meme-app-open-source-de-releves-pour-la-restauration-et-pour-les-visites-donnees-separees-fenetres-langue-instantanes-export.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Un facteur d’orgues à Colmar utilise deux ROM sur son iPad avec ALink Space 1.0.11 : la même app open source de relevés pour la restauration d’un orgue et pour les visites guidées, données séparées, apps en fenêtres, langue par ROM, instantanés et export</h1>
+<p><em>2026-12-20 · ALink Space 1.0.11 · iPhone et iPad · Français</em></p>
+<p>À Colmar, un facteur d’orgues restaure des instruments anciens dans des églises de la région. Il note sur son iPad l’état des tuyaux, les mesures et les pièces à remplacer, dans une app de relevés open source installée à partir d’un paquet non chiffré qu’il a le droit d’utiliser. Le week-end, il accompagne aussi des visites guidées et se sert de la même app pour préparer les fiches destinées aux visiteurs. Les relevés techniques et les fiches de visite finissaient par se mélanger. Avec <a href="https://alinkgram.com/fr/space/">ALink Space</a> sur l’iPad, il sépare ces deux usages dans deux ROM. La version actuelle est la 1.0.11 et demande iOS 15 ou une version ultérieure.</p>
+
+<h2>Chaque ROM est un appareil à part entière</h2>
+<p>Selon la page officielle, ALink Space exécute des apps iOS sur l’iPhone et l’iPad dans des ROM. Chaque ROM est un appareil distinct, avec son propre écran d’accueil, ses apps et ses données. Ce n’est pas une machine virtuelle : les apps tournent en natif sur l’appareil.</p>
+<p>Le facteur d’orgues crée une ROM pour la restauration et une ROM pour les visites. Il place la même app de relevés dans les deux ROM. Chaque ROM a ses propres apps et ses propres données : quand la même app est placée dans plusieurs ROM, chaque copie garde ses données. Les mesures d’un tuyau n’apparaissent donc pas dans la ROM des visites, et les fiches destinées aux visiteurs ne se retrouvent pas au milieu des relevés de chantier.</p>
+
+<h2>Sur iPad, les apps s’ouvrent dans des fenêtres</h2>
+<p>Sur iPad, les apps d’une ROM s’ouvrent dans des fenêtres, ce qui permet d’en utiliser plusieurs à la fois. On peut déplacer, redimensionner, réduire et agrandir les fenêtres, et l’app se redessine au fil des changements. Ces fonctions iPad sont sous iPadOS.</p>
+<p>Dans la ROM de restauration, il ouvre côte à côte l’app de relevés et une app de consultation de photos de l’instrument. Le Dock contient les apps épinglées, les apps récentes et la Bibliothèque d’apps. Chaque ROM a aussi sa propre app Fichiers, avec la même barre latérale que l’app Fichiers du système.</p>
+
+<h2>Langue, nom et autres réglages propres à chaque ROM</h2>
+<p>Chaque ROM a ses propres réglages d’appareil, qui ne s’appliquent qu’aux apps de cette ROM ; les réglages de l’iPad lui-même ne changent pas. On peut nommer la ROM et choisir le modèle qu’elle affiche. Chaque ROM utilise sa propre langue et sa propre région, même si elles diffèrent de celles de l’appareil.</p>
+<p>Il nomme ses ROM « Restauration » et « Visites ». Pour les visites, qui accueillent parfois des groupes venus d’Allemagne, il règle la langue de cette ROM en allemand, tandis que la ROM de restauration reste en français. On peut aussi définir un fuseau horaire, une date et une heure propres à une ROM, choisir une position virtuelle sur la carte, configurer un proxy HTTP ou SOCKS5, ou donner à la ROM un nouvel ensemble d’identifiants.</p>
+
+<h2>Instantanés et export</h2>
+<p>On peut prendre un instantané d’une ROM et y revenir plus tard, ou exporter toute une ROM dans un fichier pour la sauvegarder ou la déplacer vers un autre appareil. Avant une intervention importante sur l’orgue, il prend un instantané de la ROM de restauration. À la fin du chantier, il exporte cette ROM pour en garder une copie.</p>
+
+<h2>Installer les apps et signer</h2>
+<p>ALink Space ne fournit aucune app. On installe des paquets non chiffrés que l’on a le droit d’utiliser, soit en choisissant un fichier .ipa dans Fichiers, soit en saisissant l’adresse d’un paquet. Pour la signature, on choisit l’auto-signature avec un Apple ID personnel, un certificat de développeur ou TrollStore ; une fois la méthode configurée, les apps sont signées dans l’app. ALink Space lui-même s’installe tel quel avec TrollStore, ou se signe avec un Apple ID personnel ou un certificat de développeur.</p>
+
+<h2>Limites à connaître</h2>
+<p>La page officielle précise que toutes les apps ne fonctionnent pas correctement. Les apps chiffrées téléchargées depuis l’App Store ne peuvent pas être exécutées. La durée de validité et les autres limites de signature suivent les règles de la méthode de signature choisie. Les ROM, les apps et les données restent sur l’appareil.</p>
+<p>La description complète se trouve sur <a href="https://alinkgram.com/fr/space/">la page officielle d’ALink Space</a>.</p>
+<p>Divulgation : je suis le développeur, Chao Zhang.</p>
+</article>
+<footer>
+<p>ALink Space 1.0.11 · <a href="https://alinkgram.com/fr/space/">Page officielle d’ALink Space</a> · Divulgation : je suis le développeur, Chao Zhang.</p>
+</footer>
+</body>
+</html>
