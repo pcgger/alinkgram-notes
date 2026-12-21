@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zegarmistrz w Toruniu ma dwa ROM-y na iPadzie z ALink Space: ta sama aplikacja spisu mechanizmów, osobne dane, okna, migawka i eksport</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pl-zegarmistrz-w-toruniu-dwa-romy-na-ipadzie-z-alink-space-ta-sama-aplikacja-spisu-mechanizmow-osobne-dane-okna-migawka-eksport.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Zegarmistrz w Toruniu ma dwa ROM-y na iPadzie z ALink Space: ta sama aplikacja spisu mechanizmów, osobne dane, okna, migawka i eksport</h1>
+<p><em>2026-12-21 · ALink Space · iPad · Polski</em></p>
+<p>W Toruniu zegarmistrz testuje własną aplikację do spisu mechanizmów, zanim pokaże ją uczniom w pracowni. Chce mieć na jednym iPadzie dwie osobne kopie tej aplikacji: jedną do spisu zegarów klientów, drugą do ćwiczeń na zajęciach. Używa <a href="https://alinkgram.com/pl/space/">ALink Space</a> w wersji 1.0.11. ALink Space uruchamia aplikacje iOS na iPhonie i iPadzie w ROM-ach. Każdy ROM to osobne urządzenie z własnym ekranem początkowym, aplikacjami i danymi. To nie jest maszyna wirtualna: aplikacje działają natywnie na urządzeniu.</p>
+<h2>Dwa ROM-y, ta sama aplikacja, osobne dane</h2>
+<p>Nowy ROM działa jak nowe urządzenie: ma własny ekran początkowy, własne aplikacje i własne dane, oddzielone od pozostałych. Zegarmistrz tworzy dwa ROM-y na iPadzie. Do każdego instaluje tę samą aplikację ze spisem mechanizmów. Każda kopia zachowuje własne dane, więc wpis z zajęć nie pojawia się w spisie zegarów klientów.</p>
+<p>ALink Space nie dostarcza aplikacji. Pakiet .ipa musi być taki, do którego ma się prawo: własny, dozwolony przez licencję open source albo dopuszczony przez właściciela. Nie wolno instalować ani uruchamiać oprogramowania pirackiego lub złamanego. Zegarmistrz instaluje aplikację, którą sam przygotował.</p>
+<h2>Instalacja pakietu i podpis</h2>
+<p>Pakiet ALink Space pobiera się z oficjalnej strony. Można zainstalować go przez TrollStore albo podpisać osobistym Apple ID lub certyfikatem dewelopera. Ograniczenia, na przykład czas ważności, zależą od wybranego sposobu podpisu. Wymagany jest iPhone lub iPad z iOS 15 lub nowszym oraz jeden sposób podpisu.</p>
+<p>Własne aplikacje dodaje się z aplikacji Pliki, wybierając niezaszyfrowany plik .ipa, albo przez adres URL, z którego ALink Space pobiera pakiet. Po skonfigurowaniu podpisu — osobisty Apple ID, certyfikat dewelopera albo TrollStore — aplikacje są podpisywane wewnątrz ALink Space. Zaszyfrowanych aplikacji pobranych z App Store nie da się uruchomić. Nie każda aplikacja działa poprawnie.</p>
+<h2>Okna na iPadzie</h2>
+<p>Na iPadzie aplikacje w ROM-ie otwierają się w oknach, więc można używać kilku naraz. Okno można przesuwać, zmieniać jego rozmiar, minimalizować i powiększać, a aplikacja przerysowuje się przy zmianie okna. Dock mieści przypięte aplikacje, ostatnio używane aplikacje i Bibliotekę aplikacji. Zegarmistrz trzyma obok spisu notatkę z uwagami do zajęć.</p>
+<p>Każdy ROM ma własną aplikację Pliki, z takim samym układem paska bocznego jak systemowa aplikacja Pliki. Ikony można układać dowolnie, także z odstępami, i grupować w folderach.</p>
+<h2>Ustawienia tylko dla danego ROM-u</h2>
+<p>Każdy ROM ma własną nazwę i model, język i region, strefę czasową, datę i godzinę. Można wybrać punkt na mapie jako lokalizację dla aplikacji w tym ROM-ie oraz ustawić proxy HTTP lub SOCKS5. Te ustawienia dotyczą tylko aplikacji w danym ROM-ie i nie zmieniają ustawień samego iPada. Na zajęciach ustawia język ROM-u ćwiczeniowego inaczej niż w ROM-ie ze spisem klientów, żeby sprawdzić, jak aplikacja pokazuje etykiety.</p>
+<h2>Migawka i eksport</h2>
+<p>Można zrobić migawkę ROM-u i wrócić do niej później, albo wyeksportować cały ROM do pliku, żeby zrobić kopię lub przenieść go na inne urządzenie. Przed zajęciami zegarmistrz robi migawkę ROM-u ćwiczeniowego. Po zajęciach wraca do stanu sprzed ćwiczeń, a spis klientów w drugim ROM-ie zostaje bez zmian. Strona zaznacza, że z powodu ograniczeń iOS i samych aplikacji nie da się obiecać, że każda aplikacja zadziała ani że żadne dane nie zginą. Ważne rzeczy warto zabezpieczyć; eksport ROM-u i migawki w tym pomagają.</p>
+<p>Opis ROM-ów, ustawień i instalacji jest na stronie <a href="https://alinkgram.com/pl/space/">ALink Space</a>.</p>
+<p>Ujawnienie: jestem deweloperem, Chao Zhang.</p>
+</article>
+<footer>
+<p>Ujawnienie: jestem deweloperem, Chao Zhang.</p>
+</footer>
+</body>
+</html>
