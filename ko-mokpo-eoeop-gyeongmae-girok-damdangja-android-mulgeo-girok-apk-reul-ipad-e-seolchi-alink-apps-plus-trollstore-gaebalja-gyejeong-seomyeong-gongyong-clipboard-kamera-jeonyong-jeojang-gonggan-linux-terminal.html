@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>목포의 수산물 경매 기록 담당자가 직접 가진 Android 어획 기록 앱의 APK를 iPad에 설치해 쓰는 방법: ALink Apps+ 1.3.0의 TrollStore 설치와 개발자 계정 서명, 공유 클립보드, 카메라, 조절 가능한 저장 공간, Linux 터미널</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ko-mokpo-eoeop-gyeongmae-girok-damdangja-android-mulgeo-girok-apk-reul-ipad-e-seolchi-alink-apps-plus-trollstore-gaebalja-gyejeong-seomyeong-gongyong-clipboard-kamera-jeonyong-jeojang-gonggan-linux-terminal.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>목포의 수산물 경매 기록 담당자가 직접 가진 Android 어획 기록 앱의 APK를 iPad에 설치해 쓰는 방법: ALink Apps+ 1.3.0의 TrollStore 설치와 개발자 계정 서명, 공유 클립보드, 카메라, 조절 가능한 저장 공간, Linux 터미널</h1>
+<p><em>2026-12-20 · ALink Apps+ 1.3.0 · iPhone과 iPad · 한국어</em></p>
+<p>목포에서 수산물 경매 기록을 정리하는 담당자는 매일 아침 들어온 어획물의 종류, 무게, 상자 수를 기록합니다. 이 기록은 오래전부터 쓰던 Android용 어획 기록 앱에 쌓여 있고, 앱 설치 파일인 APK도 본인이 보관하고 있습니다. 경매장에서는 큰 화면으로 목록을 보려고 iPad를 들고 다니기 때문에, 같은 기록 앱을 iPad에서도 열고 싶어 했습니다.</p>
+<p><a href="https://alinkgram.com/ko/apps/plus/">ALink Apps+</a>는 공식 웹사이트에서 배포하는 ALink Apps 에디션으로, 가지고 있는 APK에서 Android 앱을 iPhone과 iPad에 설치하고 Linux 터미널을 함께 제공합니다. 현재 버전은 1.3.0이며 약 552 MB, iOS 15 이상이 필요합니다. App Store를 거치지 않고 공식 웹사이트에서 새 버전이 공개됩니다.</p>
+
+<h2>설치 방법 고르기</h2>
+<p>ALink Apps+는 세 가지 방법으로 설치할 수 있고, 모두 같은 패키지를 사용합니다.</p>
+<ul>
+<li><strong>TrollStore:</strong> TrollStore를 쓸 수 있는 iOS 버전에서 가능합니다. 패키지를 내려받은 뒤 파일 앱에서 TrollStore로 열어 설치합니다. 실행 중에 코드를 생성할 수 있는 기기에서는 프로그램과 앱이 먼저 기기 자체의 코드로 번역되어 더 빠르게 동작합니다. 서명이나 만료가 없고, 주기적으로 다시 설치할 필요도 없으며, 사용할 수 있는 메모리가 더 많아 큰 앱도 안정적으로 실행됩니다.</li>
+<li><strong>개발자 계정 서명:</strong> TrollStore를 쓸 수 없을 때 자신의 Apple Developer 계정으로 서명해 설치합니다. iOS 15 이상의 iPhone과 iPad에서 동작하고, Android 앱과 Linux 터미널을 모두 쓸 수 있습니다. 서명은 1년 동안 유지됩니다. 다만 기기 코드로의 번역은 하지 않아 TrollStore보다 느리고, 기기를 개발자 계정의 기기 목록(UDID)에 먼저 추가해야 합니다.</li>
+<li><strong>개인 Apple ID:</strong> 사이드로딩 도구로 서명해 설치할 수 있지만, Android 앱은 호환 모드로 실행됩니다. 호환 모드에서는 더 느리고 사용할 수 있는 메모리가 적으며, 큰 앱은 덜 안정적일 수 있습니다. 서명은 7일 뒤 만료되어 정기적으로 갱신해야 합니다.</li>
+</ul>
+<p>개발자 계정으로 서명할 때는 developer.apple.com의 인증서, 식별자 및 프로파일에서 서명에 쓰는 App ID에 Extended Virtual Addressing과 Increased Memory Limit 두 기능을 켜고 저장한 뒤, 그 App ID로 새 프로비저닝 프로파일을 만들어 서명 도구에서 사용합니다. 이 두 기능이 없으면 Android 앱은 계속 실행되지만, 더 느리고 메모리가 적은 호환 모드로 동작합니다.</p>
+
+<h2>경매장에서 기록을 옮기는 흐름</h2>
+<p>담당자는 경매가 끝난 뒤 iPad 메모 앱에 적어 둔 상자 번호를 복사해 Android 기록 앱에 붙여 넣습니다. 공유 클립보드가 있어 iOS에서 복사한 내용을 Android 앱에 붙여 넣거나, 반대로 Android 앱에서 복사한 내용을 iOS에 붙여 넣을 수 있습니다. Android 앱은 iPhone이나 iPad의 카메라를 사용할 수 있으므로, 기록 앱에서 바로 상자 라벨 사진을 찍는 흐름도 가능합니다.</p>
+<p>Android 앱은 노치와 Dynamic Island 주변까지 전체 화면으로 표시됩니다. 아래쪽에는 뒤로, 홈, 최근 앱 키가 있고, 최근 앱에서는 백그라운드 앱을 하나씩 닫거나 한 번에 정리할 수 있습니다. 왼쪽이나 오른쪽 가장자리에서 안쪽으로 밀면 뒤로 갑니다. 가로 화면을 쓰는 목록이나 영상은 기기를 돌리면 함께 회전하고, iPad에서는 더 큰 화면에 맞게 표시됩니다.</p>
+
+<h2>사진이 쌓일 때 저장 공간 조절</h2>
+<p>상자 라벨 사진이 매일 쌓이면 Android 쪽 저장 공간이 금방 찹니다. ALink Apps+에서는 설정에서 Android의 저장 공간 크기를 직접 정할 수 있어, 큰 앱이나 사진 데이터가 들어갈 공간을 마련할 수 있습니다. 1.1.4 버전부터 전체 화면 표시, Android 내비게이션 키와 최근 앱, 가장자리 뒤로 가기 제스처, 조절 가능한 저장 공간이 추가되었고, 보호되거나 수정된 Android 앱도 더 많이 실행됩니다.</p>
+
+<h2>Linux 터미널로 내보낸 파일 확인</h2>
+<p>ALink Apps+에는 Linux 터미널이 들어 있습니다. 담당자는 기록 앱에서 내보낸 텍스트 파일의 줄 수를 세거나 날짜별로 파일 이름을 확인할 때 터미널을 씁니다. 프로그램, 파일, 앱의 데이터는 기기에 남습니다. 사용 통계와 충돌 보고는 설정에서 언제든 끌 수 있습니다.</p>
+
+<h2>미리 알아 둘 점</h2>
+<p>설치 방법에 따라 속도와 서명 유지 기간이 다릅니다. TrollStore는 지원되는 iOS에서만 가능하고, 개발자 계정 서명은 1년 동안 유지되며, 개인 Apple ID로 서명한 경우에는 7일마다 다시 서명해야 합니다. Linux 플랫폼과 Android 플랫폼의 이용 조건은 서로 다르며, Android 플랫폼은 앱 안에서 라이선스를 받거나 코드로 활성화합니다. 라이선스는 해당 기기에서만 동작합니다. 모든 Android 앱이 문제없이 동작한다고 단정할 수는 없으므로, 업무에 쓰기 전에 기록 앱이 필요한 기능을 제대로 수행하는지 먼저 확인하는 편이 좋습니다.</p>
+<p>설치 방법별 차이와 요구 사항은 <a href="https://alinkgram.com/ko/apps/plus/">ALink Apps+ 공식 페이지</a>에 정리되어 있습니다.</p>
+<p>공개: 저는 개발자 Chao Zhang입니다.</p>
+</article>
+<footer>
+<p>공개: 저는 개발자 Chao Zhang입니다. <a href="https://alinkgram.com/ko/apps/plus/">ALink Apps+</a></p>
+</footer>
+</body>
+</html>
