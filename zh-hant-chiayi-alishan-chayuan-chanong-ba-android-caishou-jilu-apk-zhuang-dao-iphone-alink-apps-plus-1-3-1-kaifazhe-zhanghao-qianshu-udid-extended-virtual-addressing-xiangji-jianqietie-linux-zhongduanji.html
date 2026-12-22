@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>嘉義阿里山腳下的茶農把 Android 採收紀錄應用程式的 APK 裝到 iPhone：ALink Apps+ 1.3.1、用自己的開發者帳號簽署、UDID、Extended Virtual Addressing、相機、剪貼簿互通與 Linux 終端機</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-chiayi-alishan-chayuan-chanong-ba-android-caishou-jilu-apk-zhuang-dao-iphone-alink-apps-plus-1-3-1-kaifazhe-zhanghao-qianshu-udid-extended-virtual-addressing-xiangji-jianqietie-linux-zhongduanji.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>嘉義阿里山腳下的茶農把 Android 採收紀錄應用程式的 APK 裝到 iPhone：ALink Apps+ 1.3.1、用自己的開發者帳號簽署、UDID、Extended Virtual Addressing、相機、剪貼簿互通與 Linux 終端機</h1>
+<p><em>2026-12-22 · ALink Apps+ 1.3.1 · iPhone 和 iPad · 繁體中文</em></p>
+<p>在嘉義阿里山腳下的一個茶園，一位茶農和家人一起照顧幾片茶區。幾年前，兒子替家裡寫了一個 Android 應用程式，用來記錄每次採茶的日期、茶區、採收重量和當天的天氣，資料都存在那支 Android 手機裡。現在那支手機常被留在工寮，茶農自己帶的是 iPhone，想在茶區裡直接補記當天的採收。他手上有這個應用程式的 APK 檔。<a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+</a> 1.3.1 是 ALink Apps 的官網發行版，能用你手上的 APK 在 iPhone 和 iPad 上安裝 Android 應用程式，還附帶 Linux 終端機。安裝檔從官網下載，不經過 App Store。</p>
+
+<h2>用自己的開發者帳號簽署安裝</h2>
+<p>茶農的 iPhone 沒有安裝 TrollStore，所以他選擇用自己的 Apple 開發者帳號（付費會員）簽署安裝。根據官網說明，這種方式在 iOS 15 或更新版本的 iPhone 和 iPad 上都能安裝，Android 應用程式和 Linux 終端機都能使用，簽署一年有效，不用每週重新簽署。要注意的是，開發者簽署沒有程式碼轉譯加速，執行比 TrollStore 慢；另外，裝置要先加入開發者帳號的裝置清單（UDID）。</p>
+<p>官網也建議在 developer.apple.com 的 Certificates, Identifiers &amp; Profiles › Identifiers 裡，為簽署用的 App ID 勾選 Extended Virtual Addressing（擴充虛擬定址）和 Increased Memory Limit（提高記憶體上限）兩項權限並儲存，再用這個 App ID 重新產生描述檔，在簽署工具中使用。少了這兩項，Android 應用程式也能執行，只是會改用相容模式，速度較慢、可用記憶體也較少。</p>
+<p>ALink Apps+ 是紫色圖示的獨立 App。目前版本是 1.3.1，安裝檔約 552 MB，需要 iOS 15 或更新版本。TrollStore、開發者簽署和個人 Apple ID 使用同一個安裝檔。</p>
+
+<h2>在茶區裡記錄採收</h2>
+<p>安裝好之後，茶農把採收紀錄應用程式的 APK 裝進 ALink Apps+。Android 應用程式可以直接使用 iPhone 和 iPad 的相機，所以裝袋後的茶菁可以當場拍照，和當天的重量記在一起。剪貼簿在 iOS 和 Android 應用程式之間互通：在 iOS 的備忘錄裡複製一段茶區名稱，就能貼到 Android 應用程式的欄位裡。</p>
+<p>底部有返回、主畫面、多工三個按鍵，從螢幕左邊或右邊向內滑也是返回。全螢幕顯示會讓 Android 應用程式鋪滿整個螢幕，避開瀏海和動態島。在設定裡可以自行設定 Android 的儲存容量，照片越存越多時比較方便調整。</p>
+
+<h2>匯出的紀錄和 Linux 終端機</h2>
+<p>採收紀錄應用程式可以把一段時間的紀錄匯出成文字檔。ALink Apps+ 附帶 Linux 終端機，茶農的兒子偶爾會用它查看匯出的檔案，確認內容完整，再整理成家裡記帳用的表格。</p>
+<p>如果家裡也有 iPad，在 iPad 上畫面會適應大螢幕；橫向的遊戲和影片會隨裝置方向自動旋轉。</p>
+
+<h2>其他安裝方式和限制</h2>
+<p>在能安裝 TrollStore 的裝置上，用 TrollStore 安裝執行最快：程式和應用程式會先轉譯成裝置自己的程式碼再執行，不用簽署，不會過期，可用記憶體也更多。不過只有 TrollStore 支援的 iOS 版本才能用這種方式。用個人 Apple ID 和側載工具簽署時，Android 應用程式會以相容模式執行，速度較慢、可用記憶體較少，而且簽署 7 天就會過期，需要定期重新簽署。</p>
+<p>程式、檔案和應用程式資料都只留在裝置上。系統需求是 iOS 15 或更新版本的 iPhone 或 iPad，以及 TrollStore、Apple 開發者帳號或個人 Apple ID 其中之一。</p>
+<p>功能和安裝方式的詳細說明，請見<a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+ 繁體中文官網頁面</a>。</p>
+<p>聲明：我是開發者 Chao Zhang。</p>
+</article>
+<footer>
+<p>聲明：我是開發者 Chao Zhang。</p>
+</footer>
+</body>
+</html>

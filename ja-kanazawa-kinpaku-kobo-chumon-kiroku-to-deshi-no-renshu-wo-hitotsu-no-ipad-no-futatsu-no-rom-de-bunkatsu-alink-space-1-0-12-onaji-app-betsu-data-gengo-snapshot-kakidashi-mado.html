@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金沢の金箔工房が注文の記録と弟子の練習を1台のiPadの二つのROMに分ける：ALink Space 1.0.12、同じアプリで別々のデータ、ROMごとの言語、スナップショット、書き出し、iPadのウインドウ表示</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-kanazawa-kinpaku-kobo-chumon-kiroku-to-deshi-no-renshu-wo-hitotsu-no-ipad-no-futatsu-no-rom-de-bunkatsu-alink-space-1-0-12-onaji-app-betsu-data-gengo-snapshot-kakidashi-mado.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>金沢の金箔工房が注文の記録と弟子の練習を1台のiPadの二つのROMに分ける：ALink Space 1.0.12、同じアプリで別々のデータ、ROMごとの言語、スナップショット、書き出し、iPadのウインドウ表示</h1>
+<p><em>2026-12-22 · ALink Space 1.0.12 · iPhoneとiPad · 日本語</em></p>
+<p>金沢の小さな金箔工房では、作品ごとの箔の種類、作業日、仕上げの状態を記録する自前のiOSアプリを使っていて、その.ipaを持っています。このアプリを実際の注文の記録と、新しい弟子の練習の両方に使いたいのですが、練習中の入力が本物の注文記録に混ざらないようにする必要があります。そこで、1台のiPadの中で<a href="https://alinkgram.com/ja/space/">ALink Space</a> 1.0.12を使います。ALink Spaceは、iPhoneとiPad上のROMでiOSアプリを実行します。ROMは1台ごとに独立したデバイスで、それぞれホーム画面、アプリ、データを持ちます。仮想マシンではなく、アプリはデバイス上でネイティブに動作します。</p>
+
+<h2>注文用と練習用のROM</h2>
+<p>工房の担当者は、iPadに「注文」と「弟子の練習」という二つのROMを作ります。新しいROMは、ホーム画面もアプリもデータもそれぞれ別で、互いに影響しません。記録アプリは両方のROMに入れます。同じアプリを複数のROMに入れても、データはそれぞれ独立しているので、「注文」のROMには実際の注文だけが、「弟子の練習」のROMには練習用の入力だけが残ります。</p>
+
+<h2>アプリの入れ方と署名</h2>
+<p>ALink Spaceはアプリを一切提供しません。インストールできるのは、使用する権利を持っている、暗号化されていないパッケージです。工房では、「ファイル」Appで自分たちの.ipaを選び、それぞれのROMにインストールします。署名は、個人のApple IDでの自己署名、開発者証明書、TrollStoreのいずれかを選び、設定が済めばアプリ内で自動的に署名されます。</p>
+<p>ALink Space自体も、TrollStoreでそのままインストールするか、個人のApple IDまたは開発者証明書で署名してインストールします。現在のバージョンは1.0.12で、iOS 15以降のiPhoneとiPadに対応しています。</p>
+
+<h2>ROMごとのデバイス設定</h2>
+<p>ROMごとに名前、機種、言語と地域、タイムゾーン、日付、時刻を設定でき、そのROM内のアプリにだけ反映されます。海外の取引先向けに英語表示で記録の見え方を確かめたいとき、担当者は練習用のROMの言語を英語に切り替えます。iPad本体の言語はそのままです。</p>
+
+<h2>練習の前にスナップショット</h2>
+<p>ROMのスナップショットを撮っておけば、必要なときにその時点へ戻せます。ROMをまるごとファイルに書き出して、バックアップしたり別のデバイスへ移したりすることもできます。新しい弟子が来る前に、担当者は練習用のROMに見本の記録をいくつか入れた状態でスナップショットを撮ります。練習中に記録を消してしまっても、次の弟子が来る前にスナップショットの状態へ戻せます。記録アプリを更新する前には、注文用のROMを書き出して保管しておきます。</p>
+
+<h2>iPadでの使い方</h2>
+<p>iPadでは、ROM内のアプリがウインドウで開き、複数のアプリを同時に使えます。記録アプリと作品の写真を別々のウインドウで並べて確認できます。</p>
+
+<h2>動作要件と制限</h2>
+<p>iOS 15以降のiPhoneまたはiPadが必要で、ウインドウ表示などのiPad向け機能はiPadOSで使えます。署名方法も一つ必要です。すべてのアプリが正常に動作するわけではなく、App Storeからダウンロードした暗号化済みのアプリは実行できません。有効期限などの署名の制限は、署名方法のルールに従います。ROM、アプリ、データはデバイスの中にとどまります。</p>
+<p>ROM、デバイス設定、インストールの詳細は、<a href="https://alinkgram.com/ja/space/">ALink Spaceの日本語ページ</a>にあります。</p>
+<p>開示：私は開発者のChao Zhangです。</p>
+</article>
+<footer>
+<p>開示：私は開発者のChao Zhangです。</p>
+</footer>
+</body>
+</html>
