@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>松江の小さな資料館がボランティアごとのROMで展示解説アプリを使う：ALink Space 1.0.12、ホーム画面の自由な配置、アイコンパック、ROMごとの言語、スナップショット、iPadのウインドウ表示</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-matsue-shiryoukan-volunteer-goto-no-rom-de-tenji-kaisetsu-app-wo-tsukau-alink-space-1-0-12-home-gamen-jiyuu-haichi-icon-pack-gengo-snapshot-ipad-window.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>松江の小さな資料館がボランティアごとのROMで展示解説アプリを使う：ALink Space 1.0.12、ホーム画面の自由な配置、アイコンパック、ROMごとの言語、スナップショット、iPadのウインドウ表示</h1>
+<p><em>2026-12-22 · ALink Space 1.0.12 · iPhoneとiPad · 日本語</em></p>
+<p>島根県松江市の小さな資料館では、ボランティアが来館者の案内をしています。館では、展示品の解説をまとめた自作のオープンソースiOSアプリを使っており、そのインストールパッケージ（.ipa）を保管しています。案内の当番は交代制で、ボランティアによって使いやすいアイコンの並びや言語が違います。また、新しいボランティアには、まず練習用の画面で操作を覚えてもらいたいと考えています。そこで資料館では、共用のiPad 1台で<a href="https://alinkgram.com/ja/space/">ALink Space</a> 1.0.12を使っています。ALink Spaceは、iPhoneとiPad上のROMでiOSアプリを実行します。ROMは1台ごとに独立したデバイスで、それぞれホーム画面、アプリ、データを持ちます。仮想マシンではありません。アプリはお使いのデバイス上でネイティブに動作します。</p>
+
+<h2>ボランティアごとのROM</h2>
+<p>資料館では、ボランティアごとにROMを作り、それぞれに名前を付けています。解説アプリは各ROMにインストールします。ROMごとに、アプリとデータが別々に保たれるので、あるボランティアがアプリ内で付けたしるしやメモが、別のボランティアのROMに影響することはありません。新しいROMを作ると、新しいデバイスを手に入れたようなもので、ホーム画面もアプリもデータもそれぞれ別になります。</p>
+
+<h2>ホーム画面の整理</h2>
+<p>ROMのホーム画面では、アイコンを好きな位置に置けます。間を空けても構いません。アプリをフォルダにまとめたり、App ライブラリですべてのアプリを探したりすることもできます。アイコンを長押ししてそのままドラッグでき、ホーム画面の編集中は、操作を1つずつ取り消したりやり直したりできます。さらに、.zipのアイコンパックを読み込んで、ROM内のアプリのアイコンを変更できます。アイコンを見分けやすくしたいボランティアのために、担当者は別のアイコンパックを試し、使いやすいかどうかを本人と一緒に確かめています。</p>
+
+<h2>言語と地域</h2>
+<p>ROMごとに言語と地域を設定でき、お使いのデバイスと違っていても構いません。これらの設定は、そのROM内のアプリにだけ反映され、デバイス本体の設定は変わりません。海外からの来館者を案内するボランティアは、自分のROMの言語を英語にして、解説アプリの英語表示を確認しています。</p>
+
+<h2>アプリの入れ方と署名</h2>
+<p>ALink Spaceはアプリを一切提供しません。インストールできるのは、使用する権利をお持ちの、暗号化されていないパッケージです。「ファイル」で.ipaを選んでROMにインストールする方法と、パッケージのアドレスを入力するとALink Spaceがダウンロードしてインストールする「URLからインストール」があります。署名には、個人のApple IDでの自己署名、開発者証明書、TrollStoreのいずれかを選びます。設定が済めば、アプリ内で自動的に署名されます。ALink Space自体は、TrollStoreでそのままインストールするか、個人のApple IDまたは開発者証明書で署名してインストールします。現在のバージョンは1.0.12で、iOS 15以降のiPhoneとiPadに対応しています。</p>
+
+<h2>iPadのウインドウとスナップショット</h2>
+<p>iPadの大きな画面では、ROM内のアプリをウインドウで開き、複数のアプリを同時に使えます。ウインドウは移動、サイズ変更、最小化、ズームができます。ROMのスナップショットを撮っておけば、必要なときにその時点へ戻せます。ROMをまるごとファイルに書き出して、バックアップしたり別のデバイスへ移したりすることもできます。資料館では、練習用に整えたROMのスナップショットを撮り、新しいボランティアが操作を誤っても、その時点に戻せるようにしています。</p>
+
+<h2>動作要件と制限</h2>
+<p>iOS 15以降のiPhoneまたはiPadが必要で、ウインドウ表示などのiPad向け機能はiPadOSで使えます。また、個人のApple ID、開発者証明書、TrollStoreのいずれかの署名方法が必要です。すべてのアプリが正常に動作するわけではありません。App Storeからダウンロードした暗号化済みのアプリは実行できません。有効期限などの署名の制限は、署名方法のルールに従います。ROM、アプリ、データはお使いのデバイスの中にとどまります。</p>
+<p>ROM、ホーム画面、インストールについて詳しくは、<a href="https://alinkgram.com/ja/space/">ALink Spaceの公式ページ（日本語）</a>をご覧ください。</p>
+<p>開示：私は開発者のChao Zhangです。</p>
+</article>
+<footer>
+<p>開示：私は開発者のChao Zhangです。</p>
+</footer>
+</body>
+</html>
