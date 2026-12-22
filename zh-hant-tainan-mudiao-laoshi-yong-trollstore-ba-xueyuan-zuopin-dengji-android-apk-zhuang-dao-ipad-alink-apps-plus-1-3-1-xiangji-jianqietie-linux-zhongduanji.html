@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台南木雕老師用 TrollStore 把學員作品登記用的 Android APK 裝到 iPad：ALink Apps+ 1.3.1、相機、剪貼簿同步與 Linux 終端機</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-tainan-mudiao-laoshi-yong-trollstore-ba-xueyuan-zuopin-dengji-android-apk-zhuang-dao-ipad-alink-apps-plus-1-3-1-xiangji-jianqietie-linux-zhongduanji.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>台南木雕老師用 TrollStore 把學員作品登記用的 Android APK 裝到 iPad：ALink Apps+ 1.3.1、相機、剪貼簿同步與 Linux 終端機</h1>
+<p>台南一位做木雕的老師，在工作室裡用自己寫的 Android 應用程式登記學員作品。這個應用程式只有 APK 檔，原本裝在一台 Android 平板上。老師上課時比較常用 iPad 拍照和展示步驟，希望在同一台 iPad 上打開這個登記應用程式，把作品名稱、學員和完成日期記下來。<a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+</a> 1.3.1 是 ALink Apps 的官網發行版，能用手上的 APK 在 iPhone 和 iPad 上安裝 Android 應用程式，還附帶 Linux 終端機。安裝檔從官網取得，不經過 App Store。</p>
+
+<h2>用 TrollStore 安裝</h2>
+<p>老師的 iPad 可以安裝 TrollStore，所以她選擇這種方式。官網寫明，用 TrollStore 安裝時執行最快：在允許 App 於執行時產生程式碼的裝置上，程式和應用程式會先轉譯成裝置自己的程式碼再執行。這種方式不用簽署，不會過期，也不用定期重新安裝，可用記憶體更多，大型應用程式也更穩定。需要注意的是，只有 TrollStore 支援的 iOS 版本才能用這種方式。</p>
+<p>安裝步驟是先下載安裝檔，再在「檔案」App 裡用 TrollStore 開啟並安裝。ALink Apps+ 是紫色圖示的獨立 App，版本 1.3.1，約 552 MB，需要 iOS 15 或更新版本。</p>
+
+<h2>上課時怎麼用</h2>
+<p>裝好之後，老師把登記作品用的 APK 裝進 ALink Apps+。Android 應用程式可以直接使用 iPhone 和 iPad 的相機，所以她可以在登記時拍下作品，不必另外換一台裝置拍照再傳過去。橫向的畫面會隨裝置方向自動旋轉；在 iPad 上，畫面會適應大螢幕。</p>
+<p>剪貼簿可以在 iOS 和 Android 應用程式之間互通。老師在 iPad 的備忘錄裡寫好作品說明，複製之後貼到 Android 登記應用程式裡。底部有返回、主畫面、多工三個按鍵，也可以從螢幕左邊或右邊向內滑返回。在多工畫面中可以查看背景執行的應用程式，逐一關閉，或一鍵全部清除。</p>
+<p>Android 應用程式可以鋪滿整個螢幕，避開瀏海和動態島。上方狀態列與下方導覽列是半透明的，頂部仍顯示 iOS 原生的時間和狀態圖示。儲存空間可以在設定裡自行設定，作品照片如果比較多，可以按需要調整容量。</p>
+
+<h2>Linux 終端機</h2>
+<p>ALink Apps+ 附帶 Linux 終端機。老師偶爾會在終端機裡查看自己整理的文字清單，例如把作品名稱按行列出來再對照。終端機和 Android 應用程式在同一個 App 裡，不必另外安裝。</p>
+
+<h2>其他安裝方式與限制</h2>
+<p>如果裝置無法使用 TrollStore，可以用自己的 Apple 開發者帳號（付費會員）簽署安裝。這種方式適用於 iOS 15 或更新版本的 iPhone 和 iPad，Android 應用程式和 Linux 終端機都能使用，簽署一年有效。不過沒有程式碼轉譯加速，執行比 TrollStore 慢，而且裝置要先加入開發者帳號的裝置清單（UDID）。簽署用的 App ID 建議開啟 Extended Virtual Addressing 和 Increased Memory Limit；少了這兩項，Android 應用程式仍能執行，但會改用相容模式，速度較慢、可用記憶體也較少。</p>
+<p>用個人 Apple ID 安裝時，Android 應用程式會以相容模式執行，簽署 7 天就會過期，需要定期重新簽署。不是每一個 Android 應用程式都一定能正常執行。程式、檔案和應用程式資料留在裝置上。</p>
+<p>功能與安裝說明見 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+ 官網頁面</a>。</p>
+<p>聲明：我是開發者 Chao Zhang。</p>
+</article>
+<footer>
+<p>聲明：我是開發者 Chao Zhang。</p>
+</footer>
+</body>
+</html>
