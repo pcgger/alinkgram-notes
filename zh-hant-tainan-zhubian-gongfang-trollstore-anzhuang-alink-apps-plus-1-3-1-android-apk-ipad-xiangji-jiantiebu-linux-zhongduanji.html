@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台南竹編工坊用 TrollStore 在 iPad 安裝 ALink Apps+ 1.3.1：直接執行盤點用 Android APK、相機拍照、剪貼簿同步與 Linux 終端機</title>
+<meta name="description" content="記錄台南竹編工坊在 iPad 上透過 TrollStore 安裝 ALink Apps+ 1.3.1（官網發行版），執行自家 Android APK 並使用相機、剪貼簿同步與 Linux 終端機的實務與限制。">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram notes</a></nav>
+<article>
+<h1>台南竹編工坊用 TrollStore 在 iPad 安裝 ALink Apps+ 1.3.1：直接執行盤點用 Android APK、相機拍照、剪貼簿同步與 Linux 終端機</h1>
+
+<p><em>揭露：我是開發者 Chao Zhang。</em></p>
+<p>在台南經營手作竹編器具與客製禮盒的小型工坊，平時繪製編織草圖、整理出貨照片和回覆客戶都在 iPad 上完成，但工坊沿用多年的一套條碼盤點與材料領用工具只有 Android 的 APK 安裝檔。過去每次進貨都得另外找一台舊 Android 手機掃條碼、記完再把文字傳回 iPad，遇到潮濕季節或趕工期格外繁瑣。</p>
+<p>透過官網發行版 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+ 1.3.1</a>（約 552 MB，支援 iOS 15 或更新版本，為紫色圖示的獨立 App），工坊可以直接用自己手上的 APK 在 iPhone 或 iPad 上安裝並執行這套 Android 應用程式，同時還附帶 Linux 終端機，方便在同一個裝置上處理批次檔案整理。</p>
+<h2>為什麼選擇 TrollStore，以及其他兩種安裝方式</h2>
+<p>在支援 TrollStore 的裝置上安裝 ALink Apps+，程式和 Android 應用程式會先轉譯成裝置自己的程式碼再執行，開啟盤點清單與切換頁面的反應明顯較快；而且不用定期重新簽署，不會過期，可用記憶體也較充裕，長時間開著大型應用程式更穩定。安裝流程很單純：從官網下載安裝檔後，在 iPad 的「檔案」App 裡選擇用 TrollStore 開啟即可。</p>
+<p>如果另一台門市 iPhone 的 iOS 版本不支援 TrollStore，仍可用自己的 Apple 開發者帳號簽署安裝，簽署有效期為一年，只要先把裝置 UDID 加入開發者帳號的裝置清單，並在 <code>developer.apple.com</code> 的 Certificates, Identifiers &amp; Profiles › Identifiers 裡為 App ID 勾選 <strong>Extended Virtual Addressing</strong> 與 <strong>Increased Memory Limit</strong> 後重新產生描述檔即可。沒有開發者帳號時，也能用個人 Apple ID 搭配側載工具以相容模式安裝，但要注意兩項現實限制：相容模式無法開啟上述兩項記憶體權限，執行速度較慢、可用記憶體較少，大型應用程式可能不夠穩定，而且簽署會在 7 天後過期，需要定期重新簽署。</p>
+<h2>工坊日常會用到的畫面、相機與剪貼簿細節</h2>
+<p>在 iPad 上開啟盤點 APK 時，ALink Apps+ 會以全螢幕呈現並避開螢幕瀏海或動態島，頂部保留半透明的 iOS 時間與狀態圖示，底部則提供返回、主畫面與多工三個 Android 按鍵，也能從螢幕左右邊緣向內滑動返回。橫放 iPad 對照竹篾規格表時，畫面會自動旋轉並適應大螢幕。</p>
+<p>兩個特別省事的功能是相機與剪貼簿同步：工坊盤點工具可以直接呼叫 iPad 相機拍攝新一批竹材批次或掃描標籤；把料號或客戶備註在 Android 應用程式裡複製後，切回 iOS 的筆記或試算表就能直接貼上，省去中轉傳檔。若是資料量逐漸變大，還可以在設定裡自行調整 Android 的儲存空間容量，對於加固過或修改過的 Android 應用程式也有較佳的相容性。</p>
+<h2>附帶 Linux 終端機與本機資料控管</h2>
+<p>每月底整理匯出的 CSV 盤點表時，師傅可以直接開啟內建的 Linux 終端機跑幾行文字處理指令，不必特地開電腦。所有程式、檔案與應用程式資料都留在裝置本機；至於用於改進產品的使用統計與當機報告，隨時都能在設定中關閉。想查看完整版本資訊與安裝步驟，請直接前往 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+ 官方下載頁</a>。</p>
+
+</article>
+<footer><p><a href="index.html">ALinkgram notes</a> · 2026-12-22</p></footer>
+</body>
+</html>

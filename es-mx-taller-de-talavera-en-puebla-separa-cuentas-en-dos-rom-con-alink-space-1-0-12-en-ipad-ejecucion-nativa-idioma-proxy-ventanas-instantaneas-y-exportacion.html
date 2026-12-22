@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo un taller de talavera en Puebla separa pedidos locales y envíos al extranjero con dos ROM en un solo iPad usando ALink Space 1.0.12</title>
+<meta name="description" content="Caso práctico en Puebla con ALink Space 1.0.12 en iPhone y iPad: ejecutar dos copias de una app iOS en ROM independientes con ejecución nativa, idioma, proxy, ventanas, instantáneas y exportación.">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram notes</a></nav>
+<article>
+<h1>Cómo un taller de talavera en Puebla separa pedidos locales y envíos al extranjero con dos ROM en un solo iPad usando ALink Space 1.0.12</h1>
+
+<p><em>Divulgación: soy el desarrollador, Chao Zhang.</em></p>
+<p>En un taller familiar de cerámica de talavera en Puebla, el mismo iPad sirve para llevar el catálogo de ventas locales en México y, por la tarde, revisar pedidos de galerías en el extranjero. El problema cotidiano aparece cuando el equipo necesita usar la misma app de iOS con dos cuentas distintas: cerrar sesión y volver a entrar borra borradores locales, mezcla notificaciones y obliga a cambiar el idioma o la zona horaria del dispositivo completo cada vez que se verifica un comprobante.</p>
+<p>Con <a href="https://alinkgram.com/es/space/">ALink Space 1.0.12</a> (para iPhone y iPad con iOS 15 o posterior), el taller puede crear varias ROM dentro del mismo equipo. Cada ROM funciona como un dispositivo independiente, con su propia pantalla de inicio, sus apps y sus datos. No es una máquina virtual ni emula hardware: las apps se ejecutan de forma nativa directamente en el iPhone o iPad.</p>
+<h2>Dos copias de la misma app, con datos e identidad separados</h2>
+<p>En la primera ROM el taller mantiene la cuenta de ventas locales en español de México y horario del centro. En la segunda ROM instala otra copia de la misma app desde un archivo <code>.ipa</code> —importado desde la app Archivos o descargado mediante una URL— y ajusta esa ROM por separado: le pone su propio nombre y modelo de dispositivo, otro idioma y región, una zona horaria y fecha propias, una ubicación virtual elegida en el mapa y, si hace falta probar cómo carga un enlace desde otra red, un proxy HTTP o SOCKS5 dedicado. También es posible restablecer los identificadores del dispositivo solo para esa ROM sin tocar el resto del iPad.</p>
+<p>Al abrir ambas ROM en iPadOS, las apps pueden usarse en ventanas que se mueven, cambian de tamaño, se minimizan y se amplían mientras la interfaz se redibuja al vuelo. Cada ROM incluye su propio Dock, carpetas, Biblioteca de apps, Centro de control, notificaciones y su propia app Archivos con la misma barra lateral del sistema; incluso se pueden importar paquetes de iconos en <code>.zip</code> para distinguir de un vistazo qué entorno está abierto.</p>
+<h2>Instantáneas antes de cambios y exportación a otro equipo</h2>
+<p>Antes de actualizar el catálogo de temporada o probar una configuración nueva, el responsable toma una instantánea de la ROM para volver a ese estado si algo sale mal. Cuando el taller cambia de iPad o quiere guardar un respaldo completo fuera del equipo, puede exportar la ROM entera a un archivo y llevarla a otro dispositivo.</p>
+<h2>Métodos de firma, privacidad y límites claros</h2>
+<p>Para instalar apps en una ROM, ALink Space ofrece tres métodos de firma: autofirma con un Apple ID personal, un certificado de desarrollador o TrollStore. Una vez elegido el método, las apps se firman dentro de la propia aplicación. La instalación de ALink Space 1.0.12 se realiza descargando el <code>.ipa</code> oficial desde <a href="https://alinkgram.com/es/space/">la página de ALink Space</a> (o instalando con TrollStore en un toque en equipos compatibles).</p>
+<p>Conviene tener presentes los límites reales: no todas las apps de iOS funcionan correctamente dentro de una ROM, las apps cifradas descargadas directamente del App Store no se pueden ejecutar, y tanto la caducidad como otras restricciones dependen de las reglas del método de firma que elijas. En cuanto a privacidad, las ROM, las apps, los datos, las instantáneas y los certificados permanecen en tu dispositivo y no se recopilan estadísticas de uso; la app solo se conecta a internet para comprobar la licencia vinculada al dispositivo enviando una clave pública generada localmente, el código de licencia y la versión.</p>
+
+</article>
+<footer><p><a href="index.html">ALinkgram notes</a> · 2026-12-22</p></footer>
+</body>
+</html>
