@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como uma testadora de localização em Curitiba roda duas contas do mesmo app iOS em ROMs separadas no iPad e no iPhone com o ALink Space 1.0.12</title>
+<meta name="description" content="Como executar duas contas do mesmo app iOS em ROMs nativas separadas no iPad e no iPhone com proxy, snapshots e exportação no ALink Space 1.0.12.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pt-br-curitiba-qa-localizacao-duas-contas-mesmo-app-roms-nativas-proxy-snapshots-ipad-iphone-alink-space-1-0-12.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram notes</a></nav>
+<article>
+<h1>Como uma testadora de localização em Curitiba roda duas contas do mesmo app iOS em ROMs separadas no iPad e no iPhone com o ALink Space 1.0.12</h1>
+<p><em>Divulgação: eu sou o desenvolvedor, Chao Zhang.</em></p>
+
+<p>Quem trabalha com garantia de qualidade e localização de aplicativos em Curitiba frequentemente precisa validar o mesmo app iOS em dois cenários diferentes ao mesmo tempo: por exemplo, uma conta configurada para o fuso horário de São Paulo em português do Brasil e outra conta de teste simulando idioma, fuso horário e rede de outro país. Trocar ajustes do sistema o tempo todo acaba misturando cache e atrapalhando o uso pessoal do aparelho. Uma alternativa prática é criar ambientes independentes no iPhone ou iPad usando o <a href="https://alinkgram.com/pt-br/space/">ALink Space 1.0.12 na página oficial</a>.</p>
+
+<h2>Duas ROMs nativas, duas cópias do mesmo app e dados separados</h2>
+<p>No ALink Space, cada ROM funciona como um dispositivo iOS à parte dentro do seu iPhone ou iPad, com sua própria Tela de Início, pastas, Central de Controle, notificações, app Arquivos e armazenamento isolado. Não se trata de uma máquina virtual nem de hardware emulado: os aplicativos rodam de forma nativa no aparelho. Assim, é possível instalar o mesmo pacote <code>.ipa</code> não criptografado que você tem o direito de usar em duas ROMs distintas e manter duas contas conectadas sem que os dados de uma interfiram na outra.</p>
+<p>No iPad com iPadOS, a rotina de testes fica ainda mais organizada porque os apps da ROM abrem em janelas redimensionáveis com Dock próprio, permitindo consultar um documento de roteiro de testes lado a lado com o aplicativo em validação.</p>
+
+<h2>Ajustes por ROM, snapshots e exportação</h2>
+<p>Para cada ROM, você pode definir ajustes que valem apenas para os apps daquela ROM, sem alterar o sistema principal do aparelho: nome e modelo exibido, idioma e região, fuso horário, data e hora, localização virtual escolhida no mapa, proxy de rede HTTP ou SOCKS5 e redefinição dos identificadores do dispositivo. Antes de iniciar uma bateria de testes que altera o estado da conta, basta tirar um snapshot da ROM para voltar exatamente ao ponto inicial depois. Também é possível exportar uma ROM inteira para um arquivo de backup ou levá-la para outro dispositivo. Todos os detalhes técnicos estão reunidos na <a href="https://alinkgram.com/pt-br/space/">página oficial do ALink Space</a>.</p>
+
+<h2>Instalação, assinatura e limitações reais</h2>
+<p>O pacote <code>.ipa</code> do ALink Space 1.0.12 é baixado diretamente do site oficial e requer iOS 15 ou posterior em iPhone ou iPad. A instalação pode ser feita via TrollStore (com instalação em um toque e sem vencimento de assinatura), certificado de desenvolvedor Apple ou Apple ID pessoal; após configurar o método de assinatura dentro do ALink Space, os apps importados do app Arquivos ou por URL são assinados automaticamente, seguindo os prazos e limites do método escolhido.</p>
+<p>Vale deixar as limitações claras desde o início: o ALink Space não fornece aplicativos, apenas executa pacotes <code>.ipa</code> não criptografados que você já possui e tem direito de usar. Aplicativos criptografados baixados diretamente da App Store não rodam, e nem todo aplicativo funciona sem ressalvas nesse ambiente. Os recursos de janelas ficam disponíveis apenas no iPadOS.</p>
+</article>
+<footer><p>Published 2026-12-22</p></footer>
+</body>
+</html>

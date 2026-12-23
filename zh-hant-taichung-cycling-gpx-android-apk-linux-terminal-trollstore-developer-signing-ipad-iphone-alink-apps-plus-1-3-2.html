@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台中單車路線整理實作：在 iPad 與 iPhone 上用 ALink Apps+ 1.3.2 執行自備 Android APK 與 Linux 終端機</title>
+<meta name="description" content="在 iPad 與 iPhone 上透過 ALink Apps+ 1.3.2 執行自備 Android APK 與內建 Linux 終端機的單車路線整理實作與安裝說明。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-taichung-cycling-gpx-android-apk-linux-terminal-trollstore-developer-signing-ipad-iphone-alink-apps-plus-1-3-2.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram notes</a></nav>
+<article>
+<h1>台中單車路線整理實作：在 iPad 與 iPhone 上用 ALink Apps+ 1.3.2 執行自備 Android APK 與 Linux 終端機</h1>
+<p><em>揭露聲明：我是開發者 Chao Zhang。</em></p>
+
+<p>許多在台中騎乘山線與海線的單車同好，平常習慣帶著 iPad 或 iPhone 整理軌跡與行程，但偶爾仍會遇到只有 Android 版 APK 的小眾 GPX 編輯工具，或是需要用指令列批次清理路書文字檔的場合。與其為了少數工具多帶一台 Android 手機，不少人會選擇透過 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+ 官網頁面</a> 取得 1.3.2 發行版（約 552 MB，適用 iOS 15 或更新版本的 iPhone 與 iPad，為紫色圖示的獨立 App），把自備的 Android APK 與內建 Linux 終端機集中在同一台裝置裡。</p>
+
+<h2>實際操作：匯入自備 APK 與搭配 Linux 終端機</h2>
+<p>整理一趟中彰投跨日路線時，常見的流程分為兩段。第一段是將自己擁有的 Android 軌跡工具 APK 匯入 ALink Apps+ 中安裝並開啟：在 iPad 上畫面會自動適應大螢幕，橫向檢視路線高度剖面時也能隨裝置方向自動旋轉；在 iPhone 上則支援全螢幕顯示，避開瀏海與動態島，搭配底部的返回、主畫面、多工三鍵以及螢幕兩側邊緣返回手勢，操作邏輯與一般 Android 手機接近。</p>
+<p>第二段則是整理檔案。利用內建的 Linux 終端機，可以直接在裝置本機跑簡單的文字處理腳本，把多個路段的時間戳記與補給點清單合併；處理完的文字結果透過 iOS 與 Android 之間的剪貼簿同步，就能直接貼回筆記軟體或路線表。若軌跡檔與離線圖資佔用較大空間，也能在設定裡自行調整 Android 的儲存容量，所有檔案與應用程式資料都留在裝置本機，不必上傳到外部伺服器。若想查看完整功能說明與更新紀錄，可參考 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+ 官方說明頁</a>。</p>
+
+<h2>三種安裝方式與實際限制</h2>
+<p>ALink Apps+ 不透過 App Store 上架，所有安裝方式共用同一個官網安裝檔，使用前建議先確認自己的裝置條件：</p>
+<ul>
+<li><strong>TrollStore 安裝：</strong>適合支援 TrollStore 的 iOS 版本。程式與應用程式會先轉譯成裝置原生程式碼再執行，速度明顯較快、可用記憶體較多，也不需要簽署或定期重新安裝。</li>
+<li><strong>Apple 開發者帳號簽署：</strong>適用無法安裝 TrollStore 的 iOS 15 以上 iPhone 與 iPad。需先將裝置 UDID 加入開發者帳號，並在 App ID 開啟 Extended Virtual Addressing 與 Increased Memory Limit 兩項權限再重新產生描述檔簽署。簽署有效期為一年，但沒有程式碼轉譯加速，執行速度會比 TrollStore 慢。</li>
+<li><strong>個人 Apple ID 側載：</strong>以相容模式執行，無法開啟上述兩項記憶體權限，因此速度較慢、可用記憶體較少，大型應用程式穩定度會受限，且每 7 天需要重新簽署。</li>
+</ul>
+<p>另外也需誠實說明限制：不同 Android APK 的相容性會因程式本身設計而異，並不是所有第三方 APK 都能完美運作；若在安裝後需要啟用 Android 平台功能，需依官網說明在 App 內完成授權啟用。裝置上的使用統計與當機報告可在設定中隨時關閉。</p>
+</article>
+<footer><p>Published 2026-12-22</p></footer>
+</body>
+</html>
