@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como uma clínica veterinária itinerante em Florianópolis separa atendimento e treinamento no mesmo app iOS com duas ROMs no ALink Space 1.0.12</title>
+<meta name="description" content="Exemplo prático de uso do ALink Space 1.0.12 no iPad e iPhone em Florianópolis: duas cópias isoladas do mesmo app iOS em ROMs nativas, janelas no iPadOS, proxy, localização virtual, snapshots e exportação.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pt-br-clinica-veterinaria-florianopolis-duas-roms-mesmo-app-ios-dados-separados-proxy-snapshots-ipad-alink-space-1-0-12.html">
+<style>
+body { font: 16px/1.65 system-ui, -apple-system, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1.2rem; color: #1b1b1b; }
+h1 { font-size: 1.55rem; line-height: 1.3; margin-bottom: .5rem; }
+h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+a { overflow-wrap: anywhere; }
+.meta { color: #555; font-size: .9rem; margin-bottom: 1.5rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<article>
+<h1>Como uma clínica veterinária itinerante em Florianópolis separa atendimento e treinamento no mesmo app iOS com duas ROMs no ALink Space 1.0.12</h1>
+<p class="meta">2026-12-23</p>
+
+<p>Uma equipe de atendimento veterinário domiciliar em Florianópolis utiliza um iPad compartilhado nos deslocamentos para preencher prontuários internos e consultar protocolos de vacinação em um aplicativo iOS próprio. O desafio surge sempre que entra um novo estagiário ou veterinário auxiliar: misturar fichas fictícias de treinamento na mesma instalação do aplicativo usado com pacientes reais gera risco de erro nos registros e exige limpeza manual constante.</p>
+
+<p>Para resolver essa separação sem carregar um segundo tablet, a clínica adotou o <a href="https://alinkgram.com/pt-br/space/">ALink Space</a> na versão 1.0.12 (compatível com iOS 15 ou posterior em iPhone e iPad). Transparência: eu sou o desenvolvedor, Chao Zhang. O ALink Space cria várias ROMs dentro do próprio aparelho. Cada ROM funciona como um dispositivo separado, com sua própria Tela de Início, seus próprios aplicativos e seus próprios dados isolados. Não se trata de uma máquina virtual nem de hardware emulado: os aplicativos dentro de cada ROM executam de forma nativa no iPhone ou iPad.</p>
+
+<h2>Duas cópias do mesmo aplicativo com dados totalmente separados</h2>
+<p>Na prática, a equipe mantém uma ROM chamada “Atendimento” e outra chamada “Treinamento”. O mesmo pacote <code>.ipa</code> não criptografado, sobre o qual a clínica tem direito de uso, é instalado em ambas as ROMs a partir do app Arquivos ou de uma URL interna. Cada cópia guarda seus dados separadamente: alterações feitas durante a simulação de casos na ROM de Treinamento nunca interferem nas fichas da ROM de Atendimento. Antes de cada turma de integração, a coordenadora cria um snapshot da ROM de Treinamento; ao fim da semana, basta restaurar o snapshot para voltar ao estado limpo. Também é possível exportar uma ROM inteira para arquivo, facilitando backup ou transferência para outro iPad da equipe.</p>
+
+<h2>Janelas no iPadOS e ajustes individuais por ROM</h2>
+<p>No iPad com iPadOS, cada ROM oferece uma experiência de área de trabalho com aplicativos abertos em janelas redimensionáveis — é possível mover, minimizar e ajustar o tamanho enquanto o aplicativo se redesenha, além de usar o Dock e o app Arquivos próprio daquela ROM. Cada ROM também aceita configurações independentes que não alteram o sistema principal do aparelho: nome e modelo de dispositivo exibido, idioma e região, fuso horário e data/hora, localização virtual escolhida no mapa, proxy de rede HTTP ou SOCKS5 e redefinição de identificadores do dispositivo.</p>
+
+<h2>Instalação, assinatura e limites reais</h2>
+<p>O pacote <code>.ipa</code> do <a href="https://alinkgram.com/pt-br/space/">ALink Space 1.0.12</a> é baixado diretamente do site oficial (nunca pela App Store) e instalado com TrollStore, certificado de desenvolvedor ou Apple ID pessoal. Depois de configurar um desses métodos de assinatura, o próprio aplicativo assina os pacotes instalados dentro das ROMs. Vale destacar honestamente os limites: o ALink Space não fornece aplicativos prontos, aplicativos criptografados baixados da App Store não podem ser executados, nem todo aplicativo funciona corretamente em ambiente isolado e o prazo de validade da assinatura segue exatamente as regras do método escolhido (por exemplo, renovação periódica no Apple ID pessoal).</p>
+
+</article>
+<footer><a href="https://pcgger.github.io/alinkgram-notes/">ALinkgram notes</a></footer>
+</body>
+</html>
