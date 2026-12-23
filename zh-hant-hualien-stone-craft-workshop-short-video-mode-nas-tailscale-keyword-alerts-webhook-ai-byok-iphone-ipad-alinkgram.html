@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>花蓮石藝工坊如何在 iPhone 與 iPad 上用 ALinkgram 管理工坊影片、遠端 NAS 歸檔與關鍵字監控</title>
+  <meta name="description" content="花蓮石藝工坊在 iPhone 與 iPad 上用 ALinkgram 管理工坊影片、NAS 與內建 Tailscale、關鍵字提醒與 AI 摘要的實務流程。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-hualien-stone-craft-workshop-short-video-mode-nas-tailscale-keyword-alerts-webhook-ai-byok-iphone-ipad-alinkgram.html">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.7; color: #1f2328; }
+    h1 { font-size: 1.7rem; line-height: 1.3; margin-bottom: 0.75rem; }
+    h2 { font-size: 1.2rem; margin-top: 1.8rem; }
+    p, li { margin: 0.75rem 0; }
+    a { color: #0969da; }
+    .meta { color: #57606a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .note { background: #f6f8fa; border-left: 3px solid #0969da; padding: 0.85rem 1rem; margin: 1.25rem 0; }
+  </style>
+</head>
+<body>
+  <article>
+    <h1>花蓮石藝工坊如何在 iPhone 與 iPad 上用 ALinkgram 管理工坊影片、遠端 NAS 歸檔與關鍵字監控</h1>
+    <p class="meta">2026-12-23</p>
+    
+<p>在花蓮經營小型玉石與大理石工藝坊的團隊，每天透過 Telegram 與原石供應商、台北藝廊、物流司機及訂製客戶聯絡。工坊現場常需要拍下石材紋理短片、切割角度照片與出貨單據，但師傅在工作台邊用 iPhone 回訊，設計師在辦公室用 iPad 整理樣品圖庫，訊息一分散就容易漏掉報價或找不到上週拍好的檢視影片。</p>
+<p>為了讓現場溝通與檔案歸檔都在同一個工作流完成，團隊改用 <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram</a> 來整理日常的 Telegram 對話。這套用戶端在 iPhone 與 iPad 上都能運作，並支援 iPad 分欄顯示，讓設計師能一邊查看客戶需求、一邊核對圖紙與規格。完整的功能清單可以參考 <a href="https://alinkgram.com/zh-hant/#features">ALinkgram 功能介紹頁</a>。</p>
+
+<h2>現場檢視影片與 NAS 遠端歸檔</h2>
+<p>石材加工過程常產生大量高解析度影片與照片，如果全部留在手機本機，儲存空間很快吃緊。工坊在辦公室架設了一台支援 WebDAV 與 SMB 的 NAS，並啟用自簽憑證連線。在 ALinkgram 中，他們將指定客戶群組設為自動保存新照片、影片與檔案，同時把 NAS 設為預設儲存位置，系統會依聊天室與月份自動歸檔。</p>
+<p>當業務外出到台北拜訪藝廊時，透過內建 Tailscale（Pro 功能）就能直接連回花蓮工坊的 NAS，不必額外開啟其他連線軟體，也不需要重複下載檔案，影片可直接從 NAS 串流並邊下邊播。若工坊日後增加第二台異地備份主機，多 NAS 管理同樣屬於 Pro 功能。此外，瀏覽大量工坊實拍與供應商回傳的短片時，團隊會切換到短影片模式（Short Video Mode，Pro 功能）連續檢視素材。</p>
+
+<h2>關鍵字提醒、AI 摘要與單聊加鎖</h2>
+<p>由於原石拍賣群與物流群每天訊息量龐大，工坊針對「海運改期」、「花蓮提貨」、「急件切割」等字眼設定關鍵字提醒並串接 Webhook（Pro 功能），一旦群組出現相關訊息，內部的訂單看板就會立即收到通知。面對一整天累積的未讀訊息，團隊使用 AI 未讀摘要與自然語言搜尋快速找出某塊石料上次提到的尺寸，並支援 BYOK 自帶金鑰（無限制 AI 屬於 Pro 功能）。自動廣告偵測同樣為 Pro 功能，可協助降低公開供應商群組的雜訊。</p>
+<p>涉及獨家打樣合約或客戶訂金明細的對話，負責人會開啟單聊加鎖功能。加上鎖的對話不會進入 AI 分析範圍，也不會出現在系統分享面板中，搭配 Face ID 應用程式鎖，能避免在展場借用 iPad 展示作品時誤觸私密內容。更多細節與 iPad 介面特性可查閱 <a href="https://alinkgram.com/zh-hant/#more">ALinkgram 進階功能說明</a>；若想交流使用經驗，也可以前往 <a href="https://t.me/ALinkgram_chat">ALinkgram 社群群組</a>。</p>
+
+<div class="note">
+  <p>說明：ALinkgram 是一款非官方第三方 Telegram 用戶端，與 Telegram 官方無任何隸屬或合作關係。上述功能中的短影片模式、無限制 AI、自動廣告偵測、關鍵字提醒、多 NAS 支援與內建 Tailscale 均屬 Pro 功能。</p>
+  <p>揭露：我是開發者 Chao Zhang。</p>
+</div>
+
+  </article>
+</body>
+</html>

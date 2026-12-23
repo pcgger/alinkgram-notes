@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comment un technicien de métrologie à Lyon utilise une app Android APK et un terminal Linux sur iPad et iPhone avec ALink Apps+ 1.3.2</title>
+  <meta name="description" content="Retour pratique sur l'utilisation d'ALink Apps+ 1.3.2 sur iPad et iPhone pour installer un APK Android et utiliser le terminal Linux.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fr-lyon-technicien-metrologie-android-apk-terminal-linux-ipad-iphone-alink-apps-plus-1-3-2.html">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.7; color: #1f2328; }
+    h1 { font-size: 1.7rem; line-height: 1.3; margin-bottom: 0.75rem; }
+    h2 { font-size: 1.2rem; margin-top: 1.8rem; }
+    p, li { margin: 0.75rem 0; }
+    a { color: #0969da; }
+    .meta { color: #57606a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .note { background: #f6f8fa; border-left: 3px solid #0969da; padding: 0.85rem 1rem; margin: 1.25rem 0; }
+  </style>
+</head>
+<body>
+  <article>
+    <h1>Comment un technicien de métrologie à Lyon utilise une app Android APK et un terminal Linux sur iPad et iPhone avec ALink Apps+ 1.3.2</h1>
+    <p class="meta">2026-12-23</p>
+    
+<p>Dans un laboratoire d’étalonnage industriel près de Lyon, les techniciens interviennent sur des bancs de mesure chez plusieurs clients dans la même journée. Leur matériel quotidien repose sur un iPad et un iPhone pour les rapports d’intervention, mais certains capteurs anciens ne disposent que d’un utilitaire de diagnostic distribué par le fabricant sous forme de fichier APK Android. Transporter un second appareil uniquement pour relever des journaux série ou vérifier des courbes d’étalonnage compliquait chaque déplacement.</p>
+<p>Pour regrouper ces outils sur leur matériel habituel, l’équipe s’appuie sur <a href="https://alinkgram.com/fr/apps/plus/">ALink Apps+</a> en version 1.3.2 (environ 552 Mo, requis : iOS 15 ou version ultérieure). Proposée directement sur le site officiel avec une icône violette distincte, cette édition installe des applications Android à partir de vos propres fichiers APK sur iPhone et iPad et intègre également un terminal Linux dans la même application.</p>
+
+<h2>Démo pratique : installer un APK métier et traiter les journaux sur iPad</h2>
+<p>Avant de partir en intervention, le technicien importe le fichier APK fourni par le constructeur du capteur dans ALink Apps+ sur son iPad. Au lancement, l’application Android s’affiche en plein écran autour de l’encoche ou de la Dynamic Island, avec les touches de navigation Android (Retour, Accueil, Applications récentes) et le geste de retour depuis les bords. Sur iPad, l’affichage s’adapte au grand écran et la rotation automatique fonctionne pour les graphiques en mode paysage.</p>
+<p>Une fois les relevés capturés, le technicien utilise le presse-papiers partagé pour copier un bloc de valeurs depuis l’application Android vers le terminal Linux intégré, puis exécute un petit script shell local afin de convertir les relevés en CSV avant de les coller dans son rapport iOS. Si une application de diagnostic nécessite de scanner un numéro de série ou un QR code sur un appareil de mesure, les apps Android peuvent accéder aux appareils photo de l’iPhone et de l’iPad. La taille du stockage Android est également réglable dans les Réglages pour accueillir des jeux de données volumineux.</p>
+
+<h2>Méthodes d’installation et limites à connaître</h2>
+<p>La page officielle d’<a href="https://alinkgram.com/fr/apps/plus/">ALink Apps+</a> détaille les trois façons d’installer le même paquet IPA selon votre appareil :</p>
+<ul>
+  <li><strong>TrollStore :</strong> option recommandée lorsque votre version d’iOS est prise en charge. Les programmes et applications sont traduits dans le code propre de l’appareil à l’exécution, ce qui offre des performances nettement supérieures, davantage de mémoire disponible et aucune expiration de signature.</li>
+  <li><strong>Signature avec votre propre compte développeur Apple :</strong> fonctionne sur tout iPhone ou iPad sous iOS 15 ou version ultérieure, avec une signature valable un an. L’appareil doit d’abord être ajouté à la liste UDID du compte. Sans traduction dynamique du code, l’exécution est plus lente qu’avec TrollStore. Pour améliorer la stabilité mémoire, il est conseillé d’activer <em>Extended Virtual Addressing</em> et <em>Increased Memory Limit</em> sur l’App ID dans developer.apple.com puis de régénérer le profil de provisionnement.</li>
+  <li><strong>Apple ID personnel :</strong> utilise un outil de sideloading en mode de compatibilité, avec moins de mémoire, une vitesse réduite pour les grosses applications et un renouvellement nécessaire tous les 7 jours.</li>
+</ul>
+<p>Toutes les données, les fichiers et les programmes restent stockés sur l’appareil. Les statistiques d’utilisation et les rapports d’incident peuvent être désactivés dans les Réglages, et la connexion au serveur de licence ne sert qu’à activer ou renouveler la licence Android sur cet appareil.</p>
+
+<div class="note">
+  <p>Divulgation : je suis le développeur, Chao Zhang.</p>
+</div>
+
+  </article>
+</body>
+</html>
