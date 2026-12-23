@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jak technik pomiarów terenowych w Gdańsku uruchamia własny plik APK Androida i terminal Linux na iPadzie i iPhonie w ALink Apps+ 1.3.2</title>
+  <meta name="description" content="Praktyczny przewodnik uruchomienia aplikacji Androida z pliku APK oraz terminala Linux na iPadzie i iPhonie z ALink Apps+ 1.3.2 — instalacja przez TrollStore lub konto Apple Developer i uczciwe ograniczenia.">
+  <link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pl-gdansk-inzynier-pomiarow-apk-android-terminal-linux-ipad-iphone-alink-apps-plus-1-3-2-trollstore-konto-developera.html">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.7; color: #1f2328; }
+    h1 { font-size: 1.75rem; line-height: 1.3; }
+    h2 { font-size: 1.25rem; margin-top: 1.8rem; }
+    a { color: #0969da; }
+    .meta { color: #57606a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .disclosure { background: #f6f8fa; border-left: 3px solid #0969da; padding: 0.75rem 1rem; margin: 1.2rem 0; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Jak technik pomiarów terenowych w Gdańsku uruchamia własny plik APK Androida i terminal Linux na iPadzie i iPhonie w ALink Apps+ 1.3.2</h1>
+  <p class="meta">2026-12-22</p>
+  <div class="disclosure">Informacja o autorze: jestem twórcą aplikacji, Chao Zhang.</div>
+
+  <p>Technik obsługujący rejestratory wilgotności i temperatury w halach portowych w Gdańsku zabiera w teren iPada z klawiaturą oraz iPhone'a. Problem pojawia się przy starszym rejestratorze, którego narzędzie diagnostyczne istnieje wyłącznie jako plik APK na Androida, a po zgraniu plików CSV trzeba jeszcze szybko przejrzeć kolumny wiersz po wierszu w powłoce. Zamiast nosić dodatkowy telefon z Androidem tylko dla jednego programu, technik korzysta z <a href="https://alinkgram.com/pl/apps/plus/">ALink Apps+ w wersji 1.3.2</a>.</p>
+
+  <h2>Plik APK i terminal Linux w jednej aplikacji na iPadzie</h2>
+  <p>ALink Apps+ (około 552 MB, wymagany iOS 15 lub nowszy, osobna aplikacja z fioletową ikoną) instaluje aplikacje na Androida z posiadanych przez użytkownika plików APK i zawiera wbudowany terminal Linux. Na iPadzie interfejs dopasowuje się do większego ekranu, a obracanie w poziomie działa naturalnie podczas przeglądania wykresów z rejestratora. Aplikacje uruchamiają się na pełnym ekranie z ominięciem wycięcia lub Dynamic Island, z dolnym paskiem klawiszy Wstecz, Ekran główny i Ostatnie oraz gestem cofania od krawędzi ekranu.</p>
+
+  <p>Podczas inspekcji w magazynie przydają się także wspólny schowek (kopiowanie numerów seryjnych między iOS a aplikacją na Androida), dostęp aplikacji Androida do aparatu iPhone'a lub iPada przy skanowaniu naklejek oraz regulowana pamięć wewnętrzna Androida w Ustawieniach, kiedy trzeba przechować większe archiwa logów. Następnie w tym samym środowisku technik otwiera terminal Linux, aby przejrzeć wyeksportowane pliki tekstowe prostymi poleceniami powłoki.</p>
+
+  <h2>Trzy sposoby instalacji i różnice w działaniu</h2>
+  <p>Pakiet pobiera się bezpośrednio ze strony produktu <a href="https://alinkgram.com/pl/apps/plus/">ALink Apps+</a> i nie przechodzi przez App Store. Dostępne są trzy drogi instalacji tego samego pakietu:</p>
+  <ul>
+    <li><strong>TrollStore</strong> (na obsługiwanych wersjach iOS): zalecany wariant z tłumaczeniem na kod urządzenia w trakcie działania, bez wygasania podpisu i z większą ilością pamięci dla wymagających aplikacji.</li>
+    <li><strong>Własne konto Apple Developer</strong>: działa na każdym iPhonie i iPadzie z iOS 15 lub nowszym. Urządzenie trzeba dodać do listy urządzeń po UDID, a dla App ID w <em>Certificates, Identifiers &amp; Profiles &rsaquo; Identifiers</em> włączyć funkcje <strong>Extended Virtual Addressing</strong> oraz <strong>Increased Memory Limit</strong> i wygenerować nowy profil aprowizacji. Podpis jest ważny rok.</li>
+    <li><strong>Osobisty Apple ID</strong>: instalacja narzędziem do sideloadingu w trybie zgodności. Podpis wygasa po 7 dniach i nie pozwala włączyć powyższych dwóch uprawnień pamięci.</li>
+  </ul>
+
+  <h2>Uczciwe ograniczenia i prywatność</h2>
+  <p>Przy instalacji z kontem developera brak tłumaczenia JIT oznacza wolniejsze działanie niż w TrollStore, a przy osobistym Apple ID duże aplikacje mogą działać wolniej i mniej stabilnie ze względu na mniejszy limit pamięci. Platforma Android wymaga licencji aktywowanej w aplikacji (powiązanej z konkretnym urządzeniem). Wszystkie pliki, dane aplikacji i polecenia wpisywane w terminalu pozostają lokalnie na urządzeniu; opcjonalne statystyki użycia i raporty awarii można wyłączyć w Ustawieniach, a połączenie z <code>license-plus.alinkgram.com</code> służy wyłącznie obsłudze licencji bez zakładania konta.</p>
+</article>
+</body>
+</html>
