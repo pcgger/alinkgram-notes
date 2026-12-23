@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wie eine Uhrmacherwerkstatt in Augsburg zwei Konten derselben iOS-App auf einem iPad mit ALink Space 1.1.0 trennt</title>
+  <meta name="description" content="Praxisbeispiel mit ALink Space 1.1.0 auf iPad und iPhone: dieselbe iOS-App in zwei getrennten ROMs mit eigenen Daten, Proxy, Schnappschüssen und ehrlichen Grenzen.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-augsburg-uhrmacherwerkstatt-zwei-roms-dieselbe-ios-app-getrennte-daten-proxy-schnappschuesse-ipad-alink-space-1-1-0.html">
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 46rem; margin: 2rem auto; padding: 0 1.25rem; }
+    nav { font-size: 0.9rem; margin-bottom: 1.5rem; }
+    h1 { font-size: 1.65rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 1.8rem; }
+    p, li { margin: 0.75rem 0; }
+    a { color: #0969da; overflow-wrap: anywhere; }
+    .meta { color: #57606a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .note { background: #f6f8fa; border-left: 3px solid #0969da; padding: 0.85rem 1rem; margin: 1.25rem 0; color: #24292f; }
+    footer { margin-top: 2.5rem; font-size: 0.9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <nav><a href="index.html">← ALinkgram notes</a></nav>
+  <article>
+    <h1>Wie eine Uhrmacherwerkstatt in Augsburg zwei Konten derselben iOS-App auf einem iPad mit ALink Space 1.1.0 trennt</h1>
+    <p class="meta">2026-12-23 · Deutsch · ALink Space 1.1.0 (iPhone & iPad)</p>
+    <div class="note">
+      <strong>Hinweis zur Transparenz:</strong> Ich bin der Entwickler, Chao Zhang. Alle Funktionsangaben und Einschränkungen stammen direkt von der offiziellen Seite von <a href="https://alinkgram.com/de/space/">ALink Space 1.1.0</a>.
+    </div>
+    <p>In einer kleinen Uhrmacher- und Reparaturwerkstatt in Augsburg laufen Annahme, Ersatzteilbestand und interne Prüfprotokolle über ein gemeinsames iPad an der Werkbank sowie ein iPhone für Lieferungen. Für die Auftragsverwaltung nutzt das Team eine iOS-App, die zwar mehrere Benutzerkonten unterstützt, aber nur eines gleichzeitig sauber angemeldet hält. Wer zwischen dem produktiven Kundenkonto und dem internen Test- und Schulungskonto wechselt, riskiert vermischte Entwürfe oder versehentliche Änderungen an laufenden Reparaturaufträgen.</p>
+    <h2>Zwei ROMs auf einem iPad: dieselbe App, getrennte Daten</h2>
+    <p>Mit <a href="https://alinkgram.com/de/space/">ALink Space 1.1.0</a> (für iPhone und iPad ab iOS 15) richtet die Werkstatt auf demselben iPad zwei eigenständige ROMs ein: ein ROM für die tägliche Kundenannahme und ein zweites ROM für Inventurtests und die Einarbeitung neuer Auszubildender. Jedes ROM verhält sich wie ein separates Gerät mit eigenem Home-Bildschirm, eigenen Apps, eigener Dateien-App, eigenem Kontrollzentrum und eigenen Mitteilungen. Es handelt sich dabei nicht um eine virtuelle Maschine und nicht um emulierte Hardware: Die Apps laufen nativ auf dem iPad oder iPhone, während die Daten beider Kopien derselben App strikt getrennt bleiben.</p>
+    <p>Auf dem iPad öffnet ALink Space die Apps eines ROM in verschiebbaren, skalierbaren Fenstern samt Dock, sodass die Werkstatt Auftragsliste und interne Teile-Dokumentation nebeneinander betrachten kann. Zusätzlich lässt sich für jedes ROM ein eigener Gerätename, ein eigenes Modell, Sprache und Region, Zeitzone sowie bei Bedarf ein virtueller Standort oder ein HTTP- beziehungsweise SOCKS5-Proxy festlegen – ohne die Systemeinstellungen des eigentlichen iPad anzutasten. Vor größeren Umstellungen erstellt das Team einen Schnappschuss des Test-ROM, um bei Bedarf auf den vorherigen Stand zurückzukehren, oder exportiert das gesamte ROM in eine Datei zur Sicherung oder Übertragung auf ein zweites Gerät.</p>
+    <h2>Installation, Signierung und ehrliche Grenzen</h2>
+    <p>ALink Space liefert keine Apps mit. Die Werkstatt importiert ihre eigene unverschlüsselte <code>.ipa</code>-Datei über die Dateien-App oder per URL direkt in das jeweilige ROM. Für ALink Space selbst wie auch für das Signieren der Apps stehen drei Wege bereit: TrollStore, ein eigenes Apple-Entwicklerzertifikat oder eine persönliche Apple ID. Nach der Einrichtung übernimmt ALink Space das Signieren direkt in der App.</p>
+    <p>Wichtig sind dabei die realen Grenzen: Verschlüsselte Apps direkt aus dem App Store lassen sich nicht ausführen, und nicht jede unverschlüsselte App läuft in jeder Situation einwandfrei. Gültigkeitsdauer und sonstige Signierbeschränkungen hängen stets von der gewählten Signiermethode ab. Alle ROMs, Apps, Daten, Schnappschüsse und importierten Signaturzertifikate verbleiben lokal auf dem Gerät; Nutzungsstatistiken werden nicht erfasst, und eine Netzwerkverbindung erfolgt lediglich zur Prüfung der gerätegebundenen Lizenz.</p>
+  </article>
+  <footer>Offizielle Produktseite: <a href="https://alinkgram.com/de/space/">ALink Space 1.1.0</a>. Hinweis zur Transparenz: Ich bin der Entwickler, Chao Zhang.</footer>
+</body>
+</html>

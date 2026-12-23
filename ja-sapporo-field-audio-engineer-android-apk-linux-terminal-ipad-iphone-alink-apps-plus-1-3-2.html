@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>札幌のフィールド録音エンジニアがiPadとiPhoneでAndroid APKとLinuxターミナルを併用する実例（ALink Apps+ 1.3.2）</title>
+  <meta name="description" content="ALink Apps+ 1.3.2（iOS 15以降・約552 MB）を使い、iPadとiPhone上で手持ちのAndroid APKと付属のLinuxターミナルを運用する手順、インストール方法、制限事項の解説。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-sapporo-field-audio-engineer-android-apk-linux-terminal-ipad-iphone-alink-apps-plus-1-3-2.html">
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 46rem; margin: 2rem auto; padding: 0 1.25rem; }
+    nav { font-size: 0.9rem; margin-bottom: 1.5rem; }
+    h1 { font-size: 1.65rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 1.8rem; }
+    p, li { margin: 0.75rem 0; }
+    a { color: #0969da; overflow-wrap: anywhere; }
+    .meta { color: #57606a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .note { background: #f6f8fa; border-left: 3px solid #0969da; padding: 0.85rem 1rem; margin: 1.25rem 0; color: #24292f; }
+    footer { margin-top: 2.5rem; font-size: 0.9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <nav><a href="index.html">← ALinkgram notes</a></nav>
+  <article>
+    <h1>札幌のフィールド録音エンジニアがiPadとiPhoneでAndroid APKとLinuxターミナルを併用する実例（ALink Apps+ 1.3.2）</h1>
+    <p class="meta">2026-12-23 · 日本語 · ALink Apps+ 1.3.2 (iPhone・iPad)</p>
+    <div class="note">
+      <strong>開示：</strong>私は開発者の Chao Zhang です。本記事の機能・要件・制限事項は <a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+ 公式ページ</a>（バージョン 1.3.2）の記載に基づいています。
+    </div>
+    <p>札幌周辺でホールの音響測定や屋外の環境音収録を手がけるエンジニアは、現場に持ち込む機材をできる限り軽く保つ必要があります。収録用のiPadと連絡用のiPhoneは常に携行しているものの、計測器の制御ユーティリティはAndroid向けAPKのみが配布されており、さらに測定ログの整形や簡単なスクリプト処理にはLinuxのコマンドライン環境が欠かせません。</p>
+    <h2>手持ちのAPKをiPad・iPhoneで動かし、Linuxターミナルと往復する</h2>
+    <p>こうした場面で活用できるのが、公式サイトから直接配信されている紫色のアイコンの独立アプリ <a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+ 1.3.2</a>（約 552 MB、iOS 15以降のiPhoneおよびiPad対応）です。手持ちのAPKファイルをiPadやiPhoneへ取り込んでAndroidアプリを実行できるほか、ひとつのアプリ内にLinuxターミナルもまとまっています。</p>
+    <p>現場では、ノッチやダイナミックアイランドを避けた全画面表示で計測ユーティリティを操作し、画面下部の「戻る」「ホーム」「マルチタスク」の3つのナビゲーションキーや、画面左右の端からのスワイプ戻るジェスチャーで切り替えを行います。横向き表示への自動回転やiPadの大画面レイアウトに対応しているため、波形や設定項目も確認しやすくなります。さらに、Androidアプリ側で出力した設定値やログのテキストをコピーし、iOSとのクリップボード共有を使ってメモアプリや付属のLinuxターミナルへそのまま貼り付ける運用が可能です。機材写真が必要な場合はAndroidアプリからiPhoneやiPadのカメラも利用でき、設定画面からAndroidのストレージ容量を調整しておくことで、大きめのアプリやログファイルにも対応できます。</p>
+    <h2>3つのインストール方法と動作の違い</h2>
+    <p>ALink Apps+ は App Store を経由せず公式サイトで配布されており、同じパッケージを3通りの方法でインストールできます。</p>
+    <ul>
+      <li><strong>TrollStore によるインストール：</strong>対応するiOSバージョンのデバイス向けです。実行中にプログラムやアプリをデバイス自身のコードへ変換して動かす仕組みにより体感速度が大きく向上し、使えるメモリも多く確保できます。署名や定期的な入れ直しも不要です。</li>
+      <li><strong>Apple Developer アカウントでの署名：</strong>TrollStoreが使えない環境でも、iOS 15以降のiPhone・iPadであればご自身の有料Apple Developerアカウントで署名してインストールできます。あらかじめデバイスのUDIDを登録し、App IDの設定で「Extended Virtual Addressing」と「Increased Memory Limit」の2項目を有効にしてプロビジョニングプロファイルを作り直すことが重要です。署名は1年間有効ですが、デバイス自身のコードへの変換による高速化がないためTrollStoreより動作は遅くなります。</li>
+      <li><strong>個人のApple IDによるサイドロード（互換モード）：</strong>個人のApple IDでも署名できますが、上記2項目を有効にできないため互換モードでの動作となり、速度低下やメモリ制限が生じ、大きなアプリでは不安定になることがあります。また7日ごとの再署名が必要です。</li>
+    </ul>
+    <h2>ライセンスとプライバシー、正直な注意点</h2>
+    <p>Linuxプラットフォームは追加のライセンス手続きなしで利用できますが、Androidプラットフォームにはデバイス単位のライセンスが必要で、アプリ内またはアクティベーションコードで有効化します。入力した内容、ファイル、アプリのデータはすべてお使いのデバイス内にとどまり、使用状況の統計やクラッシュレポートは設定からいつでもオフにできます。すべてのAndroidアプリが問題なく動作するわけではなく、特に互換モードではメモリ容量の影響を受けやすい点をご理解のうえご活用ください。</p>
+  </article>
+  <footer>参照先：<a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+ 1.3.2 公式ページ</a>。開示：私は開発者の Chao Zhang です。</footer>
+</body>
+</html>
