@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Come un piccolo studio QA di Bologna testa la stessa app iOS in due ROM separate su iPad e iPhone con ALink Space 1.0.12</title>
+<meta name="description" content="Guida pratica per eseguire due copie isolate della stessa app iOS con impostazioni di lingua, fuso orario, posizione virtuale, proxy e istantanee usando ALink Space 1.0.12.">
+<style>
+:root { color-scheme: light dark; }
+body { font: 16px/1.65 system-ui, -apple-system, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram notes</a></nav>
+<article>
+<h1>Come un piccolo studio QA di Bologna testa la stessa app iOS in due ROM separate su iPad e iPhone con ALink Space 1.0.12</h1>
+<p><em>Dichiarazione: sono lo sviluppatore, Chao Zhang.</em></p>
+
+<p>Un piccolo studio di verifica qualità e localizzazione a Bologna doveva controllare come una stessa app iOS gestisse due configurazioni regionali diverse: un profilo italiano con fuso orario di Roma e un profilo destinato a utenti esteri con lingua, posizione e instradamento di rete differenti. Continuare a disconnettere account, cambiare le impostazioni di sistema dell'intero iPhone e cancellare la cache rallentava ogni ciclo di test. Con <a href="https://alinkgram.com/it/space/">ALink Space 1.0.12</a>, lo studio ha organizzato due ROM distinte sullo stesso iPhone o iPad con iOS 15 o successivo.</p>
+
+<h2>Due ROM isolate sullo stesso dispositivo, con esecuzione nativa</h2>
+<p>In ALink Space ogni ROM si comporta come un dispositivo separato, con la propria Schermata Home, le proprie cartelle, la Libreria app, il Centro di Controllo, le notifiche e la propria app File. Non si tratta di una macchina virtuale né di hardware emulato: le app installate in una ROM girano in modo nativo direttamente sull'iPhone o sull'iPad. Installando la stessa app in due ROM diverse, ciascuna copia mantiene i propri dati completamente separati dall'altra, così da poter lavorare con due account distinti senza interferenze.</p>
+
+<p>Ogni ROM dispone di impostazioni dispositivo indipendenti che non modificano le impostazioni reali del telefono o del tablet: nome e modello mostrato, lingua e regione, fuso orario con data e ora dedicati, posizione virtuale scelta su mappa, proxy di rete HTTP o SOCKS5 e ripristino degli identificatori del dispositivo della ROM. Su iPad, l'ambiente si comporta come un desktop a finestre con Dock e finestre ridimensionabili, spostabili e minimizzabili, utile per tenere affiancate più finestre mentre si confrontano le schermate tradotte.</p>
+
+<h2>Istantanee ed esportazione delle ROM prima di ogni sessione di test</h2>
+<p>Prima di avviare una serie di verifiche che modificano lo stato interno dell'app, il team crea un'istantanea della ROM. Se un caso di test corrompe lo stato o se serve ripetere la prova da un punto pulito, basta tornare all'istantanea precedente. Quando occorre conservare una configurazione completa o trasferirla su un altro dispositivo di prova, è possibile esportare l'intera ROM in un file di backup.</p>
+
+<h2>Installazione del pacchetto IPA e limiti reali</h2>
+<p>ALink Space 1.0.12 si scarica come pacchetto <code>.ipa</code> direttamente dalla pagina ufficiale di <a href="https://alinkgram.com/it/space/">ALink Space</a> e si installa tramite TrollStore oppure firmando il pacchetto con il proprio certificato o account Apple Developer per il sideloading. ALink Space non fornisce alcuna app al suo interno: ogni utente installa solo i propri pacchetti <code>.ipa</code> non crittografati che ha il diritto di usare, importandoli dall'app File o da un URL.</p>
+
+<p>È importante tenere presenti i limiti concreti: a causa dei vincoli di iOS e del comportamento interno di ogni singola app, non è possibile garantire che qualunque app funzioni senza problemi o che non si verifichino mai perdite di dati; per questo è buona pratica salvare regolarmente le configurazioni importanti con istantanee ed esportazione delle ROM. Alcune funzioni richiedono una licenza legata al dispositivo, non trasferibile né condivisibile.</p>
+
+<p><em>Dichiarazione: sono lo sviluppatore, Chao Zhang.</em></p>
+</article>
+<footer><a href="index.html">ALinkgram notes</a> · 2026-12-23</footer>
+</body>
+</html>
