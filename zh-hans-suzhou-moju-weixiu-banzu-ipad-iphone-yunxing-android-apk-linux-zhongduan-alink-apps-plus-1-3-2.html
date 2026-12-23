@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>苏州注塑模具维修班组如何在 iPad 和 iPhone 上用 ALink Apps+ 1.3.2 运行安卓点检 APK 与 Linux 终端</title>
+<meta name="description" content="在 iPad 和 iPhone 上通过 ALink Apps+ 1.3.2 安装自有安卓点检 APK 并配合内置 Linux 终端整理模具维修日志的实际流程、安装方式与已知限制。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hans-suzhou-moju-weixiu-banzu-ipad-iphone-yunxing-android-apk-linux-zhongduan-alink-apps-plus-1-3-2.html">
+<style>
+body { font: 16px/1.65 system-ui, -apple-system, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1.2rem; color: #1b1b1b; }
+h1 { font-size: 1.55rem; line-height: 1.3; margin-bottom: .5rem; }
+h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+a { overflow-wrap: anywhere; }
+.meta { color: #555; font-size: .9rem; margin-bottom: 1.5rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<article>
+<h1>苏州注塑模具维修班组如何在 iPad 和 iPhone 上用 ALink Apps+ 1.3.2 运行安卓点检 APK 与 Linux 终端</h1>
+<p class="meta">2026-12-23</p>
+
+<p>在苏州一家承接精密注塑模具保养与修模的小型车间里，日常巡检记录一直依赖一套内部编译的安卓 APK 点检工具。这套工具用来登记模仁编号、顶针磨损情况和试模参数，平时只能在安卓平板上打开。但车间主管和工艺员随身带着 iPhone 与 iPad，看 CAD 图纸、拍模具细节照、填表总要在两台设备之间反复倒腾文件。</p>
+
+<p>为了把现有 APK 和日常脚本集中到同一台 iOS 设备上，班组可以在 iPhone 和 iPad 上使用官网分发版的 <a href="https://alinkgram.com/zh/apps/plus/">ALink Apps+</a>（当前版本 1.3.2，安装包约 552 MB，需要 iOS 15 或更高版本，为紫色图标的独立 App）。声明：我是开发者 Chao Zhang。</p>
+
+<h2>把自有安卓点检 APK 装进 iPad 与 iPhone</h2>
+
+<p>ALink Apps+ 允许直接用你手上的 APK 文件在 iPhone 和 iPad 上安装并运行安卓应用，不需要重新开发 iOS 客户端。对于模具维修班组来说，在 iPad 大屏上打开点检 APK 时，画面会自动适配屏幕方向；在 iPhone 上则支持全屏显示，避开刘海和灵动岛，底部提供返回、主页和多任务三个安卓导航键，也支持从屏幕左右边缘向内滑返回。</p>
+
+<p>现场拍模腔表面划痕时，安卓应用可以直接调用 iPhone 和 iPad 的摄像头；遇到需要把模具编号或参数表贴进 iOS 备忘录的情况，剪贴板同步会在 iOS 与安卓应用之间互通。如果历史点检包和图库占用空间较大，也可以在设置里自行调整安卓存储容量。1.1.4 以来还改进了对更多加固或修改过应用的兼容性。</p>
+
+<h2>内置 Linux 终端配合整理试模数据</h2>
+
+<p>除了安卓应用，ALink Apps+ 还把 Linux 终端整合在同一个 App 里。工艺员把点检工具导出的 CSV 试模记录放到本地目录后，可以直接在终端里用常规命令行工具过滤异常模次、核对字段格式，整个过程程序、文件和应用数据都留在本地设备上。使用统计和崩溃报告可以在设置里随时关闭。</p>
+
+<h2>安装方式与需要提前了解的限制</h2>
+
+<p>请从官网页面下载同一个 <a href="https://alinkgram.com/zh/apps/plus/">ALink Apps+ 1.3.2</a> 安装包，按设备条件选择安装方式：如果设备系统版本支持 TrollStore，通过 TrollStore 安装运行最快（在允许运行时生成代码的设备上会将程序和应用先翻译成设备自身代码再执行），且无需签名、不会过期、可用内存更多；如果设备装不了 TrollStore，可以用自己的 Apple 开发者帐号签名安装，iOS 15 及以上版本的 iPhone 和 iPad 都能运行安卓应用与 Linux 终端；若用个人 Apple ID 签名安装，安卓应用会以兼容方式运行，并遵循个人签名的常规限制。需要说明的是，TrollStore 仅支持特定 iOS 版本，且安卓平台功能需在 App 内完成授权激活，授权信息仅用于本机。</p>
+
+</article>
+<footer><a href="https://pcgger.github.io/alinkgram-notes/">ALinkgram notes</a></footer>
+</body>
+</html>
