@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como uma torrefação de café em Belo Horizonte roda um APK Android de registro de torra no iPad e iPhone com o ALink Apps+ 1.3.2</title>
+<meta name="description" content="Uso prático do ALink Apps+ 1.3.2 no iPad e iPhone para instalar um app Android a partir de APK próprio e usar o terminal Linux integrado, com detalhes de instalação via TrollStore ou conta Apple Developer.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pt-br-torrefacao-belo-horizonte-instala-apk-android-curva-torra-no-ipad-e-iphone-com-alink-apps-plus-1-3-2-trollstore-conta-desenvolvedor-terminal-linux.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Como uma torrefação de café em Belo Horizonte roda um APK Android de registro de torra no iPad e iPhone com o ALink Apps+ 1.3.2</h1>
+<p><em>Divulgação: eu sou o desenvolvedor, Chao Zhang.</em></p>
+<p>Em uma microtorrefação de cafés especiais em Belo Horizonte, a equipe usa iPad na bancada de prova e iPhone no dia a dia, mas o software utilitário fornecido pelo fabricante do sensor de temperatura do torrador existe apenas como arquivo APK para Android. Em vez de manter um segundo aparelho parado ao lado do tambor apenas para consultar registros e exportar lotes, o mestre de torra passou a instalar o APK diretamente no iPad com o <a href="https://alinkgram.com/pt-br/apps/plus/">ALink Apps+</a> (versão 1.3.2, pacote de cerca de 552 MB, compatível com iOS 15 ou posterior).</p>
+<h2>Executando o APK próprio e o terminal Linux no mesmo app</h2>
+<p>O ALink Apps+ é um app separado com ícone roxo, distribuído diretamente pelo site oficial. Ele permite instalar aplicativos Android no iPhone ou iPad a partir dos arquivos APK que o próprio usuário possui, mantendo também um terminal Linux integrado no mesmo ambiente. Na bancada da torrefação, isso resolve duas tarefas de uma vez: o técnico abre o app Android em tela cheia para revisar perfis de temperatura e, quando precisa limpar cabeçalhos de arquivos CSV antes de enviar ao controle de qualidade, usa o terminal Linux sem sair do iPad.</p>
+<p>Os recursos do ambiente ajudam na rotina de trabalho: a tela cheia contorna o notch e a Dynamic Island com barras translúcidas, há botões de navegação do Android (Voltar, Início e Recentes) e gesto de voltar pela borda, e o tamanho do armazenamento do Android pode ser ajustado nos Ajustes para comportar bancos de dados maiores. Além disso, o giro automático adapta a interface à tela maior do iPad, os apps Android podem acessar a câmera do dispositivo para ler etiquetas de sacas, e a área de transferência compartilhada permite copiar um número de lote no iOS e colá-lo diretamente no app Android (ou no sentido inverso).</p>
+<h2>Como instalar: TrollStore ou conta de desenvolvedor</h2>
+<p>O mesmo pacote <code>.ipa</code> serve para os diferentes métodos de instalação disponíveis na <a href="https://alinkgram.com/pt-br/apps/plus/">página oficial do ALink Apps+</a>, cada um com características e limites claros:</p>
+<ul>
+<li><strong>TrollStore:</strong> indicado para aparelhos em versões do iOS compatíveis com o TrollStore. Nesse modo, programas e apps são traduzidos para o código do próprio dispositivo enquanto rodam, entregando desempenho mais rápido, mais memória disponível para apps maiores e sem necessidade de reassinar periodicamente. A limitação é exigir uma versão do iOS compatível com o TrollStore.</li>
+<li><strong>Conta Apple Developer (assinatura de desenvolvedor):</strong> funciona em qualquer iPhone ou iPad com iOS 15 ou posterior. É necessário adicionar o UDID do aparelho à sua conta de desenvolvedor e assinar o pacote (válido por um ano). Para melhor estabilidade de memória, recomenda-se ativar <em>Extended Virtual Addressing</em> e <em>Increased Memory Limit</em> no App ID em <code>developer.apple.com</code> antes de gerar o perfil de provisionamento. Sem a tradução de código do TrollStore, a execução é mais lenta do que no modo TrollStore.</li>
+<li><strong>Apple ID pessoal (modo de compatibilidade):</strong> permite instalar com uma ferramenta de sideload, mas sem os dois recursos de memória acima; por isso, os apps Android rodam em modo de compatibilidade, com menos memória, velocidade reduzida e necessidade de renovar a assinatura a cada 7 dias.</li>
+</ul>
+<h2>Privacidade e limites honestos</h2>
+<p>Na prática, a torrefação mantém todos os arquivos de lotes, scripts e dados de aplicativos localmente no próprio iPad — nada do que é digitado ou salvo sai do aparelho, e relatórios de falhas ou estatísticas de uso podem ser desativados a qualquer momento em Ajustes. A plataforma Android requer licença ativada no próprio app (sem necessidade de criar conta). Como limitação real, quem não usa TrollStore deve considerar o ritmo mais moderado de execução em apps pesados e o espaço ocupado pelo pacote de aproximadamente 552 MB.</p>
+</article>
+<footer>
+<p>Published 2026-12-22 &middot; <a href="index.html">ALinkgram notes</a></p>
+</footer>
+</body>
+</html>

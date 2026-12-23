@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoe een fietsspeciaalzaak in Utrecht dezelfde iOS-app met twee accounts en gescheiden gegevens draait in ALink Space 1.0.12</title>
+<meta name="description" content="Praktijkvoorbeeld van ALink Space 1.0.12 op iPhone en iPad: twee aparte ROM's met gescheiden gegevens, eigen taal, tijdzone, virtuele locatie, HTTP/SOCKS5-proxy, snapshots en export.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-utrecht-fietsenwinkel-webshop-twee-accounts-zelfde-ios-app-gescheiden-roms-proxy-virtuele-locatie-snapshots-ipad-iphone-alink-space-1-0-12.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Hoe een fietsspeciaalzaak in Utrecht dezelfde iOS-app met twee accounts en gescheiden gegevens draait in ALink Space 1.0.12</h1>
+<p><em>Openbaarmaking: ik ben de ontwikkelaar, Chao Zhang.</em></p>
+<p>Een gespecialiseerde fietsenwinkel in Utrecht beheert naast de eigen werkplaats ook een Franstalige webshop voor klanten in België. Tijdens het testen van eigen niet-versleutelde voorraad- en bestel-apps moest de medewerker voortdurend uitloggen, regio-instellingen aanpassen en opnieuw inloggen op één iPad. Met <a href="https://alinkgram.com/nl/space/">ALink Space</a> (versie 1.0.12, voor iOS 15 of nieuwer op iPhone en iPad) lost de winkel dat op door meerdere gescheiden ROM's op hetzelfde apparaat aan te maken.</p>
+<h2>Elke ROM als een apart apparaat met native uitvoering</h2>
+<p>ALink Space is geen virtuele machine en emuleert geen hardware: iOS-apps binnen een ROM draaien native op de iPhone of iPad. Toch fungeert elke ROM als een afzonderlijk apparaat met een eigen beginscherm, eigen mappen, eigen Appbibliotheek, eigen meldingen, een eigen Bestanden-app en volledig gescheiden gegevens. De fietsenwinkel installeert dezelfde niet-versleutelde <code>.ipa</code>-app in ROM A (voor het Nederlandse voorraadaccount) en in ROM B (voor het Belgische testaccount). Beide exemplaren bewaren hun eigen logins, caches en lokale bestanden zonder elkaar te beïnvloeden.</p>
+<h2>Eigen taal, tijdzone, locatie en proxy per ROM</h2>
+<p>Een belangrijk voordeel tijdens het controleren van verzendtarieven en regio-weergaven zijn de apparaatinstellingen per ROM, die niets veranderen aan de systeeminstellingen van de iPhone of iPad zelf. Voor ROM B stelt de medewerker een andere apparaatnaam en modelweergave in, kiest Frans als taal en regio, past zo nodig tijdzone, datum en tijd aan, plaatst een virtuele locatie op de kaart en configureert een HTTP- of SOCKS5-proxy. Indien nodig kan de winkel zelfs de apparaat-ID's van die ene ROM resetten zonder ROM A aan te raken.</p>
+<h2>Vensters op iPad, snapshots en volledige export</h2>
+<p>Op de iPad voelt elke ROM aan als een compact bureaublad: apps openen in verplaatsbare en schaalbare vensters die zich aanpassen tijdens het slepen, met een Dock voor vastgezette en recente apps. Voordat een nieuwe testversie van de bestel-app wordt uitgeprobeerd, maakt het team een snapshot van de ROM. Gaat er iets mis met de lokale database, dan keert de ROM met één stap terug naar het eerdere moment. Daarnaast kan een complete ROM naar een bestand worden geëxporteerd als back-up of om hem naar een andere iPad over te zetten. Alle functies staan beschreven op de <a href="https://alinkgram.com/nl/space/">officiële ALink Space-pagina</a>.</p>
+<h2>Installatie, ondertekening en eerlijke beperkingen</h2>
+<p>ALink Space wordt als <code>.ipa</code>-pakket gedownload vanaf de officiële website en kan worden geïnstalleerd via TrollStore, of door het pakket te ondertekenen met een ontwikkelaarscertificaat of persoonlijke Apple ID. Binnen ALink Space installeer je alleen niet-versleutelde <code>.ipa</code>-pakketten waarvoor je zelf gebruiksrechten hebt (via Bestanden of via een URL); ALink Space levert zelf geen apps mee. Eerlijk gezegd werkt niet elke app foutloos in een ROM, kunnen versleutelde apps uit de App Store niet worden gedraaid en volgen verloopdata of ondertekenlimieten altijd de regels van de gekozen ondertekenmethode. Alle ROM's, apps en gegevens blijven lokaal op het apparaat staan.</p>
+</article>
+<footer>
+<p>Published 2026-12-22 &middot; <a href="index.html">ALinkgram notes</a></p>
+</footer>
+</body>
+</html>
