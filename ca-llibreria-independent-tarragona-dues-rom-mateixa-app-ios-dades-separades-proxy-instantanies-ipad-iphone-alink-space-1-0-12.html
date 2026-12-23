@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Com una llibreria independent de Tarragona separa l'estoc de botiga i les fires comarcals en dues ROM a l'iPad amb ALink Space 1.0.12</title>
+<meta name="description" content="Cas d'ús real d'ALink Space 1.0.12 a l'iPad i l'iPhone: dues còpies de la mateixa app iOS en ROM separades, execució nativa sense màquina virtual, idioma, fus horari, proxy, instantànies i exportació.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ca-llibreria-independent-tarragona-dues-rom-mateixa-app-ios-dades-separades-proxy-instantanies-ipad-iphone-alink-space-1-0-12.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Com una llibreria independent de Tarragona separa l'estoc de botiga i les fires comarcals en dues ROM a l'iPad amb ALink Space 1.0.12</h1>
+<p><em>Transparència: soc el desenvolupador, Chao Zhang.</em></p>
+<p>Una llibreria independent de Tarragona gestiona alhora el catàleg diari de la botiga física i l'inventari temporal que porta a fires del llibre i presentacions fora de la ciutat. L'equip utilitza una mateixa aplicació d'inventari i comandes en iOS per a tots dos entorns, però tancar sessió i tornar-hi a entrar en un sol perfil provocava barreges d'etiquetes, adreces d'enviament i còpies locals de catàlegs. Per mantenir els dos entorns del tot aïllats en un sol iPad i un iPhone, han provat <a href="https://alinkgram.com/ca/space/">ALink Space 1.0.12</a>.</p>
+<h2>Dues ROM independents, sense màquina virtual</h2>
+<p>A ALink Space, cada ROM funciona com un dispositiu independent dins del mateix iPhone o iPad (iOS 15 o posterior): té la seva pròpia pantalla d'inici, les seves aplicacions, la seva app Arxius, el seu Centre de control i les seves dades separades. No és una màquina virtual ni emula maquinari: les aplicacions s'executen de manera nativa directament sobre el dispositiu. Això permet tenir la mateixa aplicació instal·lada en dues ROM diferents —una per a la botiga de Tarragona i una altra per a les fires—, cadascuna amb les seves pròpies dades i sessió.</p>
+<p>A l'iPad, ALink Space mostra l'entorn de cada ROM amb finestres redimensionables i un Dock amb aplicacions fixades i Biblioteca d'apps, fet que facilita comparar una comanda de fira amb el full de recepció en finestres separades. A més, cada ROM admet ajustos propis de dispositiu que només s'apliquen a les apps d'aquella ROM sense modificar els ajustos reals del sistema: nom i model del dispositiu, idioma i regió, fus horari, data i hora, ubicació virtual triada al mapa, proxy de xarxa HTTP o SOCKS5 i restabliment d'identificadors del dispositiu.</p>
+<h2>Instantànies i exportació abans de cada fira</h2>
+<p>Abans de sortir cap a una fira de cap de setmana, la responsable fa una instantània (snapshot) de la ROM de fires. Si durant les proves d'importació de títols alguna llista queda desordenada, pot tornar a la instantània anterior sense tocar la ROM de la botiga. També pot exportar una ROM sencera a un arxiu per fer-ne una còpia de seguretat local o moure-la a un altre dispositiu. Totes les ROM, aplicacions, captures, instantànies i certificats romanen al dispositiu i no s'envien a cap servidor extern.</p>
+<h2>Instal·lació i límits reals</h2>
+<p>El paquet <code>.ipa</code> es descarrega directament des de la pàgina oficial d'<a href="https://alinkgram.com/ca/space/">ALink Space</a> i admet tres vies de signatura: TrollStore, certificat de desenvolupador o Apple ID personal. Un cop configurat el mètode de signatura dins l'app, ALink Space signa les aplicacions que importes des d'Arxius o des d'una URL. Convé tenir presents tres límits clars que recull la documentació oficial: ALink Space no proporciona aplicacions (cal instal·lar paquets <code>.ipa</code> sense xifrar dels quals tinguis dret d'ús), les aplicacions xifrades baixades de l'App Store no poden funcionar, i no totes les aplicacions funcionen correctament; a més, la vigència i caducitat de la signatura depenen de les regles del mètode de signatura escollit.</p>
+</article>
+<footer><a href="index.html">ALinkgram notes</a> · 2026-12-23</footer>
+</body>
+</html>
