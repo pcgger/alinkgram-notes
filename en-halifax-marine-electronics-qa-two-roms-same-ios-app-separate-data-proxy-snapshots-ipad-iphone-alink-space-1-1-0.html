@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Marine Electronics QA Engineer in Halifax Runs Two Copies of the Same iOS App in Separate ROMs on iPad and iPhone with ALink Space 1.1.0</title>
+<meta name="description" content="Practical walkthrough from Halifax: running the same iOS companion app with isolated data, per-ROM proxy, location, time zone, and snapshots on iPhone and iPad using ALink Space 1.1.0.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/en-halifax-marine-electronics-qa-two-roms-same-ios-app-separate-data-proxy-snapshots-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram notes</a></nav>
+<article>
+<h1>How a Marine Electronics QA Engineer in Halifax Runs Two Copies of the Same iOS App in Separate ROMs on iPad and iPhone with ALink Space 1.1.0</h1>
+<p><em>Disclosure: I'm the developer, Chao Zhang.</em></p>
+
+<p>A marine electronics QA engineer in Halifax tests an iOS companion app used with vessel sonar and NMEA gateways. During a normal afternoon at the harbor test bench, the team needs to compare how the same app behaves under two completely different states: one setup connected through a local harbor test proxy with a specific regional time zone and simulated coordinates, and a second clean setup representing a freshly provisioned skipper account. Carrying multiple physical test phones for every firmware check is cumbersome, so the engineer separates both environments on one iPad and iPhone using <a href="https://alinkgram.com/space/">ALink Space 1.1.0</a>.</p>
+
+<h2>Two Separate ROMs, Native Execution, Isolated Data</h2>
+<p>ALink Space runs iOS apps on iPhone and iPad (iOS 15 or later; iPad window features on iPadOS) inside ROMs. Creating a new ROM works like setting up an additional device inside the same hardware: each ROM has its own Home Screen, its own installed apps, and its own local data kept apart from every other ROM. ALink Space is not a virtual machine and does not emulate hardware—apps inside a ROM run natively on the iPhone or iPad.</p>
+
+<p>For the Halifax bench workflow, the engineer installs the same unencrypted test <code>.ipa</code> package into two ROMs:</p>
+<ul>
+<li><strong>ROM A (Harbor Proxy &amp; Telemetry):</strong> configured with its own ROM-level device model, language, time zone, location, and local test proxy. Because ROM settings apply only to apps inside that ROM, the host iPad's own system settings remain untouched.</li>
+<li><strong>ROM B (Clean Onboarding):</strong> holds a separate copy of the same app with fresh login credentials and empty cache, making side-by-side comparison of chart sync behavior straightforward without logging out and wiping data repeatedly.</li>
+</ul>
+
+<h2>Snapshots and ROM Export for Reproducible Bug Reports</h2>
+<p>When a telemetry sync bug appears only after a specific sequence of pairing steps, the engineer takes a snapshot of ROM A right before triggering the faulty firmware command. If the test fails, rolling back to that snapshot restores the exact pre-failure state in seconds. When a colleague on another iPad needs to inspect the same state, the entire ROM can be exported to a file for backup or transfer to another device.</p>
+
+<h2>Installation, Signing, and Honest Limits</h2>
+<p>ALink Space does not provide apps; users import unencrypted <code>.ipa</code> packages they have the right to use either from the Files app or by entering a package URL. The <a href="https://alinkgram.com/space/#install">ALink Space installation guide</a> covers the single download package and three signing options: TrollStore, a developer certificate, or self-signing with a personal Apple ID. Once configured, apps installed inside ROMs are signed inside ALink Space, and expiry or signing limits follow the rules of the chosen signing method.</p>
+
+<p>There are clear boundaries to keep in mind before building a QA routine around it: encrypted apps downloaded from the App Store cannot run in ALink Space, and not every iOS app behaves properly inside a ROM. On the privacy side, ROMs, apps, and data stay on the device with no usage statistics collected; the app only connects online to verify its device-tied licence.</p>
+</article>
+<footer><p><a href="./">← ALinkgram notes</a></p></footer>
+</body>
+</html>
