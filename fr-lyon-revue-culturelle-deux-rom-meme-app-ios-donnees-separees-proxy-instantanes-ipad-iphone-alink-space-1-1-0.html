@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment une revue culturelle à Lyon gère deux comptes d'une même app iOS dans deux ROM distinctes sur iPad et iPhone avec ALink Space 1.1.0</title>
+<meta name="description" content="Retour d'usage concret sur ALink Space 1.1.0 : exécution native de la même app iOS dans plusieurs ROM avec données séparées, proxy par ROM, fenêtres sur iPad, instantanés et méthode d'installation.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fr-lyon-revue-culturelle-deux-rom-meme-app-ios-donnees-separees-proxy-instantanes-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.18rem; margin-top: 1.6rem; }
+.note { padding: .85rem 1rem; border-left: 3px solid #8886; background: #8881; margin: 1rem 0 1.4rem; font-size: .94rem; }
+ul, ol { padding-left: 1.3rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Comment une revue culturelle à Lyon gère deux comptes d'une même app iOS dans deux ROM distinctes sur iPad et iPhone avec ALink Space 1.1.0</h1>
+
+<div class="note"><strong>Divulgation :</strong> je suis le développeur, Chao Zhang.</div>
+
+<p>Une petite revue culturelle indépendante basée à Lyon coordonne ses publications, ses demandes de presse et ses partenariats de festivals à partir d'un iPad partagé au bureau et de l'iPhone du rédacteur en chef lors des déplacements. L'équipe utilise une application iOS spécifique pour publier des annonces et répondre aux lecteurs, mais elle doit séparer strictement le compte éditorial principal du compte réservé aux événements hors les murs. Se déconnecter et se reconnecter sans cesse provoquait des oublis de brouillons et des confusions de notifications.</p>
+
+<h2>Deux ROM sur le même iPhone ou iPad, sans machine virtuelle</h2>
+<p>Pour cloisonner proprement ces deux usages, la rédaction s'appuie sur <a href="https://alinkgram.com/fr/space/">ALink Space 1.1.0</a> (compatible iOS 15 ou version ultérieure sur iPhone et iPad). Le principe consiste à créer plusieurs ROM dans la même application : chaque ROM se comporte comme un appareil distinct avec son propre écran d'accueil, ses propres apps, sa propre app Fichiers, son propre Centre de contrôle et ses propres données. Il ne s'agit pas d'une machine virtuelle ni d'une émulation matérielle : les applications tournent directement en natif sur l'iPhone ou l'iPad.</p>
+
+<p>L'équipe a ainsi créé une ROM « Rédaction » et une ROM « Festivals », puis installé la même application iOS dans chacune. Chaque copie conserve ses propres identifiants, caches et documents locaux sans interférer avec l'autre. Sur l'iPad du bureau, le mode bureau affiche les apps d'une ROM dans des fenêtres redimensionnables accompagnées d'un Dock, ce qui facilite la relecture d'un texte à côté de la messagerie. Comme chaque ROM possède aussi ses propres réglages d'appareil (nom et modèle affichés, langue et région, fuseau horaire, position virtuelle sur la carte, proxy HTTP ou SOCKS5 et réinitialisation d'identifiants), la ROM « Festivals » peut être configurée avec un proxy réseau dédié et une langue différente pour vérifier un affichage régional, sans modifier les réglages généraux de l'iPad.</p>
+
+<h2>Instantanés, export et règles d'installation</h2>
+<p>Avant une période de bouclage ou un test de mise à jour, le rédacteur en chef prend un instantané de la ROM afin de pouvoir revenir à l'état précédent si nécessaire, ou exporte toute la ROM dans un fichier pour la sauvegarder ou la transférer vers un autre appareil. Côté installation, <a href="https://alinkgram.com/fr/space/">ALink Space</a> ne fournit aucune application préinstallée : l'utilisateur importe ses propres paquets .ipa non chiffrés qu'il a le droit d'utiliser, depuis l'app Fichiers ou depuis une adresse URL.</p>
+
+<p>Le paquet d'ALink Space se télécharge depuis le site officiel et s'installe via TrollStore ou en signant le fichier .ipa avec son propre compte de développeur (ou un Apple ID personnel pour l'auto-signature des apps à l'intérieur d'une ROM). Les limites restent claires : il faut disposer de paquets .ipa non chiffrés compatibles et d'une méthode de signature adaptée à sa version d'iOS, et la licence est liée à l'appareil dans les Réglages de l'app. Pour un besoin concret de séparation de comptes et de données, cette architecture native évite d'avoir à transporter un second appareil physique.</p>
+
+</article>
+<footer>
+<p>Published 2026-12-23 · <a href="https://pcgger.github.io/alinkgram-notes/">ALinkgram notes</a></p>
+</footer>
+</body>
+</html>

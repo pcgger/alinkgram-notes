@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo un técnico de paneles solares en Mérida usa un APK de Android y la terminal Linux en iPad y iPhone con ALink Apps+ 1.3.3</title>
+<meta name="description" content="Ejemplo práctico de instalación de un APK de diagnóstico de inversores y uso de la terminal de Linux en iPhone y iPad mediante ALink Apps+ 1.3.3, con métodos de instalación y límites reales.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/es-mx-merida-tecnico-paneles-solares-apk-android-terminal-linux-ipad-iphone-alink-apps-plus-1-3-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.3; }
+h2 { font-size: 1.18rem; margin-top: 1.6rem; }
+.note { padding: .85rem 1rem; border-left: 3px solid #8886; background: #8881; margin: 1rem 0 1.4rem; font-size: .94rem; }
+ul, ol { padding-left: 1.3rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Cómo un técnico de paneles solares en Mérida usa un APK de Android y la terminal Linux en iPad y iPhone con ALink Apps+ 1.3.3</h1>
+
+<div class="note"><strong>Divulgación:</strong> soy el desarrollador, Chao Zhang.</div>
+
+<p>Un técnico independiente que instala y mantiene sistemas fotovoltaicos y bancos de baterías residenciales en Mérida, Yucatán, suele llevar un iPad en la camioneta para planos eléctricos y reportes de entrega, junto con su iPhone personal para llamadas y fotos de obra. Sin embargo, dos fabricantes de inversores híbridos con los que trabaja solo distribuyen su herramienta de diagnóstico local como archivo APK de Android, y algunas rutinas de lectura de registros CSV requieren pequeños scripts de línea de comandos. Cargar un teléfono Android extra únicamente para esas revisiones resultaba poco práctico bajo el calor de las azoteas.</p>
+
+<h2>Ejecutar tus propios APK y usar la terminal de Linux en un solo entorno</h2>
+<p>Para cubrir esas tareas desde el mismo equipo, el técnico probó <a href="https://alinkgram.com/es/apps/plus/">ALink Apps+ 1.3.3</a>, la edición publicada directamente en el sitio web oficial (unos 553 MB, compatible con iOS 15 o posterior, como app independiente con icono morado). La aplicación permite instalar apps de Android en iPhone y iPad a partir de los archivos APK que el usuario ya posee, y además incluye una terminal de Linux integrada dentro de la misma app. Los archivos, programas y datos permanecen en el dispositivo local, y las estadísticas de uso o informes de fallos se pueden desactivar en Ajustes.</p>
+
+<p>Durante una inspección en azotea, abre el APK del fabricante para revisar voltaje por cadena y códigos de falla en pantalla completa alrededor del notch o la Dynamic Island, usando los botones inferiores de Atrás, Inicio y Recientes o el gesto de volver desde el borde izquierdo o derecho. Si necesita tomar una foto de la placa de serie del inversor dentro del propio APK, las apps de Android pueden acceder a la cámara del iPhone o iPad, girar automáticamente en horizontal en el iPad y compartir el portapapeles con iOS para pegar números de serie en el reporte del cliente. Cuando el archivo de registro es grande, ajusta el tamaño del almacenamiento de Android en Ajustes y procesa los datos con herramientas básicas desde la terminal de Linux.</p>
+
+<h2>Tres formas de instalación y límites a tener en cuenta</h2>
+<p>En la página oficial de <a href="https://alinkgram.com/es/apps/plus/">ALink Apps+</a> se documentan tres vías para instalar el mismo paquete, cada una con compromisos claros:</p>
+<ul>
+  <li><strong>TrollStore:</strong> es la opción más rápida porque en los dispositivos compatibles los programas y apps se traducen primero al código propio del dispositivo; no requiere firma periódica y ofrece más memoria disponible. Su límite es que solo funciona en las versiones de iOS compatibles con TrollStore.</li>
+  <li><strong>Firma con cuenta propia de Apple Developer:</strong> funciona en cualquier iPhone o iPad con iOS 15 o posterior y permite ejecutar tanto apps de Android como la terminal de Linux, con una firma válida por un año. Sin traducción al código propio del dispositivo se ejecuta más lento que con TrollStore, y antes hay que registrar el UDID del equipo en la cuenta de desarrollador.</li>
+  <li><strong>Apple ID personal (modo de compatibilidad):</strong> permite firmar e instalar mediante una herramienta de sideloading, pero no puede activar las capacidades recomendadas, por lo que las apps de Android van más lentas, disponen de menos memoria, las apps grandes pueden resultar menos estables y la firma caduca cada 7 días.</li>
+</ul>
+<p>En la práctica, conocer estas diferencias evita sorpresas en campo: antes de salir a servicio, el técnico verifica la compatibilidad de sus APK concretos y confirma qué método de instalación corresponde a la versión de iOS de su iPad y su iPhone.</p>
+
+</article>
+<footer>
+<p>Published 2026-12-23 · <a href="https://pcgger.github.io/alinkgram-notes/">ALinkgram notes</a></p>
+</footer>
+</body>
+</html>
