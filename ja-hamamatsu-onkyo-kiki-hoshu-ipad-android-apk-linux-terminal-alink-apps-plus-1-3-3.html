@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浜松市の業務用音響保守チームが iPad の ALink Apps+ 1.3.3 で Android APK と Linux ターミナルを併用する実例</title>
+<meta name="description" content="浜松市の音響機器メンテナンス担当者が iPad と iPhone で ALink Apps+（バージョン 1.3.3）を使い、手元の Android APK と内蔵 Linux ターミナルを運用する手順と導入時の制約。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-hamamatsu-onkyo-kiki-hoshu-ipad-android-apk-linux-terminal-alink-apps-plus-1-3-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>浜松市の業務用音響保守チームが iPad の ALink Apps+ 1.3.3 で Android APK と Linux ターミナルを併用する実例</h1>
+<p><strong>開示：</strong>私は開発者の Chao Zhang です。</p>
+
+<p>浜松市内でホールやライブハウスの業務用音響機器を保守している技術チームでは、図面閲覧や点検報告書作成に iPad と iPhone を持ち歩いています。ところが、古いデジタルミキサーやワイヤレス受信機の保守用ユーティリティには Android 向けの APK しか配布されていないものが残っており、これまで現場ごとに Android 端末を 1 台余分に携帯していました。そこで公式サイト配信版の <a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+</a>（バージョン 1.3.3、約 553 MB、iOS 15 以降対応、紫色のアイコンの独立した App）を導入し、手元の APK から Android アプリを iPad 上で起動できる環境を整えました。</p>
+
+<h2>Android APK の実行と操作感</h2>
+<p>ALink Apps+ では、手元にある APK ファイルを読み込んで iPhone や iPad 上に Android アプリをインストールできます。ノッチやダイナミックアイランドを避けた全画面表示に対応しており、下部には「戻る」「ホーム」「マルチタスク」の 3 つのナビゲーションキーが配置されます。画面の左右端から内側へスワイプする戻るジェスチャーや、設定画面での Android ストレージ容量の調整も備えているため、音響設定ファイルやログを扱う際も普段の Android 端末に近い感覚で操作できます。</p>
+
+<h2>内蔵 Linux ターミナルによる現場ネットワーク確認</h2>
+<p>同じ App の中に Linux ターミナルも同梱されているため、機材の点検後にそのままネットワーク疎通の確認や設定ファイルのテキスト処理を行えます。プログラム、ファイル、アプリのデータはすべてお使いのデバイス内にとどまり、使用状況の統計やクラッシュレポートは設定からいつでもオフにできます。なお、Android プラットフォームにはライセンスが必要で、取得・有効化・更新・移行の際のみ <code>license-plus.alinkgram.com</code> へ接続します（アカウント登録は不要です）。</p>
+
+<h2>導入方法と制約の正直な整理</h2>
+<p><a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+ の公式ページ</a>から IPA パッケージを入手し、主に次の方法でインストールします。</p>
+<ul>
+  <li><strong>TrollStore でのインストール：</strong>実行中にコードを生成できる環境では、プログラムやアプリをデバイス自身のコードへ変換してから実行するため、動作速度の面で最も有利です。</li>
+  <li><strong>ご自身の Apple Developer アカウントでの署名：</strong>TrollStore が使えない iOS 15 以降の iPhone・iPad でも導入でき、署名は 1 年間有効です。事前にデバイスの UDID を登録し、App ID で <em>Extended Virtual Addressing</em> と <em>Increased Memory Limit</em> の 2 項目を有効にしてプロビジョニングプロファイルを作成することが推奨されます。なお、TrollStore のようなコード変換による高速化はないため速度は控えめになります。</li>
+  <li><strong>個人の Apple ID でのサイドロード：</strong>上記 2 項目を有効にできないため互換モードで動作し、速度低下や利用可能メモリの制限が生じ、大きなアプリでは不安定になる場合があります。また署名は 7 日ごとに再署名が必要です。</li>
+</ul>
+
+<p>すべての Android アプリが完全に動作するわけではありませんが、保守用 APK と Linux ターミナルを 1 台の iPad に集約できたことで、チームの携行機材を減らし現場での切り替え手間を抑えられました。</p>
+</article>
+<footer><p><a href="./">← ALinkgram notes</a></p></footer>
+</body>
+</html>

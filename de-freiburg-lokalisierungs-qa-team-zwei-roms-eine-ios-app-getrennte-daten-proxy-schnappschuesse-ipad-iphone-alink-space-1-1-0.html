@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie ein Lokalisierungs- und QA-Team in Freiburg mit ALink Space 1.1.0 dieselbe iOS-App in zwei getrennten ROMs auf iPhone und iPad prüft</title>
+<meta name="description" content="Praxisbericht aus Freiburg: Mit ALink Space (Version 1.1.0) laufen zwei Instanzen derselben iOS-App nativ in getrennten ROMs mit eigener Sprache, Zeitzone, Proxy, Schnappschüssen und iPad-Fensteransicht.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-freiburg-lokalisierungs-qa-team-zwei-roms-eine-ios-app-getrennte-daten-proxy-schnappschuesse-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Wie ein Lokalisierungs- und QA-Team in Freiburg mit ALink Space 1.1.0 dieselbe iOS-App in zwei getrennten ROMs auf iPhone und iPad prüft</h1>
+<p><strong>Hinweis zur Offenlegung:</strong> Ich bin der Entwickler, Chao Zhang.</p>
+
+<p>Ein kleines Lokalisierungs- und Qualitätssicherungsteam in Freiburg prüft iOS-Apps für Auftraggeber aus verschiedenen Ländern. Im Alltag tritt immer wieder dasselbe Problem auf: Dieselbe App muss gleichzeitig mit zwei getrennten Testkonten, unterschiedlichen Spracheinstellungen und verschiedenen Netzwerkrouten kontrolliert werden. Wer dafür auf einem einzelnen Gerät ständig Konten abmeldet oder die Systemsprache umstellt, verliert Zeit und vermischt Testdaten. Mit <a href="https://alinkgram.com/de/space/">ALink Space</a> (Version 1.1.0 für iPhone und iPad ab iOS 15) trennt das Team diese Prüfumgebungen sauber in mehrere eigenständige ROMs.</p>
+
+<h2>Zwei getrennte ROMs, native Ausführung ohne virtuelle Maschine</h2>
+<p>Jedes ROM in ALink Space verhält sich wie ein eigenes Gerät mit eigenem Home-Bildschirm, eigenen Apps, eigener Dateien-App, eigenem Kontrollzentrum und eigenen Mitteilungen. Da ALink Space keine virtuelle Maschine und keine emulierte Hardware einsetzt, laufen die installierten iOS-Apps nativ direkt auf dem iPhone oder iPad. Das Team legt beispielsweise ein ROM für die deutsche Kundenumgebung und ein zweites ROM für Tests mit abweichender Region und Zeitzone an. Dieselbe App wird in beiden ROMs installiert, und jede Kopie behält ihre eigenen Daten vollständig getrennt von der anderen.</p>
+
+<h2>Geräteeinstellungen pro ROM und Arbeiten am iPad</h2>
+<p>Für jedes ROM lassen sich Gerätename und Modell, Sprache und Region, Zeitzone sowie Datum und Uhrzeit unabhängig von den Haupteinstellungen des Geräts festlegen. Zusätzlich kann das Team auf der Karte einen virtuellen Standort wählen, einen HTTP- oder SOCKS5-Proxy nur für das jeweilige ROM konfigurieren oder bei Bedarf die Gerätekennungen eines ROM zurücksetzen. Auf dem iPad öffnen sich die Apps eines ROM in verschiebbaren, skalierbaren Fenstern mit Dock und eigener Dateien-App – so lassen sich Übersetzungstabellen und App-Ansicht nebeneinander prüfen.</p>
+
+<h2>Schnappschüsse, Export, Installation und ehrliche Grenzen</h2>
+<p>Vor einem größeren Testdurchlauf erstellt das Team einen Schnappschuss des ROM. Wenn ein Testfall einen Fehlerzustand erzeugt, genügt die Rückkehr zu diesem Schnappschuss, statt alles neu einzurichten. Ein komplettes ROM lässt sich zudem als Datei exportieren, um es zu sichern oder auf ein anderes Testgerät zu übertragen.</p>
+<p>Die IPA-Datei von <a href="https://alinkgram.com/de/space/">ALink Space</a> wird direkt von der offiziellen Website heruntergeladen und über TrollStore oder durch Signieren der IPA-Datei mit einem eigenen Apple-Entwicklerkonto installiert. Dabei bleiben die praktischen Grenzen klar: Wegen der Einschränkungen von iOS und den Besonderheiten einzelner Apps gibt es keine Zusicherung, dass jede beliebige App problemlos läuft oder dass nie Daten verloren gehen. Wichtige Teststände sichert das Team deshalb regelmäßig über Schnappschüsse und den ROM-Export.</p>
+</article>
+<footer><p><a href="./">← ALinkgram notes</a></p></footer>
+</body>
+</html>

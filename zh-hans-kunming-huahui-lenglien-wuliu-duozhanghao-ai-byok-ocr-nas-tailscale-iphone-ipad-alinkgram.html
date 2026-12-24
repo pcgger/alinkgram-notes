@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>昆明鲜花冷链出口团队如何在 iPhone 和 iPad 上用 ALinkgram 管理多账号、单据 OCR 与 NAS 归档</title>
+<meta name="description" content="昆明鲜花冷链协调团队在 iPhone 和 iPad 上使用 ALinkgram：统一多账号与 Needs Reply、AI 摘要与 BYOK（无限 AI 属 Pro）、OCR 单据检索、自动广告过滤与关键词 Webhook（Pro）、多 NAS 与内置 Tailscale（Pro）。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hans-kunming-huahui-lenglien-wuliu-duozhanghao-ai-byok-ocr-nas-tailscale-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>昆明鲜花冷链出口团队如何在 iPhone 和 iPad 上用 ALinkgram 管理多账号、单据 OCR 与 NAS 归档</h1>
+<p><strong>声明与披露：</strong>ALinkgram 是非官方第三方 Telegram 客户端，与 Telegram FZ-LLC 无关。披露：我是开发者 Chao Zhang。</p>
+
+<p>昆明斗南周边一家鲜花冷链出口协调团队，每天凌晨都要处理产地供货群、报关行沟通群以及海外买家的冷链温控回执。过去，值班人员在 iPhone 和 iPad 上维护三个 Telegram 账号——一个对接花农、一个处理报关与航空舱位、一个对接海外批发商——经常因为来回切换账号而漏看急件。改用 <a href="https://alinkgram.com/zh/#features">ALinkgram</a> 后，所有账号的会话都会汇入同一个统一列表，每条对话都清楚标注所属账号，无需切换即可直接回复或发起通话。</p>
+
+<h2>Needs Reply、Remind Me 与高密度群聊的 AI 整理</h2>
+<p>发车前两小时往往有几十条临时改单消息。团队打开覆盖全部账号的 <strong>Needs Reply</strong> 视图，把尚未回复的客户询盘集中清零；遇到要等机场安检放行后再确认的航班单号，就直接在消息上设置 <strong>Remind Me</strong>，到点再提醒。针对几百条未读的产地报价群，ALinkgram 支持 AI 未读摘要、自然语言搜索以及自带 API Key（BYOK）接入自选模型，帮助值班员快速挑出“百合 A 级加急”“温控记录仪异常”等关键信息。需要说明的是，无限 AI 属于 ALinkgram Pro 功能。</p>
+
+<h2>图片 OCR 检索、语音转文字与反诈骗防线</h2>
+<p>冷链物流里大量信息以截图和纸质单据照片的形式流转，例如装箱单、检疫编号和手写托盘号。借助 <a href="https://alinkgram.com/zh/#more">ALinkgram 更多功能</a> 中的本地图片文字识别（OCR），在手机端即可直接按单号搜出对应照片；仓库人员在冷库里不方便打字时发来的语音，也能利用 iPhone 自带识别转为文字方便核对。面对新加入的货代群，团队会先用加群前预览查看成员数、活跃度与广告比例；系统还会对冒充联系人、索要验证码或涉及转账的可疑对话给出分级警告，并在打开前标出文字与目标地址不一致的伪装链接。对于群里反复出现的推广贴，自动广告过滤与正则表达式关键词监控转发 Webhook 均属于 ALinkgram Pro 功能，标记一次即可拦截改写文案或重新压缩的变体图片。</p>
+
+<h2>多 NAS 归档与内置 Tailscale 远程调取</h2>
+<p>每批次鲜花装柜前的预冷照片和装车视频体积不小，团队通过 WebDAV 和 SMB（支持自签名证书）将指定群聊的新增照片、视频和文件自动保存到办公室 NAS，并按聊天与月份归档。外出跟单时，开启内置 Tailscale 即可直接连回公司内网，视频支持从 NAS 直接流式播放，无需额外安装客户端。多 NAS 支持与内置 Tailscale 同属 ALinkgram Pro 功能，方便将财务单据与质检影像分别存放到不同存储节点。</p>
+
+<p>在 iPad 分栏视图下，值班调度员可以一边核对总表、一边在右侧查阅历史单据。ALinkgram 可在 App Store 获取：<a href="https://apps.apple.com/us/app/alinkgram/id6834787235">https://apps.apple.com/us/app/alinkgram/id6834787235</a>；如需了解使用问题或反馈建议，欢迎加入交流群：<a href="https://t.me/ALinkgram_chat">https://t.me/ALinkgram_chat</a>。</p>
+</article>
+<footer><p><a href="./">← ALinkgram notes</a></p></footer>
+</body>
+</html>
