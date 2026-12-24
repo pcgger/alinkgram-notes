@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bagaimana pasukan logistik di Johor Bahru menjalankan satu aplikasi iOS dengan dua akaun dan data berasingan menggunakan ALink Space 1.1.0</title>
+<meta name="description" content="Contoh praktikal penggunaan ALink Space 1.1.0 pada iPhone dan iPad: dua ROM berasingan untuk aplikasi iOS yang sama, tetapan proksi dan zon masa tersendiri, syot kilat, serta tetingkap desktop iPad.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ms-johor-bahru-pasukan-logistik-dua-rom-aplikasi-ios-sama-data-berasingan-proksi-syot-kilat-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Bagaimana pasukan logistik di Johor Bahru menjalankan satu aplikasi iOS dengan dua akaun dan data berasingan menggunakan ALink Space 1.1.0</h1>
+<p><em>Pendedahan: saya ialah pembangunnya, Chao Zhang.</em></p>
+
+<p>Sebuah pasukan penyelarasan logistik dan penghantaran rentas sempadan di Johor Bahru mengurus jadual trak untuk dua pelanggan korporat yang berbeza. Kedua-dua pelanggan menggunakan aplikasi iOS dalaman yang sama untuk semakan status muatan dan pengesahan penghantaran, tetapi setiap akaun memerlukan data, bahasa paparan, dan laluan rangkaian yang terasing sepenuhnya. Membawa dua iPad berasingan ke gudang setiap hari menyukarkan kerja lapangan, manakala log keluar dan log masuk berulang kali sering menyebabkan cache serta lampiran bercampur.</p>
+
+<h2>Dua ROM berasingan secara natif pada satu iPhone atau iPad</h2>
+<p>Dengan <a href="https://alinkgram.com/ms/space/">ALink Space 1.1.0</a> (memerlukan iOS 15 atau lebih baharu, menyokong iPhone dan iPad), pasukan tersebut mencipta dua ROM berasingan pada peranti yang sama. Setiap ROM bertindak seperti sebuah peranti tersendiri dengan Skrin Utama, aplikasi, dan simpanan datanya sendiri. ALink Space bukanlah mesin maya dan tidak menggunakan perkakasan emulasi: aplikasi iOS di dalam setiap ROM berjalan secara natif terus pada iPhone atau iPad anda. Apabila aplikasi yang sama dipasang ke dalam ROM A dan ROM B, setiap salinan mengekalkan data, sesi log masuk, dan failnya secara berasingan tanpa menjejaskan satu sama lain.</p>
+
+<h2>Tetapan peranti khusus bagi setiap ROM, syot kilat, dan desktop iPad</h2>
+<p>Setiap ROM mempunyai tetapan perantinya sendiri yang hanya terpakai kepada aplikasi di dalam ROM tersebut, tanpa mengubah tetapan sistem iPhone atau iPad utama anda. Dalam kes pasukan Johor Bahru ini, setiap ROM boleh ditetapkan dengan nama dan model peranti sendiri, bahasa serta rantau berbeza, zon masa dan tarikh/masa tersendiri, lokasi maya pada peta, proksi rangkaian HTTP atau SOCKS5, serta pilihan menetapkan semula pengecam peranti.</p>
+<p>Sebelum menguji kemas kini konfigurasi atau menghantar laporan audit, penyelaras mengambil syot kilat (snapshot) bagi ROM tersebut supaya mereka boleh kembali ke keadaan asal jika diperlukan. Keseluruhan ROM juga boleh dieksport ke satu fail untuk sandaran atau dipindahkan ke peranti lain. Pada iPad, ALink Space menyediakan pengalaman desktop bertetingkap: aplikasi boleh dibuka dalam beberapa tetingkap serentak, digerakkan, diubah saiz, diminimumkan, dan dizum, lengkap dengan Dock, susunan ikon bebas dengan buat asal/buat semula, Pusat Kawalan, pemberitahuan, dan aplikasi Fail tersendiri bagi setiap ROM.</p>
+
+<h2>Cara pemasangan dan had yang perlu diketahui</h2>
+<p>Pakej <code>.ipa</code> ALink Space dimuat turun terus daripada halaman rasmi <a href="https://alinkgram.com/ms/space/">ALink Space</a> dan dipasang menggunakan TrollStore atau dengan menandatangani fail <code>.ipa</code> menggunakan akaun pembangun Apple anda sendiri. Sila ambil perhatian tentang hadnya: ALink Space tidak membekalkan sebarang aplikasi. Anda perlu mengimport pakej <code>.ipa</code> tidak disulitkan yang anda berhak menggunakannya, sama ada daripada aplikasi Fail atau melalui URL. Pastikan ruang storan mencukupi jika anda menyimpan beberapa ROM dan fail syot kilat pada peranti yang sama.</p>
+</article>
+<footer>
+<p>Pendedahan: saya ialah pembangunnya, Chao Zhang. Halaman rasmi: <a href="https://alinkgram.com/ms/space/">alinkgram.com/ms/space/</a>.</p>
+</footer>
+</body>
+</html>
