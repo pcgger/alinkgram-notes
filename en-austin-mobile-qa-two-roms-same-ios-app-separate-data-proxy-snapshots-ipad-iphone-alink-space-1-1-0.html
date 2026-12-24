@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an Austin Mobile QA Consultant Runs the Same iOS App in Two Isolated ROMs on iPhone and iPad with ALink Space 1.1.0</title>
+<meta name="description" content="A practical workflow for running two copies of one iOS app with isolated data, per-ROM proxy and region settings, snapshots, and iPad windows using ALink Space 1.1.0.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/en-austin-mobile-qa-two-roms-same-ios-app-separate-data-proxy-snapshots-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>How an Austin Mobile QA Consultant Runs the Same iOS App in Two Isolated ROMs on iPhone and iPad with ALink Space 1.1.0</h1>
+<p><em>Disclosure: I'm the developer, Chao Zhang.</em></p>
+
+<p>An independent mobile QA and localization consultant in Austin tests regional onboarding flows for client iOS builds every week. Normally, comparing two accounts or two regional configurations of the same app meant logging out repeatedly, clearing cached preferences, or carrying multiple test phones. With <a href="https://alinkgram.com/space/">ALink Space 1.1.0</a> (build 227, requiring iOS 15 or later on iPhone and iPad), the consultant keeps separate ROMs on one device so each test setup behaves like its own iOS device.</p>
+
+<h2>Separate ROMs with Native Execution and Isolated Data</h2>
+<p>In ALink Space, every ROM has its own Home Screen, apps, Control Center, notifications, App Library, and Files app. Crucially, it is not a virtual machine and does not emulate hardware: the apps inside a ROM run natively on the iPhone or iPad. Installing the same iOS app into two different ROMs keeps each copy's local storage and account state completely separate, without touching the host device's own settings.</p>
+
+<p>Each ROM carries independent device settings that apply only inside that ROM: device name and model, language and region, time zone, date and time, a virtual location picked on a map, an HTTP or SOCKS5 network proxy, and a reset option for device identifiers. For localization QA, one ROM stays set to English in Austin while a second ROM uses a different region, time zone, and SOCKS5 proxy to verify regional formatting side by side.</p>
+
+<h2>Snapshots, Full ROM Export, and iPad Windowed Desktop</h2>
+<p>Before running a destructive migration or checkout test, the consultant saves a snapshot of the ROM. If a test case fails, rolling back to the snapshot restores the exact starting state in seconds instead of rebuilding test data from scratch. A whole ROM can also be exported to a file for backup or moved to another device when handing off a reproducible bug environment. On iPad, apps inside a ROM open in resizable windows that can be moved, minimized, and zoomed, paired with a Dock and drag-and-drop Home Screen editing with undo and redo.</p>
+
+<h2>Installation Method and Practical Limits</h2>
+<p>ALink Space does not provide or distribute any third-party apps; you install unencrypted <code>.ipa</code> packages you have the right to use, either by importing from Files or entering a package URL. The ALink Space 1.1.0 package itself is downloaded from the official <a href="https://alinkgram.com/space/">ALink Space product page</a> and installed either via TrollStore in one tap or by signing the <code>.ipa</code> with your own Apple Developer certificate or personal Apple ID. Validity periods and signing constraints follow the rules of the signing method you choose, and once signing is configured, apps installed into ROMs are signed inside the app.</p>
+</article>
+<footer>
+<p>Published by ALinkgram. Questions: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>.</p>
+</footer>
+</body>
+</html>
