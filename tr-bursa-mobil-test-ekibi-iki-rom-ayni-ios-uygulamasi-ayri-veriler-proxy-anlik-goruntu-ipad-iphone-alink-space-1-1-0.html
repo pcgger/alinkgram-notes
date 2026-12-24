@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bursa'daki bir mobil test ekibi iPhone ve iPad'de ALink Space 1.1.0 ile aynı iOS uygulamasını iki ayrı ROM'da nasıl doğruluyor</title>
+<meta name="description" content="ALink Space 1.1.0 ile tek bir iPhone veya iPad'de iki ayrı ROM oluşturma, aynı iOS uygulamasını ayrı verilerle yerel çalıştırma, ROM başına proxy/dil ayarı ve anlık görüntü kullanımı.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/tr-bursa-mobil-test-ekibi-iki-rom-ayni-ios-uygulamasi-ayri-veriler-proxy-anlik-goruntu-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Bursa'daki bir mobil test ekibi iPhone ve iPad'de ALink Space 1.1.0 ile aynı iOS uygulamasını iki ayrı ROM'da nasıl doğruluyor</h1>
+<p><em>Açıklama: Ben geliştirici Chao Zhang'ım.</em></p>
+
+<p>Bursa'da perakende ve lojistik müşterileri için mobil uygulamalar geliştiren küçük bir kalite güvence ekibi, her sürüm öncesinde aynı iOS uygulamasını iki farklı hesapla yan yana test etmek zorunda kalıyor: biri standart müşteri hesabı, diğeri ise saha personeli hesabı. Ayrıca uygulama içi tarih biçimi, dil ayarı ve farklı bir ağ proxy'si üzerinden sunucu yanıtlarını doğrulamak gerekiyor. Tek bir test telefonunda sürekli oturum kapatıp yeniden giriş yapmak hem önbellek izlerini karıştırıyor hem de hata tekrarını zorlaştırıyor.</p>
+
+<h2>Sanal makine olmadan tek cihazda iki ayrı ROM</h2>
+<p>Ekip bu iş akışı için iPhone ve iPad üzerinde <a href="https://alinkgram.com/tr/space/">ALink Space</a> (Sürüm 1.1.0, iOS 15 veya üzeri) kullanıyor. ALink Space, iOS uygulamalarını ROM'lar içinde çalıştırır ve her ROM kendi Ana Ekranı, kendi uygulamaları, kendi Dosyalar uygulaması, Denetim Merkezi ve bildirimleriyle ayrı bir cihaz gibi davranır. Önemli bir teknik ayrım olarak ALink Space bir sanal makine değildir ve donanım taklidi yapmaz; ROM içindeki uygulamalar doğrudan iPhone veya iPad üzerinde yerel olarak çalışır.</p>
+
+<p>Test ekibi birinci ROM'u müşteri ortamı, ikinci ROM'u ise saha personeli ortamı olarak ayırıyor. Aynı şifrelenmemiş <code>.ipa</code> paketi her iki ROM'a ayrı ayrı kurulduğunda her kopya kendi verilerini tamamen ayrı tutuyor. iPad'de çalışırken ROM içindeki uygulamalar pencereler halinde açılıyor; pencere boyutu değiştirilebiliyor, simge durumuna küçültülebiliyor ve alt kısımdaki Dock ile sabitlenen uygulamalara hızlıca geçilebiliyor.</p>
+
+<h2>ROM başına cihaz ayarları, proxy ve anlık görüntüler</h2>
+<p>Her ROM'un cihaz ayarları yalnızca o ROM içindeki uygulamaları etkiler ve iPhone ya da iPad'in kendi sistem ayarlarını değiştirmez. Ekip her ROM için ayrı cihaz adı ve modeli, ayrı dil ve bölge, ayrı saat dilimi, harita üzerinden sanal konum, HTTP veya SOCKS5 ağ proxy'si tanımlayabiliyor ve gerektiğinde ROM'un cihaz tanımlayıcılarını sıfırlayabiliyor.</p>
+
+<p>Hata ayıklama sırasında en çok işe yarayan adım ise anlık görüntü (snapshot) ve dışa aktarma özelliği. Yeni bir test senaryosuna başlamadan önce temiz kurulum durumunun anlık görüntüsü alınıyor; uygulama içi veritabanı bozulduğunda veya karmaşık bir form akışı test edildikten sonra birkaç dokunuşla önceki duruma dönülüyor. Tekrarlanması zor bir hata yakalandığında ROM'un tamamı bir dosyaya dışa aktarılıp ekibin diğer test cihazına aktarılabiliyor.</p>
+
+<h2>Kurulum yöntemi ve sınırlar</h2>
+<p><a href="https://alinkgram.com/tr/space/">ALink Space</a> kendi başına herhangi bir uygulama sunmaz; kullanıcı yalnızca kullanım hakkına sahip olduğu şifrelenmemiş <code>.ipa</code> paketlerini Dosyalar uygulamasından içe aktararak veya bir URL üzerinden kurar. Kurulum ve imzalama için üç seçenek desteklenir: kişisel Apple ID ile kendi kendine imzalama, geliştirici sertifikası veya TrollStore. Seçilen yöntem bir kez ayarlandıktan sonra ROM'lara eklenen uygulamalar uygulama içinde otomatik olarak imzalanır. Lisans cihaza bağlıdır ve ALink Space ayarlarından yönetilir.</p>
+</article>
+<footer><p>Published 2026-12-24 · <a href="./">ALinkgram notes</a></p></footer>
+</body>
+</html>

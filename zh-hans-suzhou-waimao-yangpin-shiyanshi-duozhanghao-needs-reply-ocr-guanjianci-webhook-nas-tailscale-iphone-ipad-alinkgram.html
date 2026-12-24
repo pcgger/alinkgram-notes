@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>苏州外贸打样小团队如何在 iPhone 和 iPad 上用 ALinkgram 管理多账号、待回复、OCR 与 NAS 归档</title>
+<meta name="description" content="结合苏州外贸样品与打样团队的日常场景，说明在 iPhone 和 iPad 上使用 ALinkgram 处理多账号统一列表、待回复提醒、图片文字搜索、关键词 Webhook 与 NAS Tailscale 归档。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hans-suzhou-waimao-yangpin-shiyanshi-duozhanghao-needs-reply-ocr-guanjianci-webhook-nas-tailscale-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>苏州外贸打样小团队如何在 iPhone 和 iPad 上用 ALinkgram 管理多账号、待回复、OCR 与 NAS 归档</h1>
+<p><em>说明：ALinkgram 是一款非官方第三方 Telegram 客户端，与 Telegram 无任何隶属关系。声明：我是开发者 Chao Zhang。</em></p>
+
+<p>在苏州一家承接海外服装辅料与包装打样的小团队里，三位业务员和两位质检每天要同时对接欧洲、东南亚和北美客户。客户沟通全部集中在 Telegram：一个账号用来接收新询盘和报价确认，另一个账号专门跑工厂打样群与物流群。每到旺季，群里不断刷出面料色卡照片、包装盒刀版图、语音修改意见以及各类夹杂广告的行业大群消息，切账号找记录和漏回客户消息成了最常发生的问题。</p>
+
+<h2>多账号统一列表、待回复与定时提醒</h2>
+<p>在 iPhone 和 iPad 上切换到 <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram</a> 后，最直观的变化是两个账号的会话可以放进同一个统一列表里查看，不再需要反复切账号才能确认有没有漏掉消息。团队把需要进一步核对色号或交期的客户对话标记为「待回复（Needs Reply）」，并在约定发货前一天设好「提醒我（Remind Me）」。在 iPad 横屏分栏布局下，左侧看统一消息列表、右侧核对打样规格单，早会过单的速度比只在手机上翻记录稳定很多。</p>
+
+<h2>图片文字 OCR 搜索与语音转文字</h2>
+<p>打样群里经常出现客户直接拍下来的吊牌照片、箱唛编号或手写尺寸图，聊天正文里根本没有对应文字。ALinkgram 支持对图片中的文字进行 OCR 搜索，质检员在 iPad 上直接输入货号或批次号，就能定位到包含该编号的打样照片所在会话。遇到海外客户在通勤时发来一两分钟的英文语音，可以先用语音转文字与翻译功能快速核对重点，再把确认后的规格文字整理进收藏文件夹（Saved Folders），方便后续复查。</p>
+
+<h2>关键词提醒、自动广告识别与 NAS 内置 Tailscale 归档</h2>
+<p>团队也加入了不少外贸货代与行业资讯群，消息量大且经常夹杂推广内容。在 <a href="https://alinkgram.com/zh/#features">ALinkgram 功能介绍</a> 中可以看到，自动广告识别与垃圾消息过滤、关键词提醒以及多台 NAS 与内置 Tailscale 均属于 Pro 功能。团队为「紧急改单」「空运舱位」「目的港查验」等词设置了关键词提醒（Pro），并配置 Webhook 转发到内部值班看板，避免关键信息被群聊刷走；同时开启自动广告识别（Pro）减少无关刷屏干扰。</p>
+
+<p>打样过程中沉淀下来的高清工艺视频、检验照片和装箱 PDF 如果长期只留在手机本地，存储空间很快吃紧。借助 Pro 版本的 NAS 与内置 Tailscale 功能，团队把办公室 NAS 接入后，直接将重要客户群的附件与媒体归档到公司存储中，即使人在外地工厂验货，也能通过 iPhone 或 iPad 安全访问历史打样资料，不必先把文件转存到第三方网盘。</p>
+
+<h2>总结与交流</h2>
+<p>对于同时需要处理多账号、图文核对和长期资料归档的小型外贸与供应链团队来说，把消息管理、OCR 检索与本地化 NAS 存储整合在同一套 iPhone 和 iPad 工作流中，能明显减少来回切换带来的遗漏。更多版本细节与更新记录可查阅 <a href="https://alinkgram.com/zh/#more">ALinkgram 官网更多说明</a>，使用中的问题或建议也可以加入社区群 <a href="https://t.me/ALinkgram_chat">ALinkgram Chat</a> 交流。</p>
+</article>
+<footer><p>Published 2026-12-24 · <a href="./">ALinkgram notes</a></p></footer>
+</body>
+</html>

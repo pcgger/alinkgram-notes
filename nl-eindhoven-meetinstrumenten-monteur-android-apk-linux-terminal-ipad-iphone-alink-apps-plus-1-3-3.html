@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoe een kalibratiemonteur in Eindhoven een eigen Android-APK en de Linux-terminal gebruikt op iPad en iPhone met ALink Apps+ 1.3.3</title>
+<meta name="description" content="Praktijkvoorbeeld met ALink Apps+ 1.3.3 op iPad en iPhone: een Android-APK uitvoeren naast de Linux-terminal, installatie via TrollStore of Apple-ontwikkelaarsaccount, en eerlijke beperkingen.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-eindhoven-meetinstrumenten-monteur-android-apk-linux-terminal-ipad-iphone-alink-apps-plus-1-3-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Hoe een kalibratiemonteur in Eindhoven een eigen Android-APK en de Linux-terminal gebruikt op iPad en iPhone met ALink Apps+ 1.3.3</h1>
+<p><em>Openbaarmaking: ik ben de ontwikkelaar, Chao Zhang.</em></p>
+
+<p>Een servicemonteur in Eindhoven die op locatie druk- en temperatuursensoren kalibreert, neemt meestal een iPad mee voor meetrapporten en schema's en een iPhone voor contact met de planning. Eén veelgebruikte veldtoepassing van een sensorfabrikant bestaat echter alleen als Android-APK, en daarnaast gebruikt hij korte shell-scripts om CSV-meetlogs van datalogging-modules te controleren. Twee aparte telefoons meenemen bleek onhandig, vooral bij krappe werkplekken in technische ruimtes.</p>
+
+<h2>Android-APK en Linux-terminal binnen één app</h2>
+<p>Met <a href="https://alinkgram.com/nl/apps/plus/">ALink Apps+</a> (versie 1.3.3, ongeveer 553 MB, geschikt voor iOS 15 of nieuwer, herkenbaar aan het paarse icoon) installeert hij zijn eigen APK-bestand rechtstreeks op de iPad en iPhone, terwijl de ingebouwde Linux-terminal in dezelfde app beschikbaar blijft. Alle programma's, bestanden en app-gegevens blijven lokaal op het apparaat staan; gebruiksstatistieken en crashrapporten kunnen in de instellingen op elk moment worden uitgeschakeld.</p>
+
+<p>Tijdens inspecties gebruikt hij de volledige schermweergave rondom de notch of het Dynamic Island, met onderaan de vertrouwde Android-navigatieknoppen (Terug, Home en Recent) en terugvegen vanaf de linker- of rechterrand. Op de iPad past het beeld zich aan het grotere scherm aan en draait de weergave automatisch mee wanneer een kalibratiegrafiek liggend beter leesbaar is. Met het gedeelde klembord kopieert hij een serienummer of meetwaarde uit de Android-app en plakt die direct in zijn iOS-rapportageformulier, en voor foto's van typeplaatjes kan de Android-app de camera van de iPhone of iPad gebruiken. In de instellingen stelt hij bovendien zelf de opslaggrootte voor Android in zodat grotere meetarchieven blijven passen.</p>
+
+<h2>Installatiemethoden en realistische beperkingen</h2>
+<p>ALink Apps+ wordt rechtstreeks via de eigen website verspreid en loopt niet via de App Store. Op de officiële pagina van <a href="https://alinkgram.com/nl/apps/plus/">ALink Apps+</a> staan drie manieren om hetzelfde pakket te installeren, elk met duidelijke aandachtspunten:</p>
+<ul>
+<li><strong>TrollStore:</strong> de snelste optie op apparaten waarvan de iOS-versie TrollStore ondersteunt. Programma's en apps worden tijdens het uitvoeren vertaald naar de eigen code van het apparaat, er is geen periodieke herondertekening nodig en er is meer geheugen beschikbaar voor grotere apps. De beperking is dat TrollStore alleen werkt op ondersteunde iOS-versies.</li>
+<li><strong>Eigen Apple-ontwikkelaarsaccount:</strong> werkt op elke iPhone of iPad met iOS 15 of nieuwer, ook wanneer TrollStore niet mogelijk is. Zowel Android-apps als de Linux-terminal werken en de handtekening blijft een jaar geldig. Het apparaat moet wel aan het ontwikkelaarsaccount worden toegevoegd, en omdat code niet naar eigen apparaatcode wordt vertaald, draait de app merkbaar langzamer dan via TrollStore.</li>
+<li><strong>Persoonlijk Apple ID:</strong> bruikbaar met hetzelfde pakket, waarbij Android-apps in compatibiliteitsmodus draaien en periodiek opnieuw ondertekenen nodig blijft.</li>
+</ul>
+
+<p>Voor de monteur in Eindhoven betekent dit dat zijn oudere werkiPad met TrollStore-ondersteuning de vlotste ervaring geeft, terwijl hij op een nieuwere iPhone met zijn eigen ontwikkelaarsaccount toch dezelfde APK en Linux-terminal bij de hand houdt zonder extra hardware mee te slepen.</p>
+</article>
+<footer><p>Published 2026-12-24 · <a href="./">ALinkgram notes</a></p></footer>
+</body>
+</html>
