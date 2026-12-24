@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoe een kleine mobiele QA-studio in Utrecht dezelfde iOS-app in twee aparte ROM's met eigen proxy en snapshots test op iPad en iPhone met ALink Space 1.1.0</title>
+<meta name="description" content="Hoe een mobiele QA-studio in Utrecht ALink Space 1.1.0 gebruikt om dezelfde iOS-app in twee ROM's met eigen proxy en snapshots op iPhone en iPad te testen.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-utrecht-mobiele-qa-studio-twee-roms-een-ios-app-gescheiden-gegevens-proxy-snapshots-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Hoe een kleine mobiele QA-studio in Utrecht dezelfde iOS-app in twee aparte ROM's met eigen proxy en snapshots test op iPad en iPhone met ALink Space 1.1.0</h1>
+<p><em>Openbaarmaking: ik ben de ontwikkelaar, Chao Zhang.</em></p>
+
+<p>Een kleine mobiele QA- en lokalisatiestudio in Utrecht test iOS-builds voor klanten die in meerdere landen actief zijn. Tijdens een typische testronde moet dezelfde app tegelijk met twee verschillende testaccounts worden gecontroleerd: één configuratie in het Nederlands met Europese tijdzone, en een tweede configuratie met een andere regio-instelling, virtuele locatie en een lokale HTTP- of SOCKS5-proxy voor verkeersinspectie. Steeds uitloggen of een heel testtoestel wissen kost tijd en maakt regressies lastig reproduceerbaar.</p>
+
+<h2>Twee gescheiden ROM's op één iPhone of iPad</h2>
+<p>Met <a href="https://alinkgram.com/nl/space/">ALink Space</a> (versie 1.1.0, voor iPhone en iPad met iOS 15 of nieuwer) kan het team meerdere losse ROM's op één apparaat aanmaken. Elke ROM gedraagt zich als een apart apparaat met een eigen beginscherm, eigen mappen, Appbibliotheek, bedieningspaneel, meldingen, eigen Bestanden-app en volledig gescheiden appgegevens. Het is geen virtuele machine en er wordt geen hardware geëmuleerd: de geïnstalleerde apps draaien native op de iPhone of iPad.</p>
+
+<p>Door dezelfde niet-versleutelde <code>.ipa</code>-build in twee ROM's te installeren, houdt elke kopie zijn eigen sessies, cache en lokale bestanden gescheiden. Op een iPad met iPadOS openen apps binnen een ROM in verplaatsbare en schaalbare vensters met een eigen Dock, zodat testers twee schermen of een app naast de Bestanden-app kunnen bijhouden.</p>
+
+<h2>Apparaatinstellingen per ROM, snapshots en export</h2>
+<p>Per ROM kan de studio aparte instellingen kiezen zonder de systeeminstellingen van de iPhone of iPad zelf te wijzigen: apparaatnaam en model, taal en regio, tijdzone en datum/tijd, een virtuele locatie op de kaart, een HTTP- of SOCKS5-proxy en het resetten van apparaat-ID's. Voordat een riskante datamigratie wordt getest, maakt de tester een <strong>snapshot</strong> van de ROM om met één stap terug te keren naar de uitgangssituatie. Een volledige ROM kan bovendien worden geëxporteerd naar een bestand als back-up of om op een ander testtoestel te openen.</p>
+
+<h2>Installatie, ondertekening en eerlijke beperkingen</h2>
+<p>De installatie verloopt via het officiële <code>.ipa</code>-pakket van de <a href="https://alinkgram.com/nl/space/">ALink Space-productpagina</a>. Je installeert het rechtstreeks met TrollStore, of je ondertekent het met een persoonlijke Apple ID of een eigen ontwikkelaarscertificaat. ALink Space levert zelf geen apps: je importeert eigen niet-versleutelde <code>.ipa</code>-pakketten waarvoor je gebruiksrechten hebt uit Bestanden of via een URL.</p>
+
+<p>Enkele praktische grenzen zijn belangrijk om vooraf te kennen: niet elke app werkt probleemloos, versleutelde apps rechtstreeks uit de App Store kunnen niet draaien, en verloopdatums of limieten volgen de regels van de gekozen ondertekenmethode. Alle ROM's, apps, snapshots en ondertekencertificaten blijven lokaal op het apparaat en er worden geen gebruiksstatistieken verzameld.</p>
+</article>
+<footer><p>Published 2026-12-24 &middot; <a href="index.html">ALinkgram notes</a></p></footer>
+</body>
+</html>
