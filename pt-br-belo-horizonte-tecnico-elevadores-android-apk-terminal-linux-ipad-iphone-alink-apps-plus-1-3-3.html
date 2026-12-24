@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como um técnico de manutenção de elevadores em Belo Horizonte roda um APK Android e o terminal Linux no iPad e iPhone com o ALink Apps+ 1.3.3</title>
+<meta name="description" content="Relato prático de como instalar e usar um APK Android de diagnóstico de campo e o terminal Linux no iPad e iPhone com o ALink Apps+ 1.3.3, via TrollStore ou assinatura de desenvolvedor.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pt-br-belo-horizonte-tecnico-elevadores-android-apk-terminal-linux-ipad-iphone-alink-apps-plus-1-3-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Como um técnico de manutenção de elevadores em Belo Horizonte roda um APK Android e o terminal Linux no iPad e iPhone com o ALink Apps+ 1.3.3</h1>
+<p><em>Divulgação: sou o desenvolvedor, Chao Zhang.</em></p>
+
+<p>Em Belo Horizonte, um técnico que faz manutenção preventiva em elevadores comerciais carrega um iPad para consultar diagramas elétricos e preencher relatórios de vistoria, mas um dos controladores antigos da rota só tem aplicativo de diagnóstico distribuído pelo fabricante como arquivo APK para Android. Carregar um segundo aparelho só para ler códigos de falha e exportar logs em texto era inconveniente em casas de máquinas apertadas.</p>
+
+<h2>Instalando o APK próprio no iPad e iPhone</h2>
+<p>A solução adotada foi o <a href="https://alinkgram.com/pt-br/apps/plus/">ALink Apps+ 1.3.3</a>, edição distribuída diretamente pelo site oficial (cerca de 553 MB, requer iOS 15 ou posterior, instalado como um aplicativo separado com ícone roxo). Ele permite instalar aplicativos Android no iPhone e no iPad a partir dos próprios arquivos APK que o usuário já possui, mantendo os arquivos e os dados do aplicativo armazenados localmente no dispositivo.</p>
+
+<p>Na prática de campo, o técnico abre o aplicativo de diagnóstico em tela cheia — contornando o notch e a Dynamic Island no iPhone e adaptando-se à tela maior no iPad, com giro automático quando precisa ver tabelas de tensão na horizontal. A barra inferior oferece os botões Voltar, Início e Recentes do Android, além do gesto de voltar pela borda. Quando o aplicativo gera um registro de erro ou o técnico precisa fotografar a plaqueta do motor, o acesso à câmera do iOS e a área de transferência compartilhada permitem copiar o número de série no iOS e colar direto no app Android, ou o inverso. Nos ajustes do aplicativo também é possível definir o tamanho do armazenamento reservado ao ambiente Android.</p>
+
+<h2>Terminal Linux integrado para checar logs</h2>
+<p>Além do ambiente Android, o <a href="https://alinkgram.com/pt-br/apps/plus/">ALink Apps+</a> inclui um terminal Linux no mesmo aplicativo. Depois de exportar um log CSV ou texto do controlador, o técnico usa utilitários de linha de comando no terminal Linux para filtrar horários de parada, contar recorrências de um código específico e preparar o resumo antes de colar no relatório da visita. A versão mais recente também amplia a compatibilidade com mais apps Android protegidos e modificados.</p>
+
+<h2>Como instalar e limitações reais</h2>
+<p>O pacote do site oficial oferece três caminhos de instalação, conforme o aparelho:</p>
+<ul>
+<li><strong>TrollStore:</strong> indicado para versões do iOS compatíveis com o TrollStore. Permite traduzir o código para o próprio dispositivo em execução, entregando desempenho mais rápido, mais memória disponível e sem expiração de assinatura.</li>
+<li><strong>Conta própria Apple Developer (assinatura de desenvolvedor):</strong> funciona em qualquer iPhone ou iPad com iOS 15 ou posterior, com validade anual de assinatura. Roda sem a tradução de código em tempo real do TrollStore (portanto mais devagar) e exige cadastrar o UDID do aparelho na conta; recomenda-se marcar Extended Virtual Addressing e Increased Memory Limit no App ID em developer.apple.com.</li>
+<li><strong>Apple ID pessoal em modo de compatibilidade:</strong> assinado por uma ferramenta de sideload com um Apple ID comum, porém sem acesso aos dois recursos extras de memória, resultando em execução mais lenta, menos memória para apps grandes e necessidade de renovar a assinatura a cada 7 dias.</li>
+</ul>
+
+<p>Para quem depende de um APK corporativo ou técnico sem querer abandonar o fluxo no iPad e iPhone, conhecer essas diferenças de instalação evita surpresas no desempenho e na validade da assinatura.</p>
+</article>
+<footer><p><a href="./">ALinkgram notes</a></p></footer>
+</body>
+</html>
