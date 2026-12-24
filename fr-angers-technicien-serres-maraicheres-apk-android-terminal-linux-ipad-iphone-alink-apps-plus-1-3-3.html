@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comment un technicien de serres maraîchères près d'Angers utilise une APK Android et un terminal Linux sur iPad et iPhone avec ALink Apps+ 1.3.3</title>
+  <meta name="description" content="Retour d'usage sur le terrain près d'Angers : exécuter une application Android depuis son fichier APK et un terminal Linux sur iPhone et iPad avec ALink Apps+ v1.3.3 (TrollStore ou signature développeur).">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fr-angers-technicien-serres-maraicheres-apk-android-terminal-linux-ipad-iphone-alink-apps-plus-1-3-3.html">
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 46rem; margin: 2rem auto; padding: 0 1.25rem; }
+    nav { font-size: 0.9rem; margin-bottom: 1.5rem; }
+    h1 { font-size: 1.65rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 1.8rem; }
+    p, li { margin: 0.75rem 0; }
+    a { color: #0969da; overflow-wrap: anywhere; }
+    blockquote { border-left: 3px solid #8886; margin: 1rem 0; padding: 0.25rem 1rem; opacity: 0.9; }
+    footer { margin-top: 2.5rem; font-size: 0.9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <nav><a href="https://pcgger.github.io/alinkgram-notes/">&larr; ALinkgram notes</a></nav>
+  <article>
+    <h1>Comment un technicien de serres maraîchères près d'Angers utilise une APK Android et un terminal Linux sur iPad et iPhone avec ALink Apps+ 1.3.3</h1>
+    <blockquote>
+      <p><strong>Divulgation :</strong> je suis le développeur, Chao Zhang. Cet article présente des usages concrets de <a href="https://alinkgram.com/fr/apps/plus/">ALink Apps+</a> (version 1.3.3), distribué uniquement sur le site officiel.</p>
+    </blockquote>
+    <p>Dans les exploitations maraîchères autour d'Angers, l'entretien des automates climatiques de serres repose souvent sur des outils hétérogènes. Certains fabricants de capteurs d'humidité et d'ouvrants motorisés ne fournissent qu'un utilitaire de calibration au format APK Android, tandis que la vérification des journaux réseau des passerelles locales passe par des commandes en ligne sous Linux. Pour éviter de transporter un second téléphone Android et un ordinateur portable dans les allées humides, un technicien peut réunir son propre fichier APK et son terminal sur un iPad ou un iPhone grâce à <strong>ALink Apps+ 1.3.3</strong>.</p>
+    <h2>Installer son propre APK Android et travailler dans le terminal Linux</h2>
+    <p>ALink Apps+ (environ 553 Mo, iOS 15 ou ultérieur, reconnaissable à son icône violette) regroupe dans une seule application l'exécution d'applications Android à partir de vos propres fichiers APK et un <strong>terminal Linux intégré</strong>. Concrètement, le technicien importe l'APK fournie par le constructeur de capteurs, ouvre l'application en plein écran autour de l'encoche ou de la Dynamic Island, et navigue à l'aide des boutons Android Retour, Accueil et Applications récentes ou du geste de retour depuis le bord de l'écran.</p>
+    <p>Sur iPad, l'affichage s'adapte à la diagonale de l'écran et la rotation automatique suit le passage en mode paysage pour lire des courbes de température ou des tableaux de sondes. Lorsqu'il faut relever un numéro de série sur une étiquette de boîtier, les applications Android ont accès aux caméras de l'iPhone ou de l'iPad. Le <strong>presse-papiers partagé</strong> permet ensuite de copier un identifiant ou une trame JSON depuis l'application Android pour la coller directement dans le terminal Linux ou dans une fiche d'intervention iOS. Si une application stocke des bases de calibration volumineuses, la taille du stockage Android reste réglable dans les paramètres.</p>
+    <h2>Trois méthodes d'installation et leurs limites réelles</h2>
+    <p>Le paquet <code>.ipa</code> se télécharge directement depuis la page officielle de <a href="https://alinkgram.com/fr/apps/plus/">ALink Apps+</a> et propose trois voies d'installation selon l'appareil :</p>
+    <ul>
+      <li><strong>TrollStore (recommandé sur les versions d'iOS compatibles) :</strong> l'exécution est la plus rapide, car les programmes et applications sont traduits dans le code natif de l'appareil avant de tourner. Il n'y a ni signature périodique ni expiration, et davantage de mémoire est disponible pour les applications lourdes. La limite tient à la compatibilité matérielle et logicielle de TrollStore.</li>
+      <li><strong>Signature avec votre propre compte Apple Developer :</strong> fonctionne sur tout iPhone ou iPad sous iOS 15 ou ultérieur, avec une signature valable un an. Il faut ajouter l'UDID de l'appareil au compte développeur et activer les deux capacités <em>Extended Virtual Addressing</em> et <em>Increased Memory Limit</em> sur l'App ID avant de générer le profil de provisionnement. Sans traduction en code natif, la vitesse reste inférieure à celle obtenue avec TrollStore.</li>
+      <li><strong>Identifiant Apple personnel (mode de compatibilité) :</strong> permet d'installer le paquet avec un outil de sideloading classique, mais un compte personnel ne peut pas activer les deux capacités mémoire ci-dessus. Les applications Android tournent donc en mode de compatibilité, plus lent et avec moins de mémoire, et la signature doit être renouvelée tous les 7 jours.</li>
+    </ul>
+    <h2>Confidentialité et licence</h2>
+    <p>Les fichiers, commandes et données des applications restent stockés localement sur l'iPhone ou l'iPad. Les statistiques d'utilisation et rapports de plantage sont désactivables à tout moment dans les réglages et n'incluent jamais ce qui est saisi, ni les noms de fichiers ou commandes. La partie Android nécessite l'activation d'une licence liée à l'appareil directement dans l'application, sans création de compte. Avant de déployer un outil métier critique, il est recommandé de tester son propre fichier APK dans les conditions réelles d'installation de l'appareil.</p>
+  </article>
+  <footer>Publié le 2026-12-23 · <a href="https://alinkgram.com/fr/apps/plus/">ALink Apps+ (site officiel)</a> · Divulgation : Chao Zhang (développeur).</footer>
+</body>
+</html>
