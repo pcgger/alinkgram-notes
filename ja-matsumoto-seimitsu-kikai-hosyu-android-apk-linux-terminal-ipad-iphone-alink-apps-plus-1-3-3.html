@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>松本市の精密機械保守エンジニアが iPad と iPhone で Android APK と Linux ターミナルを使う実践例：ALink Apps+ 1.3.3</title>
+<meta name="description" content="長野県松本市の精密工作機械保守エンジニアによる ALink Apps+ 1.3.3 の活用記録。手持ちの Android APK を iPhone・iPad で動かし、内蔵 Linux ターミナルで診断ログを処理する手順、インストール方法、制約事項を詳しく解説します。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-matsumoto-seimitsu-kikai-hosyu-android-apk-linux-terminal-ipad-iphone-alink-apps-plus-1-3-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>松本市の精密機械保守エンジニアが iPad と iPhone で Android APK と Linux ターミナルを使う実践例：ALink Apps+ 1.3.3</h1>
+<p><em>開示：私は開発者の Chao Zhang です。</em></p>
+
+<p>長野県松本市で精密工作機械の点検・保守を担当するエンジニアは、普段の現場報告や図面確認に iPad と iPhone を使っています。ところが、一部の制御装置メーカーが提供する保守用ユーティリティは Android 向けの APK ファイルしか配布されておらず、これまで点検のたびに予備の Android 端末を1台余分に持ち歩く必要がありました。さらに現場で取得した CSV 形式のセンサーログをその場で集計・整形したい場面も多く、軽量な Linux コマンド環境があると作業がぐっと進みます。</p>
+
+<h2>1つのアプリで手持ちの Android APK と Linux ターミナルを併用</h2>
+<p><a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+</a>（公式サイト配信版、バージョン 1.3.3、約 553 MB、iOS 15 以降対応、紫色のアイコンの独立した App）は、お手持ちの APK ファイルから iPhone や iPad 上に Android アプリをインストールでき、さらに Linux ターミナルも同梱しています。アプリ本体やデータ、スクリプトは端末内に保持されるため、工場内のオフライン環境でもログ確認を続けられます。</p>
+<p>点検現場では、まず Android 側の保守アプリを全画面で起動し、画面下部のナビゲーションキー（戻る・ホーム・最近使ったアプリ）や左右端からの戻るジェスチャーを使ってメニューを切り替えながらパラメータを確認します。機器の銘板や配線状態を撮影したいときは、Android アプリから iPhone や iPad のカメラをそのまま利用できます。取得したエラーコードを iOS 側の作業報告書に転記する場面でも、共有クリップボードで双方向にコピー＆ペーストできるため手入力のミスが減ります。iPad の大画面や横向き表示にも対応しており、設定から Android 側のストレージ容量を自分で調整できる点も、ログファイルが増えやすい現場では実用的です。</p>
+
+<h2>内蔵 Linux ターミナルでのログ整形</h2>
+<p>保守アプリから書き出した診断テキストをそのまま確認するのは手間がかかりますが、ALink Apps+ に含まれる Linux ターミナルを開けば、普段使い慣れたシェルコマンドで異常値だけを抽出したり、時刻順に並べ替えたりできます。Android アプリと Linux 環境が同じアプリ内にまとまっているため、端末を持ち替える手間が減りました。</p>
+
+<h2>3つのインストール方法と現実的な制約</h2>
+<p><a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+ 1.3.3 公式サイト</a>では、同じパッケージを使って端末の条件に応じた3つの導入方法を選べます。</p>
+<ul>
+<li><strong>TrollStore（対応 iOS バージョン向け）</strong>：Files アプリからパッケージを開いてインストールできます。実行前にプログラムやアプリを端末固有のコードへ変換してから動かすため動作が最も速く、署名の有効期限や定期的な再署名も不要です。利用可能なメモリにも余裕があり、容量の大きいアプリも安定しやすくなります。ただし TrollStore が対応する iOS バージョンに限られます。</li>
+<li><strong>ご自身の Apple Developer アカウントで署名してサイドロード</strong>：TrollStore を使えない iOS 15 以降の iPhone・iPad 向けの方法です。事前に端末の UDID を開発者アカウントへ登録し、developer.apple.com の App ID 設定で <strong>Extended Virtual Addressing</strong> と <strong>Increased Memory Limit</strong> の2つを有効にして新しいプロビジョニングプロファイルを作成します。署名は1年間有効ですが、コード変換は行われないため TrollStore 環境と比べると速度は控えめになります。</li>
+<li><strong>個人用 Apple ID（互換モード）</strong>：上記2つの機能を有効にできないため、Android アプリは互換モードで動作します。処理速度が下がり、利用できるメモリも少なくなるため、大規模なアプリは安定性が低下する場合があります。また、署名は7日間で期限切れとなるため定期的な更新が必要です。</li>
+</ul>
+
+<h2>導入前に押さえておきたい点</h2>
+<p>ALink Apps+ は App Store 経由ではなく公式サイトから直接配布されており、新しいバージョンも公式サイトで公開されます。なお、利用状況の統計やクラッシュレポートは設定からいつでもオフにできます。すべての Android アプリが完全に同じ速度・挙動で動くわけではないため、ご自身の端末の iOS バージョンと署名手段に合わせて、普段使う保守用 APK が求めるメモリ量と動作感を確認したうえで運用するのが現実的です。</p>
+</article>
+<footer>
+<p>公式製品ページ：<a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+ 1.3.3（日本語公式ページ）</a></p>
+<p>開示：私は開発者の Chao Zhang です。</p>
+</footer>
+</body>
+</html>
