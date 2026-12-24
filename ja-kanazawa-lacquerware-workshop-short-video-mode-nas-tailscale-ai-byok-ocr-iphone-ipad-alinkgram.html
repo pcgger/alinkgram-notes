@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>金沢の漆器工房がiPhoneとiPadのALinkgramでショート動画確認・NAS保存・AI要約を整理する実例</title>
+  <meta name="description" content="金沢の漆器工房がiPhoneとiPadでALinkgramを使い、ショート動画モード、複数アカウント統合、NASとTailscale、BYOK対応AI検索やOCRを実務に組み込んだ記録。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-kanazawa-lacquerware-workshop-short-video-mode-nas-tailscale-ai-byok-ocr-iphone-ipad-alinkgram.html">
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.7; max-width: 46rem; margin: 2rem auto; padding: 0 1.25rem; }
+    nav { font-size: 0.9rem; margin-bottom: 1.5rem; }
+    h1 { font-size: 1.65rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 1.8rem; }
+    p, li { margin: 0.75rem 0; }
+    a { color: #0969da; overflow-wrap: anywhere; }
+    .meta { color: #57606a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .note { background: #f6f8fa; border-left: 3px solid #0969da; padding: 0.85rem 1rem; margin: 1.25rem 0; color: #24292f; }
+    footer { margin-top: 2.5rem; font-size: 0.9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <nav><a href="index.html">← ALinkgram notes</a></nav>
+  <article>
+    <h1>金沢の漆器工房がiPhoneとiPadのALinkgramでショート動画確認・NAS保存・AI要約を整理する実例</h1>
+    <p class="meta">2026-12-23 · 日本語 · ALinkgram (iPhone・iPad)</p>
+    <div class="note"><strong>免責事項・開示：</strong>ALinkgram は非公式のサードパーティ製 Telegram クライアントであり、Telegram FZ-LLC とは関係ありません。開示：私は開発者の Chao Zhang です。</div>
+    
+    <p>金沢の静かな職人街にある小さな漆器工房では、塗り工程の記録映像、木地師との寸法確認、海外ギャラリーからの特注相談まで、日々のやり取りの大半を Telegram で行っています。工房の作業台には iPad を据え置き、外出時の検品や配送立ち会いでは iPhone を使う体制ですが、取引先ごとにアカウントを使い分けていたため、未返信の見落としや工程動画の確認漏れがたびたび起きていました。そこで導入したのが <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">iPhone と iPad 向け ALinkgram</a> です。</p>
+
+    <h2>ショート動画モードとチャンネルフィードで工程映像をまとめて確認</h2>
+    <p>漆の乾燥具合や研ぎ出しの手元を共有する際、工房メンバーは短い動画を専用グループやチャンネルに次々と投稿します。ALinkgram の<a href="https://alinkgram.com/ja/#new">ショート動画モード（Pro 機能）</a>を使うと、未視聴の動画から順に全画面で再生され、上下スワイプで次のクリップへスムーズに切り替えられます。長押しで 2 倍速再生、再生バーのドラッグ、コメント欄の下部スライド表示にも対応しており、作業の合間に手早く確認できます。「写真を表示」をオンにすれば、まとめて送られた器の仕上がり写真も横スワイプのセットとして確認でき、Channel Feed で関連チャンネルの新着を一本のタイムラインに集約できる点も重宝しています。</p>
+
+    <h2>複数アカウント統合・Needs Reply と迷惑対策</h2>
+    <p>工房では国内取引向けと海外展示会向けの複数アカウントを運用しています。<a href="https://alinkgram.com/ja/#features">ALinkgram の統合チャット一覧</a>では、すべてのアカウントの会話が一つの画面に並び、各スレッドにアカウントラベルが付きます。切り替えなしで返信や通話ができ、未返信の個人チャットやメンションを拾う Needs Reply と、元のメッセージへ戻れる Remind Me によって納期の返答漏れを防げます。さらに、招待リンクや連投を検知する自動広告検出（Pro 機能）、正規表現対応のカスタムフィルター、表示テキストと遷移先が異なる偽装リンクの事前警告や詐欺対策アラートも、外部グループ参加時の確認に役立っています。</p>
+
+    <h2>NAS 自動アーカイブ、内蔵 Tailscale、BYOK 対応 AI と OCR</h2>
+    <p>高解像度の塗り工程動画や木地図面は端末容量を圧迫するため、工房内の NAS に WebDAV または SMB で接続し、指定チャットのメディアをチャット別・月別で自動保存しています。保存した動画は NAS からそのままストリーミング再生でき、複数 NAS 管理と内蔵 Tailscale（Pro 機能）を使えば、別アプリを入れずに展示会先から工房の NAS へ接続できます。</p>
+    <p>また、既読を付けずに未読を整理する AI 要約、元メッセージを引用する自然言語検索、自分の AI プロバイダーと端末内キーで使える BYOK（無制限 AI は Pro 機能）を活用し、過去の仕様変更を素早く振り返っています。さらに<a href="https://alinkgram.com/ja/#more">その他の機能</a>として、請求書や色見本写真の文字を端末内で探せる OCR 検索、音声文字起こし、チャット自動翻訳、ウェブページ形式のチャット書き出し、iPad の分割表示も日常的に使っています。運用の相談や最新情報の共有は <a href="https://t.me/ALinkgram_chat">ALinkgram コミュニティグループ</a> で確認できます。</p>
+  
+  </article>
+  <footer><p>ALinkgram は非公式のサードパーティ製 Telegram クライアントであり、Telegram FZ-LLC とは関係ありません。開発者：Chao Zhang。</p></footer>
+</body>
+</html>

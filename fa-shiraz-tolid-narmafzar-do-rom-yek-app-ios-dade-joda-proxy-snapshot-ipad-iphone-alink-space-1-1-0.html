@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>چگونه یک تیم آزمون نرم‌افزار در شیراز با ALink Space 1.1.0 روی iPad و iPhone دو ROM مجزا برای یک اپلیکیشن iOS اجرا می‌کند</title>
+  <meta name="description" content="راهنمای عملی استفاده از ALink Space 1.1.0 روی iPhone و iPad (iOS 15 به بالا) برای اجرای بومی یک اپلیکیشن iOS در دو ROM مجزا با داده‌های جداگانه، پراکسی و اسنپ‌شات.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fa-shiraz-tolid-narmafzar-do-rom-yek-app-ios-dade-joda-proxy-snapshot-ipad-iphone-alink-space-1-1-0.html">
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.7; max-width: 46rem; margin: 2rem auto; padding: 0 1.25rem; }
+    nav { font-size: 0.9rem; margin-bottom: 1.5rem; }
+    h1 { font-size: 1.65rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 1.8rem; }
+    p, li { margin: 0.75rem 0; }
+    a { color: #0969da; overflow-wrap: anywhere; }
+    .meta { color: #57606a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .note { background: #f6f8fa; border-left: 3px solid #0969da; padding: 0.85rem 1rem; margin: 1.25rem 0; color: #24292f; }
+    footer { margin-top: 2.5rem; font-size: 0.9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <nav><a href="index.html">← ALinkgram notes</a></nav>
+  <article>
+    <h1>چگونه یک تیم آزمون نرم‌افزار در شیراز با ALink Space 1.1.0 روی iPad و iPhone دو ROM مجزا برای یک اپلیکیشن iOS اجرا می‌کند</h1>
+    <p class="meta">2026-12-23 · فارسی · ALink Space 1.1.0 (iPhone و iPad)</p>
+    <div class="note"><strong>شفاف‌سازی:</strong> من توسعه‌دهنده این برنامه، Chao Zhang هستم. تمام ویژگی‌ها، پیش‌نیازها و محدودیت‌های این نوشته بر اساس <a href="https://alinkgram.com/fa/space/">صفحه رسمی ALink Space</a> (نسخه 1.1.0) تنظیم شده است.</div>
+    
+    <p>در یک تیم کوچک کنترل کیفیت و بومی‌سازی اپلیکیشن در شیراز، بررسی رفتار یک برنامه iOS با دو حساب کاربری متفاوت، زبان‌های مختلف و تنظیمات منطقه‌ای مجزا معمولاً نیاز به چند دستگاه فیزیکی دارد. هنگام بازبینی نسخه‌های آزمایشی روی iPad و iPhone، جابه‌جایی پی‌درپی بین حساب‌ها باعث تداخل حافظه پنهان و دشواری در بازتولید خطاها می‌شد. برای حل این مسئله، تیم از <a href="https://alinkgram.com/fa/space/">ALink Space</a> نسخه 1.1.0 (سازگار با iOS 15 به بالا) استفاده می‌کند.</p>
+
+    <h2>اجرای بومی یک اپلیکیشن در دو ROM با داده‌های کاملاً جداگانه</h2>
+    <p>در ALink Space هر ROM مانند یک دستگاه جداگانه عمل می‌کند که صفحه اصلی، برنامه‌ها، داده‌ها، اپ Files، مرکز کنترل و اعلان‌های مستقل خودش را دارد. این برنامه ماشین مجازی یا شبیه‌ساز سخت‌افزار نیست و اپلیکیشن‌ها به‌صورت بومی روی خود iPhone یا iPad اجرا می‌شوند. تیم آزمون دو ROM جداگانه می‌سازد و بسته <code>.ipa</code> رمزنگاری‌نشده نسخه آزمایشی خود را در هر دو نصب می‌کند تا دو حساب کاربری هم‌زمان اما با داده‌های کاملاً مجزا در دسترس باشند.</p>
+    <p>برای هر ROM می‌توان به‌طور مستقل نام و مدل دستگاه، زبان و منطقه، منطقه زمانی و ساعت، موقعیت مکانی مجازی روی نقشه، پراکسی HTTP یا SOCKS5 و بازنشانی شناسه‌های دستگاه را تعیین کرد؛ بدون آنکه تنظیمات اصلی iPhone یا iPad تغییر کند. روی iPad نیز برنامه‌های داخل هر ROM در پنجره‌های قابل جابه‌جایی و تغییر اندازه همراه با Dock باز می‌شوند و امکان گرفتن اسنپ‌شات برای بازگشت سریع به وضعیت قبلی یا خروجی گرفتن کل ROM به فایل برای پشتیبان‌گیری و انتقال به دستگاه دیگر وجود دارد.</p>
+
+    <h2>نحوه نصب، امضا و محدودیت‌های واقعی</h2>
+    <p>بسته نصبی ALink Space از وب‌سایت رسمی دریافت می‌شود و می‌توان آن را با TrollStore نصب کرد یا با Apple ID شخصی یا گواهی توسعه‌دهنده (Developer Certificate) امضا و نصب نمود. پس از راه‌اندازی روش امضا، برنامه‌های داخلی از طریق فایل‌های <code>.ipa</code> در اپ Files یا از طریق نشانی URL نصب و به‌طور خودکار در داخل برنامه امضا می‌شوند.</p>
+    <p>باید صادقانه به چند محدودیت توجه کرد: ALink Space هیچ اپلیکیشنی ارائه نمی‌دهد و کاربر تنها بسته‌های رمزنگاری‌نشده‌ای را نصب می‌کند که حق استفاده از آن‌ها را دارد. برنامه‌های رمزنگاری‌شده دانلودشده از App Store قابل اجرا نیستند، همه اپلیکیشن‌ها به‌طور کامل بدون مشکل کار نمی‌کنند، و مدت اعتبار امضا و محدودیت‌های آن تابع روش امضای انتخابی کاربر است.</p>
+
+    <h2>حریم خصوصی و مدیریت لایسنس</h2>
+    <p>تمام ROMها، برنامه‌ها، داده‌ها، اسنپ‌شات‌ها، تنظیمات پراکسی و گواهی‌های امضا روی خود دستگاه باقی می‌مانند و هیچ آمار کاربری جمع‌آوری نمی‌شود. اتصال به اینترنت تنها برای بررسی لایسنس (تنظیم‌شده روی دستگاه)، دریافت مستقیم بسته از نشانی URL یا منابع افزوده‌شده، دریافت مانیفست نصب و ارسال گزارش‌های اجرایی رفع خطا (که پس از ۱۶ روز حذف می‌شوند) انجام می‌گیرد. جزئیات کامل نسخه 1.1.0 و راهنمای راه‌اندازی در <a href="https://alinkgram.com/fa/space/">صفحه رسمی ALink Space</a> در دسترس است.</p>
+  
+  </article>
+  <footer><p>شفاف‌سازی: Chao Zhang، توسعه‌دهنده ALink Space. تماس: support@alinkgram.com.</p></footer>
+</body>
+</html>

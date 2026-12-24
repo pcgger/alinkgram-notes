@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Com un tècnic d’estacions hidrològiques a Girona utilitza els seus APK d’Android i el terminal Linux a l’iPad i l’iPhone amb ALink Apps+ 1.3.3</title>
+  <meta name="description" content="Cas pràctic d’ALink Apps+ 1.3.3 (iOS 15 o posterior, ~553 MB) per instal·lar APK propis d’Android i usar el terminal Linux en iPhone i iPad, amb mètodes d’instal·lació i límits.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ca-girona-tecnic-estacions-hidrologiques-apk-android-terminal-linux-ipad-iphone-alink-apps-plus-1-3-3.html">
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.7; max-width: 46rem; margin: 2rem auto; padding: 0 1.25rem; }
+    nav { font-size: 0.9rem; margin-bottom: 1.5rem; }
+    h1 { font-size: 1.65rem; line-height: 1.3; }
+    h2 { font-size: 1.2rem; margin-top: 1.8rem; }
+    p, li { margin: 0.75rem 0; }
+    a { color: #0969da; overflow-wrap: anywhere; }
+    .meta { color: #57606a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .note { background: #f6f8fa; border-left: 3px solid #0969da; padding: 0.85rem 1rem; margin: 1.25rem 0; color: #24292f; }
+    footer { margin-top: 2.5rem; font-size: 0.9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <nav><a href="index.html">← ALinkgram notes</a></nav>
+  <article>
+    <h1>Com un tècnic d’estacions hidrològiques a Girona utilitza els seus APK d’Android i el terminal Linux a l’iPad i l’iPhone amb ALink Apps+ 1.3.3</h1>
+    <p class="meta">2026-12-23 · Català · ALink Apps+ 1.3.3 (iPhone i iPad)</p>
+    <div class="note"><strong>Divulgació:</strong> soc el desenvolupador, Chao Zhang. Totes les funcions, requisits i limitacions d’aquest article provenen de la <a href="https://alinkgram.com/ca/apps/plus/">pàgina oficial d’ALink Apps+</a> (versió 1.3.3).</div>
+    
+    <p>Un tècnic de camp que fa manteniment d’estacions hidrològiques i pluviòmetres a les comarques de Girona porta habitualment un iPad per consultar mapes topogràfics i informes de cabal, i un iPhone per a les trucades de guàrdia. Tanmateix, dues utilitats antigues de calibratge de sensors només existeixen com a fitxers APK d’Android distribuïts pel fabricant, i sovint cal revisar registres CSV amb scripts senzills de línia d’ordres abans de marxar de l’estació.</p>
+
+    <h2>Un sol entorn per als APK d’Android i el terminal Linux</h2>
+    <p>Amb <a href="https://alinkgram.com/ca/apps/plus/">ALink Apps+</a> (versió 1.3.3, paquet d’uns 553 MB, icona porpra independent, per a iOS 15 o posterior), el tècnic instal·la els seus propis fitxers APK directament a l’iPad i a l’iPhone i disposa d’un terminal Linux dins la mateixa aplicació. A l’iPad la pantalla s’adapta al format gran amb rotació automàtica, i tant a l’iPhone com a l’iPad les aplicacions d’Android funcionen a pantalla completa al voltant del notch o Dynamic Island, amb barra de navegació d’Android (Enrere, Inici i Recents) i gest lateral per tornar enrere.</p>
+    <p>Durant les inspeccions, les aplicacions d’Android poden fer servir les càmeres de l’iPhone o de l’iPad per escanejar etiquetes de sensors, i el porta-retalls compartit permet copiar números de sèrie entre iOS i Android sense teclejar-los manualment. A més, la capacitat d’emmagatzematge d’Android es pot ajustar des de Configuració quan cal guardar dades voluminoses, i la versió actual millora la compatibilitat amb aplicacions protegides o modificades.</p>
+
+    <h2>Tres maneres d’instal·lar el mateix paquet i què cal tenir en compte</h2>
+    <p>El paquet descarregat del lloc web oficial admet tres vies d’instal·lació, cadascuna amb condicions clares:</p>
+    <ul>
+      <li><strong>TrollStore:</strong> és l’opció més ràpida perquè tradueix les aplicacions al codi natiu del dispositiu abans d’executar-les, disposa de més memòria i no caduca ni requereix tornar a signar. Només funciona en versions d’iOS compatibles amb TrollStore.</li>
+      <li><strong>Signatura amb compte d’Apple Developer:</strong> funciona en qualsevol iPhone o iPad amb iOS 15 o posterior, la signatura dura un any i permet fer anar tant les aplicacions d’Android com el terminal Linux. Cal registrar l’UDID del dispositiu al compte de desenvolupador i activar les dues capacitats <em>Extended Virtual Addressing</em> i <em>Increased Memory Limit</em> a l’App ID abans de generar el perfil de provisió. Sense traducció de codi en temps d’execució, va més lent que amb TrollStore.</li>
+      <li><strong>Apple ID personal (mode de compatibilitat):</strong> es pot signar amb una eina de sideloading, però no pot activar les dues capacitats anteriors; per tant, les aplicacions d’Android s’executen més lentes, amb menys memòria, poden ser menys estables en aplicacions grans i la signatura caduca cada 7 dies.</li>
+    </ul>
+
+    <h2>Privacitat i llicència</h2>
+    <p>Els programes, fitxers i dades de les aplicacions romanen al dispositiu. Les estadístiques d’ús i els informes de fallades es poden desactivar en qualsevol moment a Configuració i mai inclouen el que s’escriu, noms de fitxers ni ordres. Per activar, reclamar, renovar o traslladar la llicència de la plataforma Android, l’aplicació es connecta a <code>license-plus.alinkgram.com</code> sense necessitat de crear cap compte; la llicència queda vinculada al dispositiu. Tots els detalls tècnics i les instruccions actualitzades d’instal·lació es poden consultar a la <a href="https://alinkgram.com/ca/apps/plus/">pàgina oficial d’ALink Apps+</a>.</p>
+  
+  </article>
+  <footer><p>Divulgació: Chao Zhang, desenvolupador d’ALink Apps+. Consultes: support@alinkgram.com.</p></footer>
+</body>
+</html>
