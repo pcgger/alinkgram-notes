@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как инженер по автоматизации в Казани запускает Android APK и терминал Linux на iPhone и iPad с ALink Apps+ 1.3.3</title>
+<meta name="description" content="Практический сценарий работы инженера в Казани с ALink Apps+ 1.3.3 на iPhone и iPad: установка собственных Android APK, терминал Linux, три способа установки и ограничения.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ru-kazan-inzhener-avtomatizacii-android-apk-linux-terminal-ipad-iphone-alink-apps-plus-1-3-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Как инженер по автоматизации в Казани запускает Android APK и терминал Linux на iPhone и iPad с ALink Apps+ 1.3.3</h1>
+<p><em>Раскрытие информации: я разработчик, Chao Zhang.</em></p>
+
+<p>Инженер по обслуживанию систем вентиляции и промышленной автоматики в Казани ежедневно выезжает на объекты с одним iPad и рабочим iPhone. Большинство контроллеров на площадках обслуживается через фирменные сервисные утилиты, которые производители выпускают только в виде файлов Android APK, а для проверки журналов и настройки сетевых параметров нужен обычный терминал Linux. Носить отдельный запасной смартфон ради двух-трёх утилит неудобно, поэтому специалист перешёл на <a href="https://alinkgram.com/ru/apps/plus/">ALink Apps+ 1.3.3</a> (пакет около 553 МБ, требуется iOS 15 или новее, отдельное приложение с фиолетовым значком).</p>
+
+<h2>Запуск собственных APK и терминал Linux в одном приложении</h2>
+<p>ALink Apps+ устанавливает Android-приложения на iPhone и iPad прямо из имеющихся у пользователя файлов APK, а встроенный терминал Linux работает в том же приложении. Программы, файлы и данные приложений остаются на самом устройстве (статистику использования и отчёты о сбоях можно отключить в настройках в любой момент). На iPad экран автоматически подстраивается под большую диагональ и поворот корпуса, а на iPhone приложения открываются на весь экран с обходом выреза и Dynamic Island и полупрозрачными верхней и нижней панелями.</p>
+
+<p>Для повседневной навигации доступны кнопки «Назад», «Домой» и «Недавние» внизу экрана, а также жест возврата с левого или правого края. На выезде полезны доступ Android-приложений к камере iPhone или iPad для сканирования маркировки на шкафах, общий буфер обмена между iOS и Android-приложениями и настраиваемый объём хранилища Android в параметрах. Кроме того, улучшена совместимость с защищёнными и модифицированными Android-приложениями.</p>
+
+<h2>Три способа установки и честные ограничения</h2>
+<p>Пакет скачивается напрямую с официального сайта <a href="https://alinkgram.com/ru/apps/plus/">alinkgram.com/ru/apps/plus/</a> и подходит для трёх способов установки:</p>
+<ul>
+<li><strong>TrollStore</strong> — наиболее быстрый вариант: приложения и программы предварительно транслируются в собственный код устройства, нет срока действия подписи и доступно больше памяти для крупных приложений. Ограничение: работает только на версиях iOS, которые поддерживает TrollStore.</li>
+<li><strong>Подпись своим аккаунтом разработчика Apple</strong> — работает на любом iPhone или iPad с iOS 15 и выше, подпись действует год. Устройство нужно добавить в список UDID аккаунта, а для App ID включить два параметра — <em>Extended Virtual Addressing</em> и <em>Increased Memory Limit</em> — и создать новый provisioning profile. Поскольку трансляция в код устройства недоступна, работа идёт медленнее, чем при установке через TrollStore.</li>
+<li><strong>Личный Apple ID через инструмент sideloading</strong> — приложение запускается в режиме совместимости без двух указанных параметров: скорость ниже, объём памяти меньше, крупные приложения могут вести себя менее стабильно, а подпись требует продления каждые 7 дней.</li>
+</ul>
+
+<p>Такой выбор позволяет заранее оценить возможности своего iPhone или iPad и использовать собственные APK и терминал Linux без лишнего оборудования в рабочей сумке.</p>
+</article>
+<footer>
+<p>Published by ALinkgram. Questions: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a>.</p>
+</footer>
+</body>
+</html>
