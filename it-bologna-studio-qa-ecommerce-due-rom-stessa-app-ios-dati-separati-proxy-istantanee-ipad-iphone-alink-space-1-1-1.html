@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come un piccolo team QA e-commerce a Bologna usa ALink Space 1.1.1 su iPad e iPhone per eseguire la stessa app iOS in due ROM separate</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/it-bologna-studio-qa-ecommerce-due-rom-stessa-app-ios-dati-separati-proxy-istantanee-ipad-iphone-alink-space-1-1-1.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Come un piccolo team QA e-commerce a Bologna usa ALink Space 1.1.1 su iPad e iPhone per eseguire la stessa app iOS in due ROM separate</h1>
+<p class="note"><strong>Dichiarazione dello sviluppatore:</strong> sono lo sviluppatore, Chao Zhang.</p>
+<p>Un piccolo studio di sviluppo e controllo qualità a Bologna gestisce l’app iOS di un catalogo e-commerce con listini, valute e regole di spedizione diversi per l’Italia e per altri mercati europei. Prima di ogni rilascio, il team deve verificare la stessa build interna con due account distinti, due lingue di sistema e due endpoint di rete diversi, senza dover svuotare la cache ogni dieci minuti né portare con sé più dispositivi fisici.</p>
+<h2>Due ROM sullo stesso iPad o iPhone, con esecuzione nativa</h2>
+<p>Con <a href="https://alinkgram.com/it/space/">ALink Space (versione 1.1.1)</a>, su un singolo iPhone o iPad con iOS 15 o successivo è possibile creare più ROM indipendenti. Ogni ROM si comporta come un dispositivo a sé, con la propria Schermata Home, le proprie cartelle, la propria app File, il proprio Centro di Controllo e notifiche separate. Non si tratta di una macchina virtuale e non c’è emulazione hardware: le app girano in modo nativo sul dispositivo, mantenendo separati i dati di ciascuna copia anche quando la stessa app è installata in più ROM.</p>
+<h2>Impostazioni per ROM, finestre su iPadOS e istantanee</h2>
+<p>Il team di Bologna configura una prima ROM con lingua italiana e fuso orario di Roma, e una seconda ROM con lingua diversa, posizione virtuale scelta sulla mappa e un proxy HTTP o SOCKS5 dedicato all’ambiente di staging. Ogni ROM può anche avere un proprio nome, un modello di dispositivo selezionato e identificatori reimpostabili, lasciando intatte le impostazioni del dispositivo principale. Su iPadOS, le app dentro una ROM si aprono in finestre ridimensionabili accanto al Dock, facilitando il confronto visivo delle schermate. Prima di testare una migrazione di dati, il tester crea un’istantanea della ROM per tornare allo stato iniziale in pochi secondi, oppure esporta l’intera ROM in un file per archiviarla o trasferirla su un altro iPad del team.</p>
+<h2>Installazione di pacchetti .ipa e limiti dichiarati</h2>
+<p>ALink Space non include né distribuisce app: l’utente importa solo pacchetti <code>.ipa</code> non cifrati che ha il diritto di usare, scegliendoli dall’app File oppure da un URL. Sia ALink Space sia le app interne vengono firmati tramite TrollStore, un certificato sviluppatore oppure un Apple ID personale; scadenza e limiti della firma seguono le regole del metodo scelto. È importante tenere presenti due limiti concreti: non tutte le app funzionano correttamente all’interno di una ROM e le app cifrate scaricate dall’App Store non possono essere eseguite. Le ROM, le app e i dati restano sul dispositivo senza raccolta di statistiche di utilizzo.</p>
+<p>Per verificare i requisiti, l’hash SHA-256 e scaricare la versione 1.1.1, consulta la pagina ufficiale di <a href="https://alinkgram.com/it/space/">ALink Space</a>.</p>
+</article>
+<footer><p><a href="https://pcgger.github.io/alinkgram-notes/">ALinkgram notes</a></p></footer>
+</body>
+</html>
