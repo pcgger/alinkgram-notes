@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoe een e-commerce QA-team in Haarlem dezelfde iOS-app in twee ROM’s met gescheiden gegevens, proxy en snapshots test via ALink Space 1.1.0</title>
+<meta name="description" content="Praktisch voorbeeld van ALink Space 1.1.0 op iPhone en iPad: meerdere losse ROM’s op één toestel, native uitvoering zonder virtuele machine, eigen regio/tijdzone/proxy per ROM en snapshots met export.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-haarlem-e-commerce-qa-twee-roms-dezelfde-ios-app-gescheiden-gegevens-proxy-snapshots-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; opacity: .8; border-top: 1px solid currentColor; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">ALinkgram notes</a></nav>
+<article>
+<h1>Hoe een e-commerce QA-team in Haarlem dezelfde iOS-app in twee ROM’s met gescheiden gegevens, proxy en snapshots test via ALink Space 1.1.0</h1>
+<p><em>Openbaarmaking: ik ben de ontwikkelaar, Chao Zhang.</em></p>
+
+<p>Een klein QA-team van een webwinkelbureau in Haarlem controleert elke week hoe hun eigen iOS-app reageert op twee verschillende winkelsessies: een Nederlandse klantaccount en een Belgische of internationale testaccount met een andere regio-instelling, tijdzone en testproxy. Voorheen moesten testers telkens uitloggen, app-gegevens wissen of twee fysieke iPhones naast elkaar op het bureau leggen. Met <a href="https://alinkgram.com/nl/space/">ALink Space versie 1.1.0</a> draaien zij nu meerdere afzonderlijke ROM’s op één iPhone of iPad met iOS 15 of nieuwer.</p>
+
+<h2>Dezelfde app in twee ROM’s, met strikt gescheiden gegevens</h2>
+<p>In ALink Space gedraagt elke ROM zich als een zelfstandig apparaat met een eigen beginscherm, eigen mappen, Appbibliotheek, Bedieningspaneel, meldingen en een eigen Bestanden-app. Het systeem is geen virtuele machine en emuleert geen hardware: geïnstalleerde iOS-apps draaien <strong>native</strong> op het toestel zelf. Het team in Haarlem zet dezelfde eigen test-<code>.ipa</code> in twee ROM’s tegelijk. ROM A bevat de Nederlandse testsessie met winkelwagen en betaalstroom, terwijl ROM B een schone tweede account gebruikt. Beide kopieën bewaren hun eigen gegevens volledig los van elkaar, zodat testers zonder herhaaldelijk in- en uitloggen schakelen tussen scenario’s.</p>
+
+<h2>Apparaatinstellingen per ROM zonder het hoofdtoestel aan te passen</h2>
+<p>Een praktisch voordeel tijdens lokalisatie- en netwerkcontroles is dat elke ROM zijn eigen apparaatinstellingen heeft, terwijl de instellingen van de iPhone of iPad zelf ongewijzigd blijven:</p>
+<ul>
+<li><strong>Taal, regio en tijdzone</strong>: ROM B staat ingesteld op een andere regio en tijdzone om valutanotaties, bezorgtijden en datumweergave te verifiëren.</li>
+<li><strong>Virtuele locatie en netwerkproxy</strong>: op de kaart kiest de tester een testlocatie voor bezorgzones, en via een eigen HTTP- of SOCKS5-proxy per ROM wordt het verkeer door de interne testomgeving geleid.</li>
+<li><strong>Apparaatnaam, model en ID’s resetten</strong>: wanneer een test een schone eerste start vereist, kan het team de apparaat-ID’s binnen die ene ROM resetten zonder het fysieke toestel te raken.</li>
+</ul>
+
+<h2>Vensters op de iPad, snapshots en export</h2>
+<p>Op de iPad opent een ROM als een bureaublad waarop apps in afzonderlijke vensters draaien die te verplaatsen, te schalen en te minimaliseren zijn, compleet met Dock en Bestanden-app. Vóór een risicovolle update van de testbuild maakt de tester een <strong>snapshot</strong> van de ROM. Gaat er iets mis tijdens een regressietest, dan keert de ROM terug naar die eerdere staat. Daarnaast kan een volledige ROM worden <strong>geëxporteerd</strong> naar een bestand als back-up of om dezelfde testopstelling naar een andere iPad over te zetten.</p>
+
+<h2>Installatie en eerlijke beperkingen</h2>
+<p>Het <code>.ipa</code>-pakket van ALink Space 1.1.0 wordt rechtstreeks gedownload via <a href="https://alinkgram.com/nl/space/">de officiële ALink Space-pagina</a>. Installeren gebeurt via <strong>TrollStore</strong> (alleen op iOS-versies die TrollStore ondersteunen), door het pakket te ondertekenen met een <strong>eigen Apple Developer-account</strong>, of met een <strong>persoonlijke Apple ID</strong> (die periodiek opnieuw ondertekend moet worden). Belangrijk om vooraf te weten: ALink Space levert zelf geen apps mee. Je importeert alleen niet-versleutelde <code>.ipa</code>-pakketten uit Bestanden of via een URL waarvoor je gebruiksrechten hebt, en het toestel moet op iOS 15 of nieuwer draaien.</p>
+</article>
+<footer>
+<p><a href="https://pcgger.github.io/alinkgram-notes/">ALinkgram notes</a></p>
+</footer>
+</body>
+</html>
