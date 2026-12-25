@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>札幌の環境計測エンジニアが iPad と iPhone で Android APK と Linux ターミナルを使う実例（ALink Apps+ 1.3.3）</title>
+<meta name="description" content="札幌の設備点検・環境計測エンジニアが公式サイト配信の ALink Apps+ 1.3.3 を使い、手元の Android APK ツールと内蔵 Linux ターミナルを iPhone・iPad 上で運用する手順と制約。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-sapporo-kankyo-keisoku-ipad-android-apk-linux-terminal-alink-apps-plus-1-3-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>札幌の環境計測エンジニアが iPad と iPhone で Android APK と Linux ターミナルを使う実例（ALink Apps+ 1.3.3）</h1>
+<p><em>開示：私は開発者の Chao Zhang です。</em></p>
+
+<p>札幌周辺で建物の空調計測や環境センサーの定期点検を行うエンジニアにとって、現場に持ち歩く機材を軽く保つことは日々の課題です。図面確認や報告書の下書きには iPad と iPhone を使っている一方で、一部の計測器メーカーが配布している設定用ツールは Android 向けの APK ファイルしか用意されていないことがあります。以前は点検のたびに予備の Android 端末を充電して持ち歩いていましたが、現場での切り替えやデータ移動が煩雑でした。</p>
+
+<h2>手元の APK 導入と内蔵 Linux ターミナルをひとつの App に集約</h2>
+<p>そこで活用しているのが、公式サイトから直接配信されている <a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+ 1.3.3</a>（約 553 MB、iOS 15 以降対応、紫色のアイコンの独立した App）です。手元にある計測器メーカーの APK ファイルを iPad や iPhone にそのまま導入でき、同じ App の中に Linux ターミナルも同梱されています。現場でセンサーから取得した CSV ログを Linux ターミナル上で簡易整形したり、Android 側の専用ビューアでグラフを確認したりする作業を、iOS 端末一台で完結させられます。</p>
+
+<h2>現場で役立つ表示と操作まわり</h2>
+<p>iPad の大きな画面ではアプリのレイアウトが見やすく、横向きのグラフ表示も自動回転に対応します。画面下部の「戻る」「ホーム」「マルチタスク」のナビゲーションキーや、画面端からのスワイプ戻るジェスチャー、iOS とのクリップボード共有が揃っているため、Android アプリからコピーした測定値をそのまま iPad 側の点検メモへ貼り付けられます。さらに、iPhone や iPad のカメラを Android アプリから直接利用でき、設定画面で Android 側のストレージ容量を調整することも可能です。機能の詳細と最新パッケージは <a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+ 公式ページ</a> にまとめられています。</p>
+
+<h2>インストール方法と正直な制約</h2>
+<p>ALink Apps+ は App Store 経由ではなく、公式サイトで配布されるパッケージ（.ipa）を使って導入します。インストール方法は大きく分けて三つあります。TrollStore に対応した端末であれば、実行中にデバイス自身のコードへ変換して動かせるため動作が軽快で、署名切れや定期的な入れ直しも不要、使えるメモリも多く確保できます。TrollStore が使えない端末では、ご自身の Apple Developer アカウントで署名してサイドロードするか、個人の Apple ID で署名して導入します（個人の Apple ID の場合、Android アプリは互換モードで動作します）。</p>
+
+<p>注意点として、すべての Android アプリが実機と完全に同じ挙動になるわけではなく、アプリの作りや必要なシステム機能によっては動かない場合があります。また、利用できるメモリ量や署名の有効期限は、選択したインストール・署名方法のルールに依存します。プログラムやファイル、アプリのデータ自体は端末内にとどまり、利用統計やクラッシュレポートは設定からいつでもオフにできます。</p>
+</article>
+<footer>
+<p>Published by ALinkgram. Questions: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>

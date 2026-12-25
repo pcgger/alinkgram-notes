@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo un equipo de QA móvil en Puebla ejecuta la misma app de iOS en dos ROM independientes en iPhone y iPad con ALink Space 1.1.0</title>
+<meta name="description" content="Caso práctico en Puebla con ALink Space 1.1.0 en iPhone y iPad: dos ROM con datos separados para la misma app iOS, ajustes propios de idioma, zona horaria, ubicación y proxy, e instantáneas exportables.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/es-mx-puebla-agencia-qa-dos-roms-misma-app-ios-datos-separados-proxy-instantaneas-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>Cómo un equipo de QA móvil en Puebla ejecuta la misma app de iOS en dos ROM independientes en iPhone y iPad con ALink Space 1.1.0</h1>
+<p><em>Divulgación: soy el desarrollador, Chao Zhang.</em></p>
+
+<p>Un equipo pequeño de control de calidad móvil en Puebla revisa aplicaciones de comercio electrónico y reservas para clientes en México y en el extranjero. Durante cada ciclo de pruebas necesitan validar flujos con dos cuentas distintas de la misma app de iOS —por ejemplo, una cuenta de comprador en horario del centro de México y otra de administrador con configuración regional y proxy diferentes— sin mezclar cachés, sesiones ni preferencias locales. Cambiar de cuenta una y otra vez en la misma instalación borraba estados intermedios y dificultaba reproducir fallos reportados por clientes.</p>
+
+<h2>Dos ROM independientes con ejecución nativa y datos separados</h2>
+<p>Con <a href="https://alinkgram.com/es-mx/space/">ALink Space 1.1.0</a> en iPhone y iPad (iOS 15 o posterior), el equipo crea dos ROM distintas dentro del mismo equipo. Cada ROM funciona como un dispositivo independiente con su propia pantalla de inicio, sus propias apps y sus propios datos. No se trata de una máquina virtual ni de hardware emulado: las apps dentro de cada ROM se ejecutan de forma nativa en el iPhone o iPad. Al instalar la misma aplicación de prueba en ambas ROM, cada copia conserva su sesión, su almacenamiento y su configuración sin interferir con la otra ni con el resto del sistema.</p>
+
+<h2>Ajustes propios por ROM, instantáneas y exportación</h2>
+<p>Antes de iniciar una sesión de pruebas, el analista define ajustes individuales para cada ROM: nombre y modelo de dispositivo, idioma y región, zona horaria, ubicación y proxy. Estos cambios aplican únicamente a las apps de esa ROM y no modifican la configuración general del iPhone o iPad. Cuando el equipo llega a un punto estable previo a una prueba destructiva —como un cambio de carrito o un flujo de cancelación—, toma una instantánea de la ROM para volver exactamente a ese estado si hace falta, o exporta la ROM completa a un archivo para respaldarla y compartir el entorno de prueba en otro dispositivo. Todas las especificaciones actualizadas están disponibles en la <a href="https://alinkgram.com/es-mx/space/">página oficial de ALink Space</a>.</p>
+
+<h2>Método de instalación y límites que conviene conocer</h2>
+<p>ALink Space se distribuye directamente como archivo <code>.ipa</code> desde su sitio oficial y no mediante el App Store. Puedes instalarlo con TrollStore en un toque si tu dispositivo es compatible, o bien firmarlo e instalarlo con tu propio certificado de desarrollador de Apple o con un Apple ID personal. Una vez configurada la firma dentro de la app, las aplicaciones que instales en cada ROM se firman automáticamente.</p>
+
+<p>Conviene tener claros sus límites desde el principio: no todas las apps de iOS funcionan correctamente dentro de una ROM, y las apps cifradas descargadas directamente del App Store no se pueden ejecutar. Además, la caducidad y otras restricciones dependen de las reglas del método de firma que utilices. En cuanto a privacidad, tus ROM, apps y datos permanecen en el dispositivo y no se recopilan estadísticas de uso; la app solo se conecta a internet para comprobar la licencia enviando una clave pública generada localmente, el código de licencia y la versión de la app.</p>
+</article>
+<footer>
+<p>Published by ALinkgram. Questions: <a href="https://t.me/ALinkgram_chat">t.me/ALinkgram_chat</a> or support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
