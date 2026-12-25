@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仙台の組み込みファームウェア開発チームが iPad と iPhone で Android BLE 診断 APK と Linux ターミナルを併用する実例（ALink Apps+ 1.3.3）</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-sendai-embedded-firmware-android-ble-apk-linux-terminal-ipad-iphone-alink-apps-plus-1-3-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram notes</a></nav>
+<article>
+<h1>仙台の組み込みファームウェア開発チームが iPad と iPhone で Android BLE 診断 APK と Linux ターミナルを併用する実例（ALink Apps+ 1.3.3）</h1>
+
+<p><em>開示：私は開発者の Chao Zhang です。本記事で紹介する ALink Apps+ は公式サイト配信版の iOS 向けアプリです。</em></p>
+
+<p>仙台市内で産業用センサーのファームウェアを開発している小規模チームでは、実験室から出荷前の現場立ち会いまで、検証用の端末を何台も持ち歩くことが課題になっていました。普段の図面確認や資料閲覧には iPad と iPhone を使っている一方で、取引先から提供される BLE 機器の診断ツールは Android 用の APK ファイルで配布されており、さらにログ整形やシリアルダンプの簡易解析には Linux のコマンドライン環境が必要だったためです。</p>
+
+<h2>手元の APK と Linux ターミナルを iPad・iPhone ひとつに集約</h2>
+<p>このチームが検証用 iPad と iPhone に導入したのが、公式サイトで配信されている <a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+</a>（バージョン 1.3.3、容量約 553 MB、iOS 15 以降対応、紫色のアイコンの独立したアプリ）です。手元にある正規の APK ファイルから Android アプリを直接インストールして実行でき、同じアプリ内に Linux ターミナルも同梱されています。</p>
+<p>現場での確認作業では、Android アプリの画面をノッチやダイナミックアイランドを避けた全画面表示で開きつつ、下部の「戻る」「ホーム」「マルチタスク」の 3 つのキーや画面端からの戻るジェスチャーで Android 端末と同じ感覚で操作できます。iPad の大きな画面や横向き表示の自動回転にも対応しているため、グラフ表示の多い診断画面も窮屈になりません。</p>
+<p>また、Android アプリから iPhone や iPad のカメラを直接使って基板上の QR コードを読み取り、取得したシリアル番号を iOS とのクリップボード共有で Linux ターミナルやメモアプリに貼り付ける流れも 1 台で完結します。設定画面から Android 側のストレージ容量を調整できるため、ログファイルや大きめの APK データを扱う際にも余裕を持って運用できます。プログラムやファイル、アプリのデータはすべてお使いのデバイス内にとどまり、使用状況の統計とクラッシュレポートも設定からオフにできます。</p>
+
+<h2>インストール方法と動作上の注意点を正確に把握する</h2>
+<p><a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+ の公式ページ</a> で配布されているパッケージは共通で、お使いの環境に合わせて次の方法でインストールできます。</p>
+<ul>
+  <li><strong>TrollStore（対応する iOS バージョン向け）：</strong>実行時にプログラムやアプリをデバイス自身のコードへ変換して動かすため、他の方法と比べて体感できるほど高速に動作します。再署名や有効期限の更新が不要で、使えるメモリ容量も大きく安定しやすい点が特長です。ただし、TrollStore が対応する iOS バージョンの端末に限られます。</li>
+  <li><strong>ご自身の Apple Developer アカウントで署名：</strong>TrollStore を使えない iOS 15 以降の iPhone・iPad でも導入でき、署名は 1 年間有効です。事前に端末の UDID を開発者アカウントに登録し、使用する App ID で <code>Extended Virtual Addressing</code>（拡張仮想アドレッシング）と <code>Increased Memory Limit</code>（メモリ上限の引き上げ）を有効にしてからプロビジョニングプロファイルを作成します。コード変換による高速化がないため、TrollStore 環境と比べると動作は遅くなります。</li>
+  <li><strong>個人の Apple ID でのサイドロード：</strong>上記 2 つの機能を有効にできないため、Android アプリは互換モードで動作します。速度が遅くなり使えるメモリも少なくなるほか、大きなアプリでは動作が不安定になることがあり、7 日ごとの再署名も必要です。</li>
+</ul>
+<p>なお、Android プラットフォームの利用にはアプリ内でのライセンス取得またはアクティベーションコードによる有効化が必要です。導入前に要件や手順の詳細を公式サイトでご確認ください。</p>
+
+</article>
+<footer>
+<p>Published 2026-12-24 · ALink family notes.</p>
+</footer>
+</body>
+</html>

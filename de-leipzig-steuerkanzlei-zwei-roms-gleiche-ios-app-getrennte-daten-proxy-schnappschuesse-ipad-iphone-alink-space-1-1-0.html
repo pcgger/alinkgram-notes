@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie eine mobile Kanzlei in Leipzig dieselbe iOS-App in zwei getrennten ROMs auf iPhone und iPad nutzt (ALink Space 1.1.0)</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-leipzig-steuerkanzlei-zwei-roms-gleiche-ios-app-getrennte-daten-proxy-schnappschuesse-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram notes</a></nav>
+<article>
+<h1>Wie eine mobile Kanzlei in Leipzig dieselbe iOS-App in zwei getrennten ROMs auf iPhone und iPad nutzt (ALink Space 1.1.0)</h1>
+
+<p><em>Offenlegung: Ich bin der Entwickler, Chao Zhang.</em></p>
+
+<p>In einer kleinen Kanzlei in Leipzig betreuen zwei Berater unterwegs sowohl deutsche Mandanten als auch grenzüberschreitende Tochtergesellschaften. Für die Dokumentenfreigabe nutzen sie auf iPhone und iPad eine eigene Mandanten-App. Bisher war ein Wechsel zwischen zwei getrennten Mandantenkonten umständlich: abmelden, lokale Daten leeren, erneut anmelden und dabei riskieren, dass zwischengespeicherte Belege oder regionale Formateinstellungen durcheinandergeraten.</p>
+
+<h2>Zwei eigenständige ROMs auf einem einzigen iPhone oder iPad</h2>
+<p>Mit <a href="https://alinkgram.com/de/space/">ALink Space</a> (Version 1.1.0, iOS 15 oder neuer, für iPhone und iPad) richtet das Team auf demselben Gerät zwei getrennte ROMs ein. Jedes ROM verhält sich wie ein eigenständiges Gerät mit eigenem Home-Bildschirm, eigenen Apps, eigener Dateien-App, eigenem Kontrollzentrum und eigenen Mitteilungen. Entscheidend für den Arbeitsalltag: ALink Space ist keine virtuelle Maschine und emuliert keine Hardware. Die iOS-Apps in jedem ROM laufen nativ direkt auf dem iPhone oder iPad.</p>
+<p>Dadurch lässt sich dieselbe Mandanten-App in beiden ROMs parallel installieren, wobei jede Kopie ihre Daten streng getrennt im jeweiligen ROM ablegt. Auf dem iPad öffnen sich die Apps eines ROM zusätzlich in frei verschiebbaren und in der Größe änderbaren Fenstern mit eigenem Dock, sodass Belegprüfung und Notizen nebeneinander laufen können.</p>
+
+<h2>Eigene Geräteeinstellungen, Proxy und Schnappschüsse pro ROM</h2>
+<p>Jedes ROM bringt eigene Geräteeinstellungen mit, ohne die Systemeinstellungen des iPhone oder iPad zu verändern. Die Berater vergeben für jedes ROM einen eigenen Gerätenamen und ein Gerätemodell, legen Sprache, Region, Zeitzone sowie Datum und Uhrzeit unabhängig fest und konfigurieren bei Bedarf einen virtuellen Standort auf der Karte oder einen eigenen HTTP- beziehungsweise SOCKS5-Proxy. Auch die Gerätekennungen eines ROM lassen sich bei Bedarf zurücksetzen.</p>
+<p>Vor größeren App-Aktualisierungen erstellt das Team einen Schnappschuss des jeweiligen ROM, um bei Problemen gezielt zum vorherigen Stand zurückzukehren. Darüber hinaus lässt sich ein vollständiges ROM in eine Datei exportieren, um eine Sicherung anzulegen oder die Umgebung auf ein zweites iPad zu übertragen.</p>
+
+<h2>Installation, Voraussetzungen und klare Grenzen</h2>
+<p>Das Installationspaket (.ipa) wird direkt über die offizielle Seite von <a href="https://alinkgram.com/de/space/">ALink Space</a> heruntergeladen. Ein einziges Paket deckt alle Installationswege ab: unverändert über TrollStore auf unterstützten Geräten oder signiert mit dem eigenen Apple-Entwicklerzertifikat beziehungsweise einer persönlichen Apple ID. Die Gültigkeitsdauer der Signatur richtet sich nach der gewählten Methode.</p>
+<p>Wichtig für die Planung: ALink Space liefert selbst keine Apps mit. Anwender installieren ausschließlich unverschlüsselte .ipa-Pakete, zu deren Nutzung sie berechtigt sind, entweder über die Dateien-App oder über eine URL. Die Lizenz ist an das jeweilige Gerät gebunden und wird in den Einstellungen von ALink Space aktiviert.</p>
+
+</article>
+<footer>
+<p>Published 2026-12-24 · ALink family notes.</p>
+</footer>
+</body>
+</html>
