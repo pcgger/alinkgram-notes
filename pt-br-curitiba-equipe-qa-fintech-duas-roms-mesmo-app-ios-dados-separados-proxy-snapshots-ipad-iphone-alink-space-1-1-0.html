@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como uma equipe de QA em Curitiba roda o mesmo app iOS em duas ROMs independentes com dados separados e proxy no ALink Space 1.1.0</title>
+<meta name="description" content="Caso prático de uma equipe de controle de qualidade em Curitiba usando ALink Space 1.1.0 no iPhone e iPad para testar o mesmo app iOS em duas ROMs isoladas, com idioma, fuso horário, localização, proxy HTTP/SOCKS5 e snapshots.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pt-br-curitiba-equipe-qa-fintech-duas-roms-mesmo-app-ios-dados-separados-proxy-snapshots-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; opacity: .8; border-top: 1px solid currentColor; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">&larr; ALinkgram Notes</a></nav>
+<article>
+<h1>Como uma equipe de QA em Curitiba roda o mesmo app iOS em duas ROMs independentes com dados separados e proxy no ALink Space 1.1.0</h1>
+<p><em>Divulgação: sou o desenvolvedor, Chao Zhang.</em></p>
+
+<p>Em Curitiba, uma pequena equipe de controle de qualidade (QA) precisa validar fluxos de cadastro, fuso horário e comportamento regional de um aplicativo iOS em dois cenários distintos ao mesmo tempo — por exemplo, uma conta de homologação configurada para o Brasil e outra configurada para o exterior. Antes, os analistas precisavam trocar de aparelho físico ou fazer logout constante, perdendo o estado local de testes. Com o <a href="https://alinkgram.com/pt-br/space/">ALink Space 1.1.0</a> (compatível com iOS 15 ou posterior em iPhone e iPad), cada cenário passou a rodar em sua própria ROM dentro do mesmo aparelho.</p>
+
+<h2>Duas ROMs, o mesmo app iOS e dados completamente isolados</h2>
+<p>No ALink Space, cada ROM funciona como um dispositivo separado, com a própria Tela de Início, os próprios apps, Central de Controle, notificações e app Arquivos. Ele não é uma máquina virtual e não emula hardware: os apps instalados em uma ROM rodam de forma nativa no iPhone ou iPad. Isso permite instalar a mesma versão <code>.ipa</code> em duas ROMs diferentes e manter sessões, caches e arquivos totalmente separados entre uma e outra.</p>
+
+<p>Para reproduzir ambientes regionais sem alterar os ajustes reais do aparelho, a equipe configura os parâmetros diretamente por ROM: nome e modelo de dispositivo exibido, idioma e região, fuso horário, data e hora, localização virtual escolhida no mapa e proxy de rede HTTP ou SOCKS5. Quando um teste exige um perfil limpo, é possível redefinir os identificadores do dispositivo apenas daquela ROM.</p>
+
+<h2>Janelas no iPad, snapshots e exportação de ambiente</h2>
+<p>Durante sessões de revisão em bancada no iPad, os apps de uma ROM podem ser abertos em janelas redimensionáveis, com Dock reunindo apps fixados, recentes e Biblioteca de Apps. Assim, o analista mantém o aplicativo em teste ao lado do app Arquivos da própria ROM para conferir logs exportados. Antes de rodar uma bateria de testes que altera o banco local, a equipe tira um snapshot da ROM; se algo precisar ser reproduzido do zero, basta restaurar o snapshot em segundos. Também é possível exportar uma ROM inteira para um arquivo para backup ou transferência para outro dispositivo iOS.</p>
+
+<h2>Instalação, assinatura e limites reais</h2>
+<p>O pacote <code>.ipa</code> do ALink Space 1.1.0 é obtido diretamente na <a href="https://alinkgram.com/pt-br/space/">página oficial do ALink Space</a>. É importante notar que o ALink Space não fornece nem distribui aplicativos: o usuário importa apenas arquivos <code>.ipa</code> não criptografados que tem o direito de utilizar, seja pelo app Arquivos ou por URL. Para assinar os apps dentro das ROMs, o aplicativo oferece três caminhos: TrollStore, certificado de desenvolvedor Apple ou autoassinatura com um Apple ID pessoal. Depois de configurada a opção escolhida, os apps passam a ser assinados automaticamente dentro do próprio ALink Space. Como as limitações de assinatura da Apple continuam valendo para certificados pessoais, equipes que testam diariamente tendem a preferir TrollStore (em dispositivos compatíveis) ou certificado de desenvolvedor.</p>
+</article>
+<footer>
+<p>Publicado em 2026-12-25 · Idioma: pt-BR · Produto: ALink Space 1.1.0 (iPhone e iPad). Divulgação: sou o desenvolvedor, Chao Zhang.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>福岡のコーヒー焙煎所が iPhone と iPad で複数 Telegram アカウントと入荷連絡を整理する手順（ALinkgram）</title>
+<meta name="description" content="福岡のスペシャルティコーヒー焙煎所が iPhone と iPad の ALinkgram で複数アカウント統合一覧、Needs Reply、画像内テキスト検索（OCR）、キーワード通知と Webhook（Pro）、NAS と内蔵 Tailscale（Pro）を活用する実務ワークフロー。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-fukuoka-cafe-roastery-multi-account-needs-reply-keyword-alerts-ocr-nas-tailscale-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; opacity: .8; border-top: 1px solid currentColor; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">&larr; ALinkgram Notes</a></nav>
+<article>
+<h1>福岡のコーヒー焙煎所が iPhone と iPad で複数 Telegram アカウントと入荷連絡を整理する手順（ALinkgram）</h1>
+<p><em>免責事項：ALinkgram は非公式のサードパーティ製 Telegram クライアントであり、Telegram FZ-LLC とは一切提携していません。開発者による開示：私はこのアプリの開発者、Chao Zhang です。</em></p>
+
+<p>福岡市内でスペシャルティコーヒーの焙煎所と直営カフェを営む小規模チームでは、生豆の輸入業者、市内の卸先カフェ、店舗スタッフのシフト連絡など、用途ごとに複数の Telegram アカウントを使い分けています。以前はアカウントを切り替えるたびに未読の問い合わせを見落とし、朝の焙煎作業中に発注変更のメッセージに気づくのが遅れることが課題でした。現在は iPhone と iPad の両方で <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram</a> を使い、複数アカウントのやり取りを一つの画面で管理しています。</p>
+
+<h2>複数アカウントの統合一覧と Needs Reply で返信漏れを防ぐ</h2>
+<p>ALinkgram では必要な数だけ Telegram アカウントを追加でき、すべてのチャットがアカウント名ラベル付きで一つのタイムラインに並びます。アカウントを切り替えずにそのまま返信や通話ができるため、焙煎機のそばにある iPad から卸先の緊急連絡へすぐに応答できます。また、未読・Needs Reply（返信待ち）・グループ・チャンネルの絞り込みが全アカウントを横断して機能します。豆の配合相談のように確認が必要なメッセージには「Remind Me（リマインド）」を設定し、焙煎後の空き時間にまとめて返せるようにしています。</p>
+
+<h2>写真内の文字検索（OCR）とキーワード通知・Webhook の活用</h2>
+<p>輸入業者から届く生豆のロット番号や検品伝票は、テキストではなくスマートフォンの写真で送られてくることがほとんどです。ALinkgram の画像内テキスト検索（OCR）を使えば、過去のチャットからロット番号や農園名を入力するだけで該当する伝票写真を見つけ出せます。さらに、共同仕入れグループで特定の産地名や「欠品」「遅延」といった語句が流れた際に見逃さないよう、キーワード通知と Webhook 転送（Pro 機能）を設定し、該当メッセージだけを店舗の業務ボードへ自動連携しています。</p>
+
+<h2>納品記録を NAS へ自動保存し、外出先から内蔵 Tailscale で確認</h2>
+<p>月次の棚卸しや取引先との照合用に、指定したチャットの納品書写真や検品動画を店舗の NAS（WebDAV / SMB）へチャット別・月別フォルダで自動保存しています。複数の NAS を併用する構成や、外出先から自宅・店舗のネットワークへ別アプリなしで接続できる内蔵 Tailscale は Pro 機能として提供されています。展示会や買い付けで出張しているときでも、iPhone や iPad からそのまま過去の検品ファイルを開いて確認できます。</p>
+
+<h2>導入時の確認ポイントとリンク</h2>
+<p>ALinkgram は iPhone と iPad に対応しており、複数アカウント統合一覧、Needs Reply、画像内テキスト検索などの基本機能に加えて、キーワード通知・Webhook、複数 NAS、内蔵 Tailscale などの Pro 機能を目的に合わせて選べます。詳しい機能一覧は <a href="https://alinkgram.com/ja/#features">ALinkgram 日本語機能ページ</a> と <a href="https://alinkgram.com/ja/#more">詳細仕様セクション</a> にまとまっています。操作上の疑問や運用相談は <a href="https://t.me/ALinkgram_chat">ALinkgram コミュニティグループ</a> でも受け付けています。</p>
+</article>
+<footer>
+<p>公開日：2026-12-25 · 言語：ja · 対象製品：ALinkgram（iPhone・iPad 対応）。ALinkgram は非公式のサードパーティ製 Telegram クライアントであり、Telegram FZ-LLC とは提携していません。開発者による開示：私は開発者の Chao Zhang です。</p>
+</footer>
+</body>
+</html>
