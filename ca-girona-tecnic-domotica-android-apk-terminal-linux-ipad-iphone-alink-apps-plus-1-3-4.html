@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Com un tècnic de domòtica a Girona executa un APK d'Android i un terminal Linux a l'iPad i l'iPhone amb ALink Apps+ 1.3.4</title>
+<meta name="description" content="Guia pràctica d'ALink Apps+ 1.3.4 a iPad i iPhone: instal·lació d'un fitxer APK d'Android propi, terminal Linux integrat, mètodes d'instal·lació (TrollStore, compte de desenvolupador o Apple ID personal) i límits reals.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ca-girona-tecnic-domotica-android-apk-terminal-linux-ipad-iphone-alink-apps-plus-1-3-4.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; opacity: .8; border-top: 1px solid currentColor; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">&larr; ALinkgram Notes</a></nav>
+<article>
+<h1>Com un tècnic de domòtica a Girona executa un APK d'Android i un terminal Linux a l'iPad i l'iPhone amb ALink Apps+ 1.3.4</h1>
+<p><em>Avís del desenvolupador: soc el desenvolupador d'aquesta aplicació, Chao Zhang.</em></p>
+
+<p>Un tècnic d'automatització d'edificis a Girona que manté quadres elèctrics, passarel·les Modbus i controladors d'il·luminació porta habitualment un iPad per consultar plànols i un iPhone per a les trucades de servei. El problema habitual apareix quan un fabricant de sensors només publica la seva eina de diagnòstic com a fitxer APK d'Android o quan cal comprovar una xarxa local amb utilitats de línia d'ordres de Linux. En lloc de carregar un segon telèfon i un portàtil a cada revisió, fa servir <a href="https://alinkgram.com/ca/apps/plus/">ALink Apps+ 1.3.4</a> directament a l'iPad i l'iPhone.</p>
+
+<h2>Demostració pràctica: instal·lar un APK d'Android i obrir el terminal Linux a l'iPad</h2>
+<p>ALink Apps+ és la distribució del lloc oficial (paquet d'uns 553 MB per a iOS 15 o posterior, identificat amb icona porpra) que reuneix en una sola aplicació l'execució d'aplicacions d'Android a partir dels teus propis fitxers APK i un terminal Linux complet. En una intervenció típica sobre el terreny, el flux de treball segueix passos concrets:</p>
+<ol>
+  <li>Importar el fitxer APK del fabricant dins d'ALink Apps+ i instal·lar l'eina de configuració del sensor.</li>
+  <li>Utilitzar la pantalla completa adaptada a l'iPad (o a l'iPhone evitant el notch i la Dynamic Island), amb la barra inferior de tres botons d'Android (enrere, inici i multitasca) i el gest d'anar enrere des dels marges laterals.</li>
+  <li>Llegir el codi QR de l'etiqueta del mòdul amb la càmera de l'iPad directament des de l'aplicació d'Android i copiar la direcció de registre al porta-retalls sincronitzat entre iOS i Android.</li>
+  <li>Canviar al terminal Linux integrat dins la mateixa aplicació per verificar l'estat de la connexió local o desar un registre de text sense sortir del dispositiu.</li>
+</ol>
+<p>La versió 1.3.4 permet ajustar la capacitat d'emmagatzematge d'Android des de la configuració per encabir aplicacions pesades, gira automàticament amb l'orientació del dispositiu i ofereix una compatibilitat millorada amb aplicacions d'Android protegides o modificades.</p>
+
+<h2>Mètodes d'instal·lació i límits que cal conèixer</h2>
+<p>El paquet IPA es descarrega des de la pàgina oficial d'<a href="https://alinkgram.com/ca/apps/plus/">ALink Apps+</a> i no passa per l'App Store. Hi ha tres maneres d'instal·lar el mateix fitxer segons el dispositiu:</p>
+<ul>
+  <li><strong>TrollStore:</strong> en dispositius compatibles on les aplicacions poden generar codi en temps d'execució, les aplicacions es tradueixen al codi nadiu del dispositiu i funcionen notablement més ràpid.</li>
+  <li><strong>Signatura amb compte de desenvolupador d'Apple:</strong> útil quan el dispositiu no admet TrollStore. Es recomana activar les dues capacitats <em>Extended Virtual Addressing</em> i <em>Increased Memory Limit</em> a l'App ID al portal de desenvolupadors d'Apple i regenerar el perfil d'aprovisionament. Sense aquestes dues opcions, Android continua funcionant però en mode de compatibilitat, amb menys velocitat i menys memòria disponible.</li>
+  <li><strong>Signatura amb Apple ID personal:</strong> permet provar l'aplicació, però no pot activar aquestes dues capacitats. Com a resultat, les aplicacions d'Android s'executen en mode de compatibilitat (més lent, amb menys memòria i possible inestabilitat en aplicacions grans) i la signatura caduca cada 7 dies, fet que obliga a tornar-la a signar periòdicament.</li>
+</ul>
+
+<h2>Privacitat i gestió de la llicència</h2>
+<p>Els programes, fitxers i dades de les aplicacions es queden exclusivament al teu iPhone o iPad. Les estadístiques d'ús i els informes de fallada es poden desactivar en qualsevol moment a la configuració i no inclouen mai el text introduït, noms de fitxers ni ordres. La plataforma Android requereix activar una llicència vinculada al dispositiu des de la mateixa aplicació (sense crear compte, comunicant només la clau generada al dispositiu, la signatura i el codi d'activació).</p>
+</article>
+<footer>
+<p>Pàgina oficial d'ALink Apps+: <a href="https://alinkgram.com/ca/apps/plus/">alinkgram.com/ca/apps/plus/</a>. Suport: support@alinkgram.com.</p>
+</footer>
+</body>
+</html>
