@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仙台のEC運用チームがiPadとiPhoneでALink Space 1.1.1を使い、同一iOSアプリを2つのROMでデータ分離・検証する実例</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-sendai-ec-unyo-team-futatsu-rom-onaji-ios-app-betsu-data-proxy-snapshot-ipad-iphone-alink-space-1-1-1.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram notes</a></nav>
+<article>
+<h1>仙台のEC運用チームがiPadとiPhoneでALink Space 1.1.1を使い、同一iOSアプリを2つのROMでデータ分離・検証する実例</h1>
+<div class="note">
+<p><strong>開発者による開示：</strong>私は開発者の Chao Zhang です。本記事では、ALink Space 1.1.1 の機能と仕様上の制限を事実に基づいて紹介します。</p>
+</div>
+<p>仙台で地域特産品や日用品のECストアを運営する少人数チームでは、店舗管理用のiOSアプリを「通常営業の本番アカウント」と「キャンペーン事前確認用のテストアカウント」の2つに分けて確認する場面が頻繁にあります。1台のiPhoneやiPadで毎回ログアウトと再ログインを繰り返すと、キャッシュや通知設定が混ざってしまい、意図しない操作ミスにつながりやすくなります。</p>
+<h2>仮想マシンではなくネイティブ動作する独立ROMでデータを分離</h2>
+<p><a href="https://alinkgram.com/ja/space/" rel="noopener noreferrer">ALink Space 1.1.1（iOS 15以降のiPhone・iPad対応）</a>を使うと、1台の端末の中に複数の「ROM」を作成できます。各ROMは独立したホーム画面、アプリ、データを備えた別々のデバイスとして扱われ、同じiOSアプリを複数のROMに入れても、ログイン状態や保存データは互いに干渉しません。仮想マシンやハードウェアのエミュレーションではなく、ROM内のアプリはお使いのiPhoneやiPad上で直接ネイティブ動作します。</p>
+<p>また、ROMごとに個別のデバイス設定を持てるため、端末本体の設定を変えずに検証環境を整えられます。たとえば、国内向けROMとは別に海外発送ページの表示を確認するROMを用意し、デバイス名や表示機種、言語と地域、タイムゾーン・日付・時刻、地図上の仮想位置情報、さらにHTTPまたはSOCKS5プロキシをROM単位で設定できます。必要に応じてROMのデバイス識別子一式をリセットすることも可能です。</p>
+<h2>iPadでのウインドウ操作と、スナップショットによる復元・書き出し</h2>
+<p>事務所のiPadで作業するときは、大画面を活かしてROM内のアプリをウインドウで開き、移動・サイズ変更・最小化・ズームをしながら複数の画面を見比べられます。Dockには固定したアプリ、最近使ったアプリ、App ライブラリが並び、ホーム画面の編集中は操作の取り消しとやり直しにも対応しています。テストを始める前にROMのスナップショットを撮っておけば、検証後に元の状態へすぐ戻せますし、ROMをまるごとファイルに書き出してバックアップしたり別の端末へ移したりすることもできます。</p>
+<h2>導入方法と正直な制限事項</h2>
+<p>ALink Space はApp Storeではなく、<a href="https://alinkgram.com/ja/space/#download" rel="noopener noreferrer">公式サイトのダウンロードページ</a>からipaファイルを入手して導入します。インストールには、TrollStoreでそのまま導入する方法のほか、個人のApple IDまたは開発者証明書で署名してインストールする方法があります。</p>
+<ul>
+<li>すべてのiOSアプリが正常に動作するわけではありません。業務投入前に、対象アプリでの動作確認が必要です。</li>
+<li>App Storeからダウンロードした暗号化済みのアプリは実行できません。</li>
+<li>署名の有効期限や利用できる範囲などの制限は、選択した署名方法のルールに従います。</li>
+</ul>
+<p>なお、ROMやアプリ内のデータ、スナップショット、プロキシ設定や証明書はすべて端末内にとどまります。1台のiPadやiPhoneでアカウント分離や地域別の表示検証を整理したいチームにとって、環境を切り替えやすい実用的な選択肢になります。</p>
+</article>
+<footer><p>Published 2026-12-25 · <a href="index.html">ALinkgram notes</a></p></footer>
+</body>
+</html>
