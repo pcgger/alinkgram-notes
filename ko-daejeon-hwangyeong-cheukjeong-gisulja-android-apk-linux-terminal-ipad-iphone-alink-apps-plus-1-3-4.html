@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대전 환경 측정 현장 기술자가 iPad와 iPhone에서 ALink Apps+ 1.3.4로 Android APK와 Linux 터미널을 함께 쓰는 방법</title>
+<meta name="description" content="실무 사례: 대전 환경 계측 엔지니어가 iPad와 iPhone에서 ALink Apps+ 1.3.4로 계측기 Android APK를 실행하고 Linux 터미널로 로그를 정리하는 과정과 설치 방식·한계 정리.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ko-daejeon-hwangyeong-cheukjeong-gisulja-android-apk-linux-terminal-ipad-iphone-alink-apps-plus-1-3-4.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; opacity: .8; border-top: 1px solid currentColor; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">&larr; ALinkgram Notes</a></nav>
+<article>
+<h1>대전 환경 측정 현장 기술자가 iPad와 iPhone에서 ALink Apps+ 1.3.4로 Android APK와 Linux 터미널을 함께 쓰는 방법</h1>
+
+<p><em>개발자 고지: 저는 이 앱의 개발자인 Chao Zhang입니다.</em></p>
+<p>대전 인근 산업단지에서 수질·대기 간이 측정 장비를 점검하는 현장 기술자는 평소 보고서 작성과 도면 확인을 위해 iPad와 iPhone을 주 기기로 들고 다닙니다. 문제는 일부 구형 계측기 제조사가 설정 유틸리티를 Android APK 파일 형태로만 배포한다는 점입니다. 측정 장비마다 보조 Android 단말을 따로 챙기고 충전하는 번거로움을 줄이기 위해, 이 기술자는 공식 웹사이트 배포판인 <a href="https://alinkgram.com/ko/apps/plus/">ALink Apps+</a>(버전 1.3.4, 약 553 MB, 보라색 아이콘의 별도 앱)를 iPad와 iPhone에 설치해 현장 업무에 활용하고 있습니다.</p>
+<h2>가지고 있는 APK 설치와 Linux 터미널 병행</h2>
+<p>ALink Apps+는 사용자가 보유한 APK 파일로 iPhone과 iPad에서 Android 앱을 실행할 수 있으며, 같은 앱 안에 Linux 터미널도 함께 제공합니다. 현장 점검 시 기술자는 계측기용 Android APK를 열어 센서 교정 값을 확인하고 내보낸 텍스트 로그를 기기에 저장합니다. 이어서 내장된 Linux 터미널에서 간단한 셸 명령으로 날짜별 이상치 행만 추려 CSV로 정리한 뒤 보고서에 첨부합니다. 작성한 스크립트, 파일, 앱 데이터는 모두 기기 내부에만 남으며, 사용 통계와 비정상 종료 보고서는 설정에서 언제든 끌 수 있습니다.</p>
+<h2>설치 방법 선택: TrollStore, 개발자 계정 서명, 개인 Apple ID</h2>
+<p>ALink Apps+는 iOS 15 이상이 설치된 iPhone과 iPad에서 동작하며 App Store가 아닌 공식 웹사이트에서 직접 배포됩니다. 설치 경로는 기기 환경에 따라 세 가지로 나뉩니다.</p>
+<ul>
+<li><strong>TrollStore 설치:</strong> 실행 중 코드 생성이 가능한 기기(예: TrollStore 설치 환경)에서는 프로그램과 앱을 먼저 기기 자체의 코드로 변환한 뒤 실행하므로 반응 속도가 가장 빠릅니다.</li>
+<li><strong>개인 Apple 개발자 계정 서명:</strong> TrollStore를 사용할 수 없는 기기에서는 본인의 Apple 개발자 계정으로 IPA에 서명해 설치합니다. 서명이 1년간 유지되므로 매주 다시 서명할 필요가 없으며, Android 앱과 Linux 터미널 모두 사용할 수 있습니다. 다만 기기 UDID를 개발자 계정에 먼저 등록해야 하고, <code>developer.apple.com</code>의 App ID 설정에서 <strong>Extended Virtual Addressing</strong>과 <strong>Increased Memory Limit</strong> 두 가지 기능을 활성화한 뒤 새 프로비저닝 프로파일을 생성해 서명해야 합니다. 실행 중 코드 변환을 쓰지 못하므로 TrollStore 환경보다는 느립니다.</li>
+<li><strong>개인 Apple ID 호환 모드:</strong> 개발자 계정이 없는 경우 개인 Apple ID와 사이드로딩 도구로 서명해 설치할 수 있습니다. 다만 위 두 가지 권한을 켤 수 없어 Android 앱이 호환 모드로 실행되며, 속도가 느리고 사용 가능한 메모리가 적어 규모가 큰 앱은 안정성이 떨어질 수 있습니다. 또한 서명이 7일마다 만료되어 주기적으로 갱신해야 합니다.</li>
+</ul>
+<h2>라이선스와 현실적인 한계</h2>
+<p>현장 도입 전 확인해야 할 점도 분명합니다. Linux 플랫폼은 별도 제약 없이 바로 사용할 수 있지만, Android 플랫폼은 앱 안에서 라이선스를 받거나 코드로 활성화해야 하며 한 기기에 귀속됩니다. 라이선스 확인이나 기기 이동 시에는 기기 키와 관련 정보를 <code>license-plus.alinkgram.com</code>으로 전송합니다. 또한 모든 Android 앱이 iOS 환경에서 동일한 성능으로 작동한다고 보장할 수는 없으므로, 중요한 현장 측정 데이터는 작업 직후 별도로 백업해 두는 습관이 필요합니다. 최신 버전 패키지 다운로드와 서명 안내 전체 내용은 <a href="https://alinkgram.com/ko/apps/plus/">ALink Apps+ 공식 페이지</a>에서 확인할 수 있습니다.</p>
+
+</article>
+<footer>개발자 고지: Chao Zhang｜ALink Apps+ v1.3.4 공식 웹사이트 배포판｜2026-12-25</footer>
+</body>
+</html>
