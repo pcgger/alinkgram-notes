@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak zespół lokalizacji aplikacji w Krakowie uruchamia tę samą aplikację iOS w dwóch osobnych ROM-ach z własnym proxy i migawkami w ALink Space 1.1.0</title>
+<meta name="description" content="Scenariusz pracy zespołu QA i lokalizacji w Krakowie na iPadzie i iPhonie z ALink Space 1.1.0: osobne ROM-y, natywne działanie bez maszyny wirtualnej, ustawienia regionu, proxy, migawki i sposób instalacji.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pl-krakow-zespol-lokalizacji-aplikacji-dwa-romy-ta-sama-aplikacja-ios-oddzielne-dane-proxy-migawki-ipad-iphone-alink-space-1-1-0.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; opacity: .8; border-top: 1px solid currentColor; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">ALinkgram notes</a></nav>
+<article>
+<h1>Jak zespół lokalizacji aplikacji w Krakowie uruchamia tę samą aplikację iOS w dwóch osobnych ROM-ach z własnym proxy i migawkami w ALink Space 1.1.0</h1>
+<p>Zespół zajmujący się lokalizacją i testowaniem interfejsów mobilnych w Krakowie regularnie weryfikuje, jak ta sama aplikacja iOS zachowuje się w różnych wariantach językowych, strefach czasowych i środowiskach sieciowych. Zamiast utrzymywać kilka fizycznych urządzeń testowych lub za każdym razem wylogowywać się i czyścić dane aplikacji, zespół wykorzystuje <a href="https://alinkgram.com/pl/space/">ALink Space 1.1.0</a> na jednym iPadzie i iPhonie, tworząc osobne ROM-y dla każdego zestawu testowego.</p>
+
+<h2>Dwa niezależne ROM-y i natywne działanie bez maszyny wirtualnej</h2>
+<p>W ALink Space każdy ROM działa jak osobne urządzenie z własnym ekranem początkowym, aplikacjami, powiadomieniami, Centrum sterowania, aplikacją Pliki oraz odizolowanymi danymi. ALink Space nie jest maszyną wirtualną i nie emuluje sprzętu — aplikacje zainstalowane w ROM-ie uruchamiają się natywnie bezpośrednio na posiadanym iPhonie lub iPadzie z systemem iOS 15 lub nowszym.</p>
+<p>W praktyce krakowskiego zespołu jeden ROM pełni rolę środowiska z ustawieniami dla języka polskiego i lokalnej strefy czasowej, a drugi ROM uruchamia tę samą aplikację z innymi ustawieniami regionu, własnym modelem urządzenia, wirtualną lokalizacją wskazaną na mapie oraz osobnym proxy sieciowym HTTP lub SOCKS5. Wszystkie te parametry dotyczą wyłącznie aplikacji w danym ROM-ie, więc ustawienia głównego urządzenia pozostają nienaruszone. W razie potrzeby można również zresetować zestaw identyfikatorów urządzenia dla wybranego ROM-u.</p>
+
+<h2>Praca w oknach na iPadzie, migawki i eksport ROM-u</h2>
+<p>Podczas porównywania układów ekranów na iPadzie ALink Space udostępnia tryb pulpitu: aplikacje w ROM-ie otwierają się w oknach, które można przesuwać, zmieniać ich rozmiar, minimalizować i powiększać, a obraz odświeża się na bieżąco. W Docku dostępne są przypięte i ostatnio używane aplikacje oraz Biblioteka aplikacji, a edycja układu ekranu początkowego obsługuje cofanie i ponawianie kolejnych kroków.</p>
+<p>Przed rozpoczęciem nowej rundy testów regresyjnych zespół wykonuje migawkę ROM-u. Jeśli po serii zmian konfiguracji trzeba wrócić do czystego stanu sprzed testu, wystarczy przywrócić zapisaną migawkę. Cały ROM można też wyeksportować do pliku jako kopię zapasową lub przenieść na inne urządzenie z ALink Space.</p>
+
+<h2>Instalacja własnych pakietów IPA i wymagania</h2>
+<p>Zgodnie z opisem na oficjalnej stronie <a href="https://alinkgram.com/pl/space/">ALink Space</a>, aplikacja nie udostępnia żadnych gotowych aplikacji — użytkownik instaluje wyłącznie własne, niezaszyfrowane pakiety <code>.ipa</code>, do których ma prawo, importując je z systemowej aplikacji Pliki lub podając adres URL pakietu. Do podpisywania przewidziano trzy sposoby: osobiste Apple ID, certyfikat developerski albo TrollStore. Po skonfigurowaniu wybranej metody kolejne aplikacje w ROM-ach są podpisywane automatycznie wewnątrz ALink Space. Pakiet samej aplikacji ALink Space pobiera się ze strony projektu; wymaga on systemu iOS 15 lub nowszego na iPhonie lub iPadzie, a licencja jest powiązana z urządzeniem.</p>
+</article>
+<footer>
+<p>Notatka techniczna o ALink Space 1.1.0 (iOS 15+, iPhone i iPad). Data publikacji: 2026-12-25.</p>
+</footer>
+</body>
+</html>
