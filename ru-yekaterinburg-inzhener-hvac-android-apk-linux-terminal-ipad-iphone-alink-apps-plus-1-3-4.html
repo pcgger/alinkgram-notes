@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как инженер по пусконаладке HVAC в Екатеринбурге запускает Android APK и терминал Linux на iPad и iPhone с ALink Apps+ 1.3.4</title>
+<meta name="description" content="Практический сценарий работы с ALink Apps+ 1.3.4 на iPhone и iPad: установка собственных APK-файлов Android, встроенный терминал Linux, способы установки и честные ограничения.">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ru-yekaterinburg-inzhener-hvac-android-apk-linux-terminal-ipad-iphone-alink-apps-plus-1-3-4.html">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.72; max-width: 760px; margin: 2rem auto; padding: 0 1.25rem; color: #1b1f23; }
+  h1 { font-size: 1.75rem; line-height: 1.3; margin-bottom: 0.4rem; }
+  h2 { font-size: 1.25rem; margin-top: 1.8rem; }
+  .meta { color: #586069; font-size: 0.92rem; margin-bottom: 1.4rem; }
+  a { color: #0366d6; }
+  ul { padding-inline-start: 1.35rem; }
+  li { margin-bottom: 0.45rem; }
+  .note { background: #f6f8fa; border-inline-start: 3px solid #0366d6; padding: 0.85rem 1rem; margin: 1.4rem 0; font-size: 0.95rem; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e1e4e8; color: #586069; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<article>
+<h1>Как инженер по пусконаладке HVAC в Екатеринбурге запускает Android APK и терминал Linux на iPad и iPhone с ALink Apps+ 1.3.4</h1>
+<p class="meta">2026-12-25 · ALink Apps+ 1.3.4 · iPhone и iPad · Русский</p>
+<p>Инженер по пусконаладке холодильных установок и систем вентиляции в Екатеринбурге регулярно выезжает на складские комплексы с одним iPad и рабочим iPhone. Большая часть отчётов и схем хранится на iPad, однако утилита калибровки одного из производителей контроллеров распространяется только в виде файла APK для Android, а для разбора текстовых журналов и проверки локальной сети на объекте требуется консоль Linux. Чтобы не носить отдельное устройство, он использует <a href="https://alinkgram.com/ru/apps/plus/">ALink Apps+</a> версии 1.3.4.</p>
+
+<h2>Установка собственных APK и встроенный терминал Linux</h2>
+<p>ALink Apps+ (версия 1.3.4, пакет около 553 МБ, iOS 15 или новее) устанавливает приложения Android на iPhone и iPad из имеющихся у пользователя файлов APK и сразу включает терминал Linux. Приложения, файлы и данные остаются локально на устройстве. На объекте инженер открывает сервисный APK прямо на экране iPad: поддерживается полноэкранный режим с обходом выреза и Dynamic Island, автоповорот в горизонтальной ориентации и подстройка под большой экран iPad. Внизу доступны кнопки навигации Android («Назад», «Домой», «Недавние»), работает жест «назад» от левого или правого края экрана, а общий буфер обмена позволяет скопировать серийный номер или фрагмент лога из приложения Android и вставить в заметки iOS или обратно.</p>
+<p>Для хранения крупных сервисных пакетов и логов размер хранилища Android задаётся в настройках вручную. При необходимости приложения Android могут обращаться к камерам iPhone или iPad — например, чтобы считать штрихкод с шильдика оборудования прямо внутри утилиты. В том же приложении доступен терминал Linux для запуска привычных консольных утилит обработки текста и диагностики.</p>
+
+<h2>Способы установки и практические ограничения</h2>
+<p>Пакет распространяется напрямую на <a href="https://alinkgram.com/ru/apps/plus/">официальной странице ALink Apps+</a>, минуя App Store. Доступны три варианта установки, и у каждого есть свои технические границы:</p>
+<ul>
+<li><strong>TrollStore:</strong> обеспечивает наибольшую скорость, так как на поддерживаемых версиях iOS приложению разрешено транслировать код на лету в собственный код устройства; также доступен больший объём памяти для крупных приложений. Ограничение — работает только на версиях iOS, которые поддерживает TrollStore.</li>
+<li><strong>Подпись аккаунтом Apple Developer:</strong> подходит для любого iPhone и iPad с iOS 15 или новее, где TrollStore не ставится. Устройство нужно добавить по UDID в свой аккаунт разработчика; подпись действует год. Для App ID на developer.apple.com рекомендуется включить <em>Extended Virtual Addressing</em> и <em>Increased Memory Limit</em> и создать новый provisioning profile. Без трансляции кода на лету приложения работают медленнее, чем через TrollStore.</li>
+<li><strong>Личный Apple ID (режим совместимости):</strong> позволяет подписать и установить пакет инструментом сайдлоадинга, но указанные две возможности App ID недоступны, поэтому приложения Android запускаются медленнее, с меньшим лимитом памяти, а подпись приходится продлевать каждые 7 дней.</li>
+</ul>
+<p>Статистика использования и отчёты о сбоях отключаются в любой момент в настройках. Выбор между TrollStore и подписью аккаунтом разработчика зависит от версии iOS на рабочем планшете и от того, насколько требовательны конкретные APK к памяти и скорости отклика.</p>
+
+<div class="note">
+<p><strong>Раскрытие информации:</strong> я разработчик этого приложения, Chao Zhang.</p>
+</div>
+</article>
+<footer>
+<p><a href="index.html">Назад к списку</a></p>
+</footer>
+</body>
+</html>
