@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>چگونه یک تیم آزمون نرم‌افزار در مشهد دو ROM جداگانه برای اجرای هم‌زمان یک اپلیکیشن iOS با داده‌های مجزا و پروکسی روی iPad و iPhone می‌سازد — ALink Space 1.1.1</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fa-mashhad-team-test-app-do-rom-jodagane-dade-proxy-snapshot-ipad-iphone-alink-space-1-1-1.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #8884; font-size: .9rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram Notes</a></nav>
+<article>
+<h1>چگونه یک تیم آزمون نرم‌افزار در مشهد دو ROM جداگانه برای اجرای هم‌زمان یک اپلیکیشن iOS با داده‌های مجزا و پروکسی روی iPad و iPhone می‌سازد — ALink Space 1.1.1</h1>
+
+<p class="note"><strong>شفاف‌سازی:</strong> من توسعه‌دهنده این برنامه هستم، Chao Zhang. اطلاعات رسمی و فایل نصب تنها در صفحه وب‌سایت رسمی <a href="https://alinkgram.com/fa/space/">ALink Space</a> ارائه می‌شود.</p>
+
+<p>یک تیم آزمون و بومی‌سازی اپلیکیشن‌های موبایل در مشهد هنگام بررسی نسخه‌های داخلی برنامه‌های iOS باید یک اپلیکیشن را هم‌زمان با دو حساب کاربری متفاوت، دو زبان مختلف و تنظیمات شبکه جداگانه آزمایش کند. خروج و ورود پی‌درپی روی یک دستگاه باعث پاک شدن کش، تداخل داده‌ها و هدر رفتن زمان آزمون می‌شود و نگهداری چند گوشی فیزیکی برای هر تستر نیز عملی نیست.</p>
+
+<h2>چند ROM جداگانه روی یک iPhone یا iPad با اجرای بومی</h2>
+<p><a href="https://alinkgram.com/fa/space/">ALink Space نسخه 1.1.1</a> (نیازمند iOS 15 یا جدیدتر برای iPhone و iPad) امکان ساخت چندین ROM مستقل روی یک دستگاه را فراهم می‌کند. هر ROM مانند یک دستگاه جداگانه است که صفحه اصلی (Home Screen)، اپلیکیشن‌ها، مرکز کنترل، اعلان‌ها و اپلیکیشن Files اختصاصی خود را دارد. این برنامه ماشین مجازی یا شبیه‌ساز سخت‌افزار نیست و اپلیکیشن‌ها به‌صورت بومی روی سخت‌افزار iPhone یا iPad اجرا می‌شوند.</p>
+
+<p>برای سناریوی تیم آزمون، می‌توان یک فایل <code>.ipa</code> رمزگذاری‌نشده را در دو ROM جداگانه نصب کرد تا هر نسخه داده و حساب کاربری کاملاً مجزای خود را نگه دارد. در تنظیمات هر ROM می‌توان نام و مدل دستگاه نمایشی، زبان و منطقه، منطقه زمانی و ساعت، موقعیت مکانی مجازی روی نقشه و پروکسی شبکه HTTP یا SOCKS5 را بدون تغییر در تنظیمات اصلی سیستم‌عامل تنظیم کرد و در صورت نیاز شناسه‌های دستگاه آن ROM را بازنشانی نمود.</p>
+
+<h2>اسنپ‌شات، خروجی گرفتن و حالت پنجره‌ای روی iPad</h2>
+<ul>
+<li><strong>اسنپ‌شات و بازگشت به حالت قبلی:</strong> پیش از اجرای یک سناریوی آزمون، تیم از ROM یک اسنپ‌شات می‌گیرد و پس از پایان تست به همان وضعیت تمیز برمی‌گردد، یا کل ROM را به‌عنوان فایل برای پشتیبان‌گیری و انتقال به دستگاه دیگر صادر می‌کند.</li>
+<li><strong>میزکار پنجره‌ای روی iPad:</strong> در iPadOS برنامه‌های داخل ROM در پنجره‌های قابل جابه‌جایی و تغییر اندازه با Dock و App Library باز می‌شوند تا چند پنجره هم‌زمان بررسی شوند.</li>
+<li><strong>حریم خصوصی:</strong> ROMها، اپلیکیشن‌ها، داده‌ها، اسنپ‌شات‌ها و گواهی‌های امضا روی خود دستگاه باقی می‌مانند و آمار مصرف جمع‌آوری نمی‌شود؛ اتصال به اینترنت صرفاً برای بررسی لایسنس دستگاه یا دانلود مستقیم از نشانی دلخواه شما هنگام نصب از URL انجام می‌شود.</li>
+</ul>
+
+<h2>روش نصب و محدودیت‌هایی که باید در نظر گرفت</h2>
+<p>ALink Space هیچ اپلیکیشنی ارائه نمی‌دهد و کاربر باید بسته‌های <code>.ipa</code> رمزگذاری‌نشده‌ای را که حق استفاده از آن‌ها را دارد از طریق Files یا URL نصب کند. اپلیکیشن‌های رمزگذاری‌شده دانلودشده از App Store در آن اجرا نمی‌شوند و هر اپلیکیشنی ممکن است به‌درستی کار نکند. خود بسته ALink Space و برنامه‌های داخل ROM با یکی از سه روش TrollStore، گواهی توسعه‌دهنده (Developer Certificate) یا Apple ID شخصی امضا و نصب می‌شوند و محدودیت‌هایی مانند مدت اعتبار امضا تابع قوانین همان روش امضا است. نسخه رسمی و جزئیات کامل در <a href="https://alinkgram.com/fa/space/">صفحه رسمی ALink Space</a> در دسترس است.</p>
+
+</article>
+<footer>شفاف‌سازی: من توسعه‌دهنده این برنامه هستم، Chao Zhang. وب‌سایت رسمی: <a href="https://alinkgram.com/fa/space/">ALink Space</a>.</footer>
+</body>
+</html>

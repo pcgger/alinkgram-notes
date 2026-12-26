@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Як інжынер тэлеметрыі ў Гродне запускае працоўны Android APK і тэрмінал Linux на iPad і iPhone з дапамогай ALink Apps+ 1.3.4</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/be-hrodna-inzhyner-telemetrii-android-apk-linux-terminal-ipad-iphone-alink-apps-plus-1-3-4.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #8884; font-size: .9rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← ALinkgram Notes</a></nav>
+<article>
+<h1>Як інжынер тэлеметрыі ў Гродне запускае працоўны Android APK і тэрмінал Linux на iPad і iPhone з дапамогай ALink Apps+ 1.3.4</h1>
+
+<p class="note"><strong>Раскрыццё інфармацыі:</strong> я распрацоўшчык, Chao Zhang. ALink Apps+ распаўсюджваецца толькі праз афіцыйны сайт <a href="https://alinkgram.com/be/apps/plus/">alinkgram.com/be/apps/plus/</a>.</p>
+
+<p>Інжынер па абслугоўванні датчыкаў тэлеметрыі і прамысловых кантролераў у Гродне часта выязджае на аб’екты з адным iPad і iPhone. Большасць дакументацыі і рабочай пошты знаходзіцца на прыладах iOS, аднак утыліта вытворцы для лакальнай канфігурацыі модульных датчыкаў пастаўляецца выключна ў выглядзе файла Android APK, а для праверкі логаў і скрыптоў патрэбны звычайны асяродак каманднага радка Linux.</p>
+
+<h2>Запуск уласных файлаў APK і тэрмінала Linux у адным дадатку</h2>
+<p><a href="https://alinkgram.com/be/apps/plus/">ALink Apps+ версіі 1.3.4</a> (памер пакета каля 553 МБ, патрабуецца iOS 15 або навей, асобны дадатак з фіялетавым значком) дазваляе ўсталёўваць праграмы Android з уласных файлаў APK на iPhone і iPad і ўключае ўбудаваны тэрмінал Linux. У палявых умовах гэта дае магчымасць адкрыць сэрвісную Android-праграму для дыягностыкі, адсканаваць серыйны нумар праз камеру iPhone або iPad, скапіяваць параметры праз агульны буфер абмену iOS і Android і адразу апрацаваць файл канфігурацыі ў тэрмінале Linux.</p>
+
+<h2>Практычныя дэталі працы на iPhone і iPad</h2>
+<ul>
+<li><strong>Поўнаэкранны рэжым і навігацыя:</strong> праграмы Android запаўняюць увесь экран вакол выраза або Dynamic Island, унізе даступныя кнопкі «Назад», «Дадому» і «Апошнія», а таксама жэст вяртання ад левага або правага краю.</li>
+<li><strong>Аўтапаварот і экран iPad:</strong> гарызантальныя інтэрфейсы паварочваюцца разам з прыладай і адаптуюцца пад вялікі дысплей iPad.</li>
+<li><strong>Наладжвальны аб’ём сховішча:</strong> памер дыска для Android можна задаць самастойна ў наладах, каб змясціліся буйныя файлы прашывак і лакальныя базы.</li>
+<li><strong>Прыватнасць:</strong> вашы праграмы, файлы і даныя дадаткаў застаюцца на прыладзе; статыстыку выкарыстання і справаздачы аб збоях можна адключыць у наладах у любы момант.</li>
+</ul>
+
+<h2>Спосабы ўсталёўкі і сумленныя абмежаванні</h2>
+<p>Усе тры варыянты выкарыстоўваюць адзін і той жа пакет з афіцыйнага сайта:</p>
+<ol>
+<li><strong>TrollStore (рэкамендаваны і найбольш хуткі варыянт):</strong> на сумяшчальных версіях iOS праграмы папярэдне транслююцца ў код прылады, працуюць прыкметна хутчэй, маюць больш даступнай памяці і не патрабуюць паўторнага падпісання. Абмежаванне — даступна толькі на версіях iOS з падтрымкай TrollStore.</li>
+<li><strong>Подпіс уласным уліковым запісам Apple Developer:</strong> працуе на любым iPhone або iPad з iOS 15 і вышэй, подпіс дзейнічае адзін год. Прыладу трэба загадзя дадаць у спіс UDID, а для App ID на developer.apple.com уключыць два дазволы — <em>Extended Virtual Addressing</em> і <em>Increased Memory Limit</em> — і стварыць новы профіль забеспячэння. Без трансляцыі кода хуткасць ніжэйшая, чым у TrollStore.</li>
+<li><strong>Асабісты Apple ID (рэжым сумяшчальнасці):</strong> пры подпісе праз асабісты ўліковы запіс з інструментам бакавой загрузкі два згаданыя дазволы недаступныя, таму праграмы Android працуюць у рэжыме сумяшчальнасці павольней і з меншым аб’ёмам памяці, а подпіс заканчваецца праз 7 дзён.</li>
+</ol>
+
+<p>Платформа Android патрабуе ліцэнзіі, якая актывуецца ў дадатку і прывязваецца да прылады (для праверкі або актывацыі ліцэнзіі дадатак звяртаецца да license-plus.alinkgram.com без стварэння ўліковага запісу). Актуальны пакет і падрабязныя інструкцыі даступныя на <a href="https://alinkgram.com/be/apps/plus/">афіцыйнай старонцы ALink Apps+</a>.</p>
+
+</article>
+<footer>Раскрыццё інфармацыі: я распрацоўшчык, Chao Zhang. Афіцыйная старонка: <a href="https://alinkgram.com/be/apps/plus/">ALink Apps+</a>.</footer>
+</body>
+</html>
