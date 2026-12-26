@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Modellbahnverein in Bremen verbindet seine selbst geschriebene Android-App für die Anlagensteuerung per Bluetooth mit einem iPad: natives Android-Bluetooth, iPad-Tastatur und -Maus, System-Bild-in-Bild und Installation per Signatur (ALink Apps+ 1.4.3)</title>
+<meta name="description" content="Wie ein Modellbahnverein in Bremen die APK seiner eigenen Android-App zur Anlagensteuerung mit ALink Apps+ 1.4.3 auf iPad und iPhone öffnet: natives Android-Bluetooth, Tastatur und Maus am iPad, Bild-in-Bild, Installationswege und Grenzen.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-modellbahnverein-in-bremen-android-app-anlagensteuerung-bluetooth-ipad-natives-android-bluetooth-tastatur-maus-bild-in-bild-signatur-iphone-alink-apps-plus-1-4-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram notes</a></nav>
+<article>
+<h1>Ein Modellbahnverein in Bremen verbindet seine selbst geschriebene Android-App für die Anlagensteuerung per Bluetooth mit einem iPad: natives Android-Bluetooth, iPad-Tastatur und -Maus, System-Bild-in-Bild und Installation per Signatur (ALink Apps+ 1.4.3)</h1>
+<p class="note"><em>Offenlegung: Ich bin der Entwickler, Chao Zhang.</em></p>
+
+<p>In einem Modellbahnverein in Bremen haben einige Mitglieder vor Jahren eine kleine Android-App geschrieben, mit der sie Weichen, Signale und Fahrstufen der Vereinsanlage steuern. Die App spricht über Bluetooth mit dem Steuergerät unter der Anlage. Lange lief sie auf einem alten Android-Tablet. Im Vereinsraum steht heute ein iPad, und zu Ausstellungen nehmen die Mitglieder ihr iPhone mit. Die Frage war, ob sich die vorhandene APK-Datei auf diesen Geräten öffnen lässt, ohne die Bluetooth-Verbindung aufzugeben.</p>
+
+<h2>Android-Apps und ein Linux-Terminal in einer App</h2>
+<p><a href="https://alinkgram.com/de/apps/plus/">ALink Apps+ 1.4.3</a> ist die Ausgabe von ALink Apps, die über die eigene Website verteilt wird. Sie installiert Android-Apps aus den eigenen APK-Dateien auf dem iPhone und iPad und bringt ein Linux-Terminal mit. Das Paket ist etwa 553 MB groß, setzt iOS 15 oder neuer voraus und wird als eigenständige App mit violettem Symbol installiert. Programme, Dateien und App-Daten bleiben auf dem Gerät.</p>
+<p>Android-Apps können die Kameras des iPhones oder iPads verwenden, etwa um den Aufbau der Anlage für das Protokoll zu fotografieren. Über die gemeinsame Zwischenablage lässt sich eine Gleisnummer aus einer Nachricht in iOS kopieren und in der Android-App einfügen, oder umgekehrt. Auf dem iPad passt sich die Darstellung dem größeren Bildschirm an.</p>
+
+<h2>Natives Android-Bluetooth und die Arbeit am iPad</h2>
+<p>Laut Änderungsprotokoll auf der offiziellen Seite brachte Version 1.4.0 natives Android-Bluetooth. Für die Steuerungs-App des Vereins ist das der entscheidende Punkt, denn ohne Bluetooth-Verbindung könnte sie das Steuergerät nicht erreichen. Ob eine bestimmte App mit einem bestimmten Bluetooth-Gerät so zusammenarbeitet wie auf einem Android-Tablet, lässt sich allerdings nur am eigenen Gerät ausprobieren.</p>
+<p>Dieselbe Version fügte die Unterstützung für Tastatur und Maus auf dem iPad sowie Bild-in-Bild auf Systemebene hinzu. Am iPad im Vereinsraum kann ein Mitglied die Steuerung mit einer angeschlossenen Tastatur bedienen. Mit Bild-in-Bild lässt sich ein Video, etwa eine Anleitung zum Aufbau der Module, in einem kleinen Fenster weiterlaufen lassen.</p>
+<p>Version 1.4.0 brachte außerdem einen optionalen nativen Desktop-Modus mit Ordnern, Drag-and-drop und Widgets sowie bis zu 7 voneinander getrennte App-Klone. Der Verein könnte einen Klon für die Anlage im Vereinsraum und einen zweiten für die Ausstellungsanlage anlegen, sodass deren Einstellungen getrennt bleiben. Für Version 1.4.3 nennt das Protokoll unter anderem Korrekturen beim Drehen von Videos im Querformat oder Vollbild und bei einer endlosen Face-ID-Abfrage.</p>
+
+<h2>Installation und Grenzen</h2>
+<p>Die <a href="https://alinkgram.com/de/apps/plus/">offizielle Seite von ALink Apps+</a> beschreibt drei Wege, dasselbe Paket zu installieren:</p>
+<ul>
+<li><strong>TrollStore:</strong> für Geräte mit einer iOS-Version, die TrollStore unterstützt. Programme und Apps werden zuerst in den eigenen Code des Geräts übersetzt und laufen dadurch schneller. Signieren und regelmäßiges Neuinstallieren entfallen. Das Paket wird in der Dateien-App mit TrollStore geöffnet.</li>
+<li><strong>Signatur mit dem eigenen Entwicklerkonto:</strong> für iPhones und iPads mit iOS 15 oder neuer ohne TrollStore. Android-Apps und das Linux-Terminal funktionieren, und die Signatur gilt ein Jahr. Das Gerät muss vorher in die Geräteliste des Entwicklerkontos eingetragen werden (UDID). Die Ausführung ist langsamer als mit TrollStore. Für die App ID sollten Extended Virtual Addressing und Increased Memory Limit aktiviert sein, sonst laufen Android-Apps im Kompatibilitätsmodus.</li>
+<li><strong>Persönliche Apple ID:</strong> Android-Apps laufen im Kompatibilitätsmodus, also langsamer und mit weniger Arbeitsspeicher. Diese Signatur läuft nach 7 Tagen ab und muss regelmäßig erneuert werden.</li>
+</ul>
+<p>Der Verein möchte die APK zuerst auf dem iPad im Vereinsraum testen und dabei auf die Bluetooth-Verbindung achten. Nicht jede Android-App verhält sich auf jedem Gerät gleich. Für die Android-Plattform ist eine Lizenz in der App nötig, und diese Lizenz ist an das Gerät gebunden.</p>
+</article>
+<footer>
+<p>Offizielle Seite: <a href="https://alinkgram.com/de/apps/plus/">ALink Apps+ (Deutsch)</a>. Entwickler: Chao Zhang.</p>
+</footer>
+</body>
+</html>

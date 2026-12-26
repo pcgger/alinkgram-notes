@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trabzon&#x27;daki bir yayla arıcılık kooperatifi, kendi yazdığı kovan kayıt uygulamasını iPhone&#x27;da birkaç kopya halinde kullanıyor: her kopyada ayrı veriler, boşluk bırakılabilen Ana Ekran düzeni, klasörler, Uygulama Arşivi ve anlık görüntüler (ALink Space 1.1.3)</title>
+<meta name="description" content="Trabzon&#x27;daki bir yayla arıcılık kooperatifinin, kendi yazdığı açık kaynaklı kovan kayıt uygulamasını ALink Space 1.1.3 ile her yayla için ayrı bir ROM&#x27;da kullanması: ayrı veriler, Ana Ekran düzeni, klasörler, anlık görüntüler, kurulum ve sınırlar.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/tr-trabzon-yayla-aricilik-kooperatifi-kovan-kayit-uygulamasi-birden-cok-kopya-ayri-veriler-ana-ekran-bosluk-klasorler-uygulama-arsivi-anlik-goruntu-ipad-iphone-alink-space-1-1-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram notes</a></nav>
+<article>
+<h1>Trabzon'daki bir yayla arıcılık kooperatifi, kendi yazdığı kovan kayıt uygulamasını iPhone'da birkaç kopya halinde kullanıyor: her kopyada ayrı veriler, boşluk bırakılabilen Ana Ekran düzeni, klasörler, Uygulama Arşivi ve anlık görüntüler (ALink Space 1.1.3)</h1>
+<p class="note"><em>Bilgilendirme: Ben geliştiriciyim, Chao Zhang.</em></p>
+
+<p>Trabzon'un yaylalarında çalışan küçük bir arıcılık kooperatifi, kovanların yerini, kontrol tarihlerini ve bal hasadını kaydetmek için üyelerinden birinin yazdığı açık kaynaklı bir iOS uygulaması kullanıyor. Kooperatifin kayıtları üç ayrı yaylaya dağılmış durumda ve her yaylanın sorumlusu aynı uygulamayı kullanıyor. Başlangıçta tek bir kurulum vardı; ancak bir yaylanın notları diğerinin kayıtlarıyla aynı listede görününce karışıklık yaşanıyordu. Sorumlular, aynı uygulamayı birbirinden ayrı tutmanın bir yolunu aradı. Kullandıkları cihazlar iPhone ve kooperatif merkezindeki iPad.</p>
+
+<h2>ROM'lar: her biri ayrı bir cihaz gibi</h2>
+<p><a href="https://alinkgram.com/tr/space/">ALink Space 1.1.3</a>, iOS uygulamalarını iPhone ve iPad'de ROM'lar içinde çalıştırır. Her ROM, kendi Ana Ekranı, uygulamaları ve verileriyle ayrı bir cihazdır. Sanal makine değildir; bir ROM'daki uygulamalar doğrudan cihazda yerel olarak çalışır. Sürüm 1.1.3, iOS 15 veya üzerini çalıştıran iPhone ve iPad'lerde kullanılabilir.</p>
+<p>Kooperatif, her yayla için ayrı bir ROM oluşturdu. Her ROM'un kendi uygulamaları ve verileri olduğu için, aynı kovan kayıt uygulaması üç ROM'a kurulsa bile her kopya kendi verisini saklar. Böylece bir yaylanın kontrol notları diğer yaylanın listesine karışmaz. Sayfada ayrıca aynı uygulamanın birden çok kopya olarak çalıştırılabildiği ve her kopyanın kendi verisini tuttuğu belirtiliyor. Merkezdeki sorumlu, tek bir ROM içinde uygulamanın ikinci bir kopyasını açıp deneme kayıtları için kullanabilir.</p>
+
+<h2>Ana Ekranı yaylaya göre düzenlemek</h2>
+<p>Her ROM'un Ana Ekranı serbestçe düzenlenebilir: simgeler istenen yere konabilir, arada boşluk bırakılabilir. Yayla sorumluları, kayıt uygulamasını ekranın alt kısmına yerleştirdi.</p>
+<p>Uygulamalar klasörlerde gruplanabilir ya da tüm uygulamalar Uygulama Arşivi'nde bulunabilir. Her ROM'un kendi Denetim Merkezi ve bildirimleri vardır; bu nedenle bir ROM'daki hatırlatmalar diğer ROM'un bildirimleriyle aynı yerde görünmez. Bir ROM'daki uygulama simgelerini değiştirmek için .zip olarak özel bir simge paketi de içe aktarılabilir.</p>
+<p>Her ROM'un kendi cihaz ayarları vardır ve bunlar yalnızca o ROM'daki uygulamalar için geçerlidir; cihazın kendi ayarları değişmez. ROM'a bir ad verilebilir ve göstereceği model seçilebilir. Kooperatif, ROM'lara "Yayla 1", "Yayla 2" ve "Yayla 3" adlarını verdi, böylece ROM listesinde hangi yaylanın açık olduğu hemen anlaşılır.</p>
+
+<h2>Anlık görüntüler ve dışa aktarma</h2>
+<p>Bir ROM'un anlık görüntüsü alınabilir ve gerektiğinde o ana dönülebilir. Sezon başında, kayıtlar girilmeden önce alınan bir anlık görüntü, yanlışlıkla silinen bir kayıt listesinden sonra işe yarayabilir. ROM'un tamamı bir dosyaya aktarılarak yedeklenebilir veya başka bir cihaza taşınabilir. Kooperatif, sezon sonunda her yaylanın ROM'unu dışa aktarıp arşivlemeyi planlıyor. Yine de sayfadaki dürüst not hatırlanmalı: her uygulamanın çalışacağı ya da hiçbir verinin kaybolmayacağı garanti edilmez, önemli olan her şey yedeklenmelidir.</p>
+
+<h2>iPad'de pencereler</h2>
+<p>iPad'de, bir ROM'daki uygulamalar pencerelerde açılır. Pencereler taşınabilir, yeniden boyutlandırılabilir, simge durumuna küçültülebilir ve büyütülebilir. Merkezdeki iPad'de sorumlu, kayıt uygulamasını bir pencerede, notları başka bir pencerede açarak iki yaylanın bilgilerini karşılaştırabiliyor. Dock; sabitlenen uygulamaları, son kullanılan uygulamaları ve Uygulama Arşivi'ni barındırır. Her ROM'un kendi Dosyalar uygulaması vardır.</p>
+
+<h2>Kurulum ve sınırlar</h2>
+<p>ALink Space hiçbir uygulama sunmaz. Kullanma hakkınız olan, şifrelenmemiş paketler yüklenir. Kooperatifin uygulaması kendi yazdıkları açık kaynaklı bir uygulama olduğu için, .ipa dosyasını Dosyalar'dan seçip bir ROM'a yükleyebiliyorlar. Bir paketin adresi girilerek de yükleme yapılabilir. İmzalama için kişisel Apple ID ile kendi kendine imzalama, geliştirici sertifikası veya TrollStore seçeneklerinden biri seçilir; kurulumdan sonra uygulamalar uygulama içinde imzalanır.</p>
+<p><a href="https://alinkgram.com/tr/space/">ALink Space'in resmi sayfası</a>, ALink Space'in kendisinin de TrollStore ile yüklenebileceğini ya da kişisel bir Apple ID veya geliştirici sertifikasıyla imzalanıp yüklenebileceğini belirtir. Geçerlilik süresi ve diğer sınırlar seçilen imzalama yönteminin kurallarına bağlıdır. Bazı uygulamalar düzgün çalışmayabilir ve App Store'dan indirilen şifreli uygulamalar çalışamaz. Lisans cihaza bağlıdır.</p>
+</article>
+<footer>
+<p>Resmi sayfa: <a href="https://alinkgram.com/tr/space/">ALink Space (Türkçe)</a>. Geliştirici: Chao Zhang.</p>
+</footer>
+</body>
+</html>
