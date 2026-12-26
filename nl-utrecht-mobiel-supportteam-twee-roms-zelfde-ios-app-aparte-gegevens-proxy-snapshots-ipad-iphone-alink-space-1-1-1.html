@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoe een mobiel supportteam in Utrecht dezelfde iOS-app in twee gescheiden ROM's met eigen regio, proxy en snapshots draait op iPhone en iPad met ALink Space 1.1.1</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-utrecht-mobiel-supportteam-twee-roms-zelfde-ios-app-aparte-gegevens-proxy-snapshots-ipad-iphone-alink-space-1-1-1.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Hoe een mobiel supportteam in Utrecht dezelfde iOS-app in twee gescheiden ROM's met eigen regio, proxy en snapshots draait op iPhone en iPad met ALink Space 1.1.1</h1>
+<p class="note"><strong>Openbaarmaking:</strong> ik ben de ontwikkelaar, Chao Zhang.</p>
+
+<p>Een klein mobiel support- en lokalisatieteam in Utrecht behandelt meldingen van gebruikers uit zowel Nederland als België. Bij het reproduceren van fouten in een eigen iOS-app moet een medewerker vaak schakelen tussen een testaccount met Nederlandse instellingen en een tweede account met een andere regio, tijdzone of netwerkroute. Steeds uitloggen, appgegevens wissen of meerdere fysieke testtelefoons meenemen kost tijd en maakt het lastig om exact dezelfde beginstatus opnieuw op te roepen.</p>
+
+<h2>Twee gescheiden ROM's op één iPhone of iPad</h2>
+<p>Met <a href="https://alinkgram.com/nl/space/">ALink Space 1.1.1</a> (iOS 15 of nieuwer, voor iPhone en iPad) maakt het team meerdere ROM's op hetzelfde toestel aan. Elke ROM gedraagt zich als een afzonderlijk apparaat met een eigen beginscherm, eigen apps, eigen meldingen, een eigen bedieningspaneel en een eigen Bestanden-app. Het gaat niet om een virtuele machine en er wordt geen hardware geëmuleerd: de iOS-apps in elke ROM draaien native op de iPhone of iPad. Daardoor kan dezelfde app in twee ROM's naast elkaar staan, elk met volledig gescheiden gegevens en eigen login.</p>
+
+<h2>Eigen apparaatinstellingen per ROM en vensters op iPad</h2>
+<ul>
+<li><strong>Regio, tijd en locatie:</strong> per ROM kiest de supportmedewerker een eigen apparaatnaam en model, taal en regio, tijdzone, datum en tijd, plus een virtuele locatie op de kaart. De systeeminstellingen van de echte iPhone of iPad blijven ongewijzigd.</li>
+<li><strong>Netwerkproxy en apparaat-ID's:</strong> voor elke ROM is een eigen HTTP- of SOCKS5-proxy in te stellen, en de set apparaat-ID's van een ROM kan opnieuw worden ingesteld voor schone reproductietests.</li>
+<li><strong>Snapshots en export:</strong> vóór een risicovolle test maakt het team een snapshot van de ROM om met één stap terug te keren naar die staat, of exporteert de hele ROM naar een bestand als back-up of om hem op een ander testapparaat te openen.</li>
+<li><strong>iPad-bureaubladweergave:</strong> op een iPad openen apps binnen een ROM in losse vensters die verplaatst, geschaald, geminimaliseerd en gezoomd kunnen worden, compleet met een Dock en vrije indeling van het beginscherm.</li>
+</ul>
+
+<h2>Installatie en eerlijke beperkingen</h2>
+<p>De volledige details en het installatiepakket staan op de officiële pagina van <a href="https://alinkgram.com/nl/space/">ALink Space</a>. Houd rekening met een paar duidelijke grenzen:</p>
+<ol>
+<li>ALink Space levert zelf geen apps mee; je installeert alleen niet-versleutelde <code>.ipa</code>-pakketten waarvoor je gebruiksrechten hebt, via de Bestanden-app of via een URL.</li>
+<li>Voor het installeren en ondertekenen van ALink Space zelf gebruik je TrollStore, een eigen Apple Developer-certificaat (sideloading) of een persoonlijke Apple ID; afhankelijk van de gekozen ondertekenmethode en je iOS-versie gelden de bijbehorende regels voor geldigheidsduur en herondertekening.</li>
+</ol>
+</article>
+<footer>Openbaarmaking: ik ben de ontwikkelaar, Chao Zhang. Officiële productpagina: <a href="https://alinkgram.com/nl/space/">https://alinkgram.com/nl/space/</a>.</footer>
+</body>
+</html>
