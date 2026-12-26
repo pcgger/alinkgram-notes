@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인천 항공 화물 터미널 점검팀이 iPad와 iPhone에서 ALink Apps+ 1.4.2로 Android APK와 Linux 터미널을 함께 쓰는 방법</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ko-incheon-hanggong-hwamul-jeomgeom-android-apk-linux-terminal-ipad-iphone-alink-apps-plus-1-4-2.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+li { margin-bottom: .4rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { font-size: .92rem; opacity: .88; border-left: 3px solid #8886; padding-left: .85rem; margin: 1.25rem 0; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">&larr; ALinkgram notes</a></nav>
+<article>
+<h1>인천 항공 화물 터미널 점검팀이 iPad와 iPhone에서 ALink Apps+ 1.4.2로 Android APK와 Linux 터미널을 함께 쓰는 방법</h1>
+<p class="disclosure">안내: 저는 ALink Apps+의 개발자 Chao Zhang입니다.</p>
+
+<p>인천 항공 화물 터미널에서 지상 장비를 점검하는 현장 담당자는 iPad로 체크리스트와 도면을 보면서도, 협력사가 Android용 APK로만 배포하는 바코드·센서 조회 앱을 함께 열어야 하는 경우가 많습니다. 여기에 장비 컨트롤러의 상태 로그를 확인하기 위한 간단한 셸 명령까지 필요하면, 기기를 두 대씩 들고 다니는 대신 iPhone이나 iPad 한 대에서 두 환경을 함께 돌리는 구성이 실용적입니다.</p>
+
+<h2>가지고 있는 APK 실행과 내장 Linux 터미널</h2>
+<p><a href="https://alinkgram.com/ko/apps/plus/">ALink Apps+</a>(버전 1.4.2, 약 553 MB, iOS 15 이상, 보라색 아이콘의 별도 앱)는 공식 웹사이트에서 배포하는 버전으로, 사용자가 보유한 APK 파일로 iPhone과 iPad에 Android 앱을 설치해 실행할 수 있으며 Linux 터미널도 함께 제공합니다. 별도의 외부 서버에 명령어나 파일을 보내지 않고 프로그램, 파일, 앱 데이터가 모두 기기 안에 머무르며, 사용 통계와 비정상 종료 보고서는 설정에서 언제든 끌 수 있습니다.</p>
+
+<h2>현장 작업에 맞춘 화면·카메라·클립보드 기능</h2>
+<ul>
+<li><strong>전체 화면과 iPad 가로 모드</strong>: Android 앱이 노치와 다이내믹 아일랜드를 피해 화면 전체를 채우고, 상단과 하단 막대는 반투명으로 표시됩니다. iPad에서는 큰 화면에 맞게 가로 모드로 회전해 표나 로그를 읽기 편합니다.</li>
+<li><strong>Android 내비게이션과 제스처</strong>: 하단의 뒤로·홈·최근 앱 버튼으로 백그라운드 앱을 확인하거나 정리할 수 있고, 화면 좌우 가장자리에서 안쪽으로 쓸어 넘기는 뒤로 가기 제스처를 지원합니다.</li>
+<li><strong>카메라와 클립보드 공유</strong>: Android 앱 안에서 iPhone 또는 iPad의 카메라를 바로 사용해 라벨이나 QR 코드를 찍을 수 있으며, iOS에서 복사한 시리얼 번호를 Android 앱에 붙여넣거나 반대 방향으로 복사할 수 있습니다.</li>
+<li><strong>저장 공간 조절</strong>: 설정에서 Android 저장 공간 크기를 직접 조정해 용량이 큰 앱이나 현장 데이터를 담을 수 있습니다.</li>
+</ul>
+
+<h2>설치 방법과 현실적인 제한 사항</h2>
+<p>설치 파일은 공식 페이지(<a href="https://alinkgram.com/ko/apps/plus/">alinkgram.com/ko/apps/plus/</a>)에서 받으며, 기기 상태에 따라 세 가지 방식으로 설치합니다. 첫째, TrollStore를 지원하는 iOS 버전에서는 실행 중 기기 코드 변환이 가능해 실행 속도가 빠르고 사용 가능한 메모리가 넉넉하며, 별도 서명이나 주기적인 재설치가 필요 없습니다.</p>
+<p>둘째, TrollStore를 쓸 수 없는 iOS 15 이상 기기에서는 본인의 Apple 개발자 계정으로 서명해 설치할 수 있습니다. 이때 developer.apple.com의 App ID 설정에서 Extended Virtual Addressing과 Increased Memory Limit 두 항목을 켜고 프로비저닝 프로파일을 새로 만들어 서명하면 성능과 메모리 확보에 유리합니다. 다만 코드 변환 가속이 없어 TrollStore 환경보다는 느리며, 기기 UDID를 개발자 계정에 등록해야 합니다.</p>
+<p>셋째, 개인 Apple ID로 사이드로딩할 수도 있지만, 위의 두 권한을 켤 수 없어 Android 앱이 호환 방식으로 동작합니다. 이 경우 속도가 더 느리고 쓸 수 있는 메모리가 적어 용량이 큰 앱은 안정성이 떨어질 수 있으며, 서명이 7일마다 만료되어 주기적으로 다시 서명해야 합니다. 또한 Android 플랫폼 사용에는 기기별 라이선스가 필요합니다.</p>
+</article>
+<footer>
+<p>개발자 Chao Zhang 작성 · <a href="https://alinkgram.com/ko/apps/plus/">ALink Apps+ 공식 페이지 (한국어)</a></p>
+</footer>
+</body>
+</html>
