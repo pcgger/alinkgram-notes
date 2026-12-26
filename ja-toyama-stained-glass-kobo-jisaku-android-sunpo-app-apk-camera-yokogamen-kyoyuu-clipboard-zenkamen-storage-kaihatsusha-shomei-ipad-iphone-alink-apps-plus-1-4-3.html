@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>富山市のステンドグラス工房が自作の Android 寸法アプリの APK を iPad と iPhone で使う方法：カメラ、横画面、共有クリップボード、全画面表示とストレージ調整（ALink Apps+ 1.4.3）</title>
+<meta name="description" content="富山市のステンドグラス工房が、型紙の寸法を読み取る自作 Android アプリの APK を iPad と iPhone で ALink Apps+ 1.4.3 から使う流れ。カメラ、共有クリップボード、全画面表示、インストール方法と制限。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-toyama-stained-glass-kobo-jisaku-android-sunpo-app-apk-camera-yokogamen-kyoyuu-clipboard-zenkamen-storage-kaihatsusha-shomei-ipad-iphone-alink-apps-plus-1-4-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>富山市のステンドグラス工房が自作の Android 寸法アプリの APK を iPad と iPhone で使う方法：カメラ、横画面、共有クリップボード、全画面表示とストレージ調整（ALink Apps+ 1.4.3）</h1>
+<p class="note"><em>開示：私はこのアプリの開発者、Chao Zhang です。</em></p>
+
+<p>富山市の小さなステンドグラス工房では、修理の依頼を受けるたびに、割れたガラスの形を紙に写し取り、その型紙をもとに色ガラスを切り出します。工房のスタッフの一人が、以前 Android タブレット向けに、型紙の写真から寸法を読み取って切り出しリストを作る小さなアプリを自作しました。ところが、工房で持ち歩く端末は iPad と iPhone が中心になり、Android タブレットは作業台の引き出しにしまったままになっています。そこで、手元にある APK ファイルを iOS の端末で開ける方法を検討しました。</p>
+
+<h2>APK から入れた Android アプリと Linux ターミナルを一つのアプリで</h2>
+<p><a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+ 1.4.3</a> は、公式サイトから配布されている ALink Apps のエディションです。手元にある APK から Android アプリを iPhone や iPad にインストールでき、Linux ターミナルも含まれています。パッケージは約 553 MB で、iOS 15 以降に対応し、紫色のアイコンの独立したアプリとして入ります。プログラム、ファイル、アプリのデータは端末の中に保存されます。</p>
+<p>工房での使い方に関係する点がいくつかありました。Android アプリは iPhone や iPad のカメラを使えるので、型紙を撮影してそのまま寸法アプリに渡せます。横向きの画面は端末の回転に合わせて切り替わり、iPad では大きな画面に合わせて表示されます。また、iOS 側でコピーした文字を Android アプリに貼り付けたり、その逆をしたりできる共有クリップボードがあるため、依頼票に書かれた顧客名や寸法を打ち直さずに済みます。</p>
+
+<h2>全画面表示、Android のナビゲーションキー、ストレージ容量の調整</h2>
+<p>公式ページによると、バージョン 1.1.4 で全画面表示、Android のナビゲーションキーと最近使ったアプリの一覧、画面端からの戻るジェスチャー、ストレージ容量の調整が加わり、保護や改変が施されたアプリへの対応も改善されています。全画面表示では、Android アプリがノッチや Dynamic Island の周りまで広がり、上部には iOS の時刻とステータスアイコンが表示されます。画面下部の「戻る」「ホーム」「最近使ったアプリ」のキーと、左右どちらかの端から内側へスワイプする戻るジェスチャーは、切り出しリストと型紙の画面を行き来するときに役立ちます。</p>
+<p>型紙の写真は枚数が増えると容量を使います。Android 側のストレージ容量は設定で自分で決められるので、写真を多く保存する時期にはあらかじめ大きめに確保しておけます。夕方には、Linux ターミナルで書き出した切り出しリストの CSV を確認し、色ごとの行を抜き出すといった簡単な作業もできます。</p>
+
+<h2>インストール方法と制限</h2>
+<p><a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+ の公式ページ</a>では、同じパッケージについて三つのインストール方法が説明されています。</p>
+<ul>
+<li><strong>TrollStore：</strong>TrollStore が対応する iOS バージョンの端末で使えます。この方法では、プログラムやアプリが先に端末自身のコードへ変換されるため、動作が目に見えて速くなります。署名や定期的な再インストールも不要です。パッケージをダウンロードし、ファイルアプリから TrollStore で開いてインストールします。</li>
+<li><strong>自分の開発者アカウントで署名：</strong>TrollStore が使えない、iOS 15 以降の iPhone や iPad 向けです。Android アプリも Linux ターミナルも動作し、署名は 1 年間有効です。ただし、事前に端末を開発者アカウントのデバイス一覧（UDID）に追加しておく必要があります。端末自身のコードへの変換は行われないため、TrollStore の場合より動作は遅くなります。署名に使う App ID では、Extended Virtual Addressing と Increased Memory Limit の二つの機能を有効にすることが推奨されています。これらがない場合、Android アプリは互換モードで動作します。</li>
+<li><strong>個人の Apple ID：</strong>サイドロード用のツールで署名しますが、Android アプリは互換モードで動作するため、速度が遅く、使えるメモリも少なくなり、大きなアプリは不安定になることがあります。署名は 7 日で期限が切れ、定期的な更新が必要です。</li>
+</ul>
+<p>工房では、本番の作業に使う前に、自作アプリの APK を実際の端末で試すことにしました。どの Android アプリも、どの端末でも同じように動くとは限らないためです。Android プラットフォームを使うにはアプリ内でライセンスが必要で、ライセンスはその端末に紐づきます。</p>
+</article>
+<footer>
+<p>公式ページ：<a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+（日本語）</a>。開発者：Chao Zhang。</p>
+</footer>
+</body>
+</html>
