@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيف يشغّل فريق فحص التطبيقات في الدمام نسختين من التطبيق نفسه ببيانات معزولة وبروكسي منفصل عبر ALink Space 1.1.2 على iPad وiPhone</title>
+<meta name="description" content="مثال عملي لفريق فحص التطبيقات في الدمام لتشغيل نفس تطبيق iOS في ROMين منفصلين ببيانات مستقلة وبروكسي منفصل عبر ALink Space 1.1.2.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ar-dammam-fariq-fihs-tatbiqat-rom-munfasila-nafs-tatbiq-bayanat-mazula-proxy-laqatat-ipad-iphone-alink-space-1-1-2.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.7rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← Index</a></nav>
+<article>
+<h1>كيف يشغّل فريق فحص التطبيقات في الدمام نسختين من التطبيق نفسه ببيانات معزولة وبروكسي منفصل عبر ALink Space 1.1.2 على iPad وiPhone</h1>
+<p>يحتاج فريق صغير لاختبار التطبيقات وخدمات العملاء في الدمام إلى متابعة بيئة الاختبار وبيئة الحساب التشغيلي لتطبيق iOS واحد في الوقت نفسه. في الوضع المعتاد على iPhone أو iPad، يضطر الفاحص إلى تسجيل الخروج ومسح البيانات المؤقتة عند كل تبديل، أو حمل جهازين منفصلين طوال اليوم للتحقق من اختلاف اللغة والمنطقة الزمنية وسلوك الشبكة.</p>
+
+<h2>تشغيل نفس التطبيق في ROMين منفصلين ببيانات مستقلة</h2>
+<p>يتيح <a href="https://alinkgram.com/ar/space/">ALink Space 1.1.2</a> (يعمل على iOS 15 أو أحدث على iPhone وiPad) إنشاء عدة بيئات ROM على جهاز واحد. يعمل كل ROM كجهاز مستقل له شاشته الرئيسية وتطبيقاته وبياناته وتطبيق الملفات الخاص به ومركز التحكم وإشعاراته. لا يعتمد ALink Space على آلة افتراضية ولا يحاكي عتاداً؛ بل تعمل التطبيقات داخل كل ROM بشكل أصلي مباشر على جهاز iPhone أو iPad.</p>
+<p>في سيناريو الفريق العملي، يُنشئ الفاحص أول ROM بحساب عميل تجريبي باللغة العربية وتوقيت الرياض، وثاني ROM بحساب آخر باللغة الإنجليزية وتوقيت مختلف، مع تعيين اسم وطراز جهاز وموقع افتراضي على الخريطة وبروكسي HTTP أو SOCKS5 مستقل لكل ROM، دون المساس بإعدادات الجهاز الأصلية. وعند تثبيت نفس التطبيق في كلا الـ ROMين، يحتفظ كل منهما ببياناته وملفاته بمعزل تام عن الآخر. وعلى iPad، تُفتح تطبيقات الـ ROM في نوافذ قابلة للتحريك وتغيير الحجم مع شريط Dock، مما يسهّل مقارنة الواجهتين جنباً إلى جنب.</p>
+
+<h2>اللقطات والتصدير وطرق التثبيت والقيود</h2>
+<p>قبل اختبار تحديث جديد، يلتقط الفريق لقطة (Snapshot) للـ ROM للعودة إليها بسرعة عند الحاجة، أو يصدّر الـ ROM بالكامل إلى ملف لحفظ نسخة احتياطية أو نقله إلى جهاز آخر. يجب الانتباه إلى أن ALink Space لا يوفّر أي تطبيقات داخلية؛ إذ يثبّت المستخدم حزم <code>.ipa</code> غير المشفرة التي يملك حق استخدامها، إما باستيرادها من تطبيق الملفات أو عبر رابط مباشر.</p>
+<p>لتثبيت <a href="https://alinkgram.com/ar/space/">ALink Space 1.1.2</a> من الموقع الرسمي، تتوفر حزمة واحدة يمكن تثبيتها مباشرة عبر TrollStore، أو توقيع ملف <code>.ipa</code> وتثبيته باستخدام شهادة مطوّر خاصة بك أو Apple ID شخصي. وتخضع مدة الصلاحية والقيود لقواعد طريقة التوقيع المختارة. من المهم أيضاً ذكر القيود بوضوح: بعض التطبيقات قد لا تعمل بالشكل المتوقع، كما لا يمكن تثبيت التطبيقات المشفرة المنزّلة مباشرة من App Store.</p>
+<p><em>إفصاح: أنا المطوّر، Chao Zhang.</em></p>
+</article>
+<footer>
+<p>الصفحة الرسمية: <a href="https://alinkgram.com/ar/space/">ALink Space (العربية)</a></p>
+</footer>
+</body>
+</html>
