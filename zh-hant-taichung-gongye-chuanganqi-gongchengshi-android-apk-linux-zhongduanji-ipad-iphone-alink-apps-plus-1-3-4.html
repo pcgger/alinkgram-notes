@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台中工業感測器維護工程師如何在 iPad 與 iPhone 上透過 ALink Apps+ 1.3.4 執行廠商 Android APK 與 Linux 終端機</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-taichung-gongye-chuanganqi-gongchengshi-android-apk-linux-zhongduanji-ipad-iphone-alink-apps-plus-1-3-4.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.25rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">&larr; 返回目錄</a></nav>
+<article>
+<h1>台中工業感測器維護工程師如何在 iPad 與 iPhone 上透過 ALink Apps+ 1.3.4 執行廠商 Android APK 與 Linux 終端機</h1>
+<div class="note"><strong>披露：</strong>我是開發者 Chao Zhang。本文介紹的 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+</a>（版本 1.3.4）為官網發行版，僅透過官網提供下載，不經過 App Store。</div>
+
+<p>在台中精密機械園區負責感測器與 PLC 現場維護的工程師，常面臨一個實際困擾：日常圖紙、工單與客戶聯絡全在 iPad 與 iPhone 上處理，但不少感測器廠商只提供 Android 版的校準與參數設定 APK，不見得有 iOS 版本。為了少背一台備用手機，這組工程師開始在 iPad 和 iPhone 上測試 ALink Apps+ 1.3.4。</p>
+
+<h2>從自有 APK 安裝 Android 應用程式並搭配 Linux 終端機</h2>
+<p>ALink Apps+ 是 ALink Apps 的官網發行版（版本 1.3.4，安裝檔約 553 MB，需要 iOS 15 或更新版本，紫色圖示的獨立 App）。它允許使用者直接拿自己手上的 APK 檔案，在 iPhone 和 iPad 上安裝並執行 Android 應用程式，同時在同一個 App 裡內建 Linux 終端機。現場巡檢時，工程師先開啟感測器廠商的 Android 工具讀取韌體版本與感測參數，接著把回傳的文字複製出來——透過 iOS 與 Android 之間的剪貼簿同步，直接貼到 Linux 終端機或 iPad 筆記裡做記錄，所有程式、檔案與應用程式資料都只留在裝置本機上。</p>
+
+<h2>介面操作、儲存空間與裝置硬體支援</h2>
+<p>在日常操作體驗上，ALink Apps+ 支援全螢幕顯示，畫面會自動避開瀏海與動態島，上方保留 iOS 原生時間與狀態圖示，並提供半透明的狀態列與底部導覽列。底部具備 Android 常見的返回、主畫面、多工三個按鍵，方便在多工畫面逐一關閉或一鍵清除背景中的應用程式，也支援從螢幕左右邊緣向內滑的返回手勢。在 iPad 上畫面會隨大螢幕調整，橫向工具或影片也會隨裝置方向自動旋轉；若需要掃描機台銘牌或條碼，Android 應用程式可直接呼叫 iPhone 與 iPad 的相機。針對體積較大的除錯工具或離線資料庫，也能在設定裡自行調整 Android 的儲存空間容量，並對加固或修改過的 Android 應用程式提供更佳相容性。</p>
+
+<h2>三種安裝方式與實際限制</h2>
+<p>透過 <a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+ 官網頁面</a>下載同一個安裝檔後，可依手邊裝置條件選擇三種安裝方式：</p>
+<ul>
+<li><strong>TrollStore：</strong>適合支援 TrollStore 的 iOS 版本。它會在允許執行時產生程式碼的環境下，先把程式轉譯為裝置原生程式碼再執行，速度最快、可用記憶體較多，且不需要定期重新簽署。但限制在於僅支援 TrollStore 涵蓋的 iOS 系統版本。</li>
+<li><strong>開發者帳號簽署：</strong>若裝置版本無法使用 TrollStore，可用自己的 Apple 開發者帳號簽署安裝，支援 iOS 15 或更新版本的 iPhone 與 iPad，Android 應用程式與 Linux 終端機都能正常使用。</li>
+<li><strong>個人 Apple ID 簽署：</strong>同樣使用此安裝檔，但 Android 應用程式會以相容模式執行，效能與簽署效期受限於個人 Apple ID 的簽署規則。</li>
+</ul>
+<p>安裝前建議先確認自己對所使用的 APK 擁有合法使用權，並在設定中依需求決定是否關閉使用統計與當機報告。所有版本更新均直接於官網發布。</p>
+
+</article>
+<footer>發佈於 ALinkgram Notes · 開發者披露：Chao Zhang · 產品頁面：<a href="https://alinkgram.com/zh-hant/apps/plus/">ALink Apps+</a>。</footer>
+</body>
+</html>
