@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo un equipo de QA móvil en Monterrey ejecuta dos copias de la misma app de iOS con datos separados y proxy por ROM en ALink Space 1.1.2</title>
+<meta name="description" content="Ejemplo práctico de ALink Space 1.1.2 en iPhone y iPad: dos ROM independientes para correr la misma app con datos separados, proxy, ubicación virtual e instantáneas.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/es-mx-monterrey-equipo-qa-movil-dos-rom-misma-app-datos-separados-proxy-ubicacion-instantaneas-ipad-iphone-alink-space-1-1-2.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-inline-start: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.disclosure { padding: .75rem 1rem; border-inline-start: 3px solid #8886; background: #8881; font-size: .92rem; margin: 1rem 0 1.4rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">ALinkgram notes</a></nav>
+<article>
+<h1>Cómo un equipo de QA móvil en Monterrey ejecuta dos copias de la misma app de iOS con datos separados y proxy por ROM en ALink Space 1.1.2</h1>
+<p class="disclosure">Divulgación: soy el desarrollador, Chao Zhang.</p>
+<p>Un pequeño equipo de control de calidad móvil en Monterrey prueba todos los días una aplicación de entregas que se comporta de manera distinta según la cuenta, el idioma, la zona horaria y la ubicación del repartidor. En lugar de cargar cuatro teléfonos físicos en la mochila para revisar dos cuentas en paralelo o reproducir un fallo regional, el equipo utiliza <a href="https://alinkgram.com/es/space/">ALink Space 1.1.2</a> en un iPhone y un iPad con iOS 15 o posterior.</p>
+<h2>Dos ROM independientes para la misma app con datos separados</h2>
+<p>Dentro de ALink Space, cada ROM funciona como un dispositivo independiente con su propia pantalla de inicio, sus propias apps, su propia app Archivos, su propio Centro de control y sus propias notificaciones. No se trata de una máquina virtual ni de hardware emulado: las apps de cada ROM se ejecutan de forma nativa directamente en el iPhone o el iPad. Para las pruebas diarias, el equipo crea dos ROM: una configurada para la cuenta de repartidor en horario del centro de México y otra para la cuenta de supervisor con distinta región e idioma. La misma app se instala en ambas ROM y cada copia mantiene sus datos completamente separados, sin mezclar sesiones, caché ni archivos descargados.</p>
+<h2>Ajustes por ROM, proxy de red e instantáneas reproducibles</h2>
+<p>Lo más útil en un flujo de QA es que los ajustes de dispositivo configurados dentro de una ROM solo afectan a las apps de esa ROM y no modifican la configuración real del iPhone o iPad del evaluador. Cada ROM permite asignar un nombre y modelo de dispositivo, elegir idioma y región, fijar una zona horaria, fecha y hora específicas, marcar una ubicación virtual en el mapa y configurar un proxy HTTP o SOCKS5 independiente. Si una prueba necesita empezar con un identificador limpio, también se pueden restablecer los identificadores del dispositivo de esa ROM.</p>
+<p>Antes de ejecutar un caso de prueba destructivo —como una migración de base de datos local—, el equipo toma una instantánea de la ROM. Cuando aparece un error, basta con restaurar la instantánea para volver al estado exacto anterior, o exportar la ROM completa a un archivo para respaldarla y compartir el entorno en otro dispositivo. En iPad, además, las apps de una ROM se abren en ventanas que se pueden mover, redimensionar, minimizar y ampliar junto con un Dock, lo que facilita revisar registros en la app Archivos mientras la app bajo prueba corre al lado.</p>
+<h2>Instalación, firma y límites a tener en cuenta</h2>
+<p>El paquete se descarga desde la <a href="https://alinkgram.com/es/space/">página oficial de ALink Space</a> y requiere iOS 15 o posterior en iPhone o iPad. Conviene tener claras las reglas y los límites de uso:</p>
+<ul>
+<li><strong>Sin tienda interna de apps</strong>: ALink Space no ofrece ni distribuye aplicaciones. Tú instalas únicamente paquetes <code>.ipa</code> sin cifrar que tienes derecho a usar, ya sea importándolos desde la app Archivos o descargándolos desde una URL.</li>
+<li><strong>Tres métodos de firma automática</strong>: puedes configurar autofirma con TrollStore, con tu propio certificado de desarrollador de Apple o con un Apple ID personal; una vez configurado, las apps se firman automáticamente dentro de la app.</li>
+<li><strong>Licencia vinculada al dispositivo</strong>: la licencia queda asociada a tu dispositivo y se gestiona desde los Ajustes de ALink Space.</li>
+<li><strong>Diferencia entre iPhone y iPad</strong>: el modo de ventanas estilo escritorio con Dock está diseñado para la pantalla grande del iPad; en iPhone cada ROM conserva su pantalla de inicio, carpetas, Biblioteca de apps y notificaciones.</li>
+</ul>
+</article>
+<footer><a href="./">ALinkgram notes</a></footer>
+</body>
+</html>
