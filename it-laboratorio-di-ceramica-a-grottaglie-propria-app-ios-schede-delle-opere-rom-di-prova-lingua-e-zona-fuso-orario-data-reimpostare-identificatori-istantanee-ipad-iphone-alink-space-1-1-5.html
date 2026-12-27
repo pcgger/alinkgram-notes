@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un laboratorio di ceramica a Grottaglie prova la propria app iOS delle schede delle opere in una ROM con un’altra lingua: lingua e zona della ROM, fuso orario, data e ora, reimpostazione degli identificatori e istantanee (ALink Space 1.1.5, iPad e iPhone)</title>
+<meta name="description" content="Un laboratorio di ceramica a Grottaglie prova la propria app iOS in una ROM di ALink Space 1.1.5 con lingua, zona e data diverse: identificatori, istantanee, installazione e limiti.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/it-laboratorio-di-ceramica-a-grottaglie-propria-app-ios-schede-delle-opere-rom-di-prova-lingua-e-zona-fuso-orario-data-reimpostare-identificatori-istantanee-ipad-iphone-alink-space-1-1-5.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Un laboratorio di ceramica a Grottaglie prova la propria app iOS delle schede delle opere in una ROM con un’altra lingua: lingua e zona della ROM, fuso orario, data e ora, reimpostazione degli identificatori e istantanee (ALink Space 1.1.5, iPad e iPhone)</h1>
+<p class="note"><strong>Divulgazione:</strong> sono lo sviluppatore, Chao Zhang. Funzioni, versione e limiti qui sotto vengono dalla pagina ufficiale di ALink Space in italiano.</p>
+
+<p>A Grottaglie, in Puglia, un piccolo laboratorio di ceramica produce piatti, brocche e fischietti decorati. Il laboratorio ha scritto una propria app per iOS che raccoglie le schede delle opere: foto, data di cottura, tipo di smalto e nome del cliente. Prima di mostrare l’app a un negozio che vende ceramiche in un altro paese, chi segue il laboratorio vuole vedere come si comporta l’app quando il dispositivo usa un’altra lingua e un’altra zona, e quando la data del dispositivo è diversa.</p>
+
+<p>La pagina ufficiale di <a href="https://alinkgram.com/it/space/">ALink Space</a> descrive impostazioni del dispositivo valide solo dentro una ROM.</p>
+
+<h2>Che cos’è una ROM</h2>
+<p>ALink Space esegue le app iOS su iPhone e iPad dentro le ROM. Ogni ROM è un dispositivo separato, con la propria Schermata Home, le proprie app e i propri dati. Non è una macchina virtuale: non c’è hardware emulato, e le app in una ROM girano in modo nativo sul dispositivo. La versione attuale è la 1.1.5, per iOS 15 o successivo, su iPhone e iPad.</p>
+<p>Il laboratorio può tenere una ROM per l’uso quotidiano dell’app delle schede e una ROM di prova per le verifiche con altre impostazioni.</p>
+
+<h2>Lingua, zona, fuso orario e data</h2>
+<p>Ogni ROM ha le sue impostazioni del dispositivo, che valgono solo per le app di quella ROM. Le impostazioni del dispositivo reale non vengono modificate. Ogni ROM usa la propria lingua e zona, anche se diverse da quelle del dispositivo. Si possono anche impostare fuso orario, data e ora solo per la ROM.</p>
+<p>Nella ROM di prova il laboratorio può impostare la lingua e la zona del paese del negozio, e spostare la data in avanti per vedere come l’app mostra le date di cottura e di consegna in quel contesto.</p>
+
+<h2>Reimpostare gli identificatori</h2>
+<p>Per una ROM si può assegnare un nuovo insieme di identificatori del dispositivo. Il laboratorio può usarla nella ROM di prova senza toccare la ROM quotidiana.</p>
+
+<h2>Istantanee</h2>
+<p>Si può creare un’istantanea di una ROM e tornare a quel momento quando serve. Prima di cambiare lingua, zona o data nella ROM di prova, il laboratorio può salvare un’istantanea e poi tornare allo stato precedente dopo la verifica.</p>
+
+<h2>Un esempio di verifica</h2>
+<ol>
+<li>Creare una ROM di prova e darle un nome, per esempio “Prova negozio”.</li>
+<li>Installare l’app delle schede nella ROM, scegliendo il file .ipa in File oppure inserendo l’indirizzo del pacchetto.</li>
+<li>Creare un’istantanea della ROM di prova.</li>
+<li>Impostare nella ROM la lingua e la zona del paese del negozio, e cambiare la data solo per quella ROM.</li>
+<li>Aprire l’app e controllare testi, formati di data e schede.</li>
+<li>Tornare all’istantanea quando la verifica è finita.</li>
+</ol>
+
+<h2>Installazione e firma</h2>
+<p>ALink Space non fornisce alcuna app. Si installano pacchetti non cifrati che si ha il diritto di usare: si sceglie un .ipa in File e lo si installa in una ROM, oppure si inserisce l’indirizzo di un pacchetto e ALink Space lo scarica e lo installa. Per firmare si usa un Apple ID personale, un certificato sviluppatore o TrollStore. ALink Space stesso si installa così com’è con TrollStore, oppure si firma con un Apple ID personale o un certificato sviluppatore. Scadenza e altri limiti seguono le regole del metodo di firma scelto.</p>
+
+<h2>Limiti</h2>
+<ul>
+<li>Serve un iPhone o un iPad con iOS 15 o successivo; le funzioni per iPad, come le finestre, sono su iPadOS.</li>
+<li>Non tutte le app funzionano correttamente. Le app cifrate scaricate dall’App Store non possono essere eseguite.</li>
+<li>Una licenza è legata al dispositivo.</li>
+</ul>
+<p>I dettagli sono nella <a href="https://alinkgram.com/it/space/">pagina ufficiale di ALink Space in italiano</a>.</p>
+
+</article>
+<footer>
+<p>Sviluppatore: Chao Zhang · Pagina ufficiale: <a href="https://alinkgram.com/it/space/">ALink Space (italiano)</a> · Contatto: support@alinkgram.com</p>
+</footer>
+</body>
+</html>
