@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Team im Botanischen Garten in Göttingen prüft seine eigene iOS-App für Pflanzenbeschilderung in getrennten ROMs: virtueller Standort, HTTP- oder SOCKS5-Proxy, Sprache und Region je ROM, Schnappschüsse und Export (ALink Space 1.1.5)</title>
+<meta name="description" content="Ein Team im Botanischen Garten in Göttingen prüft seine eigene iOS-App für Pflanzenbeschilderung in getrennten ROMs von ALink Space: virtueller Standort, Proxy, Sprache und Region, Schnappschüsse und Export.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-botanischer-garten-in-goettingen-eigene-ios-app-fuer-pflanzenbeschilderung-in-getrennten-roms-virtueller-standort-http-socks5-proxy-sprache-und-region-schnappschuesse-export-ipad-iphone-alink-space-1-1-5.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Ein Team im Botanischen Garten in Göttingen prüft seine eigene iOS-App für Pflanzenbeschilderung in getrennten ROMs: virtueller Standort, HTTP- oder SOCKS5-Proxy, Sprache und Region je ROM, Schnappschüsse und Export (ALink Space 1.1.5)</h1>
+<p class="note"><strong>Hinweis zur Offenlegung:</strong> Ich bin der Entwickler dieser App, Chao Zhang. ALink Space ist nicht mit Apple Inc. verbunden; Apple, iPhone, iPad, iOS, App Store und Apple ID sind Marken der Apple Inc.</p>
+
+<p>Im Botanischen Garten in Göttingen arbeitet ein kleines Team an einer eigenen iOS-App für die Beschilderung der Beete. Besucherinnen und Besucher sollen damit zu einem Beet gehen, das Schild scannen und Angaben zur Pflanze, zur Herkunft und zur Blütezeit lesen können. Die App zeigt je nach Sprache andere Texte und soll am Standort des Gartens passende Hinweise einblenden. Bevor eine neue Fassung an die Kolleginnen und Kollegen geht, möchte das Team prüfen, wie sich die App an verschiedenen Stellen des Geländes, in mehreren Sprachen und hinter einem Prüf-Proxy verhält.</p>
+
+<h2>Jedes ROM ist ein eigenes Gerät</h2>
+<p>Mit <a href="https://alinkgram.com/de/space/">ALink Space</a> laufen iOS-Apps auf dem iPhone und iPad in ROMs. Jedes ROM ist ein eigenes Gerät mit eigenem Home-Bildschirm, eigenen Apps und eigenen Daten. Es ist keine virtuelle Maschine und keine emulierte Hardware: Die Apps in einem ROM laufen nativ direkt auf dem iPhone oder iPad. Die offizielle Seite nennt Version 1.1.5 und setzt iOS 15 oder neuer voraus.</p>
+<p>Das Team legt mehrere ROMs an. Eines bleibt auf Deutsch und der Region des Gartens, ein zweites nutzt Englisch, ein drittes eine weitere Sprache für internationale Gäste. Sprache und Region lassen sich für jedes ROM einzeln festlegen, auch wenn sie sich von denen des Geräts unterscheiden. Dieselbe App kann in mehreren ROMs liegen, und jede Kopie behält ihre eigenen Daten. So bleiben gespeicherte Einstellungen und lokale Einträge der einen Sprachfassung von den anderen getrennt.</p>
+
+<h2>Standort, Proxy und weitere Geräteeinstellungen</h2>
+<p>Für jedes ROM gibt es eigene Geräteeinstellungen, die nur für die Apps in diesem ROM gelten. Die Einstellungen des Geräts selbst bleiben unverändert. Das Team wählt für ein ROM einen Punkt auf der Karte als virtuellen Standort; die Apps im ROM verwenden ihn als ihren aktuellen Standort. Damit lässt sich prüfen, welche Hinweise die Beschilderungs-App an einem bestimmten Beet anzeigt, ohne das iPad durch den Garten zu tragen.</p>
+<p>Ein anderes ROM erhält einen eigenen HTTP- oder SOCKS5-Proxy, um zu sehen, wie die App ihre Inhalte lädt, wenn der Datenverkehr über diesen Proxy läuft. Außerdem lassen sich Gerätename und angezeigtes Modell wählen, Zeitzone, Datum und Uhrzeit nur für das ROM setzen und die Gerätekennungen des ROM zurücksetzen. Auf dem iPad öffnen sich die Apps eines ROM in Fenstern, die sich verschieben, in der Größe ändern, minimieren und zoomen lassen. Das Dock enthält angeheftete Apps, zuletzt benutzte Apps und die App-Mediathek.</p>
+
+<h2>Schnappschüsse, Export und Installation</h2>
+<p>Vor einer Änderung an den lokalen Daten macht das Team einen Schnappschuss des ROM und kehrt bei Bedarf zu diesem Stand zurück. Ein ganzes ROM lässt sich außerdem in eine Datei exportieren, um es zu sichern oder auf ein anderes Gerät zu bringen. ALink Space liefert selbst keine Apps mit. Installiert werden unverschlüsselte Pakete, zu deren Nutzung man berechtigt ist: entweder eine .ipa aus der Dateien-App oder über die Adresse eines Pakets. Das .ipa von ALink Space selbst wird von der offiziellen Seite geladen.</p>
+<p>Zum Signieren stehen die eigene Apple-ID, ein Entwicklerzertifikat oder TrollStore zur Wahl. Nach der Einrichtung werden Apps innerhalb von ALink Space signiert. Wie lange eine Signatur gültig bleibt, hängt von der gewählten Methode ab.</p>
+
+<h2>Grenzen, die das Team einplant</h2>
+<ul>
+<li>Nicht jede App funktioniert in einem ROM einwandfrei.</li>
+<li>Verschlüsselte Apps aus dem App Store können nicht ausgeführt werden. Das Team verwendet deshalb die unverschlüsselten Pakete seiner eigenen App.</li>
+<li>Einige Funktionen benötigen eine Lizenz, die an das Gerät gebunden ist.</li>
+<li>ROMs, Apps und ihre Daten bleiben auf dem Gerät. Für wichtige Stände sind Export und Schnappschüsse vorgesehen.</li>
+</ul>
+<p>Download, Voraussetzungen und die genannten Grenzen stehen auf der <a href="https://alinkgram.com/de/space/">offiziellen Seite von ALink Space auf Deutsch</a>.</p>
+</article>
+<footer>
+<p>Entwickler: Chao Zhang · Offizielle Produktseite: <a href="https://alinkgram.com/de/space/">ALink Space (Deutsch)</a> · Kontakt: support@alinkgram.com</p>
+</footer>
+</body>
+</html>

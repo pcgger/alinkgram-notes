@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>松山の陶芸教室が自作のAndroid作品台帳アプリをiPadとiPhoneで使う：分割パッケージ（.xapk/.apks/.apkm）とOBB、内蔵の写真・ギャラリーアプリ、Linuxターミナル、TrollStoreまたは開発者アカウントでの署名（ALink Apps+ 1.4.4）</title>
+<meta name="description" content="松山の陶芸教室が自作のAndroid作品台帳アプリをiPadとiPhoneで使う例。分割パッケージ、内蔵の写真・ギャラリーアプリ、Linuxターミナル、インストール方法と注意点を公式サイトの記載に沿って説明します。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-matsuyama-tougei-kyoushitsu-jisaku-android-sakuhin-daicho-app-xapk-bunkatsu-package-photos-gallery-linux-terminal-trollstore-kaihatsusha-shomei-ipad-iphone-alink-apps-plus-1-4-4.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>松山の陶芸教室が自作のAndroid作品台帳アプリをiPadとiPhoneで使う：分割パッケージ（.xapk/.apks/.apkm）とOBB、内蔵の写真・ギャラリーアプリ、Linuxターミナル、TrollStoreまたは開発者アカウントでの署名（ALink Apps+ 1.4.4）</h1>
+<p class="note"><strong>開示：</strong>この記事は、ALink Apps+ の開発者である Chao Zhang が書いています。内容は公式サイトの日本語ページに記載された範囲に沿っています。</p>
+
+<p>松山市の小さな陶芸教室では、受講生が仕上げた器の写真、釉薬の種類、焼成日、受け渡しの予定を記録しています。教室の担当者が自分で作った台帳アプリはAndroid向けで、これまで教室に置いてあるAndroidタブレットで使っていました。一方、受付や作品の受け渡しではiPadを持ち歩くことが多く、同じ台帳をiPadでも開きたい、という場面が出てきます。写真を撮って記録に添えたり、焼成メモを確認したりする作業も、手元のiPadで済めば移動が減ります。</p>
+
+<h2>手持ちのAPKからAndroidアプリを入れる</h2>
+<p><a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+</a> は、ALink Apps の公式サイト配信版です。お手持ちのAPKからiPhoneやiPadにAndroidアプリをインストールでき、Linuxターミナルも付属しています。公式サイトでは、バージョン 1.4.4、約 553 MB、iOS 15以降と案内されています。紫色のアイコンの独立したAppです。</p>
+<p>1.4.4 の更新履歴には、内蔵のネイティブな写真・ギャラリーアプリの追加と、分割パッケージ（.xapk/.apks/.apkm と OBB）への対応が記載されています。教室の台帳アプリが分割パッケージの形で配布されている場合でも、その形式を扱えるかどうかは、この記載を手がかりに確認できます。写真・ギャラリーアプリが内蔵されたことで、Android側で作品写真を見返す作業も同じ環境の中で行えます。あわせて、アプリごとの全画面表示の切り替えと、ALink設定の「タップを表示」も追加されています。</p>
+
+<h2>教室での使い方の一例</h2>
+<p>受付でiPadを横向きにすると、横向きの表示はデバイスの向きに合わせて回転します。iPadでは大きな画面に合わせて表示されます。受講生が作品の写真を見せながら釉薬を相談するとき、AndroidアプリからiPhoneやiPadのカメラを使えます。iOSでコピーした受け渡し日をAndroidアプリに貼り付けることも、その逆もできます。クリップボードが共有されるため、メモアプリと台帳アプリの間で日付や名前を打ち直す手間が減ります。</p>
+<p>設定ではAndroidのストレージ容量を自分で決められます。作品写真が増えても、必要な容量をあらかじめ確保しておく、という使い方ができます。下部には「戻る」「ホーム」「マルチタスク」のキーが並び、画面の左端または右端から内側にスワイプして戻る操作もできます。Androidアプリはノッチやダイナミックアイランドの周りまで画面全体に表示され、上部にはiOSの時刻とステータスアイコンが表示されます。</p>
+<p>Linuxターミナルは、台帳アプリの書き出しファイルを確認したり、簡単なテキスト処理をしたりするときに使えます。プログラム、ファイル、アプリのデータはデバイスの中にとどまります。使用状況の統計とクラッシュレポートは設定からいつでもオフにできます。</p>
+
+<h2>インストール方法と注意点</h2>
+<p>インストール方法は、TrollStore、ご自身の開発者アカウントでの署名、個人のApple IDによる署名があります。TrollStoreでインストールすると、プログラムやアプリをいったんデバイス自身のコードに変換してから実行するため、より速く動作します。ただし、TrollStoreが対応するiOSバージョンでのみ利用できます。手順は、パッケージをダウンロードし、「ファイル」AppからTrollStoreで開いてインストールする、というものです。</p>
+<p>TrollStoreが使えないデバイスでは、ご自身のApple Developerアカウントで署名してインストールできます。この場合もAndroidアプリとLinuxターミナルは使えますが、デバイス自身のコードへの変換による高速化はないため、TrollStoreより動作が遅くなります。デバイスはあらかじめ開発者アカウントのデバイスリスト（UDID）に登録しておく必要があります。個人のApple IDで署名した場合、Androidアプリは互換モードで動作し、速度が遅く、使えるメモリも少なくなります。</p>
+<p>App Storeを経由しないため、新しいバージョンは公式サイトで公開されます。導入前に、<a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+ の公式サイト（日本語）</a>で、お使いのデバイスに合うインストール方法と注意点を確認してください。</p>
+</article>
+<footer>
+<p>開発者: Chao Zhang · 公式サイト: <a href="https://alinkgram.com/ja/apps/plus/">ALink Apps+（日本語）</a> · 連絡先: support@alinkgram.com</p>
+</footer>
+</body>
+</html>
