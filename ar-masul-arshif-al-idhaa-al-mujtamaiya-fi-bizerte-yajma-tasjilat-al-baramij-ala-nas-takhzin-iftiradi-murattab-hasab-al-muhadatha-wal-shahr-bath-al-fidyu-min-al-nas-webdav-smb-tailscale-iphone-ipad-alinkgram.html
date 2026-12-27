@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسؤول أرشيف في إذاعة مجتمعية ببنزرت يجمع تسجيلات البرامج من Telegram على NAS: جعل NAS التخزين الافتراضي مرتبًا حسب المحادثة والشهر، وبث الفيديو المحفوظ من NAS، وWebDAV وSMB وTailscale المدمج في ALinkgram على iPhone وiPad</title>
+<meta name="description" content="كيف يجمع مسؤول أرشيف في إذاعة مجتمعية ببنزرت تسجيلات البرامج وملفات الضيوف من محادثات Telegram على NAS باستخدام ALinkgram على iPhone وiPad: التخزين الافتراضي على NAS مرتبًا حسب المحادثة والشهر، وبث الفيديو المحفوظ من NAS، وWebDAV وSMB، وTailscale المدمج.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ar-masul-arshif-al-idhaa-al-mujtamaiya-fi-bizerte-yajma-tasjilat-al-baramij-ala-nas-takhzin-iftiradi-murattab-hasab-al-muhadatha-wal-shahr-bath-al-fidyu-min-al-nas-webdav-smb-tailscale-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram notes</a></nav>
+<article>
+<h1>مسؤول أرشيف في إذاعة مجتمعية ببنزرت يجمع تسجيلات البرامج من Telegram على NAS: جعل NAS التخزين الافتراضي مرتبًا حسب المحادثة والشهر، وبث الفيديو المحفوظ من NAS، وWebDAV وSMB وTailscale المدمج في ALinkgram على iPhone وiPad</h1>
+<p class="note"><strong>ملاحظة:</strong> ‏ALinkgram عميل Telegram غير رسمي من طرف ثالث لأجهزة iPhone وiPad، ولا تربطه علاقة بـ Telegram. <strong>إفصاح:</strong> أنا المطوّر، Chao Zhang.</p>
+
+<p>في بنزرت، تبثّ إذاعة مجتمعية صغيرة برامج أسبوعية عن الحرف والصيد والموسيقى المحلية. يرسل مقدّمو البرامج تسجيلاتهم، ويرسل الضيوف مقاطع فيديو قصيرة من الورش والموانئ، عبر مجموعات ومحادثات خاصة على Telegram. مسؤول الأرشيف يستقبل هذه الملفات على iPhone أثناء النهار، ويراجعها مساءً على iPad. مع مرور الأشهر امتلأت ذاكرة الهاتف، وأصبحت التسجيلات موزّعة بين محادثات كثيرة، فقرر الأرشيف حفظها على جهاز NAS في غرفة البث بدل تركها على الهواتف.</p>
+
+<h2>ربط NAS عبر WebDAV أو SMB</h2>
+<p>يتيح ALinkgram ربط NAS عبر WebDAV أو SMB، ويقبل الشهادات الموقّعة ذاتيًا. في الإذاعة يعمل NAS داخل الشبكة المحلية للمبنى، ويستخدم شهادة من هذا النوع، لذلك كان قبولها شرطًا عمليًا قبل أي شيء آخر. بعد الربط، يمكن حفظ رسالة واحدة أو محادثة كاملة بنقرة واحدة.</p>
+<p>يحفظ مسؤول الأرشيف بنقرة واحدة رسالة فيها تسجيل حلقة كاملة، أو محادثة كاملة مع ضيف أرسل عدة مقاطع على مدى أسابيع. هذا مفيد عندما تكون الملفات قليلة ومحددة، أما عندما تصل ملفات كل يوم فقد يكون الأنسب جعل NAS هو التخزين الافتراضي.</p>
+
+<h2>NAS كتخزين افتراضي، مرتبًا حسب المحادثة والشهر</h2>
+<p>يمكن جعل NAS التخزين الافتراضي، وعندها تُرتَّب الملفات حسب المحادثة والشهر. بالنسبة للأرشيف، يعني هذا أن تسجيلات مجموعة «برنامج الحرف» تظهر في مكان واحد، مقسّمة بحسب الشهر، وأن ملفات مجموعة «برنامج الصيادين» لا تختلط بها. لا يحتاج المسؤول إلى إنشاء المجلدات يدويًا لكل حلقة، بل يجد الملفات في الترتيب الذي يتبع المحادثة والشهر.</p>
+<p>هذا الترتيب يختلف عن الحفظ التلقائي للصور والفيديو والملفات الجديدة من محادثات مختارة، وإن كان كلاهما ينتهي إلى NAS. الترتيب حسب المحادثة والشهر يساعد من يريد تصفح الأرشيف لاحقًا كما يتصفح أرشيفًا إذاعيًا: برنامج معيّن، ثم شهر معيّن.</p>
+
+<h2>بث الفيديو المحفوظ من NAS</h2>
+<p>مقاطع الفيديو المحفوظة تُبَث مباشرة من NAS، ويمكن تشغيلها أثناء التحميل. عندما يريد مسؤول الأرشيف التأكد من أن مقطعًا أرسله ضيف من الميناء صالح للبث، يمكنه مشاهدته من NAS دون انتظار نقل الملف كاملًا إلى الهاتف. تعتمد سرعة ذلك على الشبكة وعلى الجهاز.</p>
+
+<h2>الوصول إلى NAS من خارج المبنى</h2>
+<p>عندما يكون مسؤول الأرشيف خارج الإذاعة، مثلًا في تسجيل ميداني، يساعد Tailscale المدمج على الوصول إلى NAS في المنزل أو في المبنى دون تطبيق إضافي. ‏Tailscale المدمج وتعدد أجهزة NAS من ميزات ALinkgram Pro. إذا تعذّر الاتصال بـ NAS، تذكر صفحة الدعم على الموقع الرسمي التحقق من أن الهاتف وNAS على الشبكة نفسها، ومن أن ALinkgram مسموح له بالوصول إلى الشبكة المحلية، ومن إعداد Tailscale عند الاتصال من الخارج.</p>
+
+<h2>على iPad مساءً</h2>
+<p>على iPad يوفّر ALinkgram عرضًا مقسّمًا، تظهر فيه قائمة المحادثات والمحادثة المفتوحة جنبًا إلى جنب. في المساء يراجع المسؤول المحادثات واحدة تلو الأخرى ويتأكد من أن ملفات اليوم وصلت إلى مكانها على NAS. الواجهة متاحة بـ 22 لغة.</p>
+
+<h2>قبل البدء</h2>
+<ul>
+<li>يتم تسجيل الدخول بحساب Telegram الخاص، وتبقى المحادثات متزامنة مع التطبيقات الرسمية.</li>
+<li>بعض الميزات المتقدمة جزء من ALinkgram Pro: وضع الفيديو القصير، والذكاء الاصطناعي غير المحدود، والكشف التلقائي عن الإعلانات، وتنبيهات الكلمات المفتاحية، وتعدد أجهزة NAS، وTailscale المدمج.</li>
+</ul>
+<p>شرح ميزات NAS موجود في <a href="https://alinkgram.com/ar/#features">قسم الميزات على الموقع الرسمي</a>، ويمكن الحصول على التطبيق من <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">صفحة ALinkgram في App Store</a>.</p>
+</article>
+<footer>
+<p>‏ALinkgram عميل Telegram غير رسمي من طرف ثالث لأجهزة iPhone وiPad، ولا تربطه علاقة بـ Telegram. إفصاح: أنا المطوّر، Chao Zhang. <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a> · <a href="https://alinkgram.com/ar/#more">الموقع الرسمي</a> · <a href="https://t.me/ALinkgram_chat">مجتمع ALinkgram</a></p>
+</footer>
+</body>
+</html>

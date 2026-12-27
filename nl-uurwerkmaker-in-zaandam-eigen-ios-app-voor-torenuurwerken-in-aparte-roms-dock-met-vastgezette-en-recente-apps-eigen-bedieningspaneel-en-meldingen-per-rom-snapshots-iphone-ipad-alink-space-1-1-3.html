@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een uurwerkmaker in Zaandam gebruikt zijn eigen iOS-app voor torenuurwerken in aparte ROM's: het Dock met vastgezette en recent gebruikte apps, een eigen bedieningspaneel en eigen meldingen per ROM, en snapshots (ALink Space 1.1.3)</title>
+<meta name="description" content="Hoe een uurwerkmaker in Zaandam zijn eigen iOS-app voor het onderhoud van torenuurwerken in aparte ROM&#x27;s gebruikt met ALink Space 1.1.3 op iPhone en iPad: het Dock met vastgezette apps, recent gebruikte apps en de Appbibliotheek, een eigen bedieningspaneel en eigen meldingen per ROM, snapshots en export.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-uurwerkmaker-in-zaandam-eigen-ios-app-voor-torenuurwerken-in-aparte-roms-dock-met-vastgezette-en-recente-apps-eigen-bedieningspaneel-en-meldingen-per-rom-snapshots-iphone-ipad-alink-space-1-1-3.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="./">← ALinkgram notes</a></nav>
+<article>
+<h1>Een uurwerkmaker in Zaandam gebruikt zijn eigen iOS-app voor torenuurwerken in aparte ROM's: het Dock met vastgezette en recent gebruikte apps, een eigen bedieningspaneel en eigen meldingen per ROM, en snapshots (ALink Space 1.1.3)</h1>
+<p class="note"><strong>Openbaarmaking:</strong> ik ben de ontwikkelaar, Chao Zhang.</p>
+
+<p>Een uurwerkmaker in Zaandam onderhoudt torenuurwerken van kerken en oude gemeentehuizen in de omgeving. Voor elk uurwerk houdt hij bij wanneer het is nagekeken, welke onderdelen zijn vervangen en welke afwijking de gang had. Daarvoor schreef hij zelf een kleine iOS-app. Daarnaast geeft hij af en toe een workshop aan leerlingen van een technische opleiding, die met dezelfde app oefenen op een lesuurwerk. De gegevens van de echte opdrachten en de oefengegevens van de leerlingen moeten gescheiden blijven.</p>
+
+<h2>Twee ROM's voor opdrachten en workshops</h2>
+<p><a href="https://alinkgram.com/nl/space/">ALink Space 1.1.3</a> draait iOS-apps op de iPhone en iPad in ROM's. Elke ROM is een apart apparaat met een eigen beginscherm, eigen apps en gegevens. Het is geen virtuele machine: de apps in een ROM draaien rechtstreeks op de iPhone of iPad, zonder geëmuleerde hardware.</p>
+<p>De uurwerkmaker maakte twee ROM's: "Opdrachten" en "Workshop". Dezelfde app kan in beide ROM's worden gezet, en elke kopie houdt zijn eigen gegevens. Wat een leerling tijdens een workshop invoert, verschijnt niet in de ROM met de echte opdrachten. ALink Space vraagt iOS 15 of nieuwer; de iPad-functies, zoals vensters, zijn beschikbaar op iPadOS.</p>
+
+<h2>Het Dock in een ROM</h2>
+<p>In het Dock van een ROM staan de vastgezette apps, de recent gebruikte apps en de Appbibliotheek. In de ROM "Opdrachten" heeft de uurwerkmaker de app voor de uurwerken en de Bestanden-app vastgezet, zodat hij ze onderaan het scherm terugvindt.</p>
+<p>Apps kunnen in mappen worden gegroepeerd, of in de Appbibliotheek worden teruggevonden. Op de iPad openen apps in een ROM in vensters, die je kunt verplaatsen, schalen, minimaliseren en zoomen; de app tekent zich opnieuw terwijl het venster verandert.</p>
+
+<h2>Eigen bedieningspaneel en meldingen per ROM</h2>
+<p>Elke ROM heeft een eigen bedieningspaneel en eigen meldingen. De app voor de uurwerken kan een herinnering sturen wanneer een toren weer aan de beurt is voor onderhoud. In de ROM "Workshop" staan zulke meldingen uit de weg van de meldingen die bij de echte opdrachten horen, omdat elke ROM zijn eigen meldingen heeft.</p>
+
+<h2>Snapshots en export</h2>
+<p>Je kunt een snapshot van een ROM maken en er later naar terugkeren, of een hele ROM naar een bestand exporteren om een back-up te maken of hem naar een ander apparaat te verplaatsen. Voor een workshop maakt de uurwerkmaker een snapshot van de ROM "Workshop", zodat hij na afloop kan terugkeren naar een schone beginsituatie voor de volgende groep.</p>
+
+<h2>Installatie en beperkingen</h2>
+<p>ALink Space levert zelf geen apps. Een .ipa moet er een zijn waarvoor je gebruiksrechten hebt; de eigen app van de uurwerkmaker valt daaronder. Je kunt een .ipa in Bestanden kiezen en in een ROM installeren, of het adres van een pakket invoeren zodat ALink Space het downloadt en installeert. Voor het ondertekenen kies je één van drie manieren: zelf ondertekenen met een persoonlijke Apple ID, een ontwikkelaarscertificaat of TrollStore. Zodra dat is ingesteld, worden apps in de app zelf ondertekend.</p>
+<p>De <a href="https://alinkgram.com/nl/space/">officiële pagina van ALink Space</a> vermeldt dat ALink Space zelf met TrollStore kan worden geïnstalleerd, of kan worden ondertekend met een persoonlijke Apple ID of een ontwikkelaarscertificaat. De vervaldatum en andere beperkingen volgen de regels van de gekozen ondertekenmethode. Niet elke app werkt goed, en versleutelde apps die uit de App Store zijn gedownload, kunnen niet draaien. Een licentie is gekoppeld aan het apparaat.</p>
+</article>
+<footer>
+<p>Officiële pagina: <a href="https://alinkgram.com/nl/space/">ALink Space (Nederlands)</a>. Ontwikkelaar: Chao Zhang.</p>
+</footer>
+</body>
+</html>
