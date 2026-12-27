@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鶯歌的陶藝工作室在測試用 ROM 裡查看自寫 iOS 作品記錄 App 在展覽現場附近的樣子：虛擬定位、HTTP 或 SOCKS5 代理伺服器、ROM 的時區與日期、快照與 ROM 匯出（ALink Space 1.1.5，iPad 與 iPhone）</title>
+<meta name="description" content="鶯歌的陶藝工作室用 ALink Space 1.1.5 在測試用 ROM 裡為自寫 iOS App 設定虛擬定位與代理伺服器：快照、ROM 匯出、安裝方式與限制。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-yingge-taoyi-gongzuoshi-zijia-ios-zuopin-jilu-app-ceshi-rom-xuni-dingwei-http-socks5-daili-shiqu-riqi-kuaizhao-rom-huichu-ipad-iphone-alink-space-1-1-5.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>鶯歌的陶藝工作室在測試用 ROM 裡查看自寫 iOS 作品記錄 App 在展覽現場附近的樣子：虛擬定位、HTTP 或 SOCKS5 代理伺服器、ROM 的時區與日期、快照與 ROM 匯出（ALink Space 1.1.5，iPad 與 iPhone）</h1>
+<p class="note"><strong>開發者揭露：</strong>本文由 ALink Space 的開發者 Chao Zhang 撰寫。功能、要求和限制均取自官網繁體中文頁面。</p>
+
+<p>鶯歌有一間小陶藝工作室，一位陶藝師為自己的作品寫了一個 iOS App，記錄每件作品的釉色、窯燒溫度、完成日期，以及作品目前放在哪一個展覽或寄售的店家。工作室裡有一台 iPad，外出送作品時偶爾用 iPhone。工作室準備把這個 App 帶到不同的展覽現場，看看在不同地點打開時，App 顯示的附近店家是否正確。</p>
+
+<p>問題是，如果 App 依照裝置本身的位置來顯示附近的店家，人在工作室時就看不到展覽現場附近的情況。陶藝師希望在不改變 iPad 本身設定的情況下，讓 App 以為自己在另一個地方。</p>
+
+<h2>每個 ROM 都是一台獨立的裝置</h2>
+<p><a href="https://alinkgram.com/zh-hant/space/">ALink Space</a> 在 iPhone 和 iPad 上以 ROM 的方式執行 iOS App。每個 ROM 是一台獨立的裝置，有自己的主畫面、App 和資料。這不是虛擬機器，也不模擬硬體：ROM 裡的 App 直接在 iPhone 或 iPad 上原生執行。官網頁面標示版本 1.1.5，需要 iOS 15 或更新版本。</p>
+<p>同一個 App 可以裝進不同的 ROM，各用各的資料。工作室可以把作品記錄 App 裝進兩個 ROM：一個放日常記錄，一個用來試不同的地點。</p>
+
+<h2>虛擬定位</h2>
+<p>每個 ROM 都有自己的裝置設定，這些設定只對這個 ROM 裡的 App 生效，不會更改裝置本身的設定。其中一項是虛擬定位：在地圖上選一個點，ROM 裡的 App 就會把那裡當作目前位置。</p>
+<p>陶藝師可以在測試用的 ROM 裡，把位置設在某個展覽場地附近。打開作品記錄 App 時，如果 App 會列出附近的寄售店家，就能看到以那個地點為準的結果。iPad 本身的位置設定不受影響，日常記錄用的 ROM 也維持原本的位置。</p>
+
+<h2>網路代理伺服器</h2>
+<p>每個 ROM 也可以設定 HTTP 或 SOCKS5 代理伺服器。如果工作室想確認 App 在經過代理伺服器的網路下是否仍能載入店家資料，可以只在測試用的 ROM 裡設定代理伺服器，其他 ROM 照常使用原本的網路。</p>
+<p>ROM 也可以單獨設定時區、日期和時間。若 App 會顯示完成日期，可以用另一個日期看看顯示是否正確。</p>
+
+<p>測試時也可以順便看看 ROM 的名稱。為測試用的 ROM 取一個像「展覽現場測試」這樣的名字，日常記錄的 ROM 則保留原本的名字，之後回到 ROM 列表時比較不會開錯。</p>
+
+<h2>測試前先拍快照</h2>
+<p>可以為 ROM 拍快照，需要時回到那一刻。測試不同地點之前，工作室可以先為測試用的 ROM 拍一張快照。測試後如果 App 裡的資料被改動，就能回到快照時的狀態。</p>
+<p>整個 ROM 也可以匯出成檔案，用來備份或帶到另一台裝置。若展覽當天 iPad 留在工作室，匯出的 ROM 可以作為 iPhone 上的備份。</p>
+
+<h2>一次測試的例子</h2>
+<ol>
+<li>陶藝師在 iPad 上打開測試用的 ROM。</li>
+<li>在這個 ROM 的地圖上選一個展覽場地附近的點，作為虛擬定位。</li>
+<li>打開作品記錄 App，查看以那個地點為準的附近店家。</li>
+<li>換另一個展覽場地的點，再看一次。</li>
+<li>測試結束後，把 ROM 回到先前的快照。</li>
+</ol>
+
+<h2>安裝與簽署</h2>
+<p>ALink Space 不提供任何 App。你可以安裝自己有權使用、未加密的安裝檔。可以從「檔案」選一個 .ipa 安裝進 ROM，也可以輸入安裝檔的網址，由 ALink Space 下載並安裝。簽署方式有三種：個人 Apple ID 自行簽署、開發者憑證或 TrollStore。設定好之後，App 會在 ALink Space 內自動簽署。</p>
+<p>ALink Space 本身只有一個安裝檔：可以用 TrollStore 直接安裝，或用個人 Apple ID、開發者憑證簽署後安裝。有效期限等限制，依所用簽署方式的規則而定。</p>
+
+<h2>限制</h2>
+<ul>
+<li>需要 iOS 15 或更新版本的 iPhone 或 iPad。</li>
+<li>不是每個 App 都能正常執行。從 App Store 下載的加密 App 無法執行。</li>
+<li>部分功能需要授權，授權與裝置綁定。</li>
+</ul>
+<p>系統需求和限制列在 <a href="https://alinkgram.com/zh-hant/space/">ALink Space 繁體中文頁面</a>。Apple、iPhone、iPad、iOS、App Store、Apple ID 是 Apple Inc. 的商標。ALink Space 與 Apple Inc. 沒有關聯。</p>
+
+</article>
+<footer>
+<p>開發者：Chao Zhang · 產品官網頁面：<a href="https://alinkgram.com/zh-hant/space/">ALink Space（繁體中文）</a> · 聯絡：support@alinkgram.com</p>
+</footer>
+</body>
+</html>
