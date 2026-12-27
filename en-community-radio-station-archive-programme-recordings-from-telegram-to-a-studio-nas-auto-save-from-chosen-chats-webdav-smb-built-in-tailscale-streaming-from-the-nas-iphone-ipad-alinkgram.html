@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A community radio station keeps its programme archive from Telegram on a studio NAS: automatic saving from chosen chats, WebDAV and SMB, built-in Tailscale, and streaming saved videos, in ALinkgram on iPhone and iPad</title>
+<meta name="description" content="How a community radio station can save programme recordings from its Telegram groups to a studio NAS with ALinkgram: one-tap saving, automatic saving from chosen chats, WebDAV and SMB, built-in Tailscale, and streaming from the NAS.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/en-community-radio-station-archive-programme-recordings-from-telegram-to-a-studio-nas-auto-save-from-chosen-chats-webdav-smb-built-in-tailscale-streaming-from-the-nas-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>A community radio station keeps its programme archive from Telegram on a studio NAS: automatic saving from chosen chats, WebDAV and SMB, built-in Tailscale, and streaming saved videos, in ALinkgram on iPhone and iPad</h1>
+<p class="note"><strong>Note:</strong> ALinkgram is an unofficial third-party Telegram client for iPhone and iPad and is not affiliated with Telegram FZ-LLC. <strong>Disclosure:</strong> I'm the developer, Chao Zhang.</p>
+
+<p>A community radio station in a small coastal town keeps its programme archive on Telegram. Presenters send finished episodes to a shared group, guests send interview recordings, and volunteers who digitise old tapes post the results there too. The group holds many audio files and some short video clips from live sessions. The station also runs a small NAS at the studio, where the archive is meant to live in the long term, because the people who look after it want the recordings on hardware they control.</p>
+
+<p>The difficulty is moving files to the NAS without handling each attachment, and listening to an archived episode from outside the studio. The notes below follow the ALinkgram website.</p>
+
+<h2>Saving from the chat to the NAS</h2>
+<p>In <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram for iPhone and iPad</a>, a NAS can be connected over WebDAV or SMB, and the site notes that self-signed certificates are welcome. This matters for a small station whose NAS uses a self-signed certificate.</p>
+<p>A single message, or a whole chat, can be saved to the NAS in one tap. The NAS can also be made the default storage, and saved items are then filed by chat and month. For the station, the programme group then ends up in monthly folders.</p>
+
+<h2>Letting new files save themselves</h2>
+<p>ALinkgram can automatically save new photos, videos and files from chosen chats. The volunteers can choose the programme group and the digitisation group, so that new episodes and restored tapes are copied to the NAS as they arrive, instead of relying on someone to remember at the end of the week.</p>
+<p>The support notes on the website say that if the NAS cannot be reached, it is worth checking that the phone and the NAS are on the same network and that ALinkgram is allowed Local Network access.</p>
+
+<h2>Reaching the studio NAS from outside</h2>
+<p>Presenters are not always at the studio. ALinkgram has built-in Tailscale, which the site describes as a way to reach home from anywhere without an extra app. With it, a presenter can reach the studio NAS from another network. Built-in Tailscale and support for multiple NAS devices are part of ALinkgram Pro.</p>
+<p>Support for multiple NAS devices also belongs to Pro.</p>
+
+<h2>Listening back</h2>
+<p>Saved videos stream straight from the NAS, and the site says saved media can stream while it loads. The built-in video player also offers speed control, external subtitles, Picture in Picture and DLNA casting.</p>
+<p>Older material can be collected with batch download, which downloads years of files by type and date in one go. A chat can also be exported as a web page with its photos, videos and files, to the NAS or anywhere else it is shared. </p>
+
+<h2>On iPad</h2>
+<p>The website mentions split view on iPad and wide layouts on foldable phones.</p>
+
+<h2>Things to keep in mind</h2>
+<ul>
+<li>You sign in with your own Telegram account, and your chats stay in sync with the official apps.</li>
+<li>Some advanced features are part of ALinkgram Pro, including unlimited AI, automatic ad detection, keyword alerts, multiple NAS and built-in Tailscale.</li>
+</ul>
+<p>Details are on the <a href="https://alinkgram.com/#features">features section of the ALinkgram website</a> and under <a href="https://alinkgram.com/#more">more features</a>. Questions can be asked in the <a href="https://t.me/ALinkgram_chat">ALinkgram Telegram group</a>.</p>
+
+</article>
+<footer>
+<p>Developer: Chao Zhang · <a href="https://alinkgram.com/">ALinkgram</a> · ALinkgram is an unofficial third-party Telegram client and is not affiliated with Telegram FZ-LLC.</p>
+</footer>
+</body>
+</html>
