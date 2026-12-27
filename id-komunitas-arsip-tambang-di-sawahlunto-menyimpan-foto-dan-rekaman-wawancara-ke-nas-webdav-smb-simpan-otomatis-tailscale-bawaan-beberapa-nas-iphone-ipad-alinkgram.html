@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Komunitas arsip tambang di Sawahlunto menyimpan foto dan rekaman wawancara dari Telegram ke NAS: WebDAV dan SMB, penyimpanan otomatis dari chat yang dipilih, Tailscale bawaan dan beberapa NAS di ALinkgram untuk iPhone dan iPad</title>
+<meta name="description" content="Cara komunitas arsip tambang di Sawahlunto dapat menyimpan foto, peta, dan rekaman wawancara dari grup Telegram ke NAS dengan ALinkgram di iPhone dan iPad: WebDAV dan SMB, penyimpanan otomatis, Tailscale bawaan.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/id-komunitas-arsip-tambang-di-sawahlunto-menyimpan-foto-dan-rekaman-wawancara-ke-nas-webdav-smb-simpan-otomatis-tailscale-bawaan-beberapa-nas-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Komunitas arsip tambang di Sawahlunto menyimpan foto dan rekaman wawancara dari Telegram ke NAS: WebDAV dan SMB, penyimpanan otomatis dari chat yang dipilih, Tailscale bawaan dan beberapa NAS di ALinkgram untuk iPhone dan iPad</h1>
+<p class="note"><strong>Catatan:</strong> ALinkgram adalah klien Telegram pihak ketiga yang tidak resmi untuk iPhone dan iPad, dan tidak berafiliasi dengan Telegram FZ-LLC. <strong>Pengungkapan:</strong> Saya pengembangnya, Chao Zhang.</p>
+
+<p>Sawahlunto di Sumatera Barat dikenal sebagai kota tambang batu bara tua, dan sebuah komunitas kecil di sana mengumpulkan foto, peta, dan rekaman wawancara tentang kehidupan para penambang dan keluarga mereka. Para anggota komunitas saling mengirim bahan itu melalui beberapa grup Telegram: foto bangunan lama, pindaian peta, rekaman suara wawancara, dan berkas catatan. Bahan-bahan itu ingin disimpan rapi di NAS milik komunitas, termasuk ketika pengurus sedang berada di luar kota. Pengurus memeriksa kiriman di iPhone sepanjang hari dan merapikan arsip di iPad pada malam hari.</p>
+
+<p>Masalahnya, berkas yang dikirim di grup mudah tertimbun pesan lain, dan NAS di rumah komunitas biasanya hanya bisa dijangkau dari jaringan yang sama. Berikut ini yang dijelaskan situs ALinkgram tentang penyimpanan ke NAS dan koneksi dari luar.</p>
+
+<h2>Menyimpan pesan dan seluruh chat ke NAS</h2>
+<p>Di <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram untuk iPhone dan iPad</a>, NAS dapat dihubungkan melalui WebDAV dan SMB, dan sertifikat yang ditandatangani sendiri juga diterima. Satu pesan, atau satu chat utuh, dapat disimpan ke NAS dengan satu ketukan. NAS juga bisa dijadikan penyimpanan bawaan, dan berkas di dalamnya disusun menurut chat dan bulan.</p>
+<p>Bagi komunitas, susunan menurut chat dan bulan membantu memisahkan kiriman dari grup wawancara dan kiriman dari grup foto bangunan, lalu melihatnya kembali per bulan saat menyiapkan pameran.</p>
+
+<h2>Penyimpanan otomatis dari chat yang dipilih</h2>
+<p>Situs ALinkgram menyebutkan bahwa foto, video, dan berkas baru dari chat yang dipilih dapat disimpan secara otomatis. Pengurus dapat memilih grup-grup arsip, sehingga kiriman baru masuk ke NAS tanpa harus menyimpan setiap berkas satu per satu. Berkas yang dikirim di grup lain, misalnya grup urusan pribadi, tidak ikut tersimpan jika grup itu tidak dipilih.</p>
+<p>Video yang sudah disimpan dapat diputar langsung dari NAS, sambil dimuat. Rekaman wawancara yang panjang tidak perlu diunduh ulang ke ponsel sebelum ditonton.</p>
+
+<h2>Menjangkau NAS dari luar dengan Tailscale bawaan</h2>
+<p>ALinkgram memiliki Tailscale bawaan yang menjangkau NAS di rumah dari mana saja, tanpa aplikasi tambahan. Tailscale bawaan termasuk bagian dari ALinkgram Pro. Dengan begitu, pengurus yang sedang mengunjungi narasumber di luar kota tetap dapat membuka arsip di NAS komunitas.</p>
+<p>Beberapa NAS juga termasuk ALinkgram Pro. Jika komunitas kelak memakai satu NAS untuk foto dan satu lagi untuk rekaman suara, keduanya dapat dihubungkan.</p>
+
+<h2>Contoh alur kerja komunitas</h2>
+<ol>
+<li>Menghubungkan NAS komunitas melalui WebDAV atau SMB.</li>
+<li>Memilih grup foto dan grup wawancara untuk penyimpanan otomatis.</li>
+<li>Menjadikan NAS penyimpanan bawaan, sehingga berkas tersusun menurut chat dan bulan.</li>
+<li>Saat berada di luar kota, membuka arsip melalui Tailscale bawaan.</li>
+<li>Memutar rekaman wawancara langsung dari NAS sambil menyiapkan keterangan untuk pameran.</li>
+</ol>
+
+<h2>Hal yang perlu diperhatikan</h2>
+<ul>
+<li>Masuk dengan akun Telegram Anda sendiri; chat tetap tersinkron dengan aplikasi resmi.</li>
+<li>Beberapa fitur lanjutan merupakan bagian dari ALinkgram Pro: Mode Video Pendek, AI tanpa batas, deteksi iklan otomatis, peringatan kata kunci, beberapa NAS, dan Tailscale bawaan.</li>
+<li>Jika NAS tidak dapat dijangkau, FAQ menyarankan memastikan ponsel dan NAS berada di jaringan yang sama, ALinkgram diizinkan mengakses Jaringan Lokal, atau menggunakan Tailscale.</li>
+<li>Chat yang dikunci tidak masuk ke AI maupun lembar berbagi.</li>
+</ul>
+<p>Rincian lainnya ada di <a href="https://alinkgram.com/id/#features">halaman fitur ALinkgram</a> dan <a href="https://alinkgram.com/id/#more">daftar fitur lainnya</a>. Pertanyaan dapat diajukan di <a href="https://t.me/ALinkgram_chat">grup ALinkgram di Telegram</a>.</p>
+
+</article>
+<footer>
+<p>Pengembang: Chao Zhang · <a href="https://alinkgram.com/id/">ALinkgram</a> · ALinkgram adalah klien Telegram pihak ketiga yang tidak resmi dan tidak berafiliasi dengan Telegram FZ-LLC.</p>
+</footer>
+</body>
+</html>
