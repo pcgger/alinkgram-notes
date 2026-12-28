@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>雲林的布袋戲偶頭雕刻工坊替學徒準備練習用 ROM：自訂圖示包、資料夾和 App 資源庫、每個 ROM 各自的控制中心和通知、拖移圖示與還原，以及快照，iPad 和 iPhone 上的 ALink Space 1.1.6</title>
-<meta name="description" content="雲林一間布袋戲偶頭雕刻工坊為學徒準備練習用 ROM，使用自訂圖示包、資料夾、App 資源庫和各自的控制中心與通知。本文依 ALink Space 1.1.6 繁體中文官網頁面說明。">
+<title>三峽的藍染工坊替學徒準備練習用 ROM：自訂圖示包、資料夾和 App 資源庫、每個 ROM 各自的控制中心和通知、拖移圖示與還原，以及快照，iPad 和 iPhone 上的 ALink Space 1.1.6</title>
+<meta name="description" content="三峽一間藍染工坊為學徒準備練習用 ROM，使用自訂圖示包、資料夾、App 資源庫和各自的控制中心與通知。本文依 ALink Space 1.1.6 繁體中文官網頁面說明。">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-yunlin-budaixi-outou-gongfang-xuetu-rom-ziding-tubiao-bao-ziliaojia-app-ziyuanku-kongzhi-zhongxin-tongzhi-tuoyi-tubiao-huanyuan-kuaizhao-ipad-iphone-alink-space-1-1-6.html">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-sanxia-lanran-gongfang-xuetu-rom-ziding-tubiao-bao-ziliaojia-app-ziyuanku-kongzhi-zhongxin-tongzhi-tuoyi-tubiao-huanyuan-kuaizhao-ipad-iphone-alink-space-1-1-6.html">
 <style>
 :root { color-scheme: light dark; }
 body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
@@ -22,21 +22,21 @@ footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padd
 <body>
 <nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
 <article>
-<h1>雲林的布袋戲偶頭雕刻工坊替學徒準備練習用 ROM：自訂圖示包、資料夾和 App 資源庫、每個 ROM 各自的控制中心和通知、拖移圖示與還原，以及快照，iPad 和 iPhone 上的 ALink Space 1.1.6</h1>
+<h1>三峽的藍染工坊替學徒準備練習用 ROM：自訂圖示包、資料夾和 App 資源庫、每個 ROM 各自的控制中心和通知、拖移圖示與還原，以及快照，iPad 和 iPhone 上的 ALink Space 1.1.6</h1>
 <p class="note"><strong>開發者披露：</strong>本文由 Chao Zhang 撰寫，他是 ALink Space 的開發者。內容依官方網站的繁體中文產品頁面撰寫。</p>
 
-<p>雲林一間布袋戲偶頭雕刻工坊收了幾位新學徒。工坊自己做了一個 iOS App，裡面放著各種角色的臉譜照片、上色步驟和工序說明，師傅用它帶學徒認識生、旦、淨、丑的差別。問題在於，師傅平日接單用的是同一台 iPad，裡面有客人的訂單和尚未公開的新角色設計。學徒練習時如果直接用這台 iPad 上的 App，容易動到師傅的資料，主畫面也被各種工具 App 塞滿，新學徒不容易找到該用的東西。</p>
+<p>三峽一間藍染工坊收了幾位新學徒。工坊自己做了一個 iOS App，裡面放著各種染布的照片、浸染步驟和工序說明，師傅用它帶學徒認識不同的藍染技法。問題在於，師傅平日接單用的是同一台 iPad，裡面有客人的訂單和尚未公開的新花樣設計。學徒練習時如果直接用這台 iPad 上的 App，容易動到師傅的資料，主畫面也被各種工具 App 塞滿，新學徒不容易找到該用的東西。</p>
 
 <p>ALink Space 在 iPhone 和 iPad 上以 ROM 的方式執行 iOS App。每個 ROM 是一台獨立的裝置，有自己的主畫面、App 和資料。這不是虛擬機：ROM 裡的 App 直接在裝置上原生執行。以下是一種可能的安排，不是使用者心得。撰寫本文時，繁體中文頁面顯示的版本是 1.1.6。</p>
 
 <h2>給學徒一個獨立的 ROM</h2>
-<p>新增一個 ROM，就像拿到一台新裝置：自己的主畫面、自己的 App、自己的資料，互不影響。工坊可以另外建立一個學徒練習用的 ROM，把臉譜 App 裝進去。每個 ROM 有自己的 App 和資料，同一個 App 裝進不同的 ROM，各用各的資料。學徒在練習 ROM 裡翻看步驟、留下的紀錄，不會和師傅平日使用的那一份混在一起。</p>
+<p>新增一個 ROM，就像拿到一台新裝置：自己的主畫面、自己的 App、自己的資料，互不影響。工坊可以另外建立一個學徒練習用的 ROM，把染布紀錄 App 裝進去。每個 ROM 有自己的 App 和資料，同一個 App 裝進不同的 ROM，各用各的資料。學徒在練習 ROM 裡翻看步驟、留下的紀錄，不會和師傅平日使用的那一份混在一起。</p>
 <p>ROM 的設定只影響該 ROM 裡的 App，iPhone 或 iPad 本身的設定不會改變。</p>
 
 <h2>整理學徒看到的主畫面</h2>
-<p>主畫面的圖示可以放在任意位置，中間留空也可以。師傅可以把臉譜 App 放在顯眼的位置，其他位置留空，讓新學徒一眼看到要打開的 App。</p>
+<p>主畫面的圖示可以放在任意位置，中間留空也可以。師傅可以把染布紀錄 App 放在顯眼的位置，其他位置留空，讓新學徒一眼看到要打開的 App。</p>
 <p>App 可以歸進資料夾，也可以在 App 資源庫裡找到所有 App。例如把「上色」相關的 App 放進一個資料夾，把「工序」相關的放進另一個。</p>
-<p>自訂圖示包可以匯入 .zip 檔，更換 ROM 裡 App 的圖示。工坊若準備了一套以角色臉譜為圖樣的圖示，就可以用在學徒的 ROM 裡，讓畫面和工坊的教學風格一致。圖示包只改變外觀，不會改變 App 的資料。</p>
+<p>自訂圖示包可以匯入 .zip 檔，更換 ROM 裡 App 的圖示。工坊若準備了一套以藍染布紋為圖樣的圖示，就可以用在學徒的 ROM 裡，讓畫面和工坊的教學風格一致。圖示包只改變外觀，不會改變 App 的資料。</p>
 <p>按住圖示後可以直接拖移；編輯主畫面時每一步都能還原和重做。排錯了位置，可以退回上一步再調整。</p>
 
 <h2>各自的控制中心、通知與快照</h2>
@@ -45,7 +45,7 @@ footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padd
 <p>在 iPad 上，ROM 裡的 App 會以視窗開啟，可以同時使用好幾個。視窗可以移動、調整大小、縮到最小和放大。</p>
 
 <h2>安裝方式與限制</h2>
-<p>ALink Space 不提供任何 App。使用者安裝的是自己有權使用的未加密安裝包，例如工坊自己做的臉譜 App。可以從「檔案」裡選一個 .ipa 安裝進 ROM，也可以輸入安裝包的位址，由 ALink Space 下載並安裝。</p>
+<p>ALink Space 不提供任何 App。使用者安裝的是自己有權使用的未加密安裝包，例如工坊自己做的染布紀錄 App。可以從「檔案」裡選一個 .ipa 安裝進 ROM，也可以輸入安裝包的位址，由 ALink Space 下載並安裝。</p>
 <p>ALink Space 本身從官網下載安裝包。可以用 TrollStore 安裝，也可以用個人 Apple ID 或開發者憑證簽署。設定好簽署方式後，App 會在 ALink Space 裡完成簽署。有效期限等限制依所選簽署方式的規則而定。</p>
 <ul>
 <li>需要 iOS 15 或以上的 iPhone 或 iPad；視窗等 iPad 功能在 iPadOS 上使用。</li>
