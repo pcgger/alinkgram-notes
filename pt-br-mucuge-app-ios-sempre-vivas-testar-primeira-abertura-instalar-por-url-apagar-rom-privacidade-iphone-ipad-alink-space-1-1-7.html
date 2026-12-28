@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Em Mucugê, testar a primeira abertura de um app de observação de sempre-vivas com o ALink Space 1.1.7 no iPhone e no iPad</title>
+<meta name="description" content="Imagine que um grupo de Mucugê, na Chapada Diamantina, criou um aplicativo próprio para iOS que ajuda a registrar a observação de sempre-vivas. Na primeira abertura, o app…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pt-br-mucuge-app-ios-sempre-vivas-testar-primeira-abertura-instalar-por-url-apagar-rom-privacidade-iphone-ipad-alink-space-1-1-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Em Mucugê, testar a primeira abertura de um app de observação de sempre-vivas com o ALink Space 1.1.7 no iPhone e no iPad</h1>
+<p class="note">Aviso: eu sou o desenvolvedor, Chao Zhang.</p>
+
+<p>Imagine que um grupo de Mucugê, na Chapada Diamantina, criou um aplicativo próprio para iOS que ajuda a registrar a observação de sempre-vivas. Na primeira abertura, o app mostra instruções e pede que a pessoa escolha quais tipos de registro quer fazer. Depois disso, essa tela inicial não aparece de novo. Para revisar essa experiência várias vezes, o grupo precisa de um ambiente que possa descartar. Este exemplo mostra como fazer isso com o <a href="https://alinkgram.com/pt-br/space/">ALink Space 1.1.7</a>.</p>
+
+<h2>Como instalar</h2>
+
+<p>O ALink Space requer um iPhone ou iPad com iOS 15 ou posterior. Você pode instalá-lo pelo TrollStore ou assinar o ipa com seu próprio certificado de desenvolvedor e fazer o sideload. Também é possível usar um Apple ID pessoal. A validade depende do método de assinatura escolhido. Alguns recursos exigem uma licença vinculada ao dispositivo, que pode ser obtida nos Ajustes do ALink Space.</p>
+
+<p>O ALink Space não fornece aplicativos. Instale apenas pacotes não criptografados que você tenha direito de usar. Aplicativos criptografados baixados da App Store não funcionam, e nem todo aplicativo funciona corretamente.</p>
+
+<h2>Começar com uma ROM vazia</h2>
+
+<p>Crie uma ROM para o teste. Cada ROM tem sua própria tela de início, seus aplicativos e seus dados. O ALink Space não é uma máquina virtual e não emula hardware: os aplicativos rodam nativamente no iPhone ou no iPad.</p>
+
+<p>Se a versão de teste estiver guardada no dispositivo, importe o .ipa pelo app Arquivos. Se o grupo mantiver o pacote em um endereço próprio, use a instalação por URL: digite o endereço e o ALink Space baixa e instala o pacote. Depois de configurar a assinatura, os aplicativos são assinados dentro do próprio ALink Space.</p>
+
+<h2>Revisar a tela inicial</h2>
+
+<p>Abra o aplicativo e siga as instruções como faria uma pessoa que nunca o viu. Anote em qual etapa o texto ficou confuso, escolha um tipo de registro e feche o aplicativo. Ao abrir de novo, confira se a tela inicial deixou de aparecer e se a escolha foi mantida.</p>
+
+<p>Em seguida, crie outra ROM e instale nela o mesmo pacote. Essa cópia terá dados separados, então você pode testar outro caminho, como recusar uma opção na primeira tela, sem alterar a primeira ROM.</p>
+
+<h2>Apagar os testes e entender o que fica no dispositivo</h2>
+
+<p>Quando terminar, apague as ROMs de teste. Excluir uma ROM remove todos os dados dela no dispositivo. Antes disso, exporte a ROM se quiser guardar algum resultado.</p>
+
+<p>As ROMs, os aplicativos e os dados ficam no dispositivo, e o ALink Space não coleta estatísticas de uso. Vale ler também a política de privacidade: ela informa que o ALink Space envia automaticamente registros de funcionamento para ajudar a corrigir problemas, apagados após 16 dias. Esses registros podem incluir identificadores dos aplicativos abertos, nomes de arquivos escolhidos e mensagens de erro. Por isso, use nomes fictícios nos registros de teste. Cada aplicativo instalado também tem sua própria política de privacidade.</p>
+
+<p>Os requisitos e as formas de instalação estão reunidos na <a href="https://alinkgram.com/pt-br/space/">página oficial do ALink Space</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
