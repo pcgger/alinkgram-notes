@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un laboratorio di ceramica a Vietri sul Mare prova la propria app iOS del catalogo con un’altra posizione: ROM di prova, posizione virtuale, proxy HTTP o SOCKS5, istantanea ed esportazione (ALink Space 1.1.6, iPad e iPhone)</title>
+<meta name="description" content="Come un laboratorio di ceramica a Vietri sul Mare può provare la propria app iOS in una ROM di ALink Space 1.1.6 su iPad e iPhone: posizione virtuale, proxy, istantanea, installazione e limiti.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/it-laboratorio-di-ceramica-a-vietri-sul-mare-propria-app-ios-del-catalogo-rom-di-prova-posizione-virtuale-proxy-http-socks5-istantanea-esportazione-ipad-iphone-alink-space-1-1-6.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Un laboratorio di ceramica a Vietri sul Mare prova la propria app iOS del catalogo con un’altra posizione: ROM di prova, posizione virtuale, proxy HTTP o SOCKS5, istantanea ed esportazione (ALink Space 1.1.6, iPad e iPhone)</h1>
+<p class="note"><strong>Divulgazione:</strong> sono lo sviluppatore, Chao Zhang. Le funzioni, la versione e i limiti qui sotto vengono dalla pagina ufficiale di ALink Space.</p>
+
+<p>A Vietri sul Mare, sulla costiera amalfitana, un piccolo laboratorio di ceramica ha scritto una propria app iOS per il catalogo dei pezzi: foto, misure, colori e note sulle cotture. Il laboratorio conserva il file .ipa di questa app. Il laboratorio vuole vedere come si comporta la propria app quando la posizione è un altro luogo, per esempio una città dove si terrà una mostra, senza cambiare la posizione reale dell’iPhone o dell’iPad.</p>
+
+<p>Ecco quello che la pagina ufficiale di <a href="https://alinkgram.com/it/space/">ALink Space</a> dice sulla posizione virtuale, sul proxy di rete e sulle impostazioni di ogni ROM.</p>
+
+<h2>ROM separate, app native</h2>
+<p>ALink Space esegue le app iOS su iPhone e iPad dentro le ROM. Ogni ROM è un dispositivo separato, con la propria Schermata Home, le proprie app e i propri dati. Non è una macchina virtuale: le app girano in modo nativo sul dispositivo. La versione attuale è la 1.1.6 e serve iOS 15 o successivo.</p>
+<p>La stessa app può stare in più ROM, e ogni copia conserva i propri dati. Il laboratorio può tenere una ROM per l’uso di ogni giorno e crearne una per le prove.</p>
+
+<h2>Posizione virtuale</h2>
+<p>Ogni ROM ha le proprie impostazioni del dispositivo, che valgono solo per le app di quella ROM. Le impostazioni del dispositivo non vengono modificate. Si può scegliere un punto sulla mappa, e le app nella ROM lo considerano la loro posizione attuale.</p>
+<p>Il laboratorio può aprire la propria app del catalogo nella ROM di prova con la posizione della città della mostra e vedere cosa mostra l’app. La posizione dell’iPhone o dell’iPad resta quella reale.</p>
+
+<h2>Proxy di rete</h2>
+<p>Per una ROM si può impostare un proxy HTTP o SOCKS5. Se il laboratorio vuole provare l’app attraverso un proxy, può farlo solo nella ROM di prova.</p>
+
+<h2>Istantanee ed esportazione</h2>
+<p>Si può creare un’istantanea di una ROM e tornarci quando serve, per esempio dopo una prova. Si può anche esportare un’intera ROM in un file per salvarla o spostarla su un altro dispositivo.</p>
+
+<h2>Su iPad</h2>
+<p>Su iPad le app di una ROM si aprono in finestre, che si possono spostare, ridimensionare, ridurre a icona e ingrandire.</p>
+
+<h2>Esempio di prova</h2>
+<ol>
+<li>Creare una ROM per l’uso di ogni giorno e una ROM per le prove.</li>
+<li>Creare un’istantanea della ROM di prova.</li>
+<li>Scegliere sulla mappa il punto che le app della ROM di prova considerano la loro posizione.</li>
+<li>Installare l’app del catalogo dal file .ipa nella ROM di prova e vedere cosa mostra.</li>
+<li>Tornare all’istantanea quando la prova è finita.</li>
+</ol>
+
+<h2>Installazione e firma</h2>
+<p>ALink Space non fornisce alcuna app. Si installano pacchetti non cifrati che si ha il diritto di usare: si sceglie un .ipa in File, oppure si inserisce l’indirizzo di un pacchetto, che ALink Space scarica e installa. Le app di una ROM vengono firmate con un Apple ID personale, un certificato sviluppatore o TrollStore, e poi firmate automaticamente dentro l’app.</p>
+<p>ALink Space stesso si installa così com’è con TrollStore, oppure si firma con un Apple ID personale o un certificato sviluppatore. La scadenza segue le regole del metodo di firma scelto.</p>
+
+<h2>Limiti</h2>
+<ul>
+<li>Serve un iPhone o un iPad con iOS 15 o successivo; le funzioni per iPad, come le finestre, sono su iPadOS.</li>
+<li>Non tutte le app funzionano correttamente. Le app cifrate scaricate dall’App Store non possono essere eseguite.</li>
+<li>Una licenza è legata al dispositivo.</li>
+</ul>
+<p>I dettagli sono sulla <a href="https://alinkgram.com/it/space/">pagina ufficiale di ALink Space in italiano</a>.</p>
+
+</article>
+<footer>
+<p>Sviluppatore: Chao Zhang · Pagina ufficiale: <a href="https://alinkgram.com/it/space/">ALink Space (italiano)</a> · Contatto: support@alinkgram.com</p>
+</footer>
+</body>
+</html>
