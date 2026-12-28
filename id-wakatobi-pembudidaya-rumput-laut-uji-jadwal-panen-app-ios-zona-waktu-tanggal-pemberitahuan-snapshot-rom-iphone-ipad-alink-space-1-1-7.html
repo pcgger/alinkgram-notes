@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelompok pembudidaya rumput laut di Wakatobi menguji jadwal panen pada app iOS buatannya menjelang pergantian tahun: zona waktu, tanggal, pemberitahuan per ROM, dan snapshot di ALink Space 1.1.7 untuk iPhone dan iPad</title>
+<meta name="description" content="Di Wakatobi, Sulawesi Tenggara, sekelompok pembudidaya rumput laut mencatat kapan bibit ditanam dan kapan hasilnya dipanen. Salah satu anggota membuat app iOS sederhana yang…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/id-wakatobi-pembudidaya-rumput-laut-uji-jadwal-panen-app-ios-zona-waktu-tanggal-pemberitahuan-snapshot-rom-iphone-ipad-alink-space-1-1-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Kelompok pembudidaya rumput laut di Wakatobi menguji jadwal panen pada app iOS buatannya menjelang pergantian tahun: zona waktu, tanggal, pemberitahuan per ROM, dan snapshot di ALink Space 1.1.7 untuk iPhone dan iPad</h1>
+<p class="note">Pengungkapan: saya pengembangnya, Chao Zhang. Tulisan ini berdasarkan halaman produk resmi.</p>
+
+<p>Di Wakatobi, Sulawesi Tenggara, sekelompok pembudidaya rumput laut mencatat kapan bibit ditanam dan kapan hasilnya dipanen. Salah satu anggota membuat app iOS sederhana yang menampilkan jadwal tersebut dan mengirim pengingat pada pagi hari. Ia ingin melihat bagaimana app itu berperilaku saat tanggal berganti, terutama menjelang akhir tahun. Berikut ini contoh penggunaan, bukan ulasan pengguna.</p>
+
+<h2>Membuat ROM untuk pengujian</h2>
+
+<p><a href="https://alinkgram.com/id/space/">ALink Space</a> menjalankan app iOS di iPhone dan iPad dalam ROM. Setiap ROM memiliki Layar Utama, app, dan data sendiri. ALink Space bukan mesin virtual: app berjalan secara native langsung di perangkat. Versi yang tercantum di halaman resmi saat ini adalah 1.1.7.</p>
+
+<p>Pembuat app membuat ROM bernama "Uji jadwal", terpisah dari ROM yang dipakai untuk catatan sehari-hari. Ia memasang file .ipa miliknya dari app File. ALink Space tidak menyediakan app apa pun; pengguna memasang paket tanpa enkripsi yang berhak mereka gunakan.</p>
+
+<h2>Mengubah tanggal hanya di dalam ROM</h2>
+
+<p>Setiap ROM dapat memiliki zona waktu, tanggal, dan waktunya sendiri. Pengaturan ini hanya berlaku untuk app di ROM tersebut dan tidak mengubah pengaturan perangkat.</p>
+
+<p>Untuk mencoba, ia mengisi beberapa catatan contoh: satu ditanam pada pertengahan Desember dan satu lagi pada akhir Desember. Lalu ia mengatur tanggal ROM ke 31 Desember, membuka app, dan memeriksa jadwal yang muncul. Setelah itu ia mengatur tanggal ke awal Januari dan melihat apakah urutan panen tetap benar.</p>
+
+<p>Wakatobi menggunakan WITA. Jika ada anggota yang sedang berada di Jakarta, ia juga dapat mengatur ROM ke WIB untuk memeriksa tampilan waktu pengingat. Sebelum mengubah banyak hal, ia membuat snapshot ROM agar dapat kembali ke kondisi awal.</p>
+
+<h2>Pemberitahuan di tiap ROM</h2>
+
+<p>Setiap ROM punya Pusat Kontrol dan pemberitahuannya sendiri. Dengan begitu, ia dapat memeriksa pemberitahuan dari app uji tanpa mencampurnya dengan ROM harian. Hasilnya tetap perlu dicocokkan dengan cara app itu sendiri menjadwalkan pengingat.</p>
+
+<h2>Cara instal dan batasannya</h2>
+
+<p>ALink Space dapat diinstal dengan TrollStore apa adanya, atau dengan menandatangani ipa menggunakan akun developer sendiri lalu memasangnya melalui sideload. Apple ID pribadi juga dapat digunakan. Masa berlaku tanda tangan mengikuti aturan cara penandatanganan yang dipilih.</p>
+
+<p>Diperlukan iPhone atau iPad dengan iOS 15 atau lebih baru. Tidak semua app berjalan dengan baik. App terenkripsi yang diunduh dari App Store tidak dapat dijalankan. Beberapa fitur memerlukan lisensi yang terikat pada perangkat.</p>
+
+<p>ROM, app, dan data tetap berada di perangkat. Jika ROM uji sudah tidak diperlukan, ROM itu dapat dihapus, tetapi semua datanya di perangkat ikut terhapus. Catatan yang penting sebaiknya dicadangkan lebih dulu dengan mengekspor ROM. Penjelasan lengkap tersedia di <a href="https://alinkgram.com/id/space/">halaman ALink Space berbahasa Indonesia</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
