@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muzeum w Zamościu przygotowuje własną aplikację iOS do warsztatów w osobnych ROM-ach: język i region, strefa czasowa, nazwa i model urządzenia, migawka oraz eksport ROM-u w ALink Space 1.1.6 na iPadzie i iPhonie</title>
+<meta name="description" content="Muzeum w Zamościu przygotowuje własną aplikację iOS do warsztatów w osobnych ROM-ach ALink Space 1.1.6: język i region, strefa czasowa, nazwa i model, migawka oraz eksport ROM-u.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pl-muzeum-w-zamosciu-wlasna-aplikacja-ios-do-warsztatow-osobne-romy-jezyk-i-region-strefa-czasowa-nazwa-i-model-migawka-eksport-ipad-iphone-alink-space-1-1-6.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Muzeum w Zamościu przygotowuje własną aplikację iOS do warsztatów w osobnych ROM-ach: język i region, strefa czasowa, nazwa i model urządzenia, migawka oraz eksport ROM-u w ALink Space 1.1.6 na iPadzie i iPhonie</h1>
+<p class="note"><strong>Ujawnienie:</strong> ten tekst napisał Chao Zhang, twórca ALink Space. Opis trzyma się polskiej strony produktu.</p>
+
+<p>Muzeum w Zamościu prowadzi warsztaty dla szkół i dla grup zagranicznych. Pracownia edukacyjna ma własną aplikację iOS z kartami obiektów, krótkimi opisami i planem sal. Ta sama aplikacja jest używana w dwóch sytuacjach: po polsku, na zajęciach dla miejscowych klas, oraz w innym języku, gdy przyjeżdża grupa z zagranicy. Dane z próbnego przejścia nie powinny mieszać się z danymi przygotowanymi na właściwe warsztaty.</p>
+
+<p>ALink Space uruchamia aplikacje iOS na iPhonie i iPadzie w ROM-ach. Każdy ROM to osobne urządzenie z własnym ekranem początkowym, aplikacjami i danymi. To nie jest maszyna wirtualna: aplikacje działają natywnie na urządzeniu. Plik IPA pobiera się ze strony produktu. Poniżej jest możliwy sposób pracy, a nie opinia użytkownika. Na polskiej stronie widnieje wersja 1.1.6.</p>
+
+<h2>Osobny ROM na każde przygotowanie</h2>
+<p>Utworzenie nowego ROM-u jest jak otrzymanie nowego urządzenia: własny ekran początkowy, własne aplikacje i własne dane, oddzielone od pozostałych. Muzeum może więc trzymać ROM do zajęć po polsku i drugi ROM do zajęć w innym języku. Tę samą aplikację można umieścić w kilku ROM-ach, a każda kopia zachowuje własne dane. Kilka kopii tej samej aplikacji działa niezależnie.</p>
+<p>Aplikacje w ROM-ie działają bezpośrednio na iPhonie lub iPadzie, bez emulowanego sprzętu. Ustawienia ROM-u dotyczą tylko aplikacji w tym ROM-ie. Ustawienia samego iPhone’a lub iPada pozostają bez zmian.</p>
+
+<h2>Język, region, strefa czasowa i model</h2>
+<p>Każdy ROM używa własnego języka i regionu, nawet jeśli różnią się od ustawień urządzenia. ROM do zajęć z grupą zagraniczną może więc pokazywać inny język i region niż ROM do zajęć po polsku.</p>
+<p>Dla ROM-u można osobno ustawić strefę czasową, datę i godzinę. Przydaje się to, gdy trzeba sprawdzić, jak aplikacja pokazuje datę warsztatu przy innej strefie, bez zmiany zegara na całym urządzeniu.</p>
+<p>ROM-owi można nadać nazwę i wybrać model, który ma pokazywać. Nazwa pomaga odróżnić ROM próbny od ROM-u przygotowanego na konkretne warsztaty. Można też nadać ROM-owi nowy zestaw identyfikatorów urządzenia.</p>
+
+<h2>Migawka, eksport i praca na iPadzie</h2>
+<p>Przed zmianą kart w aplikacji można zrobić migawkę ROM-u i wrócić do niej, gdy zajdzie potrzeba. Cały ROM można wyeksportować do pliku, aby zrobić kopię zapasową albo przenieść go na inne urządzenie.</p>
+<p>Na iPadzie aplikacje z ROM-u otwierają się w oknach, więc można używać kilku naraz. Okna da się przesuwać, zmieniać ich rozmiar, minimalizować i powiększać. Każdy ROM ma własną aplikację Pliki. Na ekranie początkowym ikony można układać dowolnie, także z przerwami, i grupować w folderach.</p>
+
+<h2>Instalacja i ograniczenia</h2>
+<p>ALink Space nie udostępnia żadnych aplikacji. Instaluje się niezaszyfrowane pakiety, do których ma się prawo, na przykład własną aplikację muzeum. Plik .ipa można wybrać w aplikacji Pliki i zainstalować w ROM-ie, albo wpisać adres pakietu, a ALink Space pobierze go i zainstaluje.</p>
+<p>Sam program instaluje się z pakietu pobranego ze strony. Można go zainstalować przez TrollStore albo podpisać osobistym Apple ID lub certyfikatem deweloperskim. Po skonfigurowaniu podpisywania aplikacje są podpisywane w samej aplikacji. Okres ważności i inne ograniczenia zależą od zasad wybranego sposobu podpisywania.</p>
+<ul>
+<li>Wymagany jest iPhone lub iPad z iOS 15 lub nowszym. Funkcje iPada, takie jak okna, działają w iPadOS.</li>
+<li>Nie każda aplikacja działa prawidłowo. Zaszyfrowane aplikacje pobrane z App Store nie mogą działać.</li>
+<li>ROM-y, aplikacje i dane zostają na urządzeniu.</li>
+</ul>
+
+<h2>Odnośniki</h2>
+<p>Opis ROM-ów, ustawień urządzenia, migawek i eksportu jest na <a href="https://alinkgram.com/pl/space/">polskiej stronie ALink Space</a>. Sposób pobrania pakietu i uwagi o podpisywaniu można sprawdzić na tej samej <a href="https://alinkgram.com/pl/space/">stronie produktu ALink Space</a>.</p>
+</article>
+<footer>
+<p>Twórca: Chao Zhang · Oficjalna strona: <a href="https://alinkgram.com/pl/space/">ALink Space (polski)</a> · Kontakt: support@alinkgram.com</p>
+</footer>
+</body>
+</html>
