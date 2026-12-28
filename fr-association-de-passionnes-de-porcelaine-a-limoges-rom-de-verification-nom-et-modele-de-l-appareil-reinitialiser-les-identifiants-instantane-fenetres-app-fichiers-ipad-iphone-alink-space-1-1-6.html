@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une association de passionnés de porcelaine à Limoges vérifie sa propre app iOS dans une ROM : nom et modèle de l’appareil, réinitialisation des identifiants, instantané, fenêtres et app Fichiers sur iPad (ALink Space 1.1.6, iPad et iPhone)</title>
+<meta name="description" content="Comment une association de passionnés de porcelaine à Limoges peut vérifier sa propre app iOS dans une ROM d’ALink Space 1.1.6 sur iPad et iPhone : nom et modèle, identifiants, instantané, installation et limites.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fr-association-de-passionnes-de-porcelaine-a-limoges-rom-de-verification-nom-et-modele-de-l-appareil-reinitialiser-les-identifiants-instantane-fenetres-app-fichiers-ipad-iphone-alink-space-1-1-6.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Une association de passionnés de porcelaine à Limoges vérifie sa propre app iOS dans une ROM : nom et modèle de l’appareil, réinitialisation des identifiants, instantané, fenêtres et app Fichiers sur iPad (ALink Space 1.1.6, iPad et iPhone)</h1>
+<p class="note"><strong>Divulgation :</strong> je suis le développeur, Chao Zhang. Les fonctions, la version et les limites ci-dessous viennent de la page officielle d’ALink Space.</p>
+
+<p>À Limoges, une association de passionnés de porcelaine prépare une app iOS pour présenter les pièces de sa collection : photos, descriptions et notes de visite. Elle garde le fichier .ipa de cette app. Avant de montrer l’app à de nouveaux membres, elle veut vérifier comment l’app se comporte avec un autre modèle affiché et des identifiants d’appareil différents. Le responsable travaille sur iPad et emporte un iPhone en visite.</p>
+
+<p>ALink Space exécute des apps iOS sur l’iPhone et l’iPad, dans des ROM. Chaque ROM est un appareil distinct, avec son propre écran d’accueil, ses apps et ses données. Ce n’est pas une machine virtuelle : les apps tournent en natif sur l’appareil. La version actuelle est la 1.1.6, et il faut iOS 15 ou une version ultérieure.</p>
+
+<h2>Une ROM réservée aux vérifications</h2>
+<p>Créer une ROM, c’est comme avoir un nouvel appareil : son propre écran d’accueil, ses propres apps et ses propres données. La même app peut être placée dans plusieurs ROM, et chaque copie garde ses données. L’association peut garder une ROM pour l’usage quotidien et en créer une autre pour les vérifications.</p>
+
+<h2>Nom et modèle de l’appareil</h2>
+<p>Chaque ROM a ses propres réglages d’appareil, qui ne s’appliquent qu’aux apps de cette ROM et ne modifient pas les réglages de l’appareil. On peut donner un nom à la ROM et choisir le modèle qu’elle affiche. L’association peut nommer la ROM de vérification « Présentation » et lui faire afficher un autre modèle, pour voir l’affichage de l’app de la collection sur ce modèle.</p>
+
+<h2>Réinitialiser les identifiants</h2>
+<p>On peut donner à une ROM un nouvel ensemble d’identifiants d’appareil. L’association peut ainsi refaire un essai dans une ROM avec de nouveaux identifiants, sans toucher à la ROM utilisée tous les jours.</p>
+<p>Avant un essai, on peut prendre un instantané de la ROM et y revenir ensuite. On peut aussi exporter toute une ROM dans un fichier pour la sauvegarder ou la déplacer.</p>
+
+<h2>Sur iPad : fenêtres et app Fichiers</h2>
+<p>Sur l’iPad, les apps d’une ROM s’ouvrent dans des fenêtres, utilisables en même temps. Chaque ROM a aussi sa propre app Fichiers, avec la même barre latérale que l’app Fichiers du système.</p>
+
+<h2>Exemple de vérification</h2>
+<ol>
+<li>Créer une ROM pour l’usage quotidien et une ROM pour les vérifications.</li>
+<li>Nommer la ROM de vérification et choisir le modèle qu’elle affiche.</li>
+<li>Donner à cette ROM un nouvel ensemble d’identifiants d’appareil.</li>
+<li>Prendre un instantané, puis installer l’app de la collection depuis le fichier .ipa.</li>
+<li>Ouvrir l’app, regarder son affichage, puis revenir à l’instantané.</li>
+</ol>
+
+<h2>Installation et signature</h2>
+<p>ALink Space ne fournit aucune app. On installe des paquets non chiffrés que l’on a le droit d’utiliser : on choisit un .ipa dans Fichiers, ou on saisit l’adresse d’un paquet, que ALink Space télécharge et installe. Les apps d’une ROM sont signées avec un Apple ID personnel, un certificat de développeur ou TrollStore, puis signées automatiquement dans l’app.</p>
+<p>ALink Space lui-même s’installe tel quel avec TrollStore, ou se signe avec un Apple ID personnel ou un certificat de développeur. La durée de validité suit les règles de la méthode de signature choisie.</p>
+
+<h2>Limites</h2>
+<ul>
+<li>Il faut un iPhone ou un iPad sous iOS 15 ou version ultérieure ; les fonctions iPad, comme les fenêtres, sont sous iPadOS.</li>
+<li>Toutes les apps ne fonctionnent pas correctement. Les apps chiffrées téléchargées depuis l’App Store ne peuvent pas être exécutées.</li>
+<li>Une licence est liée à l’appareil.</li>
+</ul>
+<p>Les détails sont sur la <a href="https://alinkgram.com/fr/space/">page officielle d’ALink Space en français</a>.</p>
+
+</article>
+<footer>
+<p>Développeur : Chao Zhang · Page officielle : <a href="https://alinkgram.com/fr/space/">ALink Space (français)</a> · Contact : support@alinkgram.com</p>
+</footer>
+</body>
+</html>
