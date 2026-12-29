@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pátzcuaro: revisar el cambio de mes y los días bisiestos en tu propia app de iOS con ALink Space</title>
+<meta name="description" content="Imagina una app de iOS con la que los adultos de un club de ciclismo en Pátzcuaro registran el mantenimiento de sus bicicletas. La app calcula la siguiente revisión a partir de…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/es-patzcuaro-ciclismo-ios-fechas-cambio-mes-iphone-ipad-alink-space-1-1-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Pátzcuaro: revisar el cambio de mes y los días bisiestos en tu propia app de iOS con ALink Space</h1>
+<p>Imagina una app de iOS con la que los adultos de un club de ciclismo en Pátzcuaro registran el mantenimiento de sus bicicletas. La app calcula la siguiente revisión a partir de una fecha: si alguien registra una visita el 31 de enero, debe mostrar algo coherente para febrero. Este es un ejemplo hipotético con ALink Space 1.1.8.</p>
+
+<h2>Prepara una lista breve de fechas</h2>
+
+<p>Escribe primero qué esperas ver en cada caso. Por ejemplo, puedes usar el 28 de febrero de un año no bisiesto, el 29 de febrero de un año bisiesto, el 30 de abril y el 31 de diciembre. Para cada fecha, anota el resultado que debería calcular tu app según sus propias reglas. Así distinguirás un error de una regla que aún no habías definido.</p>
+
+<p>ALink Space ejecuta apps de iOS dentro de ROM. Cada ROM tiene su propia pantalla de inicio, sus apps y sus datos. No es una máquina virtual: no emula hardware y las apps se ejecutan de forma nativa en tu iPhone o iPad.</p>
+
+<h2>Cambia la fecha solo dentro de una ROM</h2>
+
+<p>Cada ROM puede tener su propia zona horaria, fecha y hora. Estos ajustes solo afectan a las apps de esa ROM y no cambian los ajustes de tu dispositivo. Puedes consultar los detalles en la sección de <a href="https://alinkgram.com/es/space/#environment">configuración de cada ROM en ALink Space</a>.</p>
+
+<p>Crea una ROM para esta prueba e instala ahí tu app. Fija una zona horaria y mantenla igual durante la primera ronda, para que la única diferencia entre pruebas sea la fecha. Configura la primera fecha, abre la app y registra un mantenimiento ficticio. Compara el resultado con tu lista.</p>
+
+<p>Si tu app conserva registros anteriores, esos datos pueden influir en lo que ves. Toma una instantánea cuando la ROM esté recién preparada y vuelve a ella antes de probar otra fecha desde cero. Otra opción es conservar los registros para revisar un historial con varias fechas. Anota qué procedimiento usaste.</p>
+
+<h2>Revisa también la medianoche</h2>
+
+<p>Otra prueba útil consiste en colocar la hora cerca del final del día y repetir la misma acción. Observa si algún registro cambia de día inesperadamente. Si tu app consulta un servidor externo, este puede usar su propio reloj; compara ambos resultados.</p>
+
+<p>En el iPad, las apps de una ROM se abren en ventanas, de modo que puedes mantener abierta tu app junto a otra aplicación propia para tomar notas.</p>
+
+<h2>Instalación y límites</h2>
+
+<p>ALink Space 1.1.8 requiere un iPhone o iPad con iOS 15 o posterior. Instálalo con TrollStore o firma el ipa con tu propia cuenta de desarrollador para instalarlo por sideloading; también admite un Apple ID personal. La vigencia depende del método de firma. Los pasos están en la sección de <a href="https://alinkgram.com/es/space/#download">instalación de ALink Space</a>.</p>
+
+<p>ALink Space no incluye apps. Debes importar desde Archivos, o instalar mediante una URL, paquetes sin cifrar que tengas derecho a usar. No todas las apps funcionan correctamente, y las apps cifradas descargadas de la App Store no se pueden ejecutar. Algunas funciones requieren una licencia vinculada al dispositivo. Al terminar, restaura la fecha de prueba o exporta la ROM si quieres conservar los resultados.</p>
+
+<p class="note">Aviso: soy el desarrollador, Chao Zhang. El club de ciclismo y la app de este artículo son hipotéticos.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qarshi: o‘z Android diagnostika ilovasida konteyner root ruxsatini berish va qaytarib olishni ALink Apps+ da tekshirish</title>
+<meta name="description" content="Qarshidagi bir dasturchi kattalar uchun ishlaydigan taʼmirlash to‘garagi bilan birga oddiy Android diagnostika ilovasini yozganini tasavvur qiling. Ilova qurilma muhiti haqida…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/uz-qarshi-android-diagnostika-konteyner-root-ruxsat-iphone-ipad-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Qarshi: o‘z Android diagnostika ilovasida konteyner root ruxsatini berish va qaytarib olishni ALink Apps+ da tekshirish</h1>
+<p>Qarshidagi bir dasturchi kattalar uchun ishlaydigan taʼmirlash to‘garagi bilan birga oddiy Android diagnostika ilovasini yozganini tasavvur qiling. Ilova qurilma muhiti haqida texnik maʼlumotlarni ko‘rsatadi. Dasturchi ilova oshirilgan huquqlarsiz ishlaganda va bu huquqlar berilganda qanday xabar chiqarishini ko‘rmoqchi. Quyidagi misol o‘ylab topilgan bo‘lib, faqat dasturchining o‘z ilovasini sinashga taalluqlidir.</p>
+
+<h2>Avval oddiy holatni qayd etish</h2>
+
+<p>ALink Apps+ o‘zingizdagi APK fayllaridan Android ilovalarini iPhone yoki iPad’ga o‘rnatadi. Rasmiy sahifadagi joriy versiya 1.4.7. Sinovni boshlashdan oldin o‘z APK faylingizni o‘rnating va ilovani hech qanday qo‘shimcha huquqsiz oching. Diagnostika ekranida qanday matn chiqqanini yozib qo‘ying. Dasturchi kengaytirilgan huquq bo‘lmaganda ilova tushunarli izoh berishini va yopilib qolmasligini tekshiradi.</p>
+
+<h2>Ruxsatni faqat bitta ilovaga berish</h2>
+
+<p>1.4.7 versiyasiga KernelSU uslubidagi konteyner root funksiyasi qo‘shilgan. U sukut bo‘yicha o‘chiq. Har bir ilova uchun alohida ruxsat ro‘yxati bor, ruxsatni darhol bekor qilish mumkin. Shuningdek, virtual /system/bin/su va yozish mumkin bo‘lgan /system qatlami mavjud; bu qatlamni bir bosishda tiklash mumkin. Tafsilotlar <a href="https://alinkgram.com/uz/apps/plus/#changelog">ALink Apps+ o‘zgarishlar jurnali</a> bo‘limida keltirilgan.</p>
+
+<p>Sinov uchun faqat o‘zingiz yozgan diagnostika ilovasini ruxsat ro‘yxatiga qo‘shing. Dasturchining ikkinchi ilovasi, masalan, oddiy eslatmalar dasturi bo‘lsa, uni ro‘yxatga kiritmang. Keyin ikkala ilovani ochib, ularning diagnostikaga oid xabarlarini solishtiring. Agar ikkinchi ilova ham oshirilgan huquq borligini bildirsa, bu keyingi tekshiruv uchun sabab bo‘ladi.</p>
+
+<p>Har bir tekshiruv natijasini qisqa jadvalga yozish qulay: qaysi ilova, ruxsat berilganmi, ekranda nima ko‘rindi. Izohlarni iOS’da yozib, umumiy almashish buferi orqali Android ilovasiga qo‘yishingiz yoki aksincha nusxalashingiz mumkin. Bufer umumiy bo‘lgani uchun unga parol yoki shaxsiy maʼlumotlarni nusxalamang.</p>
+
+<h2>Ruxsatni bekor qilib, qayta tekshirish</h2>
+
+<p>Endi diagnostika ilovasidan ruxsatni oling va o‘sha ekranni yana oching. Ilova yangi holatni darhol ko‘rsatyaptimi yoki oldingi natijani ekranda saqlab qolyaptimi, shunga eʼtibor bering. Zarur bo‘lsa, So‘nggi ilovalar bo‘limidan ilovani yopib, qaytadan ishga tushiring. Bu tavsiya sinov tartibi haqida; ilovaning aniq xatti-harakati uning kodiga bog‘liq.</p>
+
+<p>O‘zingiz yozmagan yoki ishonmaydigan ilovalarga bunday ruxsat bermang. Sinov tugagach, konteyner root funksiyasini o‘chirib qo‘ying. Agar /system qatlamida sinov o‘zgarishlari qilgan bo‘lsangiz, kerak bo‘lsa uni tiklang. Bu funksiyani faqat sinov uchun kerak bo‘lganda yoqing.</p>
+
+<h2>O‘rnatish va cheklovlar</h2>
+
+<p>ALink Apps+ 1.4.7 uchun iOS 15 yoki undan yangi tizimli iPhone yoki iPad kerak, paket hajmi taxminan 553 MB. TrollStore qo‘llab-quvvatlanadigan qurilmada paketni yuklab oling va “Fayllar” ilovasidan TrollStore orqali ochib o‘rnating. Boshqa qurilmalarda IPA faylini o‘z Apple Developer hisobingiz bilan imzolab, qurilmaga o‘rnatishingiz (sideload qilishingiz) mumkin. Buning oldidan qurilmani hisobingizdagi qurilmalar ro‘yxatiga qo‘shish kerak. Dasturchi imzosi bilan ilovalar TrollStore’dagiga qaraganda sekinroq ishlaydi, imzo esa bir yil amal qiladi.</p>
+
+<p>Android platformasi uchun qurilmaga bog‘langan litsenziya talab qilinadi. Barcha Android ilovalari bir xil ishlashiga kafolat yo‘q, shuning uchun natijalarni ilovaning asosiy foydalanuvchi qurilmalarida ham tekshirib ko‘ring. O‘rnatish bosqichlari <a href="https://alinkgram.com/uz/apps/plus/#install">ALink Apps+ o‘rnatish bo‘limi</a>da yozilgan.</p>
+
+<p class="note">Maʼlumot: men ushbu ilovaning dasturchisiman, Chao Zhang. Maqoladagi to‘garak va ilova o‘ylab topilgan misoldir.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
