@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalgoorlie: rehearsing a data-format change in your own iOS app with ALink Space 1.1.7</title>
+<meta name="description" content="Imagine that a volunteer developer maintains an iOS app for a local mining-history society in Kalgoorlie. The app records photographs and notes about old headframes, tramway…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/en-kalgoorlie-mining-history-ios-data-migration-snapshot-iphone-ipad-alink-space-1-1-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Kalgoorlie: rehearsing a data-format change in your own iOS app with ALink Space 1.1.7</h1>
+<p class="note">Disclosure: I'm the developer, Chao Zhang.</p>
+
+<p>Imagine that a volunteer developer maintains an iOS app for a local mining-history society in Kalgoorlie. The app records photographs and notes about old headframes, tramway remains and underground tools. The next build changes how each record stores its date and the name of the site. Before giving that build to other volunteers, the developer wants to see whether records created by the earlier build are converted correctly. ALink Space, currently at version 1.1.7, offers a way to prepare this kind of test on an iPhone or iPad.</p>
+
+<h2>Preparing a known starting point</h2>
+
+<p>ALink Space runs iOS apps in ROMs. Each ROM has its own Home Screen, apps and data, separate from the others. It is not a virtual machine and does not emulate hardware: the apps run natively on the iPhone or iPad.</p>
+
+<p>The developer can create a ROM, name it for this test, and install the earlier, unencrypted build from the Files app. After entering a small set of sample records, including a record with an incomplete date and another with a long site name, the developer takes a snapshot of the ROM. A snapshot lets you go back to that state when you need to. These options are described in the <a href="https://alinkgram.com/space/#roms">ROMs section of ALink Space</a>.</p>
+
+<h2>Checking the new build</h2>
+
+<p>The new build can then be imported from Files or installed from a URL. The developer opens the sample records and compares dates, names and photographs with the original notes. If the conversion produces a wrong date, a separate note of the affected record helps when fixing the code.</p>
+
+<p>Because each ROM keeps its data apart, a second ROM can hold another copy of the same app with different data, such as an empty catalogue for checking how the new build behaves on a fresh start. That keeps the migration test separate from the test with no existing records.</p>
+
+<p>On an iPad, apps in a ROM open in windows that can be moved and resized, so the developer can place the app beside another app containing the test checklist. Window features require iPadOS.</p>
+
+<h2>Installation and limits</h2>
+
+<p>ALink Space requires iOS 15 or later. Install it with TrollStore, or sign the ipa with your own developer account and sideload it; a personal Apple ID is also supported. How long the installation remains valid depends on the signing method. The same applies to other signing limits. Some features need a licence, which is tied to the device.</p>
+
+<p>ALink Space does not provide any apps. You can install only unencrypted packages that you have the right to use. Not every app works properly, and encrypted apps downloaded from the App Store cannot run. The developer remains responsible for checking the app itself, and important data should be backed up, for example by exporting a whole ROM to a file. Further requirements are listed in <a href="https://alinkgram.com/space/#support">ALink Space support</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
