@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>芳苑讀書會如何在 Telegram 上淡化劇透：用 ALinkgram 自訂訊息篩選</title>
+<meta name="description" content="假設彰化芳苑有一個成人讀書會，每月共讀一本推理小說。有人第一週就讀完了，有人月底才翻到一半，而大家又都在同一個 Telegram 群組裡聊天。早讀完的人討論結局，還沒讀到的人卻不想離開群組，因為聚會時間和場地也都會在那裡公布。這篇說明讀得比較慢的成員，可以怎樣用 ALinkgram 處理這種情況。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-fangyuan-reading-club-telegram-custom-filters-spoilers-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>芳苑讀書會如何在 Telegram 上淡化劇透：用 ALinkgram 自訂訊息篩選</h1>
+<p class="note">揭露聲明：我是 ALinkgram 的開發者 Chao Zhang。ALinkgram 是非官方的第三方 Telegram 用戶端，與 Telegram 沒有任何關聯。</p>
+
+<p>假設彰化芳苑有一個成人讀書會，每月共讀一本推理小說。有人第一週就讀完了，有人月底才翻到一半，而大家又都在同一個 Telegram 群組裡聊天。早讀完的人討論結局，還沒讀到的人卻不想離開群組，因為聚會時間和場地也都會在那裡公布。這篇說明讀得比較慢的成員，可以怎樣用 ALinkgram 處理這種情況。</p>
+
+<h2>依主題決定訊息要藏到什麼程度</h2>
+
+<p>在 iPhone 和 iPad 上，ALinkgram 可以用關鍵字和正規表示式建立自訂篩選，並選擇隱藏、摺疊或淡化符合條件的訊息。三種方式適合的程度不同。</p>
+
+<p>如果讀書會約定，談到結局時要在訊息前加上「＃結局」之類的標記，就可以把這個標記設成摺疊條件。訊息不會一直佔據畫面，等自己讀完那一章，再調整篩選條件。如果只是不想被某些人名提前吸引注意，可以選擇淡化，保留訊息在對話中的位置，但讓它不那麼顯眼。至於每個月固定轉貼、自己完全不需要的內容，則可以隱藏。</p>
+
+<h2>用正規表示式減少重複規則</h2>
+
+<p>同一本書常有幾種寫法，例如繁體書名、簡稱或外文書名。可以用正規表示式把幾種寫法放進同一條規則，不必逐一建立。設定時盡量讓條件具體一些：只寫一個常見字，可能把聚會通知也一起篩掉。比較穩妥的做法，是先用淡化觀察幾天，確認沒有影響到要看的訊息，再改成摺疊或隱藏。</p>
+
+<h2>頻道貼文也能一起整理</h2>
+
+<p>讀書會可能還追蹤幾個書店、圖書館和作者的頻道。ALinkgram 的 Channel Feed 會把所有追蹤頻道的新貼文放在同一條時間線上。新書活動的海報如果傳進聊天裡，之後想找日期或地點，可以搜尋海報上的文字；圖片文字辨識是在手機上進行的。</p>
+
+<h2>群組裡的廣告另作處理</h2>
+
+<p>劇透和廣告是兩回事。若公開群組出現大量邀請連結、連續洗版，或同一則廣告在多個群組重複出現，可以使用自動廣告偵測。標記過一次的廣告，改寫過文字或重新壓縮圖片的版本也能被辨識。自動廣告偵測屬於 ALinkgram Pro 功能。</p>
+
+<p>月底讀完之後，記得回頭檢查這個月建立的篩選條件，把不再需要的改掉，否則下一輪討論可能還是看不到想看的訊息。這些設定只影響自己閱讀時的畫面，群組其他成員要怎麼討論，仍需要大家事先約定標記方式。</p>
+
+<p>更多功能可參考 <a href="https://alinkgram.com/zh-hant/#features">ALinkgram 功能介紹</a>與<a href="https://alinkgram.com/zh-hant/#more">更多功能</a>，也可以到 <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store 下載 ALinkgram</a>，或加入 <a href="https://t.me/ALinkgram_chat">Telegram 交流群</a>。使用自己的 Telegram 帳號登入即可，聊天內容會與官方 App 保持同步。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

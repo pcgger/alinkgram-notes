@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figeac : tester les horaires d’inscription d’un atelier de réparation avec ALink Space 1.1.7</title>
+<meta name="description" content="Imaginons qu’à Figeac, dans le Lot, une développeuse prépare une app iOS pour un atelier qui organise des séances de réparation de petits objets. L’app affiche la prochaine…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fr-figeac-atelier-reparation-ios-cloture-inscriptions-date-fuseau-iphone-ipad-alink-space-1-1-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Figeac : tester les horaires d’inscription d’un atelier de réparation avec ALink Space 1.1.7</h1>
+<p class="note">Transparence : je suis le développeur, Chao Zhang.</p>
+
+<p>Imaginons qu’à Figeac, dans le Lot, une développeuse prépare une app iOS pour un atelier qui organise des séances de réparation de petits objets. L’app affiche la prochaine séance, ferme les inscriptions la veille au soir et indique l’heure de début. Pour vérifier ces affichages, attendre plusieurs jours réels serait peu pratique. Voici comment elle pourrait organiser un essai avec ALink Space 1.1.7.</p>
+
+<h2>Une séance, plusieurs moments à vérifier</h2>
+
+<p>ALink Space exécute des apps iOS dans des ROM. Chaque ROM possède son écran d’accueil, ses apps et ses données. Ce n’est pas une machine virtuelle : les apps fonctionnent nativement sur l’iPhone ou l’iPad. La développeuse crée un ROM de test et y installe sa propre app avec quelques séances fictives.</p>
+
+<p>Chaque ROM peut avoir son propre fuseau horaire, sa date et son heure. Elle peut donc placer le ROM au moment où les inscriptions sont encore ouvertes, puis juste après la clôture, puis au moment de la séance. À chaque étape, elle note le message affiché et vérifie si le bouton d’inscription se comporte comme prévu. Les réglages du ROM ne s’appliquent qu’aux apps qu’il contient et ne modifient pas ceux de l’appareil.</p>
+
+<h2>Distinguer l’heure locale et l’heure d’un participant éloigné</h2>
+
+<p>Supposons que l’atelier propose aussi une séance en ligne, suivie depuis le Québec. Un second ROM, réglé sur ce fuseau horaire, permet de voir comment la même séance est présentée à une personne qui s’y trouve. Si l’app propose une interface en anglais, ce ROM peut également utiliser une autre langue et une autre région. Comme les données sont séparées, les inscriptions d’essai faites dans un ROM n’apparaissent pas dans l’autre, sauf si l’app elle-même les synchronise par un serveur.</p>
+
+<h2>Revenir à un point de départ</h2>
+
+<p>Avant de commencer la série d’essais, elle prend un instantané du ROM. Si une combinaison de dates produit un affichage incorrect, elle peut noter les étapes, corriger son app, puis revenir à l’instantané pour recommencer. Elle peut aussi exporter le ROM entier dans un fichier afin d’en garder une sauvegarde.</p>
+
+<p>Sur iPad, les apps d’un ROM s’ouvrent dans des fenêtres que l’on peut déplacer et redimensionner. Elle peut ainsi garder l’app de l’atelier ouverte à côté de l’app Fichiers du même ROM, où elle consulte ses notes de test. Chaque ROM dispose de sa propre app Fichiers, de son centre de contrôle et de ses notifications.</p>
+
+<h2>Installation et limites</h2>
+
+<p>D’après la <a href="https://alinkgram.com/fr/space/#install">page d’installation d’ALink Space</a>, la version 1.1.7 demande un iPhone ou un iPad sous iOS 15 ou version ultérieure. On l’installe avec TrollStore, ou en signant l’ipa avec son propre certificat de développeur ou son Apple ID pour le charger sur l’appareil.</p>
+
+<p>ALink Space ne fournit aucune app. Les apps ajoutées doivent être des paquets non chiffrés que l’on a le droit d’utiliser ; les apps chiffrées téléchargées depuis l’App Store ne fonctionnent pas. Toutes les apps ne fonctionnent pas forcément correctement. Certaines fonctions nécessitent une licence, et la durée de validité dépend de la méthode de signature. Si l’app de l’atelier utilise l’heure d’un serveur distant, modifier la date du ROM ne change pas l’heure de ce serveur : ce cas doit être testé séparément. Les autres réglages sont décrits dans la <a href="https://alinkgram.com/fr/space/#environment">section consacrée à l’environnement des ROM</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
