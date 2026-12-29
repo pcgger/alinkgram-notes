@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serro: testando vírgulas, pontos e datas em um app iOS de pesagem de queijos com regiões diferentes em cada ROM (ALink Space 1.1.7)</title>
+<meta name="description" content="Imagine uma associação de produtores de queijo em Serro, em Minas Gerais. Um dos associados criou um app iOS para registrar o peso de cada peça e a data em que ela entrou na…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pt-br-serro-queijos-ios-pesagem-formatos-regionais-iphone-ipad-alink-space-1-1-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Serro: testando vírgulas, pontos e datas em um app iOS de pesagem de queijos com regiões diferentes em cada ROM (ALink Space 1.1.7)</h1>
+<p class="note">Divulgação: eu sou o desenvolvedor, Chao Zhang.</p>
+
+<p>Imagine uma associação de produtores de queijo em Serro, em Minas Gerais. Um dos associados criou um app iOS para registrar o peso de cada peça e a data em que ela entrou na prateleira de maturação. A associação quer compartilhar uma versão de teste com um grupo parceiro de outro país. Antes disso, precisa verificar se o app entende números e datas escritos em formatos regionais diferentes.</p>
+
+<p>Um valor como 1,250 pode causar confusão se o app interpretar a vírgula de maneira errada. O mesmo vale para uma data como 03/04, que pode ser lida como 3 de abril ou 4 de março. A seguir, um roteiro de teste com <a href="https://alinkgram.com/pt-br/space/">ALink Space</a>, cuja versão atual, segundo a página oficial, é a 1.1.7.</p>
+
+<h2>Uma ROM para cada região</h2>
+
+<p>O ALink Space executa apps iOS no iPhone e no iPad dentro de ROMs. Não é uma máquina virtual: não há hardware emulado, e os apps rodam de forma nativa no dispositivo. Cada ROM tem a própria Tela de Início, os próprios apps e os próprios dados.</p>
+
+<p>Cada ROM também usa o próprio idioma e a própria região, mesmo que sejam diferentes dos do dispositivo. Esses ajustes valem só para os apps daquela ROM e não alteram os ajustes do iPhone ou do iPad.</p>
+
+<ul>
+<li>Crie uma ROM chamada “Pesagem – Brasil” e defina o idioma e a região como português e Brasil.</li>
+<li>Crie outra ROM chamada “Pesagem – Estados Unidos” e defina inglês e Estados Unidos.</li>
+<li>Instale nas duas o mesmo .ipa não criptografado do app, escolhendo o arquivo no app Arquivos ou informando o endereço do pacote.</li>
+<li>Tire um snapshot de cada ROM antes de começar, para voltar ao estado inicial quando necessário.</li>
+</ul>
+
+<h2>Valores para digitar</h2>
+
+<p>Nas duas cópias, cadastre três peças de exemplo: uma com peso de dois quilos e meio, outra com peso abaixo de um quilo e outra com uma data no início do mês. Use o teclado que aparece em cada ROM e observe qual separador decimal ele oferece.</p>
+
+<p>Depois, salve e reabra cada registro. Confira três pontos: o valor mostrado na lista, o valor que volta para o campo de edição e a soma dos pesos, caso o seu app faça esse cálculo. Experimente também colar um número copiado, se o app aceitar essa entrada.</p>
+
+<p>Como cada cópia mantém os próprios dados, os registros de uma ROM não aparecem automaticamente na outra. Por isso, use exatamente os mesmos valores de exemplo e anote os resultados fora dos apps, lado a lado.</p>
+
+<h2>Instalação e limites</h2>
+
+<p>É preciso um iPhone ou iPad com iOS 15 ou posterior. Instale o ALink Space com o TrollStore ou assine o ipa com o seu próprio certificado de desenvolvedor e faça a instalação por sideloading. Também é possível usar um Apple ID pessoal. A validade e outros limites seguem as regras da forma de assinatura escolhida. O ALink Space usa uma licença vinculada ao dispositivo.</p>
+
+<p>O ALink Space não oferece nenhum app. Você instala pacotes não criptografados que tem o direito de usar. Apps criptografados baixados da App Store não rodam, e nem todo app funciona direito. O resultado do teste depende de como o seu próprio app lê o idioma e a região; este roteiro não substitui uma revisão do código.</p>
+
+<p>Você encontra as outras configurações de cada ROM, como fuso horário, data e hora, na <a href="https://alinkgram.com/pt-br/space/#environment">página do ALink Space sobre configurações do dispositivo</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

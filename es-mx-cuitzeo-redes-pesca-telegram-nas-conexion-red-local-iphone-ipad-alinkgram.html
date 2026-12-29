@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuitzeo: qué revisar cuando ALinkgram no se conecta al NAS donde se guardan fotos de redes de pesca (iPhone y iPad)</title>
+<meta name="description" content="Imaginemos un grupo de personas en Cuitzeo, Michoacán, que documentan cómo se reparan las redes de pesca del lago. En un chat de Telegram comparten fotos de los nudos, videos…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/es-mx-cuitzeo-redes-pesca-telegram-nas-conexion-red-local-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Cuitzeo: qué revisar cuando ALinkgram no se conecta al NAS donde se guardan fotos de redes de pesca (iPhone y iPad)</h1>
+<p class="note">Aviso: ALinkgram es un cliente de Telegram de terceros no oficial y no está afiliado a Telegram. Divulgación: soy el desarrollador, Chao Zhang.</p>
+
+<p>Imaginemos un grupo de personas en Cuitzeo, Michoacán, que documentan cómo se reparan las redes de pesca del lago. En un chat de Telegram comparten fotos de los nudos, videos cortos del remendado y listas de materiales. Una de las personas encargadas guarda esos archivos en un NAS con ALinkgram, desde su iPhone o su iPad. En el local de reuniones todo funciona, pero junto a la orilla del lago algunos archivos no se guardan.</p>
+
+<p>Este ejemplo muestra un orden para revisar la conexión antes de cambiar toda la configuración.</p>
+
+<h2>Primero, dentro del mismo lugar</h2>
+
+<p>ALinkgram se conecta a un NAS mediante WebDAV o SMB y acepta certificados autofirmados. Si el NAS no responde, las preguntas frecuentes del sitio recomiendan comprobar que el teléfono y el NAS estén en la misma red y que ALinkgram tenga permiso de acceso a la red local. También mencionan Tailscale. Puedes consultar estas respuestas en la <a href="https://alinkgram.com/es/#support">sección de soporte de ALinkgram</a>.</p>
+
+<ul>
+<li>Vuelve al local y conecta el iPhone o el iPad a la misma red Wi-Fi que usa el NAS.</li>
+<li>Revisa en los ajustes del dispositivo que ALinkgram tenga permitido el acceso a la red local.</li>
+<li>Elige un solo mensaje, por ejemplo una foto reciente de un nudo, y guárdalo en el NAS.</li>
+<li>Abre la carpeta correspondiente en el NAS y confirma que el archivo esté ahí.</li>
+</ul>
+
+<p>Guardar un mensaje de prueba ayuda a separar un problema de conexión de una duda sobre qué archivos se están guardando. ALinkgram permite guardar un mensaje o un chat completo con un toque, o convertir el NAS en el almacenamiento predeterminado, organizado por chat y por mes.</p>
+
+<h2>Después, fuera del local</h2>
+
+<p>Si dentro del local la prueba funciona y en la orilla no, la diferencia está en la red. El Tailscale integrado permite llegar al NAS desde fuera sin instalar otra app. Para usarlo, el NAS también debe estar en tu red de Tailscale. El Tailscale integrado es parte de ALinkgram Pro, al igual que el uso de varios NAS.</p>
+
+<p>Una vez que la conexión funcione, repite la prueba con otro mensaje desde el lugar de trabajo. Si el grupo usa un segundo NAS, por ejemplo uno en la casa de otra persona, anota en cuál esperas encontrar cada archivo para no buscarlo en el lugar equivocado.</p>
+
+<h2>Activar el guardado automático con pocos chats</h2>
+
+<p>Cuando ambas pruebas salgan bien, puedes activar el guardado automático de fotos, videos y archivos nuevos en los chats que elijas. En este caso, bastaría con seleccionar el chat de reparación de redes y dejar fuera la conversación donde el grupo organiza comidas o traslados. El guardado automático se refiere a archivos nuevos; para material anterior puedes guardar mensajes o exportar el chat.</p>
+
+<p>Los videos guardados se pueden reproducir directamente desde el NAS mientras se cargan. Esto sirve para revisar en el iPad un video largo sin descargarlo completo antes. Más detalles sobre estas opciones están en la <a href="https://alinkgram.com/es/#features">página de funciones de ALinkgram</a>.</p>
+
+<p>Antes de guardar fotos de otras personas, pide su autorización. Y recuerda que esta revisión solo cubre los puntos que menciona el sitio; si el NAS sigue sin conectarse, puedes preguntar en el <a href="https://t.me/ALinkgram_chat">chat de la comunidad de ALinkgram</a>, indicando si el problema ocurre dentro o fuera de la red local. ALinkgram para iPhone y iPad está disponible en <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
