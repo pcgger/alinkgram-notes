@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een eigen Android-app voor het geluid van molens gebruiken op iPad en iPhone: ALink Apps+ in Appingedam</title>
+<meta name="description" content="&gt; Dit artikel is geschreven door de ontwikkelaar van ALink Apps+. Het beschreven gebruik is een voorbeeld.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-appingedam-molen-eigen-android-app-video-microfoon-opnemen-ipad-iphone-alink-apps-plus-1-4-6.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Een eigen Android-app voor het geluid van molens gebruiken op iPad en iPhone: ALink Apps+ in Appingedam</h1>
+<p>Stel je voor dat je vrijwilliger bent bij een molen in Appingedam. Je hebt zelf een Android-app gemaakt waarmee je tijdens het draaien van de molen korte video's met geluid opneemt en bij elke opname noteert welk onderdeel te horen was. De app staat op een oude Android-telefoon, maar tijdens rondleidingen heb je meestal een iPad bij je. In dit voorbeeld laat ik zien hoe je zo'n app met je eigen APK kunt uitproberen in ALink Apps+.</p>
+
+<p class="note">Dit artikel is geschreven door de ontwikkelaar van ALink Apps+. Het beschreven gebruik is een voorbeeld.</p>
+
+<h2>De iPad voorbereiden</h2>
+
+<p>ALink Apps+ is de editie van onze eigen website. De huidige versie is 1.4.6; het pakket is ongeveer 553 MB en je hebt een iPhone of iPad met iOS 15 of nieuwer nodig. Hieronder staan twee manieren om te installeren.</p>
+
+<ul>
+<li>Met TrollStore: download het pakket, open het vanuit de Bestanden-app met TrollStore en installeer het. Dit kan alleen op iOS-versies die TrollStore ondersteunt. Programma's en apps worden dan eerst vertaald naar de eigen code van het apparaat.</li>
+<li>Met je eigen Apple-ontwikkelaarsaccount: hiervoor is een betaald lidmaatschap nodig. Voeg het apparaat eerst met de UDID toe aan de apparatenlijst. Voor de App ID kun je Extended Virtual Addressing en Increased Memory Limit inschakelen en daarna een nieuw provisioning-profiel maken. Zonder die twee opties draaien Android-apps in een langzamere compatibiliteitsmodus met minder geheugen. Met ontwikkelaarsondertekening werkt de app langzamer dan met TrollStore, en de handtekening is een jaar geldig.</li>
+</ul>
+
+<p>De website beschrijft daarnaast installatie met een persoonlijke Apple ID, die eveneens in compatibiliteitsmodus werkt. Alle installatiestappen staan op de <a href="https://alinkgram.com/nl/apps/plus/#install">pagina over installeren van ALink Apps+</a>.</p>
+
+<h2>Een opname maken bij de maalas</h2>
+
+<p>Installeer je eigen APK in ALink Apps+. Android-apps kunnen de camera's van de iPhone of iPad gebruiken. Sinds versie 1.4.4 zijn er ook hardwarematige H.264-codering via Apple VideoToolbox en live opname via de microfoon. In 1.4.6 is een periodieke hapering in het geluid verholpen.</p>
+
+<p>Neem thuis eerst een korte testvideo op om te controleren of jouw app beeld en geluid goed vastlegt. Zet daarna in de instellingen de opslagruimte voor Android op een grootte die past bij de video's die je wilt bewaren. Video's uit de app kun je bekijken in de ingebouwde Foto's-app, die sinds 1.4.4 aanwezig is.</p>
+
+<h2>Aantekeningen toevoegen na de rondleiding</h2>
+
+<p>Een andere vrijwilliger heeft je in iOS de juiste naam van een tandwiel gestuurd. Via het gedeelde klembord kopieer je die tekst in iOS en plak je hem in de Android-app; andersom werkt het ook. ALink Apps+ bevat ook een Linux-terminal. Daarin kun je na afloop bijvoorbeeld tekstbestanden met meetgegevens bekijken.</p>
+
+<p>Vraag bezoekers om toestemming voordat je ze filmt of hun stem opneemt, en richt de camera bij voorkeur op de molen zelf.</p>
+
+<h2>Waar je rekening mee houdt</h2>
+
+<p>Voor het Android-platform heb je een licentie nodig, die je in de app ophaalt of activeert met een code. Gebruik alleen APK's die je zelf hebt gemaakt of mag gebruiken. Probeer je eigen app vooraf uit, vooral als die afhankelijk is van camera of microfoon. Je ingevoerde tekst, bestanden en app-gegevens blijven op je apparaat; gebruiksstatistieken en crashrapporten kun je uitzetten in Instellingen.</p>
+
+<p>Meer over de camera, het klembord en de overige functies lees je op <a href="https://alinkgram.com/nl/apps/plus/#features">de Nederlandstalige pagina van ALink Apps+</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
