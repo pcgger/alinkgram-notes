@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiadomości z pieca w grupie szklarzy w Krośnie: przyciemnianie powtarzalnych wpisów w ALinkgram na iPhonie i iPadzie</title>
+<meta name="description" content="Wyobraźmy sobie pracownię szklarską w Krośnie, w której automatyczny bot wysyła na grupę Telegram komunikaty o temperaturze pieca. Co pewien czas pojawia się wpis w rodzaju…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pl-krosno-pracownia-szklarska-telegram-filtry-wyrazenia-regularne-odczyty-pieca-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Wiadomości z pieca w grupie szklarzy w Krośnie: przyciemnianie powtarzalnych wpisów w ALinkgram na iPhonie i iPadzie</h1>
+<p class="note">Uwaga: ALinkgram to nieoficjalny klient Telegrama stworzony przez podmiot trzeci, niezwiązany z Telegram FZ-LLC. Ujawnienie: jestem deweloperem, Chao Zhang.</p>
+
+<p>Wyobraźmy sobie pracownię szklarską w Krośnie, w której automatyczny bot wysyła na grupę Telegram komunikaty o temperaturze pieca. Co pewien czas pojawia się wpis w rodzaju „ODCZYT 540 C”. Między nimi pracownicy umawiają się, kto odbiera szkło i kiedy można otworzyć piec. Komunikaty są potrzebne, więc nikt nie chce ich usuwać, ale utrudniają śledzenie rozmowy. Poniżej pokazuję, jak w takiej sytuacji wykorzystać własne filtry ALinkgram na iPhonie i iPadzie.</p>
+
+<h2>Przyciemnienie zamiast usuwania</h2>
+
+<p>W ALinkgram można tworzyć własne filtry oparte na słowach kluczowych i wyrażeniach regularnych. Pasujące wiadomości da się ukryć, zwinąć albo przyciemnić. Przyciemnienie pasuje do odczytów pieca: wpis nadal zostaje w rozmowie, lecz mniej rzuca się w oczy.</p>
+
+<p>Na początek można ustawić proste słowo „ODCZYT”. Jeśli jednak pracownicy czasem piszą w dyskusji „sprawdźcie odczyt”, filtr obejmie też ich wiadomości. Bardziej zawężonym rozwiązaniem jest wyrażenie regularne, na przykład:</p>
+
+<p>ODCZYT [0-9]+ C</p>
+
+<p>Taki wzorzec szuka słowa ODCZYT, po którym następuje spacja, jedna lub więcej cyfr i litera C. Przed włączeniem filtra warto przejrzeć kilka prawdziwych komunikatów bota i sprawdzić, czy zawsze używa tego samego zapisu. Jeżeli bot dodaje inne jednostki albo dwukropek, wzorzec trzeba do tego dopasować.</p>
+
+<h2>Inny sposób dla wpisów cyklicznych</h2>
+
+<p>Załóżmy, że ta sama grupa dostaje codzienne listy z planem sprzątania. Te listy są dłuższe, ale po rozpoczęciu dnia rzadko ktoś do nich wraca. Można je zwijać za pomocą osobnego filtra ze słowem „PORZĄDKI”, jeśli każda lista zaczyna się właśnie tak. Ukrywanie zostawiłbym dla treści, których w ogóle nie trzeba czytać, na przykład powtarzających się ogłoszeń z testów systemu.</p>
+
+<p>Filtry działają w Twojej aplikacji, więc dobrze jest uzgodnić w pracowni, które komunikaty są pilne. Jeśli bot wysyła alarm w tym samym formacie co zwykły odczyt, nie należy przyciemniać obu. W takim przypadku lepiej poprosić osobę obsługującą bota o inny początek alarmu, na przykład „ALARM”, którego żaden filtr nie obejmuje.</p>
+
+<h2>Kiedy w grupie pojawiają się reklamy</h2>
+
+<p>Osobnym mechanizmem jest wykrywanie reklam: linków z zaproszeniami, zalewu wiadomości, spamu powtarzanego w wielu grupach i kont jednorazowych. Można oznaczyć reklamę, aby aplikacja rozpoznawała także jej przeredagowane kopie i ponownie skompresowane obrazy. Automatyczne wykrywanie reklam należy do ALinkgram Pro.</p>
+
+<p>Jeśli po kilku dniach okaże się, że przyciemnione odczyty wciąż przeszkadzają przy porannej rozmowie, zmień tylko jeden filtr i obserwuj efekt. Dzięki temu łatwo ustalisz, która reguła obejmuje daną wiadomość.</p>
+
+<p>Więcej o filtrach przeczytasz na <a href="https://alinkgram.com/pl/#features">stronie ALinkgram</a>. Aplikacja jest dostępna w <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a>, a pytania o konfigurację możesz zadać w <a href="https://t.me/ALinkgram_chat">grupie ALinkgram</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
