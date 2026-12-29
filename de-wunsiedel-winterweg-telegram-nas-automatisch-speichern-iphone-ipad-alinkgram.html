@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winteraufnahmen in Wunsiedel: Neue Telegram-Fotos ausgewählter Chats auf dem NAS ablegen</title>
+<meta name="description" content="Stell dir eine Gruppe erwachsener Freiwilliger in Wunsiedel vor, die über den Winter dokumentiert, wie sich ein alter Aussichtsweg verändert. In einer Telegram-Gruppe schickt…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-wunsiedel-winterweg-telegram-nas-automatisch-speichern-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Winteraufnahmen in Wunsiedel: Neue Telegram-Fotos ausgewählter Chats auf dem NAS ablegen</h1>
+<p class="note">Offenlegung: Ich bin Chao Zhang, der Entwickler von ALinkgram. ALinkgram ist ein inoffizieller Telegram-Client eines Drittanbieters und steht in keiner Verbindung zu Telegram. Die beschriebene Situation ist ein Beispiel.</p>
+
+<p>Stell dir eine Gruppe erwachsener Freiwilliger in Wunsiedel vor, die über den Winter dokumentiert, wie sich ein alter Aussichtsweg verändert. In einer Telegram-Gruppe schickt sie Fotos von Wegmarkierungen, vereisten Stufen und umgestürzten Ästen. Daneben gibt es eine zweite Gruppe, in der über Termine gesprochen wird, und private Unterhaltungen. Nur die Aufnahmen aus der ersten Gruppe sollen gesammelt aufbewahrt werden. Für diesen Fall lässt sich in ALinkgram auf iPhone und iPad ein eigenes NAS verwenden.</p>
+
+<h2>Ein Heimspeicher nur für bestimmte Chats</h2>
+
+<p>ALinkgram verbindet sich per WebDAV oder SMB mit einem NAS. Auch selbstsignierte Zertifikate werden unterstützt, wie sie bei manchen Servern im Heimnetz vorkommen. Du kannst festlegen, dass neue Fotos, Videos und Dateien aus ausgewählten Chats automatisch gespeichert werden. Wenn du dafür nur die Dokumentationsgruppe auswählst, bleiben die Anhänge aus den anderen Unterhaltungen außerhalb dieser automatischen Ablage.</p>
+
+<p>Das automatische Speichern betrifft neue Inhalte. Ältere Aufnahmen solltest du deshalb gesondert sichern. Einzelne Nachrichten oder einen ganzen Chat kannst du ebenfalls auf dem NAS speichern. Wird das NAS als Standardspeicher eingestellt, sortiert ALinkgram die gespeicherten Inhalte nach Chat und Monat. So lassen sich die Januarfotos später von denen aus Februar unterscheiden.</p>
+
+<h2>Zuerst die Verbindung zu Hause prüfen</h2>
+
+<p>Zu Beginn der Saison lohnt sich ein kleiner Test: Sende ein einzelnes Foto in die ausgewählte Gruppe und sieh nach, ob es auf dem NAS ankommt. Wenn das NAS nicht erreichbar ist, prüfe zunächst, ob sich dein Telefon und das NAS im selben Netzwerk befinden. Kontrolliere außerdem, ob ALinkgram auf das lokale Netzwerk zugreifen darf. Diese beiden Punkte nennt auch die <a href="https://alinkgram.com/de/#support">Hilfe zu ALinkgram</a>.</p>
+
+<p>Unterwegs, etwa direkt auf dem Aussichtsweg, ist das Heimnetz normalerweise nicht ohne Weiteres erreichbar. Dafür gibt es das integrierte Tailscale, mit dem ALinkgram ohne zusätzliche App eine Verbindung nach Hause herstellt. Das integrierte Tailscale ist eine Funktion von ALinkgram Pro. Auch die Nutzung mehrerer NAS ist Teil von ALinkgram Pro; für die hier beschriebene Gruppe reicht ein NAS.</p>
+
+<h2>Vor dem Frühjahrstreffen</h2>
+
+<p>Gespeicherte Videos können direkt vom NAS gestreamt werden. Hat jemand einen kurzen Film von einer beschädigten Brücke geschickt, könnt ihr ihn beim Treffen vom Heimspeicher aus ansehen. Die <a href="https://alinkgram.com/de/#features">Übersicht der Funktionen</a> beschreibt die weiteren Speichermöglichkeiten.</p>
+
+<p>Ein paar Absprachen helfen zusätzlich. Fotografiere die Wegmarkierung möglichst so, dass keine zufälligen Passanten im Bild sind, und sag den Mitgliedern, welche Gruppe archiviert wird. Das NAS ist dein eigener Speicher, daher musst du dich selbst um dessen Sicherung kümmern. Eine zweite Kopie wichtiger Aufnahmen ist sinnvoll, falls das Laufwerk ausfällt.</p>
+
+<p>Du meldest dich mit deinem eigenen Telegram-Konto an; deine Chats bleiben mit den offiziellen Apps synchron. ALinkgram für iPhone und iPad findest du im <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a>. Wenn du Fragen zur Einrichtung hast, kannst du sie in der <a href="https://t.me/ALinkgram_chat">ALinkgram-Community auf Telegram</a> stellen.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
