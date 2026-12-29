@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鉄道駅の古い看板を記録する集まりで、AIボットに保存資料の整理を任せるまで</title>
+<meta name="description" content="週末に地域の鉄道駅を巡り、古い駅名標や時刻表の写真を撮り続けている大人向けの同好会を考えてみます。メンバーはTelegramのグループに写真を送り、個人宛てのメッセージで過去の資料について質問します。半年ほど続けると、後で読み返したい投稿がお気に入りフォルダに積み上がり、どの分類に入れたか分からなくなります。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-station-signs-telegram-ai-bot-saved-folders-nas-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>鉄道駅の古い看板を記録する集まりで、AIボットに保存資料の整理を任せるまで</h1>
+<p>開示：私はALinkgramの開発者、Chao Zhangです。ALinkgramはTelegramの非公式サードパーティ製クライアントであり、Telegramとは関係ありません。以下は使い方を説明するための架空の例です。</p>
+
+<p>週末に地域の鉄道駅を巡り、古い駅名標や時刻表の写真を撮り続けている大人向けの同好会を考えてみます。メンバーはTelegramのグループに写真を送り、個人宛てのメッセージで過去の資料について質問します。半年ほど続けると、後で読み返したい投稿がお気に入りフォルダに積み上がり、どの分類に入れたか分からなくなります。</p>
+
+<h2>自動化する前に、扱ってよい会話を分ける</h2>
+
+<p>ALinkgramはiPhoneとiPadで使えます。自分のTelegramアカウントでログインすると、チャットは公式アプリと同期されます。最初に、同好会の会計やメンバー個人の事情を含むチャットにはロックをかけるか、非表示にしておくと安心です。ロックしたチャットはAIの処理対象から外れ、共有シートにも表示されません。</p>
+
+<p>そのうえで、保存用フォルダの構成を紙に書き出します。ALinkgramのお気に入りは二段階のフォルダに対応しているので、たとえば「駅名標」の下に「木製」「金属製」、「時刻表」の下に「廃止路線」「現存路線」を作れます。フォルダは自分のTelegramのクラウドを通じて端末間で同期され、別のサーバーは必要ありません。</p>
+
+<h2>小さな作業から自分用のボットを作る</h2>
+
+<p>ALinkgramでは、自分用のAIボットを作成できます。こうしたAIエージェントには、お気に入りの整理、フィルターの設定、NASの管理を任せられ、アプリ自体の操作を代行させることもできます。最初からすべてを任せるのではなく、「撮影場所が分かる駅名標の保存済み投稿を、該当するフォルダに分ける」といった範囲の狭い作業から始めるのがよいでしょう。</p>
+
+<p>作業の後は、保存タブでフォルダ内の写真を全画面表示にして、分類が自分の意図と合っているか確認します。写真の中の文字を直接探したいときは、端末上で認識されるOCR検索も使えます。たとえば看板に書かれた「金沢」という文字から、その駅の写真を探せます。</p>
+
+<h2>保存先の整理と、使うAIサービスの選択</h2>
+
+<p>分類が落ち着いたら、NASも整理の対象にできます。ALinkgramはWebDAVとSMBに対応し、自己署名証明書を使う環境でも接続できます。NASを既定の保存先にすると、チャットと月ごとにファイルが整理されます。外出先から自宅のNASへ接続するための内蔵Tailscaleと、複数のNASの利用は、ALinkgram Proの機能です。</p>
+
+<p>AIサービスは自分で選び、自分のAPIキーを持ち込むこともできます。キーはスマートフォン内に保存されます。外部のAIサービスにどの内容を渡すかは、メンバーにも説明しておくとよいでしょう。無制限のAI利用はALinkgram Proの機能です。AIが作った分類や要約は間違うことがあるため、展示資料や会報に使う前には元の投稿と照らし合わせてください。</p>
+
+<p>機能の詳しい説明は<a href="https://alinkgram.com/ja/#features">ALinkgramの機能紹介</a>と<a href="https://alinkgram.com/ja/#more">その他の機能</a>にあります。アプリは<a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App StoreのALinkgram</a>から入手できます。資料整理の方法についてほかの利用者と話すには、<a href="https://t.me/ALinkgram_chat">ALinkgramのコミュニティ</a>をご利用ください。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

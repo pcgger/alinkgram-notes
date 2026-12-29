@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testowanie aplikacji iOS dla muzealnego audioprzewodnika: wirtualna lokalizacja i proxy sieciowe w ALink Space</title>
+<meta name="description" content="Załóżmy, że tworzysz na iOS aplikację dla małego muzeum kolejnictwa. Gdy odwiedzający zbliża się do hali z lokomotywami, aplikacja proponuje odpowiedni opis, a dodatkowe…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pl-muzeum-audioprzewodnik-ios-wirtualna-lokalizacja-proxy-iphone-ipad-alink-space-1-1-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Testowanie aplikacji iOS dla muzealnego audioprzewodnika: wirtualna lokalizacja i proxy sieciowe w ALink Space</h1>
+<p class="note">Informacja: jestem deweloperem, Chao Zhang. Poniższy scenariusz jest wymyślonym przykładem.</p>
+
+<p>Załóżmy, że tworzysz na iOS aplikację dla małego muzeum kolejnictwa. Gdy odwiedzający zbliża się do hali z lokomotywami, aplikacja proponuje odpowiedni opis, a dodatkowe nagrania pobiera z serwera muzeum. Przed udostępnieniem jej współpracownikom chcesz sprawdzić dwa niezależne przypadki: co aplikacja pokazuje poza terenem muzeum oraz jak reaguje, gdy połączenie przez serwer pośredniczący nie działa.</p>
+
+<h2>Instalacja i przygotowanie środowisk</h2>
+
+<p>Aktualna strona produktu podaje wersję ALink Space 1.1.7. Aplikacja wymaga iPhone'a lub iPada z systemem iOS 15 lub nowszym. Możesz zainstalować ją przez TrollStore albo podpisać plik IPA własnym certyfikatem deweloperskim i wgrać metodą sideloadingu. Obsługiwane jest też podpisywanie osobistym Apple ID. Czas ważności podpisu zależy od wybranej metody. Pobieranie opisuje <a href="https://alinkgram.com/pl/space/#download">strona pobierania ALink Space</a>.</p>
+
+<p>ALink Space nie jest maszyną wirtualną i nie emuluje sprzętu. Aplikacje działają natywnie na Twoim iPhonie lub iPadzie. Sam ALink Space nie dostarcza aplikacji; instalujesz niezaszyfrowane pakiety, do których używania masz prawo, z aplikacji Pliki albo z adresu URL.</p>
+
+<h2>Dwa ROM-y, dwa rodzaje testów</h2>
+
+<p>Utwórz osobne ROM-y i nadaj im czytelne nazwy, na przykład „Muzeum – lokalizacja” oraz „Muzeum – sieć”. Każdy ROM ma własne aplikacje i dane. Zainstaluj w obu tę samą testową wersję swojego audioprzewodnika.</p>
+
+<p>W pierwszym ROM-ie wskaż na mapie punkt w pobliżu muzeum. Aplikacje w tym ROM-ie uznają go za bieżącą lokalizację. Zapisz, jaki opis się pojawił. Następnie wybierz punkt oddalony od muzeum i sprawdź, czy aplikacja wyświetla ogólny ekran zamiast nieaktualnego opisu. Ustawienia ROM-u dotyczą tylko aplikacji w nim umieszczonych i nie zmieniają ustawień samego urządzenia.</p>
+
+<p>W drugim ROM-ie ustaw serwer proxy HTTP lub SOCKS5, którym zarządzasz. Najpierw użyj działającej konfiguracji i otwórz listę nagrań. Potem sprawdź zachowanie aplikacji przy niedostępnym serwerze testowym: czy pokazuje zrozumiały komunikat i czy pozwala ponowić próbę. Korzystaj wyłącznie z własnych lub dozwolonych serwerów. Więcej o tych opcjach znajdziesz w <a href="https://alinkgram.com/pl/space/#environment">opisie ustawień ROM-ów</a>.</p>
+
+<h2>Powtarzanie tego samego przypadku</h2>
+
+<p>Przed zmianą konfiguracji zrób migawkę ROM-u, aby móc wrócić do wcześniejszego stanu. Na iPadzie aplikacje otwierają się w oknach, więc w tym samym ROM-ie możesz obok audioprzewodnika otworzyć własną aplikację z notatkami testowymi. Okna są dostępne w iPadOS.</p>
+
+<p>Jeśli testujesz synchronizację z serwerem muzeum, użyj konta testowego. Oddzielenie danych w ROM-ach dotyczy danych na urządzeniu i nie cofa zmian zapisanych na zewnętrznym serwerze.</p>
+
+<h2>Ograniczenia</h2>
+
+<p>Część funkcji ALink Space wymaga licencji przypisanej do urządzenia. Nie każda aplikacja działa poprawnie, a zaszyfrowanych aplikacji pobranych z App Store nie da się uruchomić. Test z wirtualną lokalizacją nie zastępuje sprawdzenia w prawdziwym budynku, gdzie na działanie mogą wpływać rzeczywiste warunki. Przed usunięciem ROM-u wyeksportuj dane, które chcesz zachować. Zgłaszając błąd na support@alinkgram.com, napisz, że używasz ALink Space, i nie przesyłaj haseł do serwera proxy.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

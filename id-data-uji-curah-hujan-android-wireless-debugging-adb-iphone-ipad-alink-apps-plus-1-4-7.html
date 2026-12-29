@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memindahkan data uji hujan buatan ke aplikasi Android sendiri dengan debugger nirkabel ALink Apps+</title>
+<meta name="description" content="Bayangkan Anda membuat aplikasi Android untuk mencatat curah hujan di kebun komunitas. Setiap petak punya nama, tanggal pengukuran, dan angka dalam milimeter. Setelah mengubah…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/id-data-uji-curah-hujan-android-wireless-debugging-adb-iphone-ipad-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Memindahkan data uji hujan buatan ke aplikasi Android sendiri dengan debugger nirkabel ALink Apps+</h1>
+<p class="note">Keterangan: Saya adalah pengembangnya, Chao Zhang. Situasi di bawah ini adalah contoh rekaan untuk menjelaskan pemakaian fitur.</p>
+
+<p>Bayangkan Anda membuat aplikasi Android untuk mencatat curah hujan di kebun komunitas. Setiap petak punya nama, tanggal pengukuran, dan angka dalam milimeter. Setelah mengubah cara aplikasi membaca file, Anda ingin memeriksa apakah file yang kosong, file dengan tanda koma yang salah, dan file berisi data normal ditangani dengan benar. Mengetik ulang semua data di layar iPhone cukup merepotkan.</p>
+
+<h2>Apa yang ditambahkan pada versi 1.4.7</h2>
+
+<p>ALink Apps+ menjalankan aplikasi Android dari file APK yang Anda miliki di iPhone atau iPad dengan iOS 15 atau lebih baru. Halaman produk saat ini mencantumkan versi 1.4.7, dengan ukuran paket sekitar 553 MB. Versi ini menambahkan Wireless Debugging bawaan berupa TCP adbd di ruang pengguna pada port 5555. Fitur tersebut mati secara default dan kompatibel dengan adb resmi dari Google untuk shell, push dan pull, instalasi, penerusan port TCP, serta adb root dan unroot.</p>
+
+<p>Daftar perubahan dan penjelasan lainnya ada di <a href="https://alinkgram.com/id/apps/plus/#changelog">halaman ALink Apps+</a>.</p>
+
+<h2>Menyiapkan perangkat</h2>
+
+<p>Butuh iPhone atau iPad dengan iOS 15 atau lebih baru. Jika perangkat mendukung TrollStore, unduh paket dari situs web, buka melalui aplikasi File dengan TrollStore, lalu instal. Jika tidak, Anda dapat menandatangani paket IPA dengan akun Apple Developer sendiri lalu memasangnya secara sideload. Tambahkan UDID perangkat ke daftar perangkat akun terlebih dahulu.</p>
+
+<p>Untuk penandatanganan developer, aktifkan Extended Virtual Addressing dan Increased Memory Limit pada App ID, kemudian buat provisioning profile baru. Tanpa kedua kemampuan itu, aplikasi Android berjalan dalam mode kompatibilitas yang lebih lambat dan mendapat memori lebih sedikit. Aplikasi yang dipasang dengan tanda tangan developer juga berjalan lebih lambat dibandingkan dengan TrollStore. Platform Android memerlukan lisensi yang diambil atau diaktifkan di dalam aplikasi dan terikat pada perangkat. Langkah pemasangannya tersedia di <a href="https://alinkgram.com/id/apps/plus/#install">panduan instalasi resmi</a>.</p>
+
+<h2>Urutan pengujian</h2>
+
+<ul>
+<li>Siapkan tiga file contoh di komputer: data normal, file kosong, dan baris yang formatnya salah. Gunakan nama petak rekaan, bukan data anggota kebun.</li>
+<li>Aktifkan debugger nirkabel hanya ketika Anda siap menguji, dan gunakan jaringan yang Anda kendalikan.</li>
+<li>Pasang APK buatan sendiri menggunakan perintah instalasi adb. Catat nomor build aplikasi Anda agar tidak tertukar.</li>
+<li>Gunakan adb push untuk mengirim file contoh ke lingkungan Android, lalu buka masing-masing file dari aplikasi pencatat hujan.</li>
+<li>Periksa apakah aplikasi menampilkan pesan yang jelas untuk file kosong dan file rusak, serta menyimpan data normal.</li>
+<li>Jika aplikasi Anda menghasilkan laporan, ambil salinannya dengan adb pull dan bandingkan dengan file awal di komputer.</li>
+<li>Setelah selesai, matikan debugger nirkabel.</li>
+</ul>
+
+<h2>Batas yang perlu diperhatikan</h2>
+
+<p>Jangan mengaktifkan akses root tanpa alasan. Fitur root kontainer pada 1.4.7 juga mati secara default dan memiliki daftar izin per aplikasi. Jika pengujian Anda tidak membutuhkan akses tersebut, biarkan tetap mati. Catatan perubahan tidak merinci setiap tampilan menu debugger, jadi periksa opsi yang tersedia di perangkat Anda.</p>
+
+<p>Bukan semua aplikasi Android bekerja dengan cara yang sama. Jika hasil pengujian berubah, catat cara instalasi, model perangkat, dan versi ALink Apps+. Saat melaporkan masalah ke support@alinkgram.com, sebutkan bahwa Anda menggunakan ALink Apps+, dan hapus informasi pribadi dari contoh data yang dibagikan.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
