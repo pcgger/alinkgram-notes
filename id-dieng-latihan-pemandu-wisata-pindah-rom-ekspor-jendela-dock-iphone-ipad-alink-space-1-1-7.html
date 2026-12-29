@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menguji aplikasi iOS jadwal pentas wayang di Dieng dengan pengenal perangkat dan pemberitahuan di ALink Space 1.1.7</title>
+<meta name="description" content="Bayangkan seorang pengembang di Dieng membuat aplikasi iOS untuk sebuah sanggar wayang. Aplikasi itu menampilkan jadwal latihan, mendaftarkan perangkat pemain ke layanan…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/id-dieng-latihan-pemandu-wisata-pindah-rom-ekspor-jendela-dock-iphone-ipad-alink-space-1-1-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Menguji aplikasi iOS jadwal pentas wayang di Dieng dengan pengenal perangkat dan pemberitahuan di ALink Space 1.1.7</h1>
+<p class="note">Pengungkapan: saya pengembangnya, Chao Zhang. Tulisan ini berdasarkan halaman produk resmi <a href="https://alinkgram.com/id/space/">ALink Space</a>.</p>
+
+<p>Bayangkan seorang pengembang di Dieng membuat aplikasi iOS untuk sebuah sanggar wayang. Aplikasi itu menampilkan jadwal latihan, mendaftarkan perangkat pemain ke layanan sanggar, dan mengirim pemberitahuan sebelum gladi resik. Pengembang ingin melihat bagaimana aplikasinya sendiri menangani perangkat baru serta pemberitahuan di lingkungan yang terpisah. Berikut contoh pengujian dengan ALink Space 1.1.7.</p>
+
+<h2>Persiapan</h2>
+
+<p>ALink Space bukan mesin virtual dan tidak mengemulasi perangkat keras. Aplikasi berjalan secara native di iPhone atau iPad. Setiap ROM adalah lingkungan terpisah dengan Layar Utama, aplikasi, dan data sendiri. Anda memerlukan iPhone atau iPad dengan iOS 15 atau lebih baru.</p>
+
+<p>Unduh paket dari situs resmi. Pasang dengan TrollStore, atau tanda tangani file ipa menggunakan akun developer Anda sendiri lalu pasang secara sideload. Masa berlaku dan batasan lainnya mengikuti cara penandatanganan yang dipilih. Lisensi ALink Space terikat pada perangkat.</p>
+
+<h2>Membuat ROM untuk latihan</h2>
+
+<p>Buat sebuah ROM dan beri nama “Pementasan — uji”. Pilih model yang ditampilkan oleh ROM tersebut jika aplikasi Anda menampilkan informasi model perangkat. Kemudian pasang file .ipa aplikasi sanggar dari app File. ALink Space tidak menyediakan aplikasi apa pun; Anda perlu menggunakan paket tanpa enkripsi yang berhak Anda gunakan.</p>
+
+<p>Buka aplikasi dan daftarkan ROM itu ke layanan uji sanggar. Catat nama perangkat yang muncul di layanan tersebut. Bandingkan hasilnya dengan nama dan model yang Anda tetapkan untuk ROM.</p>
+
+<h2>Mengatur ulang pengenal perangkat</h2>
+
+<p>ALink Space memungkinkan Anda memberikan ROM satu set pengenal perangkat yang baru. Sebelum melakukannya, ekspor seluruh ROM menjadi file sebagai cadangan. Setelah pengenal diatur ulang, buka kembali aplikasi sanggar dan lihat apakah aplikasi mendaftarkan dirinya sebagai perangkat baru atau tetap mengenali pemain sebelumnya. Hasil ini bergantung pada pengenal apa yang digunakan oleh aplikasi Anda, jadi periksa juga catatan di layanan uji.</p>
+
+<p>Jika ingin membandingkan dua keadaan, pasang aplikasi yang sama di ROM lain. Setiap salinan menyimpan datanya sendiri. Dengan demikian, ROM yang dipakai untuk latihan harian tidak tercampur dengan ROM percobaan.</p>
+
+<h2>Memeriksa pemberitahuan latihan</h2>
+
+<p>Minta aplikasi mengirim pemberitahuan percobaan untuk gladi resik. Setiap ROM memiliki Pusat Kontrol dan pemberitahuannya sendiri. Periksa isi pemberitahuan di dalam ROM, lalu buka aplikasi dan lihat apakah jadwal yang ditampilkan sesuai. Jika ROM disetel ke bahasa dan wilayah yang berbeda dari perangkat utama, periksa pula bahasa pada teks pemberitahuan.</p>
+
+<p>Pengaturan ROM hanya berlaku untuk aplikasi di dalam ROM itu. Pengaturan perangkat Anda sendiri tidak berubah, sehingga Anda tetap dapat memakai iPhone atau iPad seperti biasa.</p>
+
+<h2>Batasan</h2>
+
+<p>Tidak semua aplikasi berfungsi dengan baik, dan aplikasi terenkripsi yang diunduh dari App Store tidak dapat dijalankan. Pengujian ini juga tidak memastikan bahwa setiap layanan di luar aplikasi akan bereaksi sama terhadap pengenal baru. ROM, aplikasi, dan data tetap berada di perangkat Anda, dan ALink Space tidak mengumpulkan statistik penggunaan. Jika menemukan masalah, tulis ke support@alinkgram.com dan sebutkan bahwa Anda menggunakan ALink Space. Detail persyaratan tersedia di <a href="https://alinkgram.com/id/space/">halaman resmi ALink Space bahasa Indonesia</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
