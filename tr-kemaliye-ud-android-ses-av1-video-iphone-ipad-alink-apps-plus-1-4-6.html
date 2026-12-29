@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kemaliye: Kendi Android nota dinleme uygulamasında ses kesintilerini ve AV1 videoyu ALink Apps+ ile kontrol etmek</title>
+<meta name="description" content="## Bu sürümde neler değişti?">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/tr-kemaliye-ud-android-ses-av1-video-iphone-ipad-alink-apps-plus-1-4-6.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Kemaliye: Kendi Android nota dinleme uygulamasında ses kesintilerini ve AV1 videoyu ALink Apps+ ile kontrol etmek</h1>
+<p>Kemaliye'de yetişkinlere ud çalmayı öğreten bir müzisyenin, derslerinde kullandığı kendi Android uygulamasını yazdığını düşünelim. Uygulama, kısa egzersiz seslerini ve öğretmenin çektiği el hareketi videolarını birlikte gösteriyor. Öğretmen elindeki iPhone ve iPad üzerinde de bu uygulamanın deneme sürümünü açmak istiyor. Bu varsayımsal örnekte, ALink Apps+ 1.4.6 sürümünde ses ve video davranışının nasıl adım adım kontrol edilebileceğine bakalım. ALink Apps+, elinizdeki APK dosyalarından Android uygulamalarını yükler.</p>
+
+<h2>Bu sürümde neler değişti?</h2>
+
+<p>Web sitesindeki değişiklik notlarına göre 1.4.6, düzenli aralıklarla tekrarlanan 500 ms'lik ses takılmalarını düzeltiyor. Aynı sürüm, Apple VideoToolbox ile AV1 donanım kod çözme desteğini ekliyor; bu özellik A17 Pro, yani iPhone 15 Pro ve daha yeni cihazlarda otomatik olarak etkinleşiyor. Ayrıca 3 GB RAM'li cihazlardaki video titremeleri ve bellek yetersizliğinden kaynaklanan çökmeler için düzeltmeler yapıldığı belirtiliyor.</p>
+
+<h2>Deneme dosyalarını hazırlamak</h2>
+
+<p>Önce öğretmen, öğrencilere ait kayıtlar yerine kendi hazırladığı birkaç örnek dosyayı kullanır. İlk dosya, düzenli vuruşlardan oluşan kısa bir ritim kaydı olsun. İkincisi, uzun tutulan bir notayı içeren ses dosyası olsun. Üçüncüsü de AV1 olarak hazırlanmış kısa bir el hareketi videosu olsun. Hangi dosyanın hangi biçimde hazırlandığını bir kâğıda not etmek, sonuçları karşılaştırırken işe yarar.</p>
+
+<p>Uygulamanın APK dosyasını ALink Apps+ içine yükledikten sonra ritim kaydını baştan sona dinleyin. Ardından uzun notayı açın ve sesin aralıklı olarak kesilip kesilmediğini kontrol edin. Sonra video bölümüne geçin. Videonun başını, ortasını ve sonunu izleyerek görüntünün ve ekrandaki kontrol düğmelerinin nasıl göründüğüne bakın. Aynı videoyu birkaç kez açıp kapatmak da denemeye eklenebilir.</p>
+
+<p>Video ile sesi aynı ekranda oynatan bir bölüm varsa, bunu ayrı bir deneme olarak yapın. Bir sorun görürseniz cihaz modelini, iOS sürümünü, dosya biçimini ve sorunun çıktığı anı iOS tarafındaki bir nota yazın. Ortak pano sayesinde bu nottaki dosya adını iOS'tan Android uygulamasına veya ters yönde kopyalayabilirsiniz. iPad'de otomatik döndürme ile yatay çekilmiş videoları yatay ekranda da deneyebilirsiniz. Bu özelliklerin ayrıntıları <a href="https://alinkgram.com/tr/apps/plus/#features">ALink Apps+ özellikleri</a> bölümünde yer alıyor.</p>
+
+<h2>Kurulum ve sınırlar</h2>
+
+<p>ALink Apps+ 1.4.6 yaklaşık 553 MB büyüklüğündedir ve iOS 15 veya daha yenisini gerektirir. Kurulum için paketi web sitesinden indirip Dosyalar uygulamasından TrollStore ile açabilirsiniz; bu yöntem yalnızca TrollStore'un desteklediği iOS sürümlerinde mümkündür. Diğer seçenek, IPA paketini kendi Apple Developer hesabınızla imzalayıp yüklemektir. Bunun için cihazın UDID bilgisinin geliştirici hesabına eklenmesi gerekir. App ID için Extended Virtual Addressing ve Increased Memory Limit özelliklerini açıp yeni bir profil oluşturun; aksi halde Android uygulamaları daha yavaş ve daha az bellekle çalışan uyumluluk modunda çalışır. Geliştirici imzasıyla kurulum, TrollStore kurulumuna göre daha yavaştır ve imza bir yıl geçerlidir. Adımlar <a href="https://alinkgram.com/tr/apps/plus/#install">kurulum sayfasında</a> açıklanıyor.</p>
+
+<p>Bu denemeyi öğretmen kendi cihazlarında tamamlar. Başka cihazlarda aynı sonucu alacağınız varsayılmamalıdır; özellikle AV1 için cihazın donanım desteğini göz önünde bulundurun.</p>
+
+<p class="note">Açıklama: Bu uygulamanın geliştiricisiyim, Chao Zhang. Anlatılan ders ve uygulama örneği varsayımsaldır.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

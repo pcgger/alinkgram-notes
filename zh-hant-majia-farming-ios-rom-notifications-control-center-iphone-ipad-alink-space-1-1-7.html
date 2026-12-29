@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>瑪家：用 ALink Space 分開檢查自製 iOS 應用程式的通知與控制中心</title>
+<meta name="description" content="## 每個 ROM 各有通知">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-majia-farming-ios-rom-notifications-control-center-iphone-ipad-alink-space-1-1-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>瑪家：用 ALink Space 分開檢查自製 iOS 應用程式的通知與控制中心</h1>
+<p>假設屏東瑪家有一群成年人，一起整理部落農作的觀察紀錄。其中一位成員自己寫了一個 iOS 應用程式，用來記錄下雨、播種和收成的日期，並在預定的觀察時間發出通知。他想確認通知的文字和時間是否正確，又不希望測試通知和原本手機上的通知混在一起。以下是使用 ALink Space 1.1.7 的假設情境。</p>
+
+<h2>每個 ROM 各有通知</h2>
+
+<p>ALink Space 在 iPhone 和 iPad 上以 ROM 的方式執行 iOS App。每個 ROM 是一台獨立的裝置，有自己的主畫面、App 和資料。每個 ROM 也有自己的控制中心和通知。這不是虛擬機器，也不模擬硬體，ROM 裡的 App 直接在你的 iPhone 或 iPad 上執行。</p>
+
+<p>開發者可以建立一個名為「通知測試」的 ROM，再從「檔案」選擇自己的 .ipa，安裝到這個 ROM。如果測試包放在某個網址上，也可以輸入網址，讓 ALink Space 下載並安裝。ALink Space 本身不提供任何 App，安裝的套件必須是你有權使用、且未加密的版本。</p>
+
+<h2>準備兩種測試情境</h2>
+
+<p>先在應用程式裡新增一筆測試資料，例如「東側田地：檢查新芽」，把觀察時間設為幾分鐘後，然後等待通知。看到通知後，核對田地名稱和內容是否與輸入的資料一致。接著修改同一筆資料的時間，確認應用程式是否依修改後的內容發出通知。</p>
+
+<p>若要比較另一組設定，可以再建立一個 ROM。每個 ROM 可以設定自己的時區、日期和時間，這些設定只適用於該 ROM 裡的 App，不會改變裝置本身的設定。例如第二個 ROM 保留相同的測試資料格式，但設定不同的日期，看看應用程式如何顯示已過期或尚未到期的觀察項目。相關設定可參考 <a href="https://alinkgram.com/zh-hant/space/#roms">ALink Space 的 ROM 說明</a>。</p>
+
+<p>測試時可以切換到 ROM 的控制中心，看看自己的應用程式在離開和返回之後是否仍停在原本的畫面。每次調整應用程式之前，先為 ROM 建立快照；需要時可以回到先前的狀態。測試完成後，也能將整個 ROM 匯出成檔案保存。</p>
+
+<h2>安裝方式與限制</h2>
+
+<p>ALink Space 1.1.7 需要 iOS 15 或更新版本的 iPhone 或 iPad。可以透過 TrollStore 安裝，也可以用自己的開發者憑證簽署 IPA 後安裝；個人 Apple ID 同樣可以簽署。有效期限等限制取決於所選的簽署方式，部分功能需要授權。並非每個 App 都能正常運作，從 Apple 商店下載的加密 App 無法執行。重要資料請先備份。安裝細節請見 <a href="https://alinkgram.com/zh-hant/space/#install">ALink Space 安裝說明</a>。通知實際送達的情況仍應在自己的裝置上逐一確認。</p>
+
+<p class="note">揭露聲明：我是開發者 Chao Zhang。本文的團體和應用程式都是假設示例。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
