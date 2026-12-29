@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sztum: sprawdzanie polskich form liczby mnogiej w aplikacji iOS za pomocą ALink Space</title>
+<meta name="description" content="Wyobraźmy sobie programistkę ze Sztumu, która tworzy aplikację iOS dla dorosłych członków klubu szachowego. Aplikacja pokazuje, ile partii rozegrano danego wieczoru i ile osób…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pl-sztum-szachy-ios-liczba-mnoga-jezyk-region-iphone-ipad-alink-space-1-1-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Sztum: sprawdzanie polskich form liczby mnogiej w aplikacji iOS za pomocą ALink Space</h1>
+<p class="note">Informacja: jestem deweloperem, Chao Zhang.</p>
+
+<p>Wyobraźmy sobie programistkę ze Sztumu, która tworzy aplikację iOS dla dorosłych członków klubu szachowego. Aplikacja pokazuje, ile partii rozegrano danego wieczoru i ile osób czeka na wolny stolik. W języku polskim trzeba napisać „1 partia”, „2 partie” i „5 partii”, a po angielsku wystarczą dwie formy. Programistka chce sprawdzić te napisy na iPhonie i iPadzie, korzystając z ALink Space w wersji 1.1.7.</p>
+
+<h2>Osobne ROM-y dla języków</h2>
+
+<p>ALink Space uruchamia aplikacje iOS w ROM-ach. Każdy ROM ma własny ekran początkowy, aplikacje i dane. Nie jest to maszyna wirtualna: aplikacje działają natywnie na urządzeniu, bez emulowania sprzętu. Każdy ROM może mieć własny język i region, nawet jeśli różnią się one od ustawień samego urządzenia.</p>
+
+<p>Programistka przygotowuje jeden ROM z językiem polskim i drugi z językiem angielskim. W obu instaluje ten sam własny plik IPA, wybrany w aplikacji Pliki. Ustawienia języka i regionu opisano w sekcji <a href="https://alinkgram.com/pl/space/#environment">środowiska ROM w ALink Space</a>.</p>
+
+<h2>Test na przykładowych partiach</h2>
+
+<p>W polskim ROM-ie dodaje kolejno przykładowe partie. Zapisuje, jaki tekst widzi przy zerze, jednej, dwóch, czterech, pięciu, dwunastu, dwudziestu dwóch i dwudziestu pięciu partiach. Osobno sprawdza licznik osób oczekujących. Dzięki temu może zauważyć, czy błąd dotyczy całego mechanizmu odmiany, czy tylko jednego ekranu.</p>
+
+<p>Następnie przechodzi do angielskiego ROM-u i dodaje inną liczbę partii. Ponieważ dane ROM-ów są oddzielne, może wrócić do polskiego zestawu i kontynuować od miejsca, w którym skończyła. Porównuje też długość napisów na przyciskach. Jeśli dłuższy polski tekst nie mieści się na ekranie, zapisuje nazwę ekranu i poprawia układ w swoim projekcie.</p>
+
+<p>Na iPadzie można otworzyć aplikację w oknie i zmienić jego rozmiar, aby zobaczyć, jak teksty zachowują się w węższej przestrzeni. Okna są funkcją dostępną na iPadOS.</p>
+
+<h2>Powtarzanie testu po poprawce</h2>
+
+<p>Przed dodaniem nietypowych danych programistka robi snapshot polskiego ROM-u. Po teście może do niego wrócić. Cały ROM da się również wyeksportować do pliku jako kopię zapasową lub w celu przeniesienia na inne urządzenie. Warto pamiętać, że wynik zależy od tego, czy własna aplikacja odczytuje ustawienia języka systemu, czy korzysta z własnego ustawienia w menu.</p>
+
+<h2>Instalacja i ograniczenia</h2>
+
+<p>ALink Space wymaga iPhone'a lub iPada z iOS 15 albo nowszym. Można go zainstalować przez TrollStore albo podpisać plik IPA własnym kontem deweloperskim i zainstalować aplikację w ten sposób. Obsługiwany jest też osobisty Apple ID. Czas ważności podpisu zależy od wybranej metody. Szczegóły znajdują się w sekcji <a href="https://alinkgram.com/pl/space/#install">instalacji ALink Space</a>.</p>
+
+<p>ALink Space nie dostarcza aplikacji. Należy instalować pakiety, do których ma się prawa. Zaszyfrowane aplikacje pobrane ze sklepu Apple nie uruchomią się, a część innych aplikacji może nie działać prawidłowo. Niektóre funkcje wymagają licencji przypisanej do urządzenia. Usunięcie ROM-u usuwa jego dane, dlatego przed porządkami warto wyeksportować potrzebne testy. Sam ALink Space wysyła na serwer dzienniki działania, które służą do diagnozowania problemów.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
