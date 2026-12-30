@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menguji fail import yang rosak dalam app Android sendiri dengan ALink Apps+</title>
+<meta name="description" content="Bayangkan anda membina app Android untuk mengumpulkan rekod kedai kopi lama di Ipoh. Pengguna boleh mengimport fail teks yang mengandungi nama kedai, jalan dan tahun kedai itu…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ms-ipoh-android-fail-import-rosak-adb-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Menguji fail import yang rosak dalam app Android sendiri dengan ALink Apps+</h1>
+<p>Bayangkan anda membina app Android untuk mengumpulkan rekod kedai kopi lama di Ipoh. Pengguna boleh mengimport fail teks yang mengandungi nama kedai, jalan dan tahun kedai itu dibuka. Fail yang lengkap mungkin dibuka dengan baik, tetapi apa yang berlaku jika fail itu kosong, terpotong di tengah jalan atau menggunakan susunan lajur yang salah? Dengan ALink Apps+ 1.4.7, anda boleh menghantar pelbagai fail ujian daripada komputer ke iPhone atau iPad dan memeriksa reaksi app tersebut.</p>
+
+<p class="note">Pendedahan: Saya ialah pembangun, Chao Zhang.</p>
+
+<h2>Menyediakan sambungan untuk ujian</h2>
+
+<p>ALink Apps+ memasang app Android daripada fail APK yang anda miliki. Versi 1.4.7 menambah penyahpepijatan wayarles terbina dalam melalui TCP adbd pada port 5555. Ciri ini dimatikan secara lalai. Aktifkannya hanya semasa membuat ujian dan gunakan rangkaian yang anda percayai. Ciri ini serasi dengan Google adb rasmi untuk shell, push, pull, pemasangan app dan pemajuan port TCP.</p>
+
+<p>Pasang APK app anda, kemudian sediakan beberapa fail rekaan: satu fail lengkap dengan tiga kedai, satu fail kosong, satu fail yang berhenti pada pertengahan baris dan satu fail dengan lajur yang tertukar. Gunakan arahan adb push untuk menyalin fail tersebut ke folder ujian yang boleh dibaca oleh app anda. Butiran ciri ini terdapat dalam <a href="https://alinkgram.com/ms/apps/plus/#changelog">log perubahan ALink Apps+</a>.</p>
+
+<h2>Memeriksa mesej ralat satu demi satu</h2>
+
+<p>Mulakan dengan fail lengkap supaya anda tahu rupa hasil yang betul. Seterusnya, import fail kosong dan lihat sama ada app memaparkan penjelasan atau sekadar senarai kosong. Untuk fail yang terpotong, periksa sama ada app menyimpan sebahagian rekod atau meminta pengguna membetulkan fail. Bagi fail dengan lajur tertukar, pastikan nama jalan tidak dipaparkan sebagai tahun tanpa sebarang amaran.</p>
+
+<p>Jika app anda menulis log hasil import ke folder yang boleh diakses, gunakan adb pull untuk mengambil log itu ke komputer. Bandingkan log dengan perkara yang terpapar pada skrin. Anda juga boleh menyalin mesej ralat melalui papan keratan yang dikongsi antara Android dan iOS, lalu menampalnya ke dalam nota pembetulan.</p>
+
+<p>Versi 1.4.7 turut menambahkan perakam ranap. Jika salah satu fail menyebabkan app berhenti, catat fail yang digunakan dan langkah sebelum ranap berlaku. Ulang ujian dengan fail yang sama selepas membetulkan app.</p>
+
+<h2>Pemasangan dan batas penggunaan</h2>
+
+<p>ALink Apps+ memerlukan iPhone atau iPad dengan iOS 15 atau lebih baharu, dan platform Android memerlukan lesen. Lihat <a href="https://alinkgram.com/ms/apps/plus/#install">cara pemasangan ALink Apps+</a>. Muat turun pakej IPA daripada laman web, kemudian bukanya dengan TrollStore melalui app Fail dan pasang. TrollStore hanya berfungsi pada versi iOS yang disokongnya.</p>
+
+<p>Jika peranti tidak menyokong TrollStore, tandatangani dan pasang IPA dengan akaun Apple Developer anda sendiri. Tambahkan UDID peranti ke senarai peranti dahulu dan aktifkan Extended Virtual Addressing serta Increased Memory Limit untuk App ID, kemudian buat profil peruntukan baharu. Tanpa kedua-dua keupayaan itu, app berjalan dalam mod keserasian yang lebih perlahan dan kurang memori. Pemasangan melalui tandatangan pembangun juga berjalan lebih perlahan berbanding TrollStore, dan tandatangannya perlu diperbaharui selepas setahun.</p>
+
+<p>Ujian ini tidak menjamin setiap app Android akan berfungsi sama seperti pada telefon Android. Gunakan data rekaan, dan matikan semula penyahpepijatan wayarles apabila selesai kerana ia membuka sambungan penyahpepijatan melalui rangkaian.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

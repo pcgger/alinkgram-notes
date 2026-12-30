@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wat doet je iOS-app als de klok teruggaat? Een onderhoudslogboek testen in ALink Space</title>
+<meta name="description" content="Stel dat je een iOS-app hebt gemaakt voor een roeivereniging in Delft. Leden noteren daarin wanneer een boot is schoongemaakt of wanneer een riem is vervangen. De app berekent…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-delft-ios-onderhoudslogboek-klok-terugzetten-alink-space-1-1-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Wat doet je iOS-app als de klok teruggaat? Een onderhoudslogboek testen in ALink Space</h1>
+<p>Stel dat je een iOS-app hebt gemaakt voor een roeivereniging in Delft. Leden noteren daarin wanneer een boot is schoongemaakt of wanneer een riem is vervangen. De app berekent vervolgens hoeveel dagen er sinds het laatste onderhoud zijn verstreken. Dat werkt vanzelfsprekend zolang de datum alleen vooruitloopt. Maar als de ingestelde datum vóór de datum van een opgeslagen registratie ligt, kan de berekening een negatief aantal dagen opleveren. Met ALink Space 1.1.8 kun je die situatie nabootsen zonder de klok van je iPhone of iPad te veranderen.</p>
+
+<p class="note">Vermelding: ik ben de ontwikkelaar, Chao Zhang.</p>
+
+<h2>Een aparte ROM met verzonnen onderhoudsgegevens</h2>
+
+<p>Maak in ALink Space een nieuwe ROM en noem deze bijvoorbeeld 'Roeiboten – kloktest'. Elke ROM heeft een eigen beginscherm, eigen apps en eigen gegevens. Installeer daarin je eigen app en voer enkele verzonnen registraties in, zoals een schoonmaakbeurt van boot A op 10 maart en een inspectie van boot B op 12 maart. Maak daarna een snapshot, zodat je naar deze begintoestand kunt terugkeren.</p>
+
+<p>ALink Space is geen virtuele machine. Er wordt geen hardware geëmuleerd: de apps draaien native op je iPhone of iPad. De datum en tijd die je voor een ROM instelt, gelden alleen voor de apps in die ROM. Je kunt ze samen met de tijdzone, taal en regio aanpassen via de <a href="https://alinkgram.com/nl/space/#environment">apparaatinstellingen van ALink Space</a>.</p>
+
+<h2>De datum in stappen verplaatsen</h2>
+
+<p>Zet de ROM eerst op 15 maart en open het logboek. Boot A zou nu vijf dagen en boot B drie dagen als verstreken tijd moeten tonen. Verplaats de datum vervolgens naar 11 maart. Voor boot A is er dan nog steeds een normaal resultaat, terwijl de inspectie van boot B in de toekomst ligt.</p>
+
+<p>Kijk in je app naar elk onderdeel dat deze berekening gebruikt: het overzicht van boten, de detailpagina en een eventuele herinnering aan onderhoud. Toont de app een begrijpelijke melding, verbergt de app het vreemde getal of verschijnt er letterlijk 'min één dag'? Probeer ook een nieuwe registratie op te slaan en controleer of de lijst daarna nog in de verwachte volgorde staat.</p>
+
+<p>Ga terug naar de snapshot om dezelfde tests met een aangepaste versie van je app te herhalen. Als je de resultaten en de bijbehorende gegevens wilt bewaren, exporteer je de hele ROM naar een bestand. Zo'n export is ook geschikt als reservekopie of om de ROM naar een ander apparaat te verplaatsen.</p>
+
+<h2>Installeren en beperkingen</h2>
+
+<p>ALink Space vereist iOS 15 of nieuwer. Sommige functies vereisen een licentie, die aan je apparaat is gekoppeld. Download de IPA via de <a href="https://alinkgram.com/nl/space/#download">downloadpagina van ALink Space</a>. Je kunt ALink Space met TrollStore installeren, of de IPA ondertekenen en sideloaden met je eigen ontwikkelaarscertificaat of persoonlijke Apple ID. De geldigheidsduur hangt af van de gekozen ondertekenmethode.</p>
+
+<p>ALink Space levert zelf geen apps. Je importeert een niet-versleuteld .ipa-pakket uit Bestanden of installeert het via een URL, en je moet het recht hebben om dat pakket te gebruiken. Versleutelde apps uit de App Store werken niet, en niet elke app functioneert correct. Deze test laat bovendien alleen zien hoe je eigen app reageert op de ingestelde datum; controleer tijdgevoelige functies ook onder normale gebruiksomstandigheden. Maak voor belangrijke gegevens een export, want gegevensverlies is niet uit te sluiten.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
