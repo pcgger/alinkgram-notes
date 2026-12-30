@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wenn das NAS im Vereinsheim nicht erreichbar ist: ALinkgram Schritt für Schritt prüfen</title>
+<meta name="description" content="Stell dir einen Astronomieverein für Erwachsene in Kassel vor. Nach Beobachtungsabenden schicken die Mitglieder ihre Aufnahmen und Notizen in eine Telegram-Gruppe. Ein Mitglied…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-kassel-astronomieverein-telegram-nas-lokales-netzwerk-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Wenn das NAS im Vereinsheim nicht erreichbar ist: ALinkgram Schritt für Schritt prüfen</h1>
+<p class="note">Offenlegung: Ich bin der Entwickler, Chao Zhang. ALinkgram ist ein inoffizieller Telegram-Client eines Drittanbieters und nicht mit Telegram verbunden. Das folgende Beispiel ist erfunden.</p>
+
+<p>Stell dir einen Astronomieverein für Erwachsene in Kassel vor. Nach Beobachtungsabenden schicken die Mitglieder ihre Aufnahmen und Notizen in eine Telegram-Gruppe. Ein Mitglied speichert ausgewählte Beiträge mit ALinkgram auf einem NAS im Vereinsheim. ALinkgram unterstützt dafür WebDAV und SMB und kann gespeicherte Inhalte nach Chat und Monat ablegen. An einem Abend lässt sich das NAS plötzlich nicht erreichen. Die Person möchte klären, woran es liegt, ohne gleich alle Einstellungen zu ändern.</p>
+
+<h2>Zuerst den eigenen Standort beachten</h2>
+
+<p>Die ersten Prüfpunkte stehen in den häufigen Fragen zu ALinkgram. Das Telefon und das NAS sollten sich im selben Netzwerk befinden, und ALinkgram muss auf das lokale Netzwerk zugreifen dürfen. Im Vereinsheim gibt es möglicherweise ein Gäste-WLAN und ein internes WLAN. Wenn das iPhone nach einem Neustart mit dem Gäste-WLAN verbunden ist, das NAS aber im internen Netz hängt, lohnt es sich, zuerst diese Verbindung zu vergleichen.</p>
+
+<p>Danach prüft das Mitglied auf dem iPhone oder iPad, ob der Zugriff auf das lokale Netzwerk für ALinkgram erlaubt ist. Es ist sinnvoll, nach jeder einzelnen Änderung erneut zu versuchen, eine einzelne Nachricht zu speichern. Werden mehrere Einstellungen gleichzeitig geändert, bleibt später unklar, welche davon geholfen hat.</p>
+
+<h2>Außerhalb des Vereinsheims</h2>
+
+<p>Beim Beobachtungsplatz außerhalb der Stadt befindet sich das Gerät nicht im Netzwerk des Vereinsheims. Für den Zugriff von unterwegs sieht ALinkgram das integrierte Tailscale vor. Dafür ist keine zusätzliche App nötig. Das integrierte Tailscale gehört zu ALinkgram Pro. Auch die Nutzung mehrerer NAS ist Teil von ALinkgram Pro. Solange sich das Gerät im selben Netzwerk wie das NAS befindet, reicht die lokale Verbindung.</p>
+
+<p>In unserem Beispiel ist die Person also zuerst im Gebäude und prüft das lokale Netzwerk. Erst wenn sie später draußen ist, prüft sie die Verbindung über Tailscale. So lassen sich zwei unterschiedliche Situationen auseinanderhalten.</p>
+
+<h2>Mit einer Testnachricht abschließen</h2>
+
+<p>Sobald die Verbindung wieder besteht, speichert das Mitglied eine einzelne Nachricht auf dem NAS und sieht dort nach, ob sie angekommen ist. Bilder oder persönliche Angaben anderer Mitglieder sollten dabei nicht ohne deren Zustimmung archiviert werden. Für einen solchen Test eignet sich eine eigene Nachricht ohne private Inhalte.</p>
+
+<p>Mit diesen Hinweisen lässt sich nicht jede Ursache finden. Auch das NAS selbst kann ausgeschaltet sein, oder der WebDAV- beziehungsweise SMB-Dienst läuft dort nicht. Wenn die genannten Schritte nicht helfen, kann das Mitglied deshalb zusätzlich prüfen, ob das NAS von einem anderen Gerät im selben Netz erreichbar ist. Bis dahin bleiben die ursprünglichen Nachrichten im Telegram-Chat, denn das Speichern auf dem NAS ist ein zusätzlicher Schritt.</p>
+
+<p>Weitere Erklärungen findest du in den <a href="https://alinkgram.com/de/#support">Hilfehinweisen zu ALinkgram</a> und bei den <a href="https://alinkgram.com/de/#features">NAS-Funktionen von ALinkgram</a>. Für iPhone und iPad gibt es <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">ALinkgram im App Store</a>. Fragen kannst du auch im <a href="https://t.me/ALinkgram_chat">ALinkgram-Chat auf Telegram</a> stellen.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
