@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probar el botón de borrar registros de una app de iOS sin perder los datos de referencia</title>
+<meta name="description" content="Imagina que desarrollaste una app de iOS para que un taller de costura de Puebla registre las reparaciones de sus máquinas. La app tiene un botón para borrar los trabajos…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/es-mx-puebla-ios-prueba-borrado-registros-instantaneas-alink-space-1-1-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Probar el botón de borrar registros de una app de iOS sin perder los datos de referencia</h1>
+<p class="note">Aviso: soy el desarrollador, Chao Zhang.</p>
+
+<p>Imagina que desarrollaste una app de iOS para que un taller de costura de Puebla registre las reparaciones de sus máquinas. La app tiene un botón para borrar los trabajos terminados del año anterior. Antes de entregársela a tus compañeros, quieres comprobar que ese botón elimina lo que debe y conserva los trabajos pendientes. ALink Space 1.1.8 permite preparar esta prueba en un iPhone o iPad.</p>
+
+<h2>Preparar datos fáciles de revisar</h2>
+
+<p>ALink Space organiza las apps en ROM. Cada ROM tiene su propia pantalla de inicio, sus apps y sus datos. No es una máquina virtual: las apps se ejecutan de forma nativa en el dispositivo.</p>
+
+<p>Crea una ROM llamada «Costura, referencia» e instala tu app. Agrega unos cuantos registros ficticios: una reparación terminada, otra pendiente y una tercera sin fecha. Así tendrás casos distintos y podrás revisar cada resultado a mano. Puedes leer cómo funcionan las <a href="https://alinkgram.com/es/space/#roms">ROM de ALink Space</a>.</p>
+
+<p>ALink Space no incluye apps. Instala un paquete .ipa sin cifrar que tengas derecho a usar, por ejemplo, uno que hayas compilado tú. Puedes importarlo desde Archivos o instalarlo desde una URL.</p>
+
+<h2>Ensayar la cancelación y la confirmación</h2>
+
+<p>Toma una instantánea de la ROM antes de tocar el botón de borrar. Luego abre la app, pulsa el botón y cancela la operación. Revisa que los tres registros sigan ahí. Después repite el proceso y confirma el borrado. Comprueba si desapareció la reparación terminada y si permanecieron las otras dos.</p>
+
+<p>También conviene cerrar y volver a abrir la app para ver si la lista conserva el mismo estado. Si encuentras un error, anota los pasos y el resultado que esperabas. Regresa a la instantánea para repetir la prueba con los datos iniciales.</p>
+
+<p>En otra ROM puedes instalar la misma app con otro conjunto de registros, o conservar una copia separada para mostrar el funcionamiento en el taller. Los datos de cada ROM se mantienen apartados. En un iPad, las apps de una ROM se abren en ventanas que puedes mover y redimensionar.</p>
+
+<h2>Instalar ALink Space</h2>
+
+<p>Necesitas un iPhone o iPad con iOS 15 o posterior. Descarga el paquete desde la <a href="https://alinkgram.com/es/space/#download">página de descarga de ALink Space</a>. Instálalo con TrollStore o firma el ipa con tu propia cuenta de desarrollador para cargarlo de forma lateral; también admite un Apple ID personal. Dentro de ALink Space, configura el método de firma para instalar tus apps.</p>
+
+<h2>Lo que esta prueba no cubre</h2>
+
+<p>No todas las apps funcionan correctamente, y las apps cifradas descargadas del App Store no se pueden ejecutar. La vigencia depende del método de firma. ALink Space requiere una licencia vinculada al dispositivo.</p>
+
+<p>Si tu app también borra información en un servidor, regresar a una instantánea local no debe tomarse como una restauración de ese servidor. Usa datos ficticios y un entorno de pruebas separado. Exporta la ROM si quieres guardar un respaldo, porque borrar una ROM elimina sus datos del dispositivo.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

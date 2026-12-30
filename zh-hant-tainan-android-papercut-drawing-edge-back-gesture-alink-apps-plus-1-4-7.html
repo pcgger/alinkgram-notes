@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>畫到螢幕邊緣就返回上一頁？用 ALink Apps+ 檢查自製 Android 剪紙繪圖 App</title>
+<meta name="description" content="台南一位開發者做了一款 Android 繪圖 App，讓成年人在螢幕上練習剪紙圖樣。使用者常從畫布左邊畫一條線到右邊，手指若從螢幕邊緣開始滑動，就可能觸發返回，離開正在編輯的畫面。這類問題光看設計稿不容易發現。以下是一個假設的測試流程，說明如何在 ALink Apps+ 1.4.7 裡檢查自己的 APK。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-tainan-android-papercut-drawing-edge-back-gesture-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>畫到螢幕邊緣就返回上一頁？用 ALink Apps+ 檢查自製 Android 剪紙繪圖 App</h1>
+<p class="note">披露：我是 ALink Apps+ 的開發者 Chao Zhang。</p>
+
+<p>台南一位開發者做了一款 Android 繪圖 App，讓成年人在螢幕上練習剪紙圖樣。使用者常從畫布左邊畫一條線到右邊，手指若從螢幕邊緣開始滑動，就可能觸發返回，離開正在編輯的畫面。這類問題光看設計稿不容易發現。以下是一個假設的測試流程，說明如何在 ALink Apps+ 1.4.7 裡檢查自己的 APK。</p>
+
+<h2>準備同一組測試筆畫</h2>
+
+<p>先安裝自己編譯、有權使用的 APK，建立一張測試圖。分別從畫面中央、靠近左邊緣和靠近右邊緣畫線，再記錄每次是留下了筆畫，還是返回了上一頁。ALink Apps+ 支援從左側或右側邊緣向內滑動返回，動畫會跟隨手指。底部則有返回、主畫面和多工三個 Android 按鍵，可以比較手勢和按鍵返回的結果是否一致。</p>
+
+<p>如果你的 App 在返回前會詢問是否儲存，這一步也可以順便檢查：畫了幾筆後返回，看看提示有沒有出現；選擇留下後，原本的筆畫是否還在。</p>
+
+<h2>比較全螢幕與一般顯示</h2>
+
+<p>從 1.4.4 起，可以針對個別 App 切換全螢幕。分別在開啟和關閉全螢幕的情況下，重做同一組筆畫，並留意工具列是否太靠近上下兩端。1.4.3 修正了部分 App 頂端列與 iOS 狀態列重疊的問題，1.4.5 則把 Face ID 款 iPhone 上的 Android 三鍵導覽列往上移，避開 iOS 底部橫條。新版也可在 iPad 上測試，畫面會配合較大的螢幕。</p>
+
+<p>測試時可以在 ALink 設定中開啟「顯示觸控點」，方便對照手指落下的位置。把每次發現問題的筆畫位置寫成簡短紀錄，再透過共用剪貼簿，把 Android 裡複製的文字貼到 iOS 的筆記中。相關變更列在 <a href="https://alinkgram.com/zh-hant/apps/plus/#changelog">ALink Apps+ 更新日誌</a>。</p>
+
+<h2>安裝方式與限制</h2>
+
+<p>需要 iOS 15 或更新版本的 iPhone 或 iPad，安裝檔約 553 MB。若裝置的 iOS 版本支援 TrollStore，可下載安裝檔，從「檔案」App 以 TrollStore 開啟並安裝。也可以用自己的 Apple 開發者帳號簽署 ipa 側載：先把裝置 UDID 加入帳號，並建議為 App ID 開啟 Extended Virtual Addressing 和 Increased Memory Limit，再重新產生描述檔。開發者簽署的執行速度比 TrollStore 慢，簽署有效期為一年。安裝步驟見 <a href="https://alinkgram.com/zh-hant/apps/plus/#install">ALink Apps+ 安裝說明</a>。</p>
+
+<p>Android 平台需要在 App 內取得或啟用授權，授權綁定該裝置。觸控筆壓力、不同品牌 Android 手機上的手勢表現，仍應回到實際的 Android 裝置上確認；這裡的測試可以幫你先找出明顯的介面衝突，不能取代其他裝置的測試。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

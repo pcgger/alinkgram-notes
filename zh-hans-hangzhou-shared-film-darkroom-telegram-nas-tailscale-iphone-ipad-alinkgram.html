@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>胶片暗房共用群里的冲扫视频，怎样存到自己的 NAS 上</title>
+<meta name="description" content="杭州几位喜欢胶片摄影的成年人共用一间暗房。每次冲洗结束，有人会把显影过程拍成视频，也有人把胶片扫描件和冲印记录发到 Telegram 群里。过了几个月，想找某次冲洗时的温度记录，往往要在大量消息里来回翻。假设你负责管理这个群，可以试试 ALinkgram，在 iPhone 和 iPad 上把这些资料整理到自己的 NAS。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hans-hangzhou-shared-film-darkroom-telegram-nas-tailscale-iphone-ipad-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>胶片暗房共用群里的冲扫视频，怎样存到自己的 NAS 上</h1>
+<p class="note">披露：我是 ALinkgram 的开发者 Chao Zhang。</p>
+
+<p>杭州几位喜欢胶片摄影的成年人共用一间暗房。每次冲洗结束，有人会把显影过程拍成视频，也有人把胶片扫描件和冲印记录发到 Telegram 群里。过了几个月，想找某次冲洗时的温度记录，往往要在大量消息里来回翻。假设你负责管理这个群，可以试试 ALinkgram，在 iPhone 和 iPad 上把这些资料整理到自己的 NAS。</p>
+
+<h2>先保存一段有代表性的内容</h2>
+
+<p>ALinkgram 支持通过 WebDAV 或 SMB 连接 NAS，也接受自签名证书。暗房里的 NAS 如果是自己配置的证书，也可以接入。连接之前，确认手机和 NAS 处于同一网络，并允许 ALinkgram 访问本地网络。</p>
+
+<p>建议先挑一条消息保存，到 NAS 上检查文件，再处理更多内容。你可以把 NAS 设为默认存储，文件会按聊天和月份归档。对于暗房来说，按月份查看比较方便：冬天暗房温度低，夏天温度高，同一卷胶片在不同季节的冲洗记录可以分开对照。</p>
+
+<h2>自动收集暗房群的新内容</h2>
+
+<p>可以为指定聊天开启自动保存，让新的照片、视频和文件存入 NAS。建议选暗房专用群，不必把私人聊天也加进去。群成员分享带有他人肖像的照片前，仍然需要征得本人同意；自动保存不会替你判断哪些内容适合长期保留。</p>
+
+<p>已经积累的旧文件，可以按类型和日期批量下载。比如先处理去年冬天的视频，再处理扫描图片，分组进行时更容易核对。</p>
+
+<h2>离开暗房后查看</h2>
+
+<p>如果你在回家的路上想回看一段操作视频，保存在 NAS 上的视频可以直接串流播放。ALinkgram Pro 提供内置 Tailscale，外出时无须另外安装 App 就能连接家里的 NAS。多台 NAS 也属于 Pro 功能。有关这些功能，见 <a href="https://alinkgram.com/zh/#features">ALinkgram 功能介绍</a>。</p>
+
+<p>不过，串流播放仍取决于 NAS 是否开机以及当时的网络状况。如果连不上，可以依次检查本地网络权限、Wi-Fi 和 Tailscale 设置，具体步骤见 <a href="https://alinkgram.com/zh/#support">支持与常见问题</a>。NAS 本身也需要另行备份，尤其是成员不愿意丢失的底片扫描件。</p>
+
+<h2>一次小范围试用</h2>
+
+<p>可以先选一个拍摄项目，连续保存几周，再看看按月份整理的目录是否符合大家的查找习惯。冲洗记录中如果包含私人地址或其他个人信息，保存前也可以请发布者删去。</p>
+
+<p><a href="https://apps.apple.com/us/app/alinkgram/id6834787235">在 App Store 获取 ALinkgram</a>，或到 <a href="https://t.me/ALinkgram_chat">ALinkgram 交流群</a> 说说你怎样整理自己的文件。</p>
+
+<p>ALinkgram 是适用于 iPhone 和 iPad 的非官方第三方 Telegram 客户端，与 Telegram 无关联。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
