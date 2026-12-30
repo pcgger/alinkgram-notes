@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olinda: testando um serviço local do próprio app Android no iPhone com encaminhamento de portas</title>
+<meta name="description" content="Imagine que uma equipe de desenvolvedores em Olinda esteja criando um app Android para registrar as peças de um atelier de bonecos. Para depurar o app, ela adicionou um pequeno…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pt-br-olinda-android-servidor-local-adb-encaminhamento-portas-iphone-ipad-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Olinda: testando um serviço local do próprio app Android no iPhone com encaminhamento de portas</h1>
+<p>Imagine que uma equipe de desenvolvedores em Olinda esteja criando um app Android para registrar as peças de um atelier de bonecos. Para depurar o app, ela adicionou um pequeno servidor TCP que só existe nas versões de teste e responde com o estado interno do registro. A equipe quer consultar esse servidor a partir do computador enquanto o app roda no iPhone ou no iPad. Este roteiro usa um recurso descrito nas notas da versão 1.4.7 do ALink Apps+.</p>
+
+<h2>O que a versão 1.4.7 oferece</h2>
+
+<p>A <a href="https://alinkgram.com/pt-br/apps/plus/#changelog">lista de mudanças</a> informa que a versão 1.4.7 adicionou depuração sem fio integrada, com um adbd TCP em espaço de usuário na porta 5555. O recurso vem desativado por padrão. Ele é compatível com o adb oficial do Google para shell, envio e recebimento de arquivos, instalação, encaminhamento de portas TCP e adb root ou unroot instantâneo.</p>
+
+<p>Outros usos comuns do adb são instalar o APK e copiar arquivos de exemplo. Aqui, o foco é apenas o encaminhamento de portas: fazer com que uma conexão feita no computador chegue à porta em que o servidor de teste do seu app escuta dentro do Android.</p>
+
+<h2>Instalação antes do teste</h2>
+
+<p>O ALink Apps+ 1.4.7 requer iPhone ou iPad com iOS 15 ou posterior, e o pacote tem cerca de 553 MB. Veja as <a href="https://alinkgram.com/pt-br/apps/plus/#install">instruções de instalação</a>. Com o TrollStore, disponível somente em versões do iOS compatíveis, baixe o pacote e abra-o pelo app Arquivos. A outra opção é assinar o IPA com sua própria conta de desenvolvedor Apple e fazer o sideload. Nesse caso, adicione antes o UDID do dispositivo à conta. Para evitar o modo de compatibilidade, que é mais lento e oferece menos memória, ative Extended Virtual Addressing e Increased Memory Limit no App ID e gere um novo perfil de provisionamento.</p>
+
+<h2>Um roteiro de verificação</h2>
+
+<ul>
+<li>Instale uma versão de teste do app e abra a tela que inicia o servidor local.</li>
+<li>Ative a depuração sem fio apenas durante a sessão e conecte o computador em uma rede em que você confia.</li>
+<li>Crie um encaminhamento usando o adb, por exemplo com adb forward, ligando uma porta local do computador à porta do seu app.</li>
+<li>Envie uma solicitação simples do computador e compare a resposta com o que aparece na tela do dispositivo.</li>
+<li>Feche o app pela tela de Recentes e repita a solicitação para observar como o sistema e o seu código se comportam quando o servidor não está mais ativo.</li>
+</ul>
+
+<p>O encaminhamento depende do seu app e do ambiente. Se a conexão falhar, confira se o servidor realmente abriu a porta esperada e se escuta no endereço correto. Não é necessário ativar o root do contêiner para organizar este teste; deixe-o desativado, como vem por padrão, caso seu app não precise dele.</p>
+
+<h2>Ao terminar</h2>
+
+<p>Remova o encaminhamento no computador e desative a depuração sem fio. Use dados fictícios nos registros, já que o servidor de depuração não deve expor informações de participantes do atelier. A plataforma Android exige uma licença vinculada ao dispositivo, ativada dentro do app. Se algo diferente acontecer, anote a versão do ALink Apps+ e informe que você usa essa edição ao pedir suporte.</p>
+
+<p class="note">Divulgação: sou o desenvolvedor, Chao Zhang.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

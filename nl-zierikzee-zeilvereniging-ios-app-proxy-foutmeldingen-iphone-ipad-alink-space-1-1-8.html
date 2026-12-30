@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zierikzee: testen hoe je eigen iOS-app reageert op een netwerkproxy met ALink Space</title>
+<meta name="description" content="Stel dat je een iOS-app ontwikkelt voor een volwassen zeilvereniging in Zierikzee. De app haalt mededelingen over aanlegplaatsen op van een eigen server. Sommige leden…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-zierikzee-zeilvereniging-ios-app-proxy-foutmeldingen-iphone-ipad-alink-space-1-1-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Zierikzee: testen hoe je eigen iOS-app reageert op een netwerkproxy met ALink Space</h1>
+<p>Stel dat je een iOS-app ontwikkelt voor een volwassen zeilvereniging in Zierikzee. De app haalt mededelingen over aanlegplaatsen op van een eigen server. Sommige leden gebruiken het netwerk van de jachthaven, en je wilt zien wat de app doet wanneer het verkeer via een proxy loopt of wanneer die proxy niet bereikbaar is. Met ALink Space kun je per ROM een netwerkproxy instellen en deze situaties afzonderlijk voorbereiden.</p>
+
+<h2>Twee ROM's met dezelfde app</h2>
+
+<p><a href="https://alinkgram.com/nl/space/">ALink Space</a> voert iOS-apps uit in ROM's. Elke ROM heeft een eigen beginscherm, eigen apps en eigen gegevens. Het is geen virtuele machine: de apps draaien native op je iPhone of iPad. Installeer dezelfde testversie van je app in twee ROM's. Laat de eerste zonder proxy en gebruik die als vergelijking. Stel in de tweede ROM een HTTP- of SOCKS5-proxy in die je zelf beheert.</p>
+
+<p>De <a href="https://alinkgram.com/nl/space/#environment">apparaatinstellingen van een ROM</a> gelden alleen voor de apps in die ROM. De instellingen van je apparaat zelf veranderen niet. Geef de ROM's duidelijke namen, bijvoorbeeld 'Direct' en 'Proxy haven', zodat je tijdens het testen weet welke omgeving je gebruikt.</p>
+
+<h2>Een eenvoudige testreeks</h2>
+
+<p>Begin met een paar voorbeeldmededelingen en maak een snapshot van beide ROM's. Laad daarna de lijst in de ROM zonder proxy en vervolgens in de ROM met proxy. Controleer in het logboek van je eigen proxyserver of de verzoeken daar aankomen. Zo weet je of het gedrag van je app overeenkomt met wat je verwacht.</p>
+
+<p>Stop vervolgens je testproxy en probeer de lijst opnieuw te laden. Kijk of je app een begrijpelijke foutmelding toont, of eerder geladen mededelingen zichtbaar blijven en of de gebruiker het opnieuw kan proberen. Herhaal de test met een actie waarbij de app gegevens naar de server stuurt, zoals het aanmelden voor een ligplaats. Controleer op de server of die aanmelding dubbel is opgeslagen als de app het verzoek opnieuw verstuurt.</p>
+
+<p>Als je dezelfde beginsituatie nodig hebt, ga je terug naar de snapshot. Houd er rekening mee dat een snapshot alleen de ROM betreft: gegevens die al naar je server zijn gestuurd, blijven daar staan. Ruim testgegevens op de server dus afzonderlijk op.</p>
+
+<h2>Installeren</h2>
+
+<p>Dit artikel gaat over versie 1.1.8 voor iPhone en iPad met iOS 15 of nieuwer. Installeer ALink Space met TrollStore, of onderteken de IPA met je eigen ontwikkelaarsaccount en installeer hem via sideloading. Ondertekenen met een persoonlijke Apple ID is eveneens mogelijk. ALink Space levert zelf geen apps. Importeer je onversleutelde pakketten via Bestanden of installeer ze via een URL, en gebruik alleen pakketten waarvoor je gebruiksrechten hebt.</p>
+
+<h2>Beperkingen</h2>
+
+<p>Niet elke app werkt goed, en versleutelde apps die uit de App Store zijn gedownload kunnen niet worden uitgevoerd. De geldigheid hangt af van de gekozen ondertekenmethode. ALink Space vereist een licentie die aan je apparaat is gekoppeld. Een proxytest bootst bovendien niet elke netwerksituatie na, zoals zwak bereik op het water; test je app daarom ook onder de omstandigheden waarin leden hem gebruiken.</p>
+
+<p class="note">Vermelding: ik ben de ontwikkelaar, Chao Zhang.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
