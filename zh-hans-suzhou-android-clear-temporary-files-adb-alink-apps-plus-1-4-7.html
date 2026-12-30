@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>点了“清理临时文件”，哪些记录还会留下？用 ALink Apps+ 检查自研安卓应用</title>
+<meta name="description" content="苏州一位开发者给成年街坊做了一款安卓应用，用来登记社区花园的工具借用情况。应用会生成缩略图等临时文件，也保存借出和归还记录。他加了一个“清理临时文件”按钮，但按下之后，界面上看起来很干净，并不代表底层文件处理得正确。临时文件可能还在，用户想保留的记录反而可能被删掉。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hans-suzhou-android-clear-temporary-files-adb-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>点了“清理临时文件”，哪些记录还会留下？用 ALink Apps+ 检查自研安卓应用</h1>
+<p>苏州一位开发者给成年街坊做了一款安卓应用，用来登记社区花园的工具借用情况。应用会生成缩略图等临时文件，也保存借出和归还记录。他加了一个“清理临时文件”按钮，但按下之后，界面上看起来很干净，并不代表底层文件处理得正确。临时文件可能还在，用户想保留的记录反而可能被删掉。</p>
+
+<p class="note">披露：我是开发者 Chao Zhang。以下是一个演示用的假想场景。</p>
+
+<h2>先分清要删的和要留的</h2>
+
+<p>可以在 <a href="https://alinkgram.com/zh/apps/plus/#changelog">ALink Apps+ 的功能与更新说明</a> 中查看 1.4.7 的变化。这个版本加入了内置的用户态无线调试 TCP adbd，端口为 5555，默认关闭，兼容 Google 官方 adb，支持 shell、push、pull 和 install。</p>
+
+<p>测试前，先把需要核对的文件范围写下来：应用会读取哪些目录，哪些是可以重新生成的临时文件，哪些是需要保留的记录。然后只用虚构的借用人和虚构的工具建立数据。建议让自己的测试版应用把示例文件写在一个专用目录里，这样清理范围容易核对，也不会碰到其他应用的数据。</p>
+
+<h2>清理前后各取一次文件</h2>
+
+<p>启用无线调试，在自己信任的网络中用电脑上的官方 adb 连接，并用 adb install 安装自己的测试 APK。如果应用能从共享目录导入示例文件，可以用 push 把几份示例放进去；如果不能，就在应用里手动创建。</p>
+
+<p>接着，让应用生成临时文件，并保存几条借用记录。通过 adb shell 查看专用目录，再用 pull 把能读取的文件复制到电脑，作为清理前的样本。回到应用点击清理按钮，先看界面提示，再重复检查同一个目录。应当删除的临时文件是否消失？借用记录是否仍能打开？在应用里看不到的隐藏残留，也要对照清理前的文件列表来判断。</p>
+
+<p>还可以再点一次清理按钮，观察应用在没有临时文件时如何提示。每次只改变一个条件，例如只放临时文件、只保存记录，或者两类文件都放，记录下对应结果。</p>
+
+<h2>安装方式和限制</h2>
+
+<p>ALink Apps+ 1.4.7 需要 iOS 15 或更高版本的 iPhone 或 iPad，安装包约 553 MB。具体步骤见 <a href="https://alinkgram.com/zh/apps/plus/#install">ALink Apps+ 安装说明</a>。支持 TrollStore 的设备，可以从“文件”App 用 TrollStore 打开安装包。否则，先把自己的设备 UDID 加入开发者帐号，再用自己的 Apple 开发者帐号签名 ipa 侧载；开发者帐号需要付费会员，签名有效期为一年，运行速度低于 TrollStore。建议为 App ID 开启 Extended Virtual Addressing 和 Increased Memory Limit。</p>
+
+<p>安卓平台需要在应用内领取或用激活码激活授权，授权仅限本机。部分文件目录可能因权限而无法通过 adb 读取，这时应让测试版应用自行导出文件。测试结束后关闭无线调试，并且只使用虚构数据做清理测试。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
