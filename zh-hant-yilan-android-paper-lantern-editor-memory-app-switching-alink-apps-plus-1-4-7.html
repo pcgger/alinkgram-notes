@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宜蘭：在 iPhone 或 iPad 上檢查自製 Android 紙燈編輯程式切換後的圖片狀態</title>
+<meta name="description" content="&gt; 聲明：我是開發者 Chao Zhang。以下的工作坊和應用程式都是假設情境。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-yilan-android-paper-lantern-editor-memory-app-switching-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>宜蘭：在 iPhone 或 iPad 上檢查自製 Android 紙燈編輯程式切換後的圖片狀態</h1>
+<p class="note">聲明：我是開發者 Chao Zhang。以下的工作坊和應用程式都是假設情境。</p>
+
+<p>假設你在宜蘭經營一間成人手工紙燈工作室，並且寫了一個 Android 應用程式，讓學員把剪紙的掃描圖放大、對照花紋並寫下筆記。這類程式會在記憶體中保留不少圖片。你想知道，學員暫時切到別的程式，再回來之後，畫面和尚未完成的編輯是否正常。這篇用 ALink Apps+ 1.4.7 示範一次檢查。</p>
+
+<h2>安裝方式</h2>
+
+<p>ALink Apps+ 需要 iOS 15 或更新版本的 iPhone 或 iPad。若裝置的系統支援 TrollStore，從官網下載安裝檔，在「檔案」App 裡用 TrollStore 開啟並安裝。不能使用 TrollStore 的話，可以用自己的 Apple 開發者帳號簽署同一個安裝檔後側載。先把裝置的 UDID 加入開發者帳號，並建議為 App ID 開啟 Extended Virtual Addressing 和 Increased Memory Limit，再建立新的描述檔。完成後，安裝你自己製作的 APK。安裝細節見 <a href="https://alinkgram.com/zh-hant/apps/plus/#install">ALink Apps+ 安裝說明</a>。</p>
+
+<h2>準備一輪固定的操作</h2>
+
+<p>先在程式中放進幾張你自己畫的掃描圖，檔名分別標上「正面」「側面」「底部」。開啟其中一張，放大到花紋邊緣，在筆記欄輸入一句測試文字，但先不要儲存。記錄此刻的畫面狀態，之後每一輪都從相同的操作開始。</p>
+
+<p>1.4.7 加入了冷頁 LZ4 記憶體壓縮，目的是降低記憶體佔用，同一版本也修正了冷頁 PROT_NONE 存取異常。這不代表每個程式在切換時都會保留相同的狀態，所以仍要用自己的程式實際確認。更多改動列在 <a href="https://alinkgram.com/zh-hant/apps/plus/#changelog">ALink Apps+ 更新紀錄</a>。</p>
+
+<h2>切換、關閉，再分別記錄</h2>
+
+<p>按下底部的主畫面鍵，開啟另一個 Android 程式，例如內建相簿，看幾張圖片。接著從多工畫面回到紙燈程式，檢查圖片是否完整、放大位置有沒有改變，以及筆記文字是否還在。再把另一張圖片也打開，重複這個過程。</p>
+
+<p>然後換一種情況：把筆記儲存，從多工畫面單獨關閉紙燈程式，再重新開啟。這次檢查的是你自己的程式有沒有把資料寫入儲存空間，和單純切換背景不同。請把兩種結果分開記錄，免得把程式本身沒有儲存的問題，誤判成切換時發生的問題。</p>
+
+<p>如果發現異常，可以用剪貼簿把筆記中的測試文字複製到 iOS 的備忘錄，連同裝置型號、安裝方式和操作順序一起記下。1.4.7 也新增了當機飛行記錄器，遇到當機時可把發生的操作一併回報。</p>
+
+<h2>限制</h2>
+
+<p>TrollStore 只能用在它支援的 iOS 版本。用開發者帳號簽署時，程式執行速度比 TrollStore 慢，簽章有效期為一年；個人 Apple ID 的簽章則只有七天。Android 平台需要在 App 內取得或啟用授權，授權綁定該裝置。這次測試只反映你手上的裝置和測試圖片，重要作品仍應另外備份。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
