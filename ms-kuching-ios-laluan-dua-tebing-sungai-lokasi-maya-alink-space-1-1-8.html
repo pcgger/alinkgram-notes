@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuching: menguji app iOS yang mencadangkan laluan berbeza di kedua-dua tebing sungai</title>
+<meta name="description" content="&gt; Pendedahan: Saya ialah pembangun, Chao Zhang. Situasi di bawah adalah andaian.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ms-kuching-ios-laluan-dua-tebing-sungai-lokasi-maya-alink-space-1-1-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Kuching: menguji app iOS yang mencadangkan laluan berbeza di kedua-dua tebing sungai</h1>
+<p class="note">Pendedahan: Saya ialah pembangun, Chao Zhang. Situasi di bawah adalah andaian.</p>
+
+<p>Bayangkan anda membangunkan app iOS untuk kelab berjalan kaki dewasa di Kuching. App ini mencadangkan laluan berjalan kaki berdasarkan lokasi pengguna. Jika seseorang berada di tebing utara Sungai Sarawak, app memaparkan laluan utara; di tebing selatan, app memaparkan laluan selatan. Anda mahu melihat apa yang berlaku apabila titik lokasi berada berhampiran sempadan yang anda tetapkan sendiri dalam app.</p>
+
+<h2>Menyediakan dua persekitaran</h2>
+
+<p><a href="https://alinkgram.com/ms/space/#download">ALink Space 1.1.8</a> memerlukan iPhone atau iPad dengan iOS 15 atau lebih baharu. Muat turun pakej dan pasangnya dengan TrollStore, atau tandatangani fail IPA menggunakan akaun pembangun anda sendiri lalu pasang melalui sideload. ALink Space memerlukan lesen yang terikat pada peranti.</p>
+
+<p>Cipta dua ROM dan namakan ROM pertama «Tebing utara» serta ROM kedua «Tebing selatan». ALink Space tidak menyediakan sebarang app. Anda memasang pakej tidak disulitkan yang anda berhak gunakan. Import fail .ipa app anda daripada Fail ke dalam kedua-dua ROM. Selepas cara menandatangani disediakan, app akan ditandatangani di dalam ALink Space.</p>
+
+<h2>Memilih lokasi ujian</h2>
+
+<p>Dalam <a href="https://alinkgram.com/ms/space/#environment">tetapan persekitaran ROM</a>, pilih satu titik pada peta di tebing utara. Tetapkan titik di tebing selatan untuk ROM kedua. App dalam setiap ROM akan menganggap titik tersebut sebagai lokasi semasa. Tetapan ini hanya terpakai pada ROM berkenaan dan tidak mengubah tetapan peranti anda.</p>
+
+<p>Buka app dan catat laluan yang dicadangkan dalam setiap ROM. Simpan satu laluan kegemaran dalam ROM utara, kemudian buka ROM selatan untuk memastikan senarai kegemarannya masih kosong. Setiap ROM mempunyai data sendiri, walaupun app yang sama dipasang dalam kedua-duanya.</p>
+
+<p>Seterusnya, ambil syot kilat ROM utara. Alihkan lokasi mayanya ke beberapa titik yang hampir dengan sempadan dalam kod anda, satu demi satu. Bagi setiap titik, tulis koordinat dan laluan yang dipaparkan. Jika anda mahu keputusan yang konsisten, tutup dan buka semula app selepas menukar lokasi; app mungkin hanya membaca lokasi ketika dibuka, bergantung pada cara anda menulisnya.</p>
+
+<p>Uji juga satu titik yang jauh daripada kedua-dua kawasan, contohnya di tempat lain di Sarawak. App sepatutnya memaparkan mesej yang jelas jika tiada laluan berdekatan. Selepas selesai, kembali kepada syot kilat untuk mengulangi ujian daripada keadaan asal.</p>
+
+<h2>Batasan</h2>
+
+<p>ALink Space bukan mesin maya. App berjalan secara natif pada iPhone atau iPad anda, tanpa perkakasan yang ditiru. Lokasi maya ialah titik yang dipilih pada peta, jadi ujian ini tidak menggambarkan ketepatan GPS sebenar, bangunan yang menghalang isyarat atau pergerakan seseorang semasa berjalan. Buat percubaan di lapangan sebelum menggunakan laluan tersebut.</p>
+
+<p>Tidak semua app berfungsi dengan baik. App tersulit yang dimuat turun daripada App Store tidak boleh dijalankan. Tempoh sah dan had lain bergantung pada cara anda menandatangani app. Gunakan data contoh sahaja, kerana log pelaksanaan ALink Space yang dihantar untuk menyelesaikan masalah boleh mengandungi nama fail yang dipilih dan output penyahpepijatan app.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

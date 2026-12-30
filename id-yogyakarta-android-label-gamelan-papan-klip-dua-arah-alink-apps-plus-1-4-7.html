@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yogyakarta: memeriksa perpindahan teks khusus antara catatan iOS dan aplikasi Android pembuat label</title>
+<meta name="description" content="&gt; Pengungkapan: saya pengembangnya, Chao Zhang. Contoh di bawah ini bersifat hipotetis.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/id-yogyakarta-android-label-gamelan-papan-klip-dua-arah-alink-apps-plus-1-4-7.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Yogyakarta: memeriksa perpindahan teks khusus antara catatan iOS dan aplikasi Android pembuat label</h1>
+<p class="note">Pengungkapan: saya pengembangnya, Chao Zhang. Contoh di bawah ini bersifat hipotetis.</p>
+
+<p>Bayangkan Anda membuat aplikasi Android untuk mencetak label kotak koleksi gamelan di Yogyakarta. Pengguna sering menyiapkan daftar nama instrumen di aplikasi catatan iOS, lalu menyalinnya ke aplikasi Anda. Nama tersebut bisa memuat tanda hubung, angka, tanda kutip, atau beberapa baris. Anda ingin mengetahui apakah isian di aplikasi Android membaca teks itu dengan benar. Berikut cara mencoba <a href="https://alinkgram.com/id/apps/plus/#features">ALink Apps+ 1.4.7</a> dengan data contoh.</p>
+
+<h2>Menyiapkan aplikasi</h2>
+
+<p>ALink Apps+ memerlukan iPhone atau iPad dengan iOS 15 atau lebih baru. Jika perangkat mendukung TrollStore, unduh paketnya, buka dari aplikasi File dengan TrollStore, lalu instal. Cara lain, tandatangani IPA dengan akun Apple Developer Anda sendiri dan pasang secara sideload. Tambahkan UDID perangkat ke daftar perangkat akun tersebut terlebih dahulu. Aktifkan Extended Virtual Addressing dan Increased Memory Limit untuk App ID, kemudian buat provisioning profile baru.</p>
+
+<p>Setelah itu, instal APK aplikasi label buatan Anda. Platform Android memerlukan lisensi yang diambil atau diaktifkan di dalam aplikasi, dan lisensi tersebut terikat pada perangkat.</p>
+
+<h2>Mencoba dua arah papan klip</h2>
+
+<p>Papan klip bersama memungkinkan Anda menyalin teks di iOS dan menempelkannya di aplikasi Android, atau sebaliknya. Tulis beberapa baris contoh di iOS, misalnya "Gender — kotak 02", "Saron (latihan)", dan satu baris yang sengaja diakhiri spasi.</p>
+
+<ul>
+<li>Salin baris pertama, tempel ke kolom nama instrumen, lalu periksa setiap karakter sebelum menyimpan.</li>
+<li>Salin beberapa baris sekaligus. Jika aplikasi Anda hanya menerima satu baris, lihat apakah baris tambahan ditolak dengan pesan yang jelas atau dipotong tanpa pemberitahuan.</li>
+<li>Buat ringkasan di aplikasi Android, salin ringkasan itu, lalu tempel ke catatan iOS. Bandingkan hasilnya dengan isi yang tersimpan.</li>
+<li>Ulangi percobaan pada kolom wajib dengan menempelkan teks kosong atau hanya spasi, jika kolom tersebut memungkinkan.</li>
+</ul>
+
+<p>Jika satu kasus gagal, catat teks masukan, hasil yang diharapkan, dan cara pemasangan ALink Apps+. Perbedaan kecil seperti spasi di akhir baris mudah terlewat ketika hanya melihat tampilan label.</p>
+
+<p>Tombol Kembali, Beranda, dan Terbaru di bagian bawah dapat dipakai untuk berpindah saat pengujian. Untuk mencoba layar yang lebih besar, buka aplikasi di iPad; tampilannya menyesuaikan ukuran layar. Putar perangkat bila aplikasi Anda mendukung mode lanskap, lalu periksa lagi posisi kolom dan tombol tempel.</p>
+
+<h2>Batasan pengujian</h2>
+
+<p>Pemasangan melalui TrollStore hanya mungkin pada versi iOS yang didukungnya. Dengan akun developer, aplikasi berjalan lebih lambat karena kode tidak diterjemahkan ke kode asli perangkat. Tanda tangan developer berlaku selama satu tahun, sedangkan tanda tangan Apple ID pribadi berlaku tujuh hari. Tanpa kedua kapabilitas di atas, aplikasi Android berjalan dalam mode kompatibilitas dengan memori lebih sedikit.</p>
+
+<p>Gunakan hanya data karangan selama percobaan. Papan klip bersama memudahkan pemindahan teks, jadi jangan menyalin catatan pribadi anggota kelompok. Tes ini memeriksa cara aplikasi Anda sendiri menangani teks; hasil di satu perangkat tidak menjamin perilaku yang sama pada perangkat Android lain. Rincian setiap cara pemasangan ada di <a href="https://alinkgram.com/id/apps/plus/#install">bagian instalasi ALink Apps+</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
