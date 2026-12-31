@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprovar el servidor intermediari d’una app iOS per registrar observacions de meteors amb ALink Space</title>
+<meta name="description" content="Imaginem una desenvolupadora de Tortosa que ha creat una app per a iOS destinada a una associació d’astrònoms adults. Durant les nits d’observació, l’app consulta un servidor…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ca-tortosa-ios-meteors-prova-proxy-rom-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Comprovar el servidor intermediari d’una app iOS per registrar observacions de meteors amb ALink Space</h1>
+<p>Imaginem una desenvolupadora de Tortosa que ha creat una app per a iOS destinada a una associació d’astrònoms adults. Durant les nits d’observació, l’app consulta un servidor propi per descarregar la llista de meteors registrats. Alguns observatoris connecten els dispositius a través d’un servidor intermediari, i ella vol saber què mostra l’app quan aquest servidor funciona i què passa quan no respon. El que segueix és un escenari hipotètic de prova amb una app pròpia.</p>
+
+<h2>Instal·lar ALink Space</h2>
+
+<p>ALink Space 1.1.9 funciona en iPhone i iPad amb iOS 15 o posterior. Es pot obtenir el mateix paquet des de la <a href="https://alinkgram.com/ca/space/#download">pàgina de baixada d’ALink Space</a> i instal·lar-lo amb TrollStore, si el dispositiu ho permet. L’altra opció és signar l’IPA amb el propi compte de desenvolupador i instal·lar-lo lateralment; també s’admet un Apple ID personal. La durada de la signatura depèn del mètode escollit.</p>
+
+<p>ALink Space no inclou cap app. Després de configurar la signatura, cal crear dues ROM i importar en cadascuna l’IPA sense xifrar de l’app d’observació des de Fitxers. També es pot instal·lar des d’una URL. Només s’hi han de posar paquets que es tinguin dret a utilitzar.</p>
+
+<h2>Preparar dues configuracions comparables</h2>
+
+<p>Cada ROM té la seva pantalla d’inici, les seves apps i les seves dades. La primera es pot anomenar «Connexió directa» i la segona «Observatori». En aquesta demostració, totes dues fan servir el mateix idioma i un compte de prova diferent, perquè les sessions no es barregin.</p>
+
+<p>A la <a href="https://alinkgram.com/ca/space/#environment">configuració de l’entorn de cada ROM</a> es pot definir un servidor intermediari HTTP o SOCKS5. La desenvolupadora introdueix a la segona ROM les dades d’un proxy de prova que ella mateixa administra. Aquests ajustos només afecten les apps d’aquella ROM i no canvien els ajustos de l’iPhone o l’iPad.</p>
+
+<p>Abans de començar, fa una instantània de cada ROM amb l’app instal·lada i la sessió iniciada. Després obre la llista d’observacions a la primera ROM i anota si es carrega. A la segona, repeteix l’operació i comprova al registre del seu servidor de prova si ha rebut les peticions.</p>
+
+<h2>Simular una interrupció controlada</h2>
+
+<p>Tot seguit, atura el seu propi proxy i torna a demanar la llista des de la ROM «Observatori». El que interessa és observar el comportament de l’app: mostra un missatge comprensible, ofereix tornar-ho a provar o deixa la pantalla carregant? Mentrestant, pot repetir la consulta a l’altra ROM per distingir una fallada general del servidor d’observacions d’una fallada del proxy.</p>
+
+<p>Si les proves deixen dades incoherents, pot tornar a la instantània anterior. Abans d’instal·lar una versió corregida, també pot exportar tota la ROM a un fitxer com a còpia de seguretat.</p>
+
+<h2>Límits de la prova</h2>
+
+<p>ALink Space no és una màquina virtual: les apps s’executen de manera nativa al dispositiu. No totes les apps funcionen correctament, i les apps xifrades baixades de l’App Store no s’hi poden executar. Algunes funcions necessiten una llicència vinculada al dispositiu. Aquesta prova tampoc no reprodueix totes les condicions d’una xarxa real, de manera que convé repetir-la a l’observatori amb permís de qui gestiona la connexió. ALink Space envia automàticament registres de funcionament per diagnosticar problemes, que poden incloure noms de fitxers escollits; per això és preferible fer servir dades de prova.</p>
+
+<p class="note">Declaració: soc el desenvolupador, Chao Zhang.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
