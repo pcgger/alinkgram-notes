@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>古い納屋の修繕記録を自宅と作業場のNASに分ける：ALinkgramでの保存の工夫</title>
+<meta name="description" content="富山で、大人の仲間たちと古い納屋を少しずつ直している場面を考えてみましょう。メンバーはTelegramに傷んだ梁の写真、材料の寸法を書いたファイル、作業の動画を送っています。半年ほど経つと、どの時期にどんな修理をしたのか、会話をさかのぼって探すのが大変になります。以下は架空の例を使った使い方の紹介です。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ja-toyama-koya-shuuzen-fukusuu-nas-tailscale-telegram-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>古い納屋の修繕記録を自宅と作業場のNASに分ける：ALinkgramでの保存の工夫</h1>
+<p>富山で、大人の仲間たちと古い納屋を少しずつ直している場面を考えてみましょう。メンバーはTelegramに傷んだ梁の写真、材料の寸法を書いたファイル、作業の動画を送っています。半年ほど経つと、どの時期にどんな修理をしたのか、会話をさかのぼって探すのが大変になります。以下は架空の例を使った使い方の紹介です。</p>
+
+<h2>保存の範囲を先に決める</h2>
+
+<p>ALinkgramは、WebDAVまたはSMBでNASに接続でき、自己署名証明書にも対応しています。最初にメンバーへ、保存する資料の種類と保存先を伝えておきます。写真に近所の家や通行人が写っていることがあるため、保存するかどうかは事前に話し合っておくと安心です。</p>
+
+<p>選んだチャットに新しく届く写真、動画、ファイルは、自動でNASに保存できます。修繕用のグループは自動保存の対象にし、個人的な雑談のチャットは対象にしない、という分け方ができます。過去の資料のうち必要なものは、メッセージ単位またはチャット全体を選んで手動で保存します。</p>
+
+<h2>二つのNASを使い分ける</h2>
+
+<p>この例では、自宅のNASと作業場のNASを用意したとします。複数のNASを利用する機能はALinkgram Proに含まれます。たとえば、作業場のNASには打ち合わせで見返す写真を、自宅のNASには長期的に保管したい資料を、それぞれの保存操作で分けて保存します。NASを二つ登録しても、両者の間で自動的に複製されるとは限らないため、大切なファイルは保存後に実際に開いて確認してください。</p>
+
+<p>NASをデフォルトの保存先にすると、チャットごと、月ごとに整理されます。冬の屋根の補修と春の床の張り替えを分けて見返すときに役立ちます。写真が送られた月と実際に作業した月が異なることもあるので、写真と一緒に作業日や場所を書いておくと、後で探しやすくなります。</p>
+
+<h2>納屋の現場で確認する</h2>
+
+<p>納屋では自宅のWi-Fiが使えないとします。ALinkgram Proの内蔵Tailscaleを使えば、別のアプリを追加せずに外出先から自宅のNASへ接続できます。保存した動画はNASから直接ストリーミング再生できるため、以前の柱の状態を現場で見比べられます。</p>
+
+<p>自宅でNASにつながらないときは、端末とNASが同じネットワークにあるか、ALinkgramにローカルネットワークへのアクセスが許可されているかを確認します。</p>
+
+<p>ALinkgramはiPhoneとiPadで使えます。<a href="https://alinkgram.com/ja/#features">保存機能などの詳しい説明</a>と<a href="https://alinkgram.com/ja/#support">NAS接続に関するサポート</a>も参照してください。アプリは<a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App StoreのALinkgram</a>から入手でき、質問は<a href="https://t.me/ALinkgram_chat">ALinkgramのチャット</a>へどうぞ。</p>
+
+<p class="note">開示：私は開発者のChao Zhangです。ALinkgramは非公式のサードパーティ製Telegramクライアントであり、Telegramとは関係ありません。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

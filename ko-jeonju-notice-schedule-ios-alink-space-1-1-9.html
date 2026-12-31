@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALink Space로 iOS 앱의 공지 게시 기간과 종료 화면 확인하기</title>
+<meta name="description" content="전주에 있는 성인 도예 모임을 위해 직접 iOS 안내 앱을 만들었다고 가정해 보겠습니다. 이 앱은 전시를 앞두고 정해진 시각부터 공지를 보여 주고, 참여 신청이 끝나면 다른 안내를 표시합니다. 실제 시간을 기다리지 않고 각 상태를 확인하려면 ALink Space에서 ROM마다 날짜와 시간을 다르게 설정할 수…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ko-jeonju-notice-schedule-ios-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>ALink Space로 iOS 앱의 공지 게시 기간과 종료 화면 확인하기</h1>
+<p>전주에 있는 성인 도예 모임을 위해 직접 iOS 안내 앱을 만들었다고 가정해 보겠습니다. 이 앱은 전시를 앞두고 정해진 시각부터 공지를 보여 주고, 참여 신청이 끝나면 다른 안내를 표시합니다. 실제 시간을 기다리지 않고 각 상태를 확인하려면 ALink Space에서 ROM마다 날짜와 시간을 다르게 설정할 수 있습니다. 아래는 테스트를 위한 가상의 예시입니다.</p>
+
+<h2>설치 방법</h2>
+
+<p>ALink Space 1.1.9는 iOS 15 이상이 설치된 iPhone과 iPad에서 사용할 수 있습니다. 공식 웹사이트에서 설치 패키지를 받은 뒤 TrollStore로 설치하거나, 자신의 개발자 계정으로 IPA에 서명해 사이드로드할 수 있습니다. TrollStore는 해당 도구를 지원하는 기기에서만 쓸 수 있으며, 서명 방식에 따라 유효 기간과 제한이 달라집니다. 일부 기능에는 기기에 연결된 라이선스가 필요합니다. 자세한 내용은 <a href="https://alinkgram.com/ko/space/#download">ALink Space 다운로드 안내</a>를 참고하세요.</p>
+
+<p>ALink Space는 앱을 제공하지 않습니다. 직접 만든 암호화되지 않은 IPA처럼 사용할 권리가 있는 패키지를 파일 앱에서 가져오거나 URL로 설치합니다. ALink Space는 가상 머신이 아니며, 앱은 iPhone 또는 iPad에서 네이티브로 실행됩니다.</p>
+
+<h2>세 가지 시점 준비하기</h2>
+
+<p>예시로 공지는 3월 10일 오전 9시에 시작해 3월 12일 오후 6시에 끝난다고 정해 보겠습니다. ROM을 세 개 만들고 각각 '시작 전', '게시 중', '종료 후'라고 이름을 붙입니다. 시간대를 모두 같게 맞춘 다음, 첫 번째는 3월 10일 오전 8시 59분, 두 번째는 3월 10일 오전 9시, 세 번째는 3월 12일 오후 6시로 설정합니다.</p>
+
+<p>각 ROM에 같은 앱을 설치하면 ROM마다 데이터가 따로 보관됩니다. 시작 전 ROM에서 공지가 보이지 않는지, 게시 중 ROM에서 신청 안내가 나타나는지, 종료 후 ROM에서 종료 문구가 표시되는지 확인합니다. 특히 시작 시각과 종료 시각을 포함하도록 개발했는지, 앱의 조건문과 실제 화면이 일치하는지 살펴볼 수 있습니다.</p>
+
+<h2>사용자가 공지를 닫은 경우</h2>
+
+<p>게시 중 ROM에서 공지를 닫고 앱을 다시 열어 봅니다. 공지를 닫았다는 기록이 남아 있어야 하는지, 다시 표시되어야 하는지 자신의 설계에 맞게 확인하세요. 그 전에 스냅샷을 만들어 두면 처음 상태로 돌아가 같은 과정을 반복할 수 있습니다. 다른 ROM의 공지 상태가 바뀌지 않았는지도 함께 확인합니다.</p>
+
+<p>ROM의 설정은 해당 ROM 안의 앱에 적용되며 기기 자체의 설정은 바뀌지 않습니다. <a href="https://alinkgram.com/ko/space/#environment">ROM별 환경 설정</a>에서 지원하는 항목을 볼 수 있습니다.</p>
+
+<h2>결과를 비교하는 방법</h2>
+
+<p>각 화면에서 공지의 표시 여부와 버튼 문구를 표로 적어 두면 수정 전후의 차이를 비교하기 쉽습니다. 종료 직전인 3월 12일 오후 5시 59분도 추가로 확인하면 종료 시각을 너무 이르게 처리하는 오류를 찾는 데 도움이 됩니다. 공지가 보이지 않는 경우에는 앱에 저장된 테스트 데이터와 ROM의 날짜 설정을 함께 살펴보세요.</p>
+
+<h2>확인 시 주의할 점</h2>
+
+<p>서버 시간을 기준으로 공지를 표시하는 앱이라면 ROM의 날짜를 바꾸는 것만으로는 서버의 시간이 바뀌지 않습니다. 이 예시는 기기 시간을 사용하는 로컬 공지 기능에 맞춰 작성했습니다. 모든 앱이 정상적으로 작동하는 것은 아니며, App Store에서 받은 암호화된 앱은 실행할 수 없습니다. 테스트 데이터는 중요한 실제 자료와 분리하고, 보관할 ROM은 내보내기 기능으로 백업하세요.</p>
+
+<p class="note">공개: 저는 개발자 Chao Zhang입니다.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
