@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zmiana szerokości okna na iPadzie: test własnej aplikacji z planami szachowych turniejów w ALink Space</title>
+<meta name="description" content="Informacja: jestem twórcą aplikacji, Chao Zhang.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pl-torun-turnieje-szachowe-rozmiar-okna-ipad-ios-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Zmiana szerokości okna na iPadzie: test własnej aplikacji z planami szachowych turniejów w ALink Space</h1>
+<p>Informacja: jestem twórcą aplikacji, Chao Zhang.</p>
+
+<p>Wyobraźmy sobie, że tworzysz w Toruniu aplikację na iOS dla dorosłych organizatorów turniejów szachowych. W szerokim widoku po lewej stronie znajduje się lista par, a po prawej szczegóły wybranego stołu. Gdy okno staje się węższe, aplikacja powinna przejść do jednego widoku i zachować zaznaczenie. Sprawdzenie takiego zachowania nie wymaga czekania na fizyczne obrócenie urządzenia. Poniższy przykład pokazuje, jak zaplanować ten test w ALink Space 1.1.9.</p>
+
+<h2>Przygotowanie osobnego ROM-u</h2>
+
+<p>ALink Space uruchamia aplikacje iOS w ROM-ach. Każdy ROM ma własny ekran początkowy, aplikacje i dane. To nie jest maszyna wirtualna: aplikacje działają natywnie na iPhonie lub iPadzie. Utwórz ROM o nazwie „Test układu” i zainstaluj w nim własne niezaszyfrowane IPA z aplikacji Pliki. Możesz też podać adres pakietu, aby ALink Space pobrał i zainstalował go z URL.</p>
+
+<p>Dodaj kilka fikcyjnych turniejów, w tym jeden z długą nazwą, na przykład „Spotkanie zimowe sekcji szachowej przy bibliotece miejskiej”. Otwórz szczegóły wybranej pary. Przed rozpoczęciem serii prób zrób migawkę ROM-u, aby móc wrócić do tych samych danych.</p>
+
+<h2>Co obserwować podczas zmiany okna</h2>
+
+<p>Na iPadzie aplikacje w ROM-ie otwierają się w oknach. Okna można przesuwać, zmieniać ich rozmiar, minimalizować i powiększać, a aplikacja przerysowuje się wraz ze zmianą okna. Te funkcje są dostępne w iPadOS. Opis znajdziesz w sekcji <a href="https://alinkgram.com/pl/space/#ipad">ALink Space na iPadzie</a>.</p>
+
+<p>Zacznij od powiększonego okna i zapisz, które panele są widoczne. Następnie zwężaj je stopniowo. Przy przejściu z dwóch kolumn do jednej sprawdź, czy wybrana para nadal jest ta sama, czy przycisk powrotu prowadzi do listy i czy długi tytuł nie zasłania przycisków. Jeśli użytkownik zaczął wpisywać notatkę do partii, zobacz, czy tekst pozostał po zmianie rozmiaru.</p>
+
+<p>Potem zminimalizuj okno, otwórz Pliki tego ROM-u i wróć do aplikacji przez Dock. W Docku znajdują się przypięte aplikacje, ostatnio używane aplikacje i Biblioteka aplikacji. Ten etap pomaga wychwycić problemy, które pojawiają się po chwilowym ukryciu widoku. Na koniec rozszerz okno i porównaj ekran ze stanem początkowym. Ręczna regulacja rozmiaru nie daje automatycznie raportu testowego, więc wyniki i zrzuty ekranu zapisuj samodzielnie.</p>
+
+<h2>Instalacja i ograniczenia</h2>
+
+<p>ALink Space działa na iPhonie i iPadzie z iOS 15 lub nowszym; okna wymagają iPadOS. ALink Space można zainstalować przez TrollStore albo podpisać IPA własnym kontem deweloperskim i wgrać metodą sideloadingu. Możliwe jest też użycie osobistego Apple ID. Czas ważności instalacji zależy od sposobu podpisywania. Po skonfigurowaniu podpisywania możesz instalować swoje aplikacje wewnątrz ALink Space.</p>
+
+<p>ALink Space nie dostarcza żadnych aplikacji. Używasz pakietów, do których masz prawo. Nie każda aplikacja działa prawidłowo, a zaszyfrowane aplikacje pobrane z App Store nie uruchomią się. Niektóre funkcje wymagają licencji przypisanej do urządzenia. Szczegóły instalacji opisuje <a href="https://alinkgram.com/pl/space/#download">strona pobierania ALink Space</a>. Przed usunięciem testowego ROM-u wyeksportuj go, jeśli chcesz zachować dane, ponieważ usunięcie ROM-u usuwa jego dane z urządzenia.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
