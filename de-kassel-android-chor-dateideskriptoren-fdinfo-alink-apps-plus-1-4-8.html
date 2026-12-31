@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offen gebliebene Dateien finden: eine eigene Android-App mit ALink Apps+ auf dem iPad prüfen</title>
+<meta name="description" content="Angenommen, du schreibst für einen Erwachsenenchor in Kassel eine Android-App, in der Sängerinnen und Sänger ihre Sprachaufnahmen speichern. Nach vielen Vorschauen öffnet die…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-kassel-android-chor-dateideskriptoren-fdinfo-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Offen gebliebene Dateien finden: eine eigene Android-App mit ALink Apps+ auf dem iPad prüfen</h1>
+<p>Angenommen, du schreibst für einen Erwachsenenchor in Kassel eine Android-App, in der Sängerinnen und Sänger ihre Sprachaufnahmen speichern. Nach vielen Vorschauen öffnet die App keine neuen Dateien mehr. Ein möglicher Grund: Beim Wechsel von einer Aufnahme zur nächsten wird die vorherige Datei nicht geschlossen. Mit ALink Apps+ kannst du deine eigene APK auf dem iPhone oder iPad installieren und einen solchen Fehler untersuchen. Das folgende Beispiel ist ein gedachter Testablauf.</p>
+
+<h2>ALink Apps+ installieren</h2>
+
+<p>Laut offizieller Seite ist ALink Apps+ 1.4.8 für iOS 15 oder neuer verfügbar; das Paket ist etwa 554 MB groß. Läuft TrollStore auf deiner iOS-Version, lädst du das Paket herunter, öffnest es in der Dateien-App mit TrollStore und installierst es. Alternativ signierst du die IPA mit deinem eigenen Apple-Entwicklerkonto und installierst sie selbst. Dafür muss das Gerät vorher mit seiner UDID in deiner Geräteliste stehen.</p>
+
+<p>Für die Entwickler-Signatur solltest du bei deiner App ID „Extended Virtual Addressing“ und „Increased Memory Limit“ aktivieren und danach ein neues Provisioning-Profil erstellen. Ohne diese Fähigkeiten läuft Android in einem langsameren Kompatibilitätsmodus mit weniger Arbeitsspeicher. Auch mit beiden Fähigkeiten läuft die selbst signierte Version langsamer als mit TrollStore, und die Signatur gilt ein Jahr. Die Installation mit einer persönlichen Apple ID ist ebenfalls möglich. In diesem Fall läuft Android im Kompatibilitätsmodus, und die Signatur muss nach sieben Tagen erneuert werden. Für Android ist außerdem eine an das Gerät gebundene Lizenz erforderlich. Die Schritte stehen in der <a href="https://alinkgram.com/de/apps/plus/#install">Installationsanleitung für ALink Apps+</a>.</p>
+
+<h2>Einen kleinen Diagnoseschritt einbauen</h2>
+
+<p>Version 1.4.8 ergänzt die Auflösung relativer Pfade für /proc, /sys und /dev sowie /proc/fdinfo, sched und numa_maps. Du kannst daher in einem Test-Build deiner App vorsehen, dass sie beim Öffnen der Diagnose selbst nachsieht, wie viele Einträge unter /proc/self/fd liegen. Lass dir zusätzlich für einige dieser Dateideskriptoren die Angaben aus /proc/self/fdinfo anzeigen, etwa die aktuelle Position in der Datei.</p>
+
+<p>Öffne dann nacheinander einige Testaufnahmen. Notiere die Anzahl nach jedem Schließen der Vorschau. Steigt sie stetig an und sinkt nicht wieder, deutet das auf Dateien hin, die deine App offen lässt. Schaue anschließend in deinem Code nach, ob die Datei nach jedem Lesevorgang geschlossen wird, auch wenn der Vorgang abgebrochen wurde. Baue eine korrigierte APK, installiere sie und wiederhole denselben Ablauf.</p>
+
+<h2>Eingebautes Linux-Terminal nutzen</h2>
+
+<p>ALink Apps+ enthält auch ein Linux-Terminal. Dort kannst du mit ls /proc/self/fd die offenen Dateien der aktuellen Shell betrachten und so die Darstellung kennenlernen. Diese Ausgabe gehört allerdings zur Shell selbst und nicht automatisch zu deiner Android-App. Deshalb bleibt die Diagnose innerhalb der eigenen App für den eigentlichen Vergleich maßgeblich.</p>
+
+<p>Deine Testergebnisse kannst du über die gemeinsame Zwischenablage aus der Android-App kopieren und in einer iPad-Notiz einfügen. Prüfe den Text vorher, falls er Dateinamen oder andere persönliche Angaben enthält. Ein einzelner Test auf einem iPad ersetzt keine Prüfung auf verschiedenen Android-Geräten, und andere Android-Apps können sich anders verhalten. Die Änderungen der aktuellen Version findest du im <a href="https://alinkgram.com/de/apps/plus/#changelog">Änderungsprotokoll von ALink Apps+</a>.</p>
+
+<p class="note">Offenlegung: Ich bin der Entwickler, Chao Zhang.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
