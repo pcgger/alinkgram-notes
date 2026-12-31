@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eine iOS-App für Orgelpfeifen vorführen: Demo auf dem iPad mit ALink Space vorbereiten</title>
+<meta name="description" content="Angenommen, eine Person in Görlitz hat für eine Gruppe erwachsener Orgelinteressierter eine iOS-App entwickelt. Darin lassen sich Orgelpfeifen mit Tonhöhe, Material und Zustand…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-goerlitz-ios-orgelpfeifen-vorfuehrung-rom-ipad-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Eine iOS-App für Orgelpfeifen vorführen: Demo auf dem iPad mit ALink Space vorbereiten</h1>
+<p>Angenommen, eine Person in Görlitz hat für eine Gruppe erwachsener Orgelinteressierter eine iOS-App entwickelt. Darin lassen sich Orgelpfeifen mit Tonhöhe, Material und Zustand erfassen. Bei einem Treffen möchte sie die App auf einem iPad zeigen, ohne dass ihre persönlichen Testdaten oder andere Apps auf dem Home-Bildschirm erscheinen. Das folgende Beispiel ist fiktiv und beschreibt einen möglichen Ablauf.</p>
+
+<p>Offenlegung: Ich bin der Entwickler, Chao Zhang.</p>
+
+<h2>ALink Space installieren</h2>
+
+<p>ALink Space 1.1.9 benötigt ein iPhone oder iPad mit iOS 15 oder neuer. Du kannst das Paket unverändert mit TrollStore installieren oder die IPA mit deinem eigenen Entwicklerzertifikat beziehungsweise einer persönlichen Apple ID signieren und anschließend per Sideloading installieren. Wie lange die Installation gültig bleibt, hängt von der Signiermethode ab. Das Paket findest du im <a href="https://alinkgram.com/de/space/#download">Downloadbereich von ALink Space</a>.</p>
+
+<h2>Ein ROM nur für die Vorführung anlegen</h2>
+
+<p>In ALink Space kannst du mehrere ROMs erstellen. Jedes ROM hat einen eigenen Home-Bildschirm, eigene Apps und eigene Daten. Erstelle ein ROM mit dem Namen „Orgel – Vorführung“ und, falls gewünscht, ein zweites für deine laufende Entwicklungsarbeit. ALink Space liefert selbst keine Apps mit. Importiere deine unverschlüsselte IPA aus der Dateien-App in beide ROMs. Du brauchst das Recht, die Pakete zu verwenden.</p>
+
+<p>ALink Space ist keine virtuelle Maschine: Die Apps laufen nativ auf deinem iPhone oder iPad. Installierst du dieselbe App in beiden ROMs, behält jede Kopie ihre eigenen Daten. Im Vorführungs-ROM trägst du deshalb nur einige Beispieldatensätze ein, etwa eine hölzerne Gedacktpfeife und eine Metallpfeife.</p>
+
+<h2>Einstellungen und Home-Bildschirm festlegen</h2>
+
+<p>Für jedes ROM lassen sich Gerätemodell, Sprache und Region, Zeitzone sowie Datum und Uhrzeit festlegen. Außerdem gibt es einen virtuellen Standort und einen HTTP- oder SOCKS5-Proxy. Diese Werte gelten nur für die Apps im jeweiligen ROM; die Einstellungen des Geräts selbst ändern sich nicht. Für die Vorführung wählst du beispielsweise Deutsch und ein bestimmtes Gerätemodell und siehst nach, wie die App ihre Eingabefelder darstellt. Weitere Hinweise stehen bei den <a href="https://alinkgram.com/de/space/#environment">Geräteeinstellungen in ALink Space</a>.</p>
+
+<p>Auf dem iPad kannst du Symbole gedrückt halten und verschieben. Beim Bearbeiten des Home-Bildschirms lässt sich jeder Schritt widerrufen und wiederholen. Platziere die Orgel-App gut sichtbar und lass daneben etwas Platz. Wenn du zusätzlich eine eigene Notiz-App zeigen möchtest, kannst du beide auf dem iPad in Fenstern öffnen und die Fenster verschieben oder in der Größe ändern.</p>
+
+<h2>Vor der Vorführung einen Schnappschuss sichern</h2>
+
+<p>Sobald die Beispieldaten stimmen, erstelle einen Schnappschuss des ROMs. Während des Treffens kannst du einige Einträge ändern oder als restauriert markieren. Danach kehrst du zum Schnappschuss zurück, um für die nächste Vorführung wieder mit denselben Daten zu beginnen. Zusätzlich kannst du das ganze ROM als Datei exportieren, um es zu sichern oder auf ein anderes Gerät zu übertragen.</p>
+
+<p>Einige Funktionen benötigen eine Lizenz. Nicht jede App funktioniert einwandfrei, und verschlüsselte Apps aus dem App Store laufen in ALink Space nicht. Probiere deshalb den Ablauf vor dem Treffen einmal vollständig auf dem Gerät aus, das du verwenden möchtest. Sichere außerdem wichtige Daten, bevor du ein ROM löschst, denn dabei werden dessen Daten auf dem Gerät entfernt.</p>
+
+<p class="note">Offenlegung: Ich bin der Entwickler, Chao Zhang.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
