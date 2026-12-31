@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przewodnik po drukarni na iPhonie: sprawdzanie własnej aplikacji Android w ALink Apps+</title>
+<meta name="description" content="Załóżmy, że twórca aplikacji z Kwidzyna przygotował dla dorosłych uczestników warsztatów drukarskich aplikację na Androida. Pokazuje ona schemat prasy, opisuje kolejne etapy…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pl-kwidzyn-android-drukarnia-przelaczanie-webview-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Przewodnik po drukarni na iPhonie: sprawdzanie własnej aplikacji Android w ALink Apps+</h1>
+<p>Załóżmy, że twórca aplikacji z Kwidzyna przygotował dla dorosłych uczestników warsztatów drukarskich aplikację na Androida. Pokazuje ona schemat prasy, opisuje kolejne etapy składu i otwiera wbudowaną stronę internetową z formularzem zapisu. Twórca ma iPada i chce pokazać uczestnikom wersję testową oraz sprawdzić, jak aplikacja zachowuje się podczas przechodzenia między ekranami. Ma do tego własny plik APK.</p>
+
+<h2>Przygotowanie demonstracji</h2>
+
+<p>ALink Apps+ 1.4.8 uruchamia na iPhonie lub iPadzie aplikacje na Androida z plików APK użytkownika i ma wbudowany terminal Linux. Po zainstalowaniu ALink Apps+ twórca dodaje swój plik APK i otwiera aplikację drukarni. Na iPadzie sprawdza, czy schemat dopasowuje się do większego ekranu. Może włączyć pełny ekran dla tej aplikacji i używać przycisków Wstecz, Ekran główny oraz Ostatnie.</p>
+
+<p>W wersji 1.4.8 usunięto nieaktualne klatki poprzedniej aplikacji, pozostające znaczniki z ikoną na środku ekranu oraz czarne klatki przy uruchamianiu podczas przełączania aplikacji. Dodano też opcję ograniczenia przejść, która uwzględnia ustawienie ograniczenia ruchu w iOS. Dlatego twórca może przechodzić między swoim przewodnikiem a drugą własną aplikacją, na przykład katalogiem krojów pisma, i obserwować, czy na ekranie od razu pojawia się właściwa treść.</p>
+
+<h2>Formularz i dolna część ekranu</h2>
+
+<p>Ta sama wersja poprawia odstęp dolnej strefy bezpiecznej przy ukrytym pasku nawigacji oraz obsługę dotknięć w dolnej części WebView. Twórca otwiera formularz zapisu, przewija go do końca i sprawdza pola wyboru oraz przycisk potwierdzenia, używając przykładowych danych. Następnie powtarza tę czynność z widocznym i ukrytym paskiem nawigacji. To pozwala wychwycić elementy, które jego własny projekt umieszcza zbyt blisko krawędzi.</p>
+
+<p>W widoku ostatnich aplikacji każda karta ma teraz przycisk zamykania z symbolem ×. Twórca zamyka katalog, pozostawia otwarty przewodnik i wraca do demonstracji. Przykładowy opis wydruku może skopiować w iOS i wkleić do aplikacji na Androida dzięki wspólnemu schowkowi. Wbudowany terminal Linux przydaje się natomiast do sprawdzenia tekstowych plików testowych poleceniami, z których korzysta na co dzień. Funkcje opisano bardziej szczegółowo na <a href="https://alinkgram.com/pl/apps/plus/#features">stronie ALink Apps+</a>.</p>
+
+<h2>Instalacja i ograniczenia</h2>
+
+<p>Potrzebny jest iPhone lub iPad z iOS 15 lub nowszym. Bieżący pakiet ma około 554 MB. Przed warsztatami warto zapoznać się z <a href="https://alinkgram.com/pl/apps/plus/#install">instrukcją instalacji ALink Apps+</a>.</p>
+
+<ul>
+<li>TrollStore: pobierz pakiet z oficjalnej strony, otwórz go z aplikacji Pliki za pomocą TrollStore i zainstaluj. Ten sposób działa tylko w wersjach iOS obsługiwanych przez TrollStore. Nie wymaga podpisywania, instalacja nie wygasa, a kod jest tłumaczony na kod urządzenia.</li>
+<li>Konto Apple Developer: najpierw dodaj urządzenie do listy urządzeń na koncie (UDID), potem podpisz i zainstaluj pakiet. Podpis jest ważny przez rok. Bez tłumaczenia na kod urządzenia aplikacje działają wolniej niż przy instalacji przez TrollStore. Dla App ID włącz Extended Virtual Addressing i Increased Memory Limit, a następnie utwórz nowy profil aprowizacji.</li>
+<li>Osobisty Apple ID: można podpisać pakiet i zainstalować go narzędziem do sideloadingu. Aplikacje działają wtedy w wolniejszym trybie zgodności, mają mniej pamięci, a duże aplikacje mogą być mniej stabilne. Podpis wygasa po 7 dniach i wymaga odnawiania.</li>
+</ul>
+
+<p>Bez wymienionych dwóch uprawnień podpis developerski również uruchamia aplikacje w trybie zgodności. Platforma Android wymaga licencji aktywowanej w aplikacji; licencja jest przypisana do danego urządzenia. Używaj plików APK, do których masz prawa, i przed spotkaniem sprawdź całą demonstrację na urządzeniu, które będzie używane.</p>
+
+<p class="note">Piszę jako twórca ALink Apps+. Opisane warsztaty są przykładowym scenariuszem.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

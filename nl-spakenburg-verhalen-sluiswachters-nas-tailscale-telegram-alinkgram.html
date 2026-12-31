@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verhalen van gepensioneerde sluiswachters bewaren op een NAS met ALinkgram</title>
+<meta name="description" content="Stel je een kleine groep vrijwilligers voor in Spakenburg. Ze nemen gesprekken op met gepensioneerde sluiswachters, filmen hoe een oude sluisdeur met de hand wordt bediend en…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-spakenburg-verhalen-sluiswachters-nas-tailscale-telegram-alinkgram.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Verhalen van gepensioneerde sluiswachters bewaren op een NAS met ALinkgram</h1>
+<p>Stel je een kleine groep vrijwilligers voor in Spakenburg. Ze nemen gesprekken op met gepensioneerde sluiswachters, filmen hoe een oude sluisdeur met de hand wordt bediend en verzamelen foto's van vroegere waterstanden. Een groot deel van dat materiaal komt binnen via Telegram: de ene deelnemer stuurt een video, een ander deelt een ingescande tekening. Aan het einde van het jaar wil de coördinator alles op één plek hebben, zonder afhankelijk te zijn van de opslag op haar iPhone.</p>
+
+<h2>Een eigen archief per gesprek</h2>
+
+<p>In ALinkgram kan ze een NAS koppelen via WebDAV of SMB. Ook een zelfondertekend certificaat wordt geaccepteerd. Ze begint thuis, waar haar telefoon en de NAS op hetzelfde netwerk zitten. Eerst slaat ze één bericht op en controleert ze of het bestand op de NAS staat. Daarna stelt ze de NAS in als standaardopslag, zodat opgeslagen materiaal per chat en per maand wordt geordend.</p>
+
+<p>Die indeling helpt bij terugzoeken. Het gesprek met een sluiswachter blijft apart van de groep waarin vrijwilligers afspreken wie de camera meeneemt. Voor de groep die nieuwe interviews deelt, kan ze automatisch opslaan inschakelen: nieuwe foto's, video's en bestanden uit gekozen chats gaan dan naar de NAS. Persoonlijke gesprekken laat ze daar bewust buiten. Voordat ze begint, vertelt ze de deelnemers welk materiaal wordt gearchiveerd.</p>
+
+<h2>Oudere opnamen ophalen</h2>
+
+<p>Voor materiaal van eerdere seizoenen gebruikt ze bulkdownload, waarmee bestanden op type en datum kunnen worden gedownload. Zo haalt ze bijvoorbeeld eerst de video's van het voorjaar op en daarna de foto's. Wil ze ook de geschreven toelichting bewaren, dan exporteert ze de chat als webpagina, inclusief foto's, video's en bestanden, naar de NAS of naar een andere bestemming die ze zelf kiest.</p>
+
+<h2>Luisteren tijdens een bezoek</h2>
+
+<p>Wanneer een vrijwilliger de volgende geïnterviewde thuis bezoekt, kan het handig zijn om een eerdere opname te laten zien. Opgeslagen video's kunnen rechtstreeks vanaf de NAS worden gestreamd. Met de ingebouwde Tailscale bereikt ALinkgram de NAS ook buitenshuis, zonder dat er een aparte app nodig is. Voor dat gebruik moeten de NAS en ALinkgram wel toegang hebben tot hetzelfde Tailscale-netwerk.</p>
+
+<p>Ingebouwde Tailscale en het gebruik van meerdere NAS-systemen zijn onderdelen van ALinkgram Pro. Als de vereniging bijvoorbeeld naast de NAS van de coördinator een tweede NAS in het verenigingsgebouw wil gebruiken, valt dat onder de functie voor meerdere opslagsystemen.</p>
+
+<h2>Voordat het archief wordt gedeeld</h2>
+
+<p>De coördinator controleert bij het afsluiten van het project of de bestanden leesbaar zijn en maakt een aparte reservekopie. Interviews waarin mensen persoonlijke herinneringen delen, verspreidt ze niet buiten de groep zonder toestemming. Lukt verbinden thuis niet, dan controleert ze eerst of iPhone en NAS op hetzelfde netwerk zitten en of ALinkgram toegang heeft tot het lokale netwerk.</p>
+
+<p>Meer uitleg staat bij de <a href="https://alinkgram.com/nl/#features">NAS-functies van ALinkgram</a> en in de <a href="https://alinkgram.com/nl/#support">hulp bij verbindingsproblemen</a>. Je vindt ALinkgram voor iPhone en iPad in de <a href="https://apps.apple.com/us/app/alinkgram/id6834787235">App Store</a>. Vragen kun je stellen in de <a href="https://t.me/ALinkgram_chat">ALinkgram-community</a>.</p>
+
+<p class="note">Ik ben de ontwikkelaar van ALinkgram. ALinkgram is een onofficiële Telegram-client van derden en is niet verbonden met Telegram. De beschreven situatie is een denkbeeldig voorbeeld.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
