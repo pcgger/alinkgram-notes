@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wanneer een Android-tekenapp onderaan ruimte nodig heeft: knoppen testen met een verborgen navigatiebalk</title>
+<meta name="description" content="Stel dat je in Utrecht een Android-app maakt waarmee volwassenen patronen voor glas-in-lood kunnen overtrekken. Het grootste deel van het scherm is het tekenvlak. Onderaan…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/nl-utrecht-glas-in-lood-android-verborgen-navigatiebalk-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Wanneer een Android-tekenapp onderaan ruimte nodig heeft: knoppen testen met een verborgen navigatiebalk</h1>
+<p class="note">Vermelding: ik ben de ontwikkelaar, Chao Zhang. Het onderstaande voorbeeld is verzonnen.</p>
+
+<p>Stel dat je in Utrecht een Android-app maakt waarmee volwassenen patronen voor glas-in-lood kunnen overtrekken. Het grootste deel van het scherm is het tekenvlak. Onderaan staan kleine knoppen om een lijn ongedaan te maken, van kleur te wisselen en het ontwerp op te slaan. Je wilt weten of iemand die knoppen nog kan raken wanneer de Android-navigatiebalk verborgen is. Met <a href="https://alinkgram.com/nl/apps/plus/#features">ALink Apps+</a> kun je zo'n eigen APK op een iPhone of iPad uitproberen.</p>
+
+<h2>Bereid een herkenbare testversie voor</h2>
+
+<p>ALink Apps+ 1.4.8 vereist iOS 15 of later en installeert Android-apps vanuit APK-bestanden die je zelf hebt. Maak voor deze proef een ontwerp met contrasterende kleuren en geef de onderste knoppen een duidelijke rand. Als je daarnaast een scherm met een WebView hebt, bijvoorbeeld een handleiding met onderaan een knop naar de volgende les, neem dat scherm dan ook mee in de testversie.</p>
+
+<p>Versie 1.4.8 heeft een correctie aangebracht in de veilige ruimte onderaan wanneer de navigatiebalk verborgen is. Ook zijn tikken onderaan een WebView hersteld. In eerdere versies, vanaf 1.4.5, staat de Android-navigatiebalk met drie knoppen op iPhones met Face ID boven de thuisindicator van iOS.</p>
+
+<h2>Vergelijk beide manieren van weergeven</h2>
+
+<p>Open eerst het gewone tekenvlak met zichtbare navigatieknoppen. Teken een paar lijnen en tik op elke knop onderaan. Verberg daarna de navigatiebalk en herhaal dezelfde handelingen. Let erop of een knop van plaats verandert, deels achter de onderkant valt of zichtbaar blijft maar niet reageert.</p>
+
+<p>Schakel Show Taps in ALink Settings in als je wilt zien waar je vingers het scherm raken. Dat helpt om twee problemen uit elkaar te houden: je tikt naast een te kleine knop, of je tikt precies op de knop en de app verwerkt de aanraking niet. Probeer vervolgens de handleiding in de WebView en scroll tot helemaal onderaan.</p>
+
+<p>Teken ook een lijn die vlak bij de linker- of rechterrand begint. In ALink Apps+ kun je vanaf beide randen naar binnen vegen om terug te gaan. Als je testgebruiker tijdens het tekenen onbedoeld het vorige scherm opent, kun je de tekenzone aan de randen aanpassen of vragen om bevestiging voordat een niet-opgeslagen ontwerp wordt gesloten.</p>
+
+<h2>Gebruik dezelfde proef op een groter scherm</h2>
+
+<p>Draai het apparaat en controleer het ontwerp opnieuw in liggende stand. Op een iPad past de weergave zich aan het grotere scherm aan. Versie 1.4.6 heeft iPad Lock Landscape toegevoegd, wat je kunt gebruiken als je iPad tijdens de proef op een standaard ligt. Noteer welke combinatie van schermstand en navigatiebalk problemen geeft. Met het gedeelde klembord kun je een diagnose uit je Android-app kopiëren en in een notitie op iOS plakken.</p>
+
+<h2>Installatie en beperkingen</h2>
+
+<p>Download het pakket via de <a href="https://alinkgram.com/nl/apps/plus/#install">installatie-instructies voor ALink Apps+</a>. Open het vanuit Bestanden met TrollStore, op een iOS-versie die TrollStore ondersteunt. Je kunt de ipa ook ondertekenen met je eigen Apple Developer-account en zo installeren. Voeg je apparaat dan eerst toe aan de apparaatlijst van dat account en schakel voor je App ID Extended Virtual Addressing en Increased Memory Limit in. Zonder die twee mogelijkheden draaien Android-apps in een langzamere compatibiliteitsmodus met minder geheugen. Met ontwikkelaarsondertekening werken Android-apps ook trager dan via TrollStore. Voor het Android-platform is een licentie nodig.</p>
+
+<p>Je eigen app moet zelf zorgen dat een ontwerp wordt opgeslagen voordat iemand het scherm verlaat. Test daarom ook wat er na het sluiten via Recente apps overblijft, en gebruik tijdens deze proeven alleen voorbeeldbestanden.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
