@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Présenter son application Android de repérage de lentilles sur iPad avec ALink Apps+</title>
+<meta name="description" content="Imaginons un développeur à Besançon qui a créé une application Android pour les membres adultes d’un atelier d’optique amateur. L’application permet de photographier une…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fr-besancon-atelier-optique-android-ipad-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Présenter son application Android de repérage de lentilles sur iPad avec ALink Apps+</h1>
+<p class="note">Cet article est rédigé par le développeur d’ALink Apps+. La situation décrite est un exemple de démonstration.</p>
+
+<p>Imaginons un développeur à Besançon qui a créé une application Android pour les membres adultes d’un atelier d’optique amateur. L’application permet de photographier une lentille, de noter sa distance focale et de retrouver les fiches enregistrées pendant les séances. Il souhaite la montrer à un autre membre qui possède un iPad. Avec ALink Apps+ 1.4.8, il peut utiliser son propre fichier APK pour installer l’application Android sur un iPhone ou un iPad, et disposer aussi d’un terminal Linux intégré.</p>
+
+<h2>Installer la version actuelle</h2>
+
+<p>Il faut un iPhone ou un iPad sous iOS 15 ou une version ultérieure. La version 1.4.8 occupe environ 554 Mo au téléchargement. Si l’appareil exécute une version d’iOS prise en charge par TrollStore, on télécharge le paquet depuis le site, puis on l’ouvre avec TrollStore depuis l’app Fichiers pour l’installer. Cette méthode ne demande pas de signature et permet de traduire le code des applications pour l’appareil.</p>
+
+<p>Si TrollStore ne fonctionne pas sur l’iPad, on peut signer et installer ALink Apps+ avec son propre compte développeur Apple, qui nécessite un abonnement payant. L’UDID de l’appareil doit d’abord être ajouté à la liste des appareils. Activez Extended Virtual Addressing et Increased Memory Limit pour l’App ID, puis créez un nouveau profil de provisionnement. La signature est valable un an. Sans traduction du code vers celui de l’appareil, l’exécution est plus lente qu’avec TrollStore.</p>
+
+<p>Un Apple ID personnel accompagné d’un outil de sideloading constitue une autre possibilité. Les applications Android fonctionnent alors en mode de compatibilité : elles sont plus lentes, disposent de moins de mémoire et les applications volumineuses peuvent être moins stables. Cette signature expire après sept jours. La plateforme Android nécessite une licence, à obtenir ou à activer dans l’app. Les <a href="https://alinkgram.com/fr/apps/plus/#install">instructions d’installation d’ALink Apps+</a> détaillent ces conditions.</p>
+
+<h2>Déroulé de la démonstration</h2>
+
+<p>Le développeur installe son APK et prépare quelques fiches fictives. Il ouvre d’abord l’appareil photo depuis l’application Android : ALink Apps+ permet aux applications Android d’utiliser les appareils photo de l’iPhone ou de l’iPad. Sur l’iPad, l’affichage s’adapte au grand écran, et tourner l’appareil permet de vérifier la disposition de la fiche en mode paysage.</p>
+
+<p>Il copie ensuite une mesure depuis une note iOS et la colle dans le champ de l’application Android, grâce au presse-papiers partagé. Pour montrer la navigation, il utilise les touches Retour, Accueil et Applications récentes, ou un glissement depuis le bord gauche ou droit de l’écran. Dans la liste des applications récentes, la version 1.4.8 ajoute un bouton de fermeture sur chaque carte.</p>
+
+<p>S’il conserve de nombreuses photos de test, il peut régler la taille du stockage Android dans les réglages. Le terminal Linux intégré lui sert, par exemple, à examiner avec des commandes en lecture seule les exports que son application a rendus accessibles, afin de contrôler les en-têtes et le nombre de lignes avant de présenter le résultat.</p>
+
+<h2>Avant de montrer une autre version</h2>
+
+<p>Il est utile de vérifier chaque fonction sur l’appareil prévu pour la démonstration, car le mode d’installation influe sur les performances et la mémoire disponible. Les fichiers et les données des applications restent sur l’appareil ; les statistiques d’utilisation et les rapports d’incident peuvent être désactivés dans les réglages. Retrouvez les autres <a href="https://alinkgram.com/fr/apps/plus/#features">fonctionnalités d’ALink Apps+</a> sur notre site.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

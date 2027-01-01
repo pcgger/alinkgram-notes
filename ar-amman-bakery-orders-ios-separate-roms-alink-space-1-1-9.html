@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عرض تطبيق iOS لإدارة مخبوزات المناسبات في بيئات ROM منفصلة مع ALink Space</title>
+<meta name="description" content="لنفترض أن مطوّرًا في عمّان أنشأ تطبيقًا لنظام iOS يساعد صاحب مخبز صغير على تسجيل طلبات الكعك للمناسبات. يريد المطوّر أن يعرض على صاحب المخبز حالتين مختلفتين: صفحة فارغة يراها…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ar-amman-bakery-orders-ios-separate-roms-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+ul, ol { padding-left: 0; padding-right: 1.25rem; }
+.note { border-left: 0; border-right: 3px solid #8886; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">→ ALinkgram notes</a></nav>
+<article>
+<h1>عرض تطبيق iOS لإدارة مخبوزات المناسبات في بيئات ROM منفصلة مع ALink Space</h1>
+<p class="note">كتب هذا المقال مطوّر ALink Space، والسيناريو التالي مثال توضيحي.</p>
+
+<p>لنفترض أن مطوّرًا في عمّان أنشأ تطبيقًا لنظام iOS يساعد صاحب مخبز صغير على تسجيل طلبات الكعك للمناسبات. يريد المطوّر أن يعرض على صاحب المخبز حالتين مختلفتين: صفحة فارغة يراها مستخدم جديد، وصفحة تحتوي على طلبات تجريبية. يمكنه تجهيز هذا العرض باستخدام ALink Space 1.1.9.</p>
+
+<h2>تجهيز بيئتين للتطبيق نفسه</h2>
+
+<p>يشغّل ALink Space تطبيقات iOS على iPhone وiPad داخل بيئات ROM. كل ROM جهاز مستقل له شاشته الرئيسية وتطبيقاته وبياناته، ويمكن اختيار اسم الجهاز وطرازه ولغته ومنطقته الزمنية وموقعه ووكيل الشبكة الخاص به. ليس ALink Space جهازًا افتراضيًا؛ فالتطبيقات تعمل مباشرةً وبشكل أصلي على جهازك.</p>
+
+<p>ينشئ المطوّر بيئة ROM الأولى باسم «مخبز — بداية جديدة»، وبيئة ROM الثانية باسم «مخبز — طلبات تجريبية». يثبّت حزمة التطبيق نفسها في كلتيهما، فتحتفظ كل نسخة ببياناتها الخاصة. يترك النسخة الأولى فارغة، ويضيف إلى الثانية أسماء عملاء وهمية وطلبات مختلفة. بعد ذلك يرتّب أيقونات كل شاشة رئيسية، ويضع تطبيقًا مساعدًا داخل مجلد إذا احتاج إليه أثناء العرض. توضّح <a href="https://alinkgram.com/ar/space/#roms">صفحة بيئات ROM في ALink Space</a> طريقة الفصل بين هذه البيئات.</p>
+
+<h2>تنزيل التطبيق وتثبيته</h2>
+
+<p>يتطلب الإصدار الحالي 1.1.9 جهاز iPhone أو iPad يعمل بنظام iOS 15 أو أحدث. يمكن تنزيل ملف IPA الخاص بـ ALink Space من الموقع الرسمي، أو استخدام خيار التثبيت عبر TrollStore الموجود في الموقع. يدعم ALink Space التوقيع باستخدام Apple ID شخصي أو شهادة مطوّر أو TrollStore. بعد إعداده، تُضاف حزم التطبيقات الأخرى من تطبيق «الملفات» أو عبر عنوان URL، وتُوقَّع داخل ALink Space. بعض الميزات تحتاج إلى ترخيص مرتبط بالجهاز. تتوفر تفاصيل الإصدار في <a href="https://alinkgram.com/ar/space/#download">صفحة تنزيل ALink Space</a>.</p>
+
+<h2>التقاط لقطة قبل تغيير البيانات</h2>
+
+<p>قبل إضافة مجموعة جديدة من الطلبات التجريبية، يلتقط المطوّر لقطة لبيئة ROM الثانية. إذا عدّل الطلبات أثناء العرض، يمكنه الرجوع إلى اللقطة واستعادة الحالة السابقة. وعند انتهاء التجهيز، يستطيع تصدير بيئة ROM كاملة إلى ملف لحفظ نسخة احتياطية أو نقلها إلى جهاز آخر.</p>
+
+<p>إذا كان العرض على iPad، فيمكن فتح التطبيقين في نافذتين وتحريك النوافذ وتغيير حجمها، لأن مزايا النوافذ متاحة على iPadOS. لكل ROM أيضًا تطبيق «الملفات» الخاص به، ما يساعد المطوّر على الاحتفاظ بملفات العرض التجريبية داخل البيئة المناسبة.</p>
+
+<h2>ما ينبغي التحقق منه قبل العرض</h2>
+
+<p>ليس كل تطبيق يعمل كما ينبغي، ولا تعمل التطبيقات المشفّرة المنزّلة من App Store. يجب استخدام حزم يحق لك تثبيتها، مثل تطبيق أنشأته بنفسك. وتخضع مدة صلاحية التوقيع لقيود طريقة التوقيع المستخدمة. لهذا يُستحسن فتح الحالتين قبل موعد العرض والتأكد من البيانات الظاهرة. تبقى بيئات ROM والتطبيقات والبيانات على الجهاز، ولا يجمع ALink Space إحصاءات استخدام.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
