@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALink Space 1.1.9 ile Türkçe büyük ve küçük harf dönüşümünü denemek</title>
+<meta name="description" content="Burdur&#x27;da yaşayan bir geliştirici, yetişkinlerin domino oyunlarını kaydettiği kendi iOS uygulamasını hazırlıyor. Uygulama, oyuncuların girdiği takma adları büyük harflere…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/tr-burdur-domino-buyuk-kucuk-harf-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>ALink Space 1.1.9 ile Türkçe büyük ve küçük harf dönüşümünü denemek</h1>
+<p class="note">Açıklama: Bu uygulamanın geliştiricisiyim, Chao Zhang. Aşağıdaki örnek kurgusaldır.</p>
+
+<p>Burdur'da yaşayan bir geliştirici, yetişkinlerin domino oyunlarını kaydettiği kendi iOS uygulamasını hazırlıyor. Uygulama, oyuncuların girdiği takma adları büyük harflere çevirerek sonuç ekranında gösteriyor. Türkçede bu işlem diğer dillerden farklı: küçük “i” harfinin büyüğü “İ”, büyük “I” harfinin küçüğü ise “ı” olmalı. Geliştirici, telefonunun genel dil ayarını değiştirmeden bu farkı kontrol etmek istiyor.</p>
+
+<h2>İki ayrı dil ortamı</h2>
+
+<p><a href="https://alinkgram.com/tr/space/">ALink Space</a> 1.1.9, iPhone ve iPad üzerinde ROM adı verilen ayrı ortamlar oluşturur. Her ROM'un kendi ana ekranı, uygulamaları ve verileri vardır. ALink Space bir sanal makine değildir; uygulamalar cihazda doğrudan çalışır.</p>
+
+<p>Geliştirici iki ROM oluşturur. Birinin dilini ve bölgesini Türkçe ve Türkiye, diğerinin dilini ve bölgesini İngilizce ve Birleşik Krallık olarak ayarlar. ROM ayarları yalnızca o ROM'daki uygulamalar için geçerlidir; cihazın kendi ayarları değişmez. Aynı uygulamayı iki ROM'a da yükler ve her iki ortama da “ilker”, “ISPARTA” ve “ışık” gibi örnek adlar girer. Bu adlar gerçek bir oyuncuya ait değildir.</p>
+
+<p>Sonuç ekranında gördüğü yazıları, uygulamayı kullanacağı dil için beklediği sonuçlarla karşılaştırır. Ardından arama alanına aynı adların küçük harfli hâlini yazar. Böylece yalnızca ekranda gösterilen metni değil, oyuncuyu bulmak için kullanılan karşılaştırmayı da denemiş olur. Her ROM ayrı veri tuttuğu için bir ortamda düzelttiği kayıt diğerindeki örneği değiştirmez.</p>
+
+<h2>Arama ve sıralamayı ayrı denemek</h2>
+
+<p>Geliştirici daha sonra her iki ROM'a aynı altı örneği farklı sıralarla ekler. Uygulamanın oyuncu listesini alfabetik olarak düzenlemesini sağlar ve Türkçe karakterlerin konumunu not eder. Bir adın büyük harfe dönüştürülmüş hâli doğru görünse bile, arama sırasında aynı oyuncunun bulunamaması mümkündür. Bu yüzden görüntüleme, arama ve sıralama için ayrı bir kontrol listesi kullanır.</p>
+
+<p>Son olarak sayılar ve noktalama işaretleri içeren bir takma ad ekler. Bu örnek, dönüştürme işleminin harf olmayan karakterleri değiştirip değiştirmediğini gösterir. Test sırasında iPad kullanırsa, uygulamaları ROM içinde pencereler hâlinde açıp not uygulamasıyla yan yana görüntüleyebilir; pencere özelliği iPadOS'ta bulunur.</p>
+
+<h2>Önceki durumu saklamak</h2>
+
+<p>Düzeltmeden önce her iki ROM'un anlık görüntüsünü alır. Yeni derlemeyi denedikten sonra eski davranışa bakması gerekirse anlık görüntüye dönebilir. Önemli kayıtları saklamak için ROM'un tamamını bir dosyaya aktarabilir. Tarih ve saat biçimlerinin de sonuç ekranını etkileyip etkilemediğini görmek isterse, her denemede yalnızca bir ayarı değiştirir; aksi hâlde farkın hangi ayardan kaynaklandığını anlamak zorlaşır.</p>
+
+<h2>Kurulum ve sınırlar</h2>
+
+<p>ALink Space, iOS 15 veya daha yeni bir sürüm çalışan iPhone ya da iPad gerektirir. Paketi <a href="https://alinkgram.com/tr/space/#download">indirme bölümünden</a> alıp TrollStore ile kurabilirsiniz. Diğer seçenek, ipa dosyasını kendi geliştirici hesabınızla veya kişisel Apple ID'nizle imzalayarak yandan yüklemektir. İmzanın geçerlilik süresi seçtiğiniz yönteme bağlıdır.</p>
+
+<p>ALink Space herhangi bir uygulama sağlamaz. Kullanma hakkınız olan şifrelenmemiş ipa dosyalarını Dosyalar uygulamasından veya bir URL üzerinden ekleyebilirsiniz. App Store'dan indirilen şifreli uygulamalar çalışmaz ve her uygulama sorunsuz çalışmayabilir. Bazı özellikler cihaza bağlı bir lisans gerektirir. Dil ayarının uygulamada nasıl kullanıldığı, uygulamanın kendi koduna bağlıdır; bu nedenle geliştirici sonucu her yeni derlemede yeniden kontrol eder.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
