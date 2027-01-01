@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split-Pakete einer eigenen Android-App für Murmelbahnen mit ALink Apps+ auf dem iPad prüfen</title>
+<meta name="description" content="Wer für eine Erwachsenengruppe eine Android-App zum Planen von Murmelbahnen entwickelt, verteilt Zeichnungen, Bauteillisten und zusätzliche Grafiken möglicherweise nicht in…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-bielefeld-murmelbahn-split-pakete-obb-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Split-Pakete einer eigenen Android-App für Murmelbahnen mit ALink Apps+ auf dem iPad prüfen</h1>
+<p>Wer für eine Erwachsenengruppe eine Android-App zum Planen von Murmelbahnen entwickelt, verteilt Zeichnungen, Bauteillisten und zusätzliche Grafiken möglicherweise nicht in einer einzigen APK. Angenommen, ein Entwickler aus Bielefeld verpackt seine App als geteiltes Paket und legt die umfangreichen Grafiken in eine OBB-Datei. Vor dem nächsten Treffen möchte er sehen, ob sich dieser Paketstand auf seinem iPad installieren lässt und ob die App ihre zusätzlichen Daten findet.</p>
+
+<p>ALink Apps+ installiert Android-Apps aus eigenen APK-Dateien. Die eigenständige App ist in Version 1.4.8 für iOS 15 oder neuer verfügbar; das Downloadpaket ist etwa 554 MB groß.</p>
+
+<h2>Den vollständigen Paketstand vorbereiten</h2>
+
+<p>Seit Version 1.4.4 unterstützt ALink Apps+ geteilte Pakete in den Formaten .xapk, .apks und .apkm einschließlich OBB. Notiere vor dem Test, welche Version du erzeugst und welche zusätzlichen Daten dazugehören. So lässt sich später unterscheiden, ob ein fehlendes Bauteil aus einem unvollständigen Testpaket stammt oder ob die App selbst die Daten nicht findet.</p>
+
+<p>Lege eine kleine Prüfliste an: Öffne die Übersicht der Bauteile, wähle eine vorbereitete Murmelbahn und rufe anschließend eine Grafik auf, die aus den zusätzlichen Daten stammt. Verwende dabei deine eigenen Beispieldaten. Wenn ein Teil fehlt, halte fest, an welcher Stelle das geschieht, und vergleiche das installierte Paket mit deiner Notiz.</p>
+
+<p>In den Einstellungen lässt sich die Speichergröße von Android festlegen. Prüfe diesen Wert, bevor du ein Paket mit größeren Grafikdaten installierst. Weitere Informationen zu den unterstützten Anzeige- und Bedienfunktionen findest du auf der Seite <a href="https://alinkgram.com/de/apps/plus/#features">Funktionen von ALink Apps+</a>.</p>
+
+<h2>Darstellung und Wechsel zwischen Apps</h2>
+
+<p>Auf dem iPad passt sich die Darstellung dem größeren Bildschirm an. ALink Apps+ unterstützt automatische Drehung; seit Version 1.4.6 gibt es außerdem eine Sperre für das Querformat auf dem iPad. Für eine App, die lange Bahnverläufe im Querformat zeigt, kannst du beide Einstellungen ausprobieren und darauf achten, ob Schaltflächen und Beschriftungen vollständig sichtbar sind.</p>
+
+<p>Per App lässt sich der Vollbildmodus umschalten. Version 1.4.8 korrigiert den unteren Sicherheitsabstand bei ausgeblendeter Navigationsleiste und ergänzt eine Schließen-Schaltfläche auf den Karten der zuletzt verwendeten Apps. Teste deshalb auch Elemente am unteren Bildschirmrand. Mit der gemeinsamen Zwischenablage kannst du eine kurze Fehlernotiz aus iOS kopieren oder einen Messwert aus der Android-App übernehmen.</p>
+
+<h2>Installation auswählen</h2>
+
+<p>Du kannst zwischen mehreren Installationswegen wählen. Mit TrollStore lädst du das Paket herunter, öffnest es aus der Dateien-App mit TrollStore und installierst es. TrollStore funktioniert nur auf iOS-Versionen, die es unterstützt. Bei dieser Installationsart werden Programme in den eigenen Code des Geräts übersetzt; die App muss nicht regelmäßig neu signiert werden.</p>
+
+<p>Alternativ signierst du die IPA mit deinem eigenen Apple-Entwicklerkonto und installierst sie per Sideloading. Dafür ist eine Entwicklermitgliedschaft erforderlich, und das Gerät muss in dessen Geräteliste eingetragen sein. Die Signatur gilt ein Jahr. Ohne die Übersetzung in Gerätecode läuft die App langsamer als mit TrollStore. Aktiviere für deine App-ID Extended Virtual Addressing und Increased Memory Limit und erstelle danach ein neues Provisioning-Profil. Andernfalls laufen Android-Apps in einem Kompatibilitätsmodus mit weniger Arbeitsspeicher.</p>
+
+<p>Die Unterstützung geteilter Pakete bedeutet nicht, dass jede Android-App fehlerfrei läuft. Für die Android-Plattform ist eine an das Gerät gebundene Lizenz erforderlich, die du in der App abrufst oder mit einem Aktivierungscode freischaltest. Die Einzelheiten stehen unter <a href="https://alinkgram.com/de/apps/plus/#install">Installation und Voraussetzungen</a>.</p>
+
+<p class="note">Hinweis: Ich bin der Entwickler, Chao Zhang.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
