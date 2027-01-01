@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À Rodez, tester un carnet de maintenance de thérémins quand l’horloge revient en arrière</title>
+<meta name="description" content="Imagine que tu développes à Rodez une app iOS pour suivre l’entretien de thérémins dans un atelier de musique électronique. Chaque intervention est enregistrée avec une date.…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fr-rodez-theremin-horloge-retour-arriere-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>À Rodez, tester un carnet de maintenance de thérémins quand l’horloge revient en arrière</h1>
+<p class="note">Déclaration : je suis le développeur, Chao Zhang. La situation décrite ici est un exemple fictif.</p>
+
+<p>Imagine que tu développes à Rodez une app iOS pour suivre l’entretien de thérémins dans un atelier de musique électronique. Chaque intervention est enregistrée avec une date. L’app calcule ensuite depuis combien de jours un instrument attend son réglage. Que se passe-t-il si la date de l’appareil est modifiée et devient antérieure à la dernière intervention enregistrée ? Tu pourrais alors voir dans ton app un nombre négatif de jours, une fiche manquante ou un tri incohérent.</p>
+
+<p>ALink Space 1.1.9 permet de faire ce test dans une ROM séparée, sans changer l’heure de ton iPhone ou de ton iPad. Chaque ROM possède son écran d’accueil, ses apps et ses données. Les réglages d’une ROM, notamment le fuseau horaire, la date et l’heure, ne s’appliquent qu’aux apps qu’elle contient.</p>
+
+<h2>Préparer un jeu de données reproductible</h2>
+
+<p>Crée une ROM de test et installe-y ton paquet .ipa depuis Fichiers. ALink Space ne fournit aucune app : tu dois utiliser des paquets non chiffrés que tu as le droit d’utiliser, par exemple une app que tu as écrite toi-même. Évite les données personnelles et saisis trois fiches inventées, avec des dates faciles à distinguer.</p>
+
+<p>Règle d’abord la ROM sur le 10 février 2027 à 10 h. Enregistre une intervention ce jour-là et prends un instantané. Recule ensuite la date au 8 février, puis rouvre le carnet. Observe la liste, le détail de chaque fiche et le calcul du temps écoulé. Ajoute une nouvelle intervention pour voir si l’ordre d’affichage repose sur la date saisie ou sur l’ordre de création.</p>
+
+<p>Pour distinguer un problème de date d’un problème de fuseau, recommence en ne changeant que le fuseau horaire. Par exemple, choisis un fuseau avec un décalage de trente minutes, comme celui de l’Inde, et place l’heure près de minuit. Note les valeurs affichées dans les deux cas. Si tu modifies plusieurs paramètres à la fois, tu auras plus de mal à comprendre l’origine d’une erreur.</p>
+
+<p>Après ces essais, reviens à l’instantané pour retrouver l’état initial. Tu peux garder une seconde ROM avec la même app et des données de référence : chaque copie conserve ses propres données. Avant une modification importante, exporte aussi la ROM entière dans un fichier pour en conserver une sauvegarde.</p>
+
+<h2>Installer ALink Space et connaître ses limites</h2>
+
+<p>La version actuelle demande un iPhone ou un iPad sous iOS 15 ou une version ultérieure. Sur la <a href="https://alinkgram.com/fr/space/#download">page de téléchargement en français</a>, tu peux récupérer le paquet et l’installer avec TrollStore, ou signer toi-même l’IPA avec ton compte de développeur pour l’installer manuellement. Un Apple ID personnel est également accepté. La durée de validité dépend de la méthode de signature.</p>
+
+<p>ALink Space n’est pas une machine virtuelle : les apps s’exécutent directement sur l’appareil. Certaines fonctions nécessitent une licence liée à l’appareil. Toutes les apps ne fonctionnent pas correctement, et les apps chiffrées téléchargées depuis l’App Store ne peuvent pas être exécutées. Une perte de données reste possible, d’où l’intérêt des sauvegardes. Consulte les <a href="https://alinkgram.com/fr/space/#environment">réglages disponibles pour chaque ROM</a> avant de préparer ton test.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
