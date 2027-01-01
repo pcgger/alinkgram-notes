@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وقتی اپلیکیشن Android روی iPad کند اجرا می‌شود، ابتدا امضای ALink Apps+ را بررسی کنید</title>
+<meta name="description" content="فرض کنید در یزد برای یک گروه بزرگسال که به چرتکه علاقه دارد، یک اپلیکیشن Android نوشته‌اید. این اپ تمرین‌های محاسبه را نمایش می‌دهد و پاسخ هر تمرین را ذخیره می‌کند. فایل APK آن…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/fa-yazd-abacus-developer-signing-capabilities-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+ul, ol { padding-left: 0; padding-right: 1.25rem; }
+.note { border-left: 0; border-right: 3px solid #8886; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">→ ALinkgram notes</a></nav>
+<article>
+<h1>وقتی اپلیکیشن Android روی iPad کند اجرا می‌شود، ابتدا امضای ALink Apps+ را بررسی کنید</h1>
+<p class="note">توضیح: من توسعه‌دهنده هستم، Chao Zhang. وضعیت زیر یک مثال فرضی است.</p>
+
+<p>فرض کنید در یزد برای یک گروه بزرگسال که به چرتکه علاقه دارد، یک اپلیکیشن Android نوشته‌اید. این اپ تمرین‌های محاسبه را نمایش می‌دهد و پاسخ هر تمرین را ذخیره می‌کند. فایل APK آن را روی iPad نصب می‌کنید، اما اجرای برنامه کندتر از انتظار است. پیش از آنکه کد خود اپلیکیشن را تغییر دهید، بهتر است ببینید ALink Apps+ با چه روشی نصب و امضا شده است.</p>
+
+<h2>تفاوت نصب‌ها را در یادداشت آزمایش ثبت کنید</h2>
+
+<p><a href="https://alinkgram.com/fa/apps/plus/#install">ALink Apps+</a> نسخه‌ای است که از وب‌سایت خودمان منتشر می‌شود. نسخه فعلی 1.4.8 است و به iPhone یا iPad با iOS 15 یا جدیدتر نیاز دارد. حجم بسته حدود 554 مگابایت است. این اپ از فایل‌های APK شما، برنامه‌های Android را نصب می‌کند و یک ترمینال Linux هم دارد. بخش Android به مجوز نیاز دارد و این مجوز به دستگاه وابسته است.</p>
+
+<p>اگر دستگاه از TrollStore پشتیبانی می‌کند، بسته را دانلود کنید و از برنامه Files با TrollStore باز و نصب کنید. با TrollStore، کد برنامه‌ها به کد خود دستگاه ترجمه می‌شود. این روش فقط روی نسخه‌های iOS قابل استفاده است که TrollStore پشتیبانی می‌کند.</p>
+
+<p>اگر TrollStore در دسترس نیست، می‌توانید بسته را با حساب توسعه‌دهنده Apple خودتان امضا و به‌صورت جانبی نصب کنید. ابتدا باید UDID دستگاه را به فهرست دستگاه‌های حساب اضافه کنید. حتی با تکمیل همه تنظیمات، نصب با حساب توسعه‌دهنده کد را به کد دستگاه ترجمه نمی‌کند و از نصب با TrollStore کندتر است. امضای حساب توسعه‌دهنده یک سال اعتبار دارد.</p>
+
+<h2>دو قابلیت و نمایهٔ provisioning</h2>
+
+<p>برای App ID مورد استفاده در امضا، در developer.apple.com وارد بخش Certificates, Identifiers &amp; Profiles و سپس Identifiers شوید. دو مورد Extended Virtual Addressing و Increased Memory Limit را فعال کنید و تغییرات را ذخیره کنید. بعد برای همان App ID یک provisioning profile جدید بسازید و آن را در ابزار امضای خود به کار ببرید.</p>
+
+<p>ساخت دوباره نمایه را فراموش نکنید؛ مرحله کار فقط به فعال کردن دو گزینه ختم نمی‌شود. اگر این دو قابلیت وجود نداشته باشند، اپلیکیشن‌های Android همچنان اجرا می‌شوند، اما در حالت سازگاری، با سرعت کمتر و حافظه کمتر. Apple ID شخصی هم این دو قابلیت را ندارد و امضای آن پس از هفت روز منقضی می‌شود، بنابراین برای آزمایش‌های چند هفته‌ای باید زمان تمدید را در نظر بگیرید.</p>
+
+<h2>یک آزمایش ثابت برای جدا کردن علت مشکل</h2>
+
+<p>برای اپلیکیشن چرتکه، چند تمرین نمونه با اعداد مشخص آماده کنید. پس از نصب APK، همان تمرین‌ها را به همان ترتیب باز کنید و نتیجه ذخیره‌شده را بررسی کنید. یادداشت کنید که از TrollStore استفاده کرده‌اید یا حساب توسعه‌دهنده، و اینکه نمایه جدید شامل دو قابلیت بوده است یا نه. اگر خود اپلیکیشن و تنظیمات نصب را هم‌زمان تغییر دهید، تشخیص علت تفاوت دشوار می‌شود.</p>
+
+<p>از کلیپ‌بورد مشترک می‌توانید برای انتقال همان اعداد از iOS به اپلیکیشن Android و برگرداندن نتیجه استفاده کنید. نمایش برنامه روی iPad با صفحه بزرگ‌تر سازگار می‌شود. این سازگاری اندازه صفحه به این معنا نیست که همه برنامه‌های Android بدون خطا اجرا می‌شوند؛ رفتار برنامه خودتان را جداگانه بررسی کنید.</p>
+
+<p>اگر پس از بررسی امضا همچنان مشکلی دیدید، نسخه ALink Apps+، مدل دستگاه و روش نصب را همراه شرح خطا برای پشتیبانی بفرستید. جزئیات امکانات دیگری مانند برنامه‌های اخیر و تنظیم فضای ذخیره‌سازی در <a href="https://alinkgram.com/fa/apps/plus/#features">بخش ویژگی‌های ALink Apps+</a> آمده است.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
