@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代理伺服器停用時，自己的 iOS App 會顯示錯誤，還是偷偷改走直接連線？</title>
+<meta name="description" content="在基隆，一位開發者替成年志工組成的港邊鳥類觀察小組寫了一個 iOS App。App 會透過小組自行管理的代理伺服器讀取觀察站清單。小組希望確認一件事：代理伺服器停止運作時，App 是否會明確告訴使用者無法連線，而不是未經說明就改用直接連線。這個問題沒辦法只靠正常連線的畫面看出來。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/zh-hant-keelung-birds-proxy-failure-fallback-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>代理伺服器停用時，自己的 iOS App 會顯示錯誤，還是偷偷改走直接連線？</h1>
+<p class="note">揭露：我是開發者 Chao Zhang。以下是虛構的示範情境。</p>
+
+<p>在基隆，一位開發者替成年志工組成的港邊鳥類觀察小組寫了一個 iOS App。App 會透過小組自行管理的代理伺服器讀取觀察站清單。小組希望確認一件事：代理伺服器停止運作時，App 是否會明確告訴使用者無法連線，而不是未經說明就改用直接連線。這個問題沒辦法只靠正常連線的畫面看出來。</p>
+
+<p><a href="https://alinkgram.com/zh-hant/space/#environment">ALink Space 1.1.9</a> 可以為每個 ROM 設定 HTTP 或 SOCKS5 代理伺服器，也可以分別設定裝置的其他環境。每個 ROM 都有自己的主畫面、App 和資料，而這些環境設定不會改變 iPhone 或 iPad 本身的設定。ALink Space 不是虛擬機器，ROM 裡的 App 會在裝置上原生執行。</p>
+
+<h2>準備正常與故障兩種對照</h2>
+
+<p>先建立兩個 ROM。第一個命名為「直接連線對照」，不設定代理；第二個命名為「代理測試」，填入開發者自己架設的 HTTP 測試代理。兩個 ROM 都安裝同一版 App。分開的 ROM 會各自保存資料，因此可以避免第一個 ROM 已經下載的快取影響第二個 ROM 的判讀。</p>
+
+<p>開始前，在測試伺服器上記錄請求來源。先讓代理伺服器正常運作，在第二個 ROM 開啟觀察站清單。代理伺服器和清單伺服器都應留下這次請求的紀錄。接著把 App 裡顯示的清單內容記下來，並為兩個 ROM 各拍一張快照。</p>
+
+<p>然後停止代理伺服器，在第二個 ROM 重新讀取清單。觀察三件事：畫面是否保留舊資料、是否出現可理解的錯誤訊息，以及使用者能否再試一次。同時查看清單伺服器有沒有收到不經過代理的新請求。若有收到，就要檢查 App 是否存在另一條沒有使用該連線設定的網路路徑。第一個 ROM 此時可以直接讀取清單，用來證明清單伺服器本身仍然正常。</p>
+
+<p>如果 App 同時有清單、圖片和使用者回報三種網路功能，應逐一操作，因為其中一種功能正常，不代表其他功能也經過同一個代理。做完 HTTP 的測試後，可以回到快照，再把代理改成 SOCKS5 重做一輪，並分開記錄兩種代理的結果。</p>
+
+<p>在 iPad 上，ROM 裡的 App 以視窗開啟，可以移動視窗或調整大小，同時查看多個 App。若測試時還開著自己寫的紀錄檢視 App，就能把錯誤畫面和紀錄放在旁邊比較。</p>
+
+<h2>安裝與限制</h2>
+
+<p>ALink Space 需要 iOS 15 或更新版本的 iPhone 或 iPad；視窗功能僅適用於 iPad。請從 <a href="https://alinkgram.com/zh-hant/space/#download">ALink Space 下載頁</a> 取得安裝檔，可直接用 TrollStore 安裝，或用自己的開發者帳號簽署 ipa 後側載，也支援個人 Apple ID 自行簽署。有效期限依簽署方式而定。</p>
+
+<p>ALink Space 本身不提供任何 App，只能安裝自己有權使用的未加密安裝檔；從 App Store 下載的加密 App 無法執行，也不是每個 App 都能正常運作。部分功能需要與裝置綁定的授權。這個測試只能說明 App 在該 ROM 代理設定下的行為，實際部署前仍應在小組使用的網路環境再次確認。</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
