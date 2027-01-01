@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menguji butang bawah dalam borang WebView apabila bar navigasi Android disembunyikan</title>
+<meta name="description" content="Seorang pembangun di Ipoh sedang membuat aplikasi Android untuk bengkel menanam cendawan. Penggunanya mengisi borang yang memaparkan beberapa medan panjang tentang jenis benih,…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/ms-ipoh-cendawan-webview-butang-bawah-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Menguji butang bawah dalam borang WebView apabila bar navigasi Android disembunyikan</h1>
+<p class="note">Pendedahan: Saya pembangunnya, Chao Zhang. Situasi berikut ialah contoh rekaan.</p>
+
+<p>Seorang pembangun di Ipoh sedang membuat aplikasi Android untuk bengkel menanam cendawan. Penggunanya mengisi borang yang memaparkan beberapa medan panjang tentang jenis benih, tarikh dan keadaan beg. Sebahagian antara muka borang itu dibina menggunakan WebView. Di bawah sekali terdapat butang untuk menyimpan rekod. Dalam versi baharu, aplikasi menyembunyikan bar navigasi Android supaya lebih banyak ruang tersedia untuk borang.</p>
+
+<h2>Sediakan dua mod paparan</h2>
+
+<p>Dia memasang APK yang ditulisnya sendiri dalam ALink Apps+ 1.4.8. Aplikasi ini memerlukan iPhone atau iPad dengan iOS 15 atau lebih baharu. Platform Android juga memerlukan lesen, dan lesen tersebut hanya berfungsi pada peranti yang berkaitan. Catatan keluaran 1.4.8 menyebut pembaikan pada ruang selamat bawah apabila bar navigasi disembunyikan serta ketikan di bahagian bawah WebView. Butiran ini boleh disemak pada <a href="https://alinkgram.com/ms/apps/plus/">halaman ALink Apps+</a>.</p>
+
+<p>Ujian bermula dengan bar navigasi yang masih kelihatan. Pembangun mengisi borang menggunakan data rekaan, menatal hingga ke bawah dan menekan butang simpan. Ini menjadi titik perbandingan. Selepas itu, dia membuka lagi borang dan menyembunyikan bar navigasi, tanpa mengubah kandungan atau saiz teks. Dia memerhatikan sama ada butang masih kelihatan sepenuhnya dan sama ada terdapat ruang kosong yang terlalu besar di bawahnya.</p>
+
+<h2>Uji lokasi ketikan, bukan hanya rupa skrin</h2>
+
+<p>Butang yang kelihatan tidak semestinya menerima ketikan pada seluruh permukaannya. Oleh itu, dia menekan bahagian tengah, tepi kiri, tepi kanan dan bahagian bawah butang dalam percubaan berasingan. Selepas setiap percubaan, dia menyemak sama ada satu rekod sahaja disimpan. Jika ketikan mengenai bahagian kosong berhampiran butang, aplikasi tidak sepatutnya menyimpan apa-apa.</p>
+
+<p>Pilihan Show Taps dalam Tetapan ALink boleh digunakan untuk menunjukkan lokasi sentuhan. Dengan pilihan ini, pembangun lebih mudah mencatat tempat yang ditekan apabila menerangkan masalah kepada rakan sepasukan. Dia mematikan semula pilihan tersebut selepas ujian jika mahu melihat paparan seperti yang dilihat pengguna biasa.</p>
+
+<h2>Tambahkan papan kekunci dan perubahan orientasi</h2>
+
+<p>Seterusnya, dia mengetik medan terakhir supaya papan kekunci muncul, kemudian menutup papan kekunci dan kembali ke butang simpan. Ujian lain dilakukan dalam orientasi landskap pada iPad. Untuk peranti yang digunakan secara mendatar, iPad mempunyai pilihan Kunci Landskap. Dia merekodkan keputusan setiap orientasi secara berasingan kerana susun atur WebView mungkin berbeza.</p>
+
+<p>Aplikasi juga boleh menggunakan paparan skrin penuh. ALink Apps+ menyediakan togol Skrin Penuh bagi setiap aplikasi. Pembangun menukar satu tetapan pada satu masa, lalu mengulangi semakan butang yang sama. Jika beberapa tetapan ditukar pada masa yang sama, sukar untuk mengetahui perubahan mana yang menyebabkan butang menjadi sukar ditekan.</p>
+
+<h2>Catat hasil dan pasang mengikut peranti</h2>
+
+<p>Untuk setiap kes, cukup catat versi ALink Apps+, keadaan bar navigasi, orientasi, bahagian butang yang ditekan dan jumlah rekod yang disimpan. Pembaikan dalam versi ini tidak menjamin bahawa setiap borang WebView sudah tersusun dengan betul, jadi pembangun masih perlu menyesuaikan jarak dan reka bentuk dalam kod aplikasinya sendiri.</p>
+
+<p>ALink Apps+ boleh dipasang melalui TrollStore pada versi iOS yang disokongnya: muat turun pakej dan bukanya dengan TrollStore melalui aplikasi Fail. Alternatifnya, tandatangan fail IPA dan pasang menggunakan akaun Apple Developer sendiri. Peranti perlu didaftarkan dahulu dengan UDID. Cara ini lebih perlahan kerana tiada terjemahan kepada kod peranti sendiri, dan tandatangan pembangun sah selama setahun. Rujuk <a href="https://alinkgram.com/ms/apps/plus/#install">panduan pemasangan ALink Apps+</a> sebelum memilih cara yang sesuai.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

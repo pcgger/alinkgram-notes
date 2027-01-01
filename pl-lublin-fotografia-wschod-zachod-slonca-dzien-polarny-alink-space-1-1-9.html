@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testowanie aplikacji pokazującej wschód i zachód słońca w okresie dnia i nocy polarnej</title>
+<meta name="description" content="Twórca z Lublina przygotowuje aplikację na iOS dla dorosłej grupy fotografów krajobrazu. Aplikacja podaje godzinę wschodu i zachodu słońca oraz długość dnia w bieżącym miejscu.…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pl-lublin-fotografia-wschod-zachod-slonca-dzien-polarny-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Testowanie aplikacji pokazującej wschód i zachód słońca w okresie dnia i nocy polarnej</h1>
+<p class="note">Informacja: jestem twórcą aplikacji, Chao Zhang. Opisana sytuacja jest fikcyjna.</p>
+
+<p>Twórca z Lublina przygotowuje aplikację na iOS dla dorosłej grupy fotografów krajobrazu. Aplikacja podaje godzinę wschodu i zachodu słońca oraz długość dnia w bieżącym miejscu. W Polsce przez większą część roku wynik jest łatwy do przewidzenia. Grupa planuje jednak wyjazd do północnej Norwegii, gdzie w części roku słońce w ogóle nie zachodzi albo nie wschodzi. Twórca chce sprawdzić, co aplikacja wyświetli w takich dniach, zanim pokaże ją uczestnikom.</p>
+
+<h2>Przygotuj cztery przypadki</h2>
+
+<p>Do testów używa ALink Space 1.1.9. Każdy ROM ma własny ekran początkowy, aplikacje i dane. To nie jest maszyna wirtualna: aplikacje działają natywnie na iPhonie lub iPadzie. Dla każdego ROM-u można ustawić wirtualną lokalizację na mapie, a także strefę czasową, datę i godzinę. Ustawienia te dotyczą tylko aplikacji w danym ROM-ie i nie zmieniają ustawień urządzenia. Opis znajduje się w <a href="https://alinkgram.com/pl/space/#environment">ustawieniach środowisk ALink Space</a>.</p>
+
+<p>Twórca instaluje tę samą własną aplikację w czterech ROM-ach:
+- Lublin w czerwcu jako przypadek kontrolny ze zwykłym wschodem i zachodem;
+- Tromsø pod koniec czerwca, gdy słońce pozostaje nad horyzontem;
+- Tromsø pod koniec grudnia, w okresie nocy polarnej;
+- Tromsø w marcu, aby sprawdzić dzień przejściowy.</p>
+
+<p>We wszystkich ROM-ach w Norwegii ustawia tę samą strefę czasową co lokalna. Dzięki temu różnica między wynikami nie wynika z przypadkowo wybranej strefy.</p>
+
+<h2>Sprawdź komunikaty zamiast samych liczb</h2>
+
+<p>W przypadku kontrolnym porównuje wynik z niezależnie obliczonymi godzinami. Następnie otwiera ROM letni. Jeśli aplikacja pokazuje wschód o 00:00 i zachód o 00:00, fotograf nie wie, czy jest to dzień polarny, noc polarna, czy błąd obliczeń. Twórca poprawia więc aplikację tak, aby wyświetlała osobny komunikat: słońce nie zachodzi danego dnia albo słońce nie wschodzi.</p>
+
+<p>Sprawdza również wykres długości dnia. Dla dnia polarnego powinien on pokazywać całe 24 godziny, a dla nocy polarnej odpowiednio brak części dnia ze słońcem nad horyzontem. Wartości puste lub ujemne zapisuje jako błąd. W ROM-ie marcowym zmienia datę o kilka dni i obserwuje, czy przejście między komunikatami jest spójne.</p>
+
+<h2>Zachowaj stan początkowy</h2>
+
+<p>Przed poprawkami twórca robi migawkę każdego ROM-u. Po zmianie kodu może wrócić do zapisanych danych i powtórzyć ten sam zestaw prób. Każda kopia aplikacji przechowuje własne dane, więc zapisane przez aplikację ulubione miejsca w jednym ROM-ie nie powinny pojawiać się w innym. Jeśli się pojawiają, to także jest informacja warta sprawdzenia: aplikacja może pobierać dane z zewnętrznego serwera twórcy.</p>
+
+<p>Na koniec twórca zapisuje dla każdego przypadku lokalizację, datę, strefę czasową, oczekiwany komunikat i wynik. Takie testy sprawdzają zachowanie jego aplikacji, ale nie zastępują weryfikacji dokładności samych obliczeń astronomicznych.</p>
+
+<h2>Instalacja i ograniczenia</h2>
+
+<p>ALink Space wymaga iPhone'a lub iPada z iOS 15 lub nowszym. Można go zainstalować przez TrollStore albo podpisać plik IPA własnym kontem deweloperskim i zainstalować samodzielnie; obsługiwane jest też podpisanie osobistym Apple ID. Okres ważności zależy od sposobu podpisania. ALink Space nie dostarcza aplikacji: instalujesz niezaszyfrowane pakiety, do których masz prawo, a zaszyfrowane aplikacje pobrane z App Store nie działają. Nie każda aplikacja musi działać poprawnie, a niektóre funkcje wymagają licencji przypisanej do urządzenia. Szczegóły opisuje <a href="https://alinkgram.com/pl/space/#download">sekcja pobierania ALink Space</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
