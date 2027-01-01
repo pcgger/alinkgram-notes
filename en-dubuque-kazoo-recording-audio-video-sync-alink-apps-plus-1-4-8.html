@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking audio and video sync in a kazoo recording app with ALink Apps+</title>
+<meta name="description" content="Consider a developer in Dubuque who has written an Android app for an adult kazoo ensemble. Each member records a short performance, and the group watches these recordings to…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/en-dubuque-kazoo-recording-audio-video-sync-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Checking audio and video sync in a kazoo recording app with ALink Apps+</h1>
+<p class="note">Disclosure: I'm the developer, Chao Zhang.</p>
+
+<p>Consider a developer in Dubuque who has written an Android app for an adult kazoo ensemble. Each member records a short performance, and the group watches these recordings to see whether a player's entrance matches the beat. If the sound in a saved video arrives slightly after the picture, the recording becomes misleading for that purpose. This example describes a repeatable way to check synchronization in ALink Apps+, which runs Android apps from APKs on iPhone and iPad.</p>
+
+<h2>Make a recording with clear reference points</h2>
+
+<p>ALink Apps+ 1.4.4 added Apple VideoToolbox hardware H.264 encoding and live microphone capture, and fixed Camera2 video recording lag, incorrect durations and black screens. Android apps can use the cameras of the iPhone or iPad. The current version described on the website is 1.4.8; its <a href="https://alinkgram.com/apps/plus/#features">feature details</a> also cover auto-rotation and adaptation to the larger iPad screen.</p>
+
+<p>For the test, record a consenting adult who makes a single sharp clap at the beginning, plays a short phrase, and claps again at the end. Keep the camera pointed at the hands and use the same recording each time you repeat the test. The claps give you visible events that you can compare with the sounds in the saved file.</p>
+
+<p>Write down the results in a simple table with three columns: recording orientation, saved duration and whether the sound matches the picture at the beginning and the end. If only the ending is out of sync, the problem may grow during the recording. If both are shifted by a similar amount, look instead for a constant delay. These observations help narrow down where to investigate your own app; they do not by themselves identify the cause.</p>
+
+<h2>Change one condition at a time</h2>
+
+<p>Repeat the test in landscape orientation. Landscape videos turn with the device, and on iPad the display fits the larger screen. Then make one longer recording, keeping everything else unchanged. You can view saved recordings in the built-in Photos / Gallery app, which was also added in 1.4.4.</p>
+
+<p>If a clip fails, copy its file name or a short description of the error through the shared clipboard into notes on iOS. ALink Apps+ also keeps track of app crashes in a crash flight recorder added in 1.4.7. Keep a note of the installation method alongside each result, because performance differs between installation methods.</p>
+
+<h2>Installation and limits</h2>
+
+<p>ALink Apps+ 1.4.8 requires an iPhone or iPad with iOS 15 or later, and the package is about 554 MB. The <a href="https://alinkgram.com/apps/plus/#install">installation page</a> describes downloading the package and opening it with TrollStore from Files. TrollStore works only on iOS versions that support it.</p>
+
+<p>Alternatively, sign and install the IPA with your own Apple Developer account. This requires adding the device to your account, and the signature lasts a year. Enable Extended Virtual Addressing and Increased Memory Limit for your App ID and create a new provisioning profile. Code is not translated into the device's native code with this method, so apps run slower than with TrollStore. Without those two capabilities, Android apps run in a slower compatibility mode with less memory.</p>
+
+<p>The Android platform also requires a licence, which is tied to the device where it is activated. Run a few real recordings on the device you intend to use before relying on the app during an ensemble rehearsal.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
