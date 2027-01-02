@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ta sama data, dwie półkule: testowanie sezonów w aplikacji ALink Space</title>
+<meta name="description" content="Deweloper z Lublina przygotował własną aplikację na iOS dla dorosłych członków koła ogrodniczego. Aplikacja podpowiada sezonową listę prac, takich jak przygotowanie grządek,…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/pl-lublin-ogrod-polkule-pory-roku-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Ta sama data, dwie półkule: testowanie sezonów w aplikacji ALink Space</h1>
+<p class="note">Informacja: jestem twórcą aplikacji, Chao Zhang. Opisana sytuacja jest fikcyjna.</p>
+
+<p>Deweloper z Lublina przygotował własną aplikację na iOS dla dorosłych członków koła ogrodniczego. Aplikacja podpowiada sezonową listę prac, takich jak przygotowanie grządek, podlewanie czy porządkowanie narzędzi. Wybór listy zależy od miesiąca i od tego, na której półkuli znajduje się użytkownik. Aby sprawdzić, czy aplikacja nie zakłada, że styczeń wszędzie oznacza zimę, deweloper korzysta z <a href="https://alinkgram.com/pl/space/#environment">ALink Space</a>.</p>
+
+<h2>Trzy ROM-y z tą samą datą</h2>
+
+<p>Tworzy trzy ROM-y: „Północ”, „Południe” i „Równik”. W każdym instaluje ten sam niezaszyfrowany pakiet swojej aplikacji. Ustawia we wszystkich język polski, strefę czasową UTC oraz datę 15 stycznia, godzinę 12:00. Zmienia tylko lokalizację wirtualną, wskazując na mapie miejsce w Polsce, w południowej części Nowej Zelandii i w pobliżu równika w Ekwadorze.</p>
+
+<p>Aplikacja dewelopera korzysta z uproszczonego podziału sezonów według półkul. To założenie jego własnego projektu, a nie opis pogody dostarczany przez ALink Space. Dlatego zapisuje oczekiwany wynik przed uruchomieniem próby: lista zimowa na północy, lista letnia na południu, a w pobliżu równika prośba o ręczny wybór rodzaju prac.</p>
+
+<h2>Sprawdzanie ręcznego wyboru</h2>
+
+<p>W ROM-ie południowym dodaje notatkę testową „sprawdź podlewanie”. W ROM-ie równikowym wybiera ręcznie inną listę. Każdy ROM ma własne aplikacje i dane, więc może później wrócić do północnego i sprawdzić, czy nie pojawiły się tam żadne z tych wpisów.</p>
+
+<p>Następnie zmienia lokalizację w ROM-ie równikowym na punkt na północy. Chce zobaczyć, czy jego aplikacja zachowa ręczny wybór użytkownika. Jeśli lista zmieni się bez pytania, zapisuje to jako błąd do poprawienia. Sprawdza też zachowanie po ponownym otwarciu aplikacji. Ustawienia ROM-u dotyczą tylko aplikacji znajdujących się w nim i nie zmieniają ustawień samego iPhone’a lub iPada.</p>
+
+<h2>Powtórzenie próby w lipcu</h2>
+
+<p>Przed kolejnymi zmianami tworzy migawki ROM-ów. Potem ustawia datę 15 lipca i powtarza sprawdzenie dla północy i południa. Jeśli coś pójdzie niezgodnie z planem, wraca do migawki i zaczyna od znanego stanu. Może też wyeksportować cały ROM do pliku jako kopię zapasową.</p>
+
+<p>Na iPadzie aplikacje w ROM-ie otwierają się w oknach, które można przesuwać i zmieniać ich rozmiar. Deweloper może w ten sposób umieścić swoją aplikację obok drugiej własnej aplikacji z listą kontrolną testów.</p>
+
+<h2>Jak zainstalować i o czym pamiętać</h2>
+
+<p>ALink Space nie jest maszyną wirtualną. Aplikacje działają bezpośrednio na urządzeniu. Wirtualna lokalizacja służy tutaj do sprawdzania zachowania aplikacji; nie dostarcza rzeczywistych danych pogodowych ani nie zastępuje testów na różnych fizycznych urządzeniach.</p>
+
+<p>ALink Space 1.1.9 wymaga iPhone’a lub iPada z systemem iOS 15 lub nowszym, a okna są dostępne na iPadOS. Program można zainstalować przez TrollStore albo podpisać osobistym Apple ID lub certyfikatem dewelopera. Pakiet i opis znajdują się na <a href="https://alinkgram.com/pl/space/#download">stronie pobierania ALink Space</a>. Trzeba mieć prawo do używania instalowanych pakietów IPA, ponieważ ALink Space nie dostarcza aplikacji. Nie każda aplikacja działa poprawnie, a zaszyfrowane aplikacje pobrane z App Store nie uruchomią się. Czas ważności podpisu zależy od wybranej metody, a niektóre funkcje wymagają licencji przypisanej do urządzenia.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
