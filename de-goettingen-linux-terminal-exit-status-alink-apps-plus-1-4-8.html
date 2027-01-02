@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wenig Ausgabe, aber fehlerhaft? Exit-Status im Linux-Terminal von ALink Apps+ üben</title>
+<meta name="description" content="Eine Gruppe Erwachsener in Göttingen lernt gemeinsam die Grundlagen der Kommandozeile. Eine Teilnehmerin ist überzeugt, dass ein Befehl erfolgreich war, wenn er keine…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/de-goettingen-linux-terminal-exit-status-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Wenig Ausgabe, aber fehlerhaft? Exit-Status im Linux-Terminal von ALink Apps+ üben</h1>
+<p class="note">Offenlegung: Ich bin der Entwickler, Chao Zhang. Das folgende Szenario ist ein angenommenes Beispiel.</p>
+
+<p>Eine Gruppe Erwachsener in Göttingen lernt gemeinsam die Grundlagen der Kommandozeile. Eine Teilnehmerin ist überzeugt, dass ein Befehl erfolgreich war, wenn er keine Fehlermeldung ausgibt. Für das nächste Treffen möchte der Leiter eine kurze Übung vorbereiten, bei der die Teilnehmenden zwischen der sichtbaren Ausgabe und dem Exit-Status eines Befehls unterscheiden. Er nutzt dafür sein iPad und ALink Apps+.</p>
+
+<h2>Installation vor dem Treffen</h2>
+
+<p>ALink Apps+ 1.4.8 läuft auf iPhone und iPad ab iOS 15. Die App startet Android-Apps aus eigenen APK-Dateien und enthält ein Linux-Terminal. Für Android ist eine Lizenz erforderlich, die an das jeweilige Gerät gebunden ist. Das Paket von der offiziellen Website lässt sich über TrollStore installieren, sofern die iOS-Version TrollStore unterstützt. Alternativ kann man es mit dem eigenen Apple-Developer-Konto signieren. Dafür muss das Gerät vorher mit seiner UDID zum Konto hinzugefügt werden. Ohne die auf der Website beschriebenen zusätzlichen Berechtigungen laufen Android-Apps in einem langsameren Kompatibilitätsmodus mit weniger Arbeitsspeicher. Außerdem arbeitet die Version mit Entwicklersignatur langsamer als die Installation über TrollStore. Weitere Hinweise stehen in der <a href="https://alinkgram.com/de/apps/plus/#install">Installationsanleitung für ALink Apps+</a>.</p>
+
+<h2>Drei kurze Versuche im Terminal</h2>
+
+<p>Der Leiter öffnet das Linux-Terminal und verwendet eine Shell, die die übliche Schreibweise mit $? unterstützt. Zuerst gibt er ein:</p>
+
+<p>printf 'Fertig\n'; echo $?</p>
+
+<p>Die Gruppe sieht das Wort „Fertig“ und danach den Status 0. Im zweiten Versuch verwendet er einen Befehl, der absichtlich einen Fehler meldet:</p>
+
+<p>false; echo $?</p>
+
+<p>Diesmal erscheint nur der Status, hier 1. Dieser Vergleich zeigt, dass das Fehlen einer Fehlermeldung allein nichts über den Erfolg aussagt. Im dritten Versuch schreibt er eine Erfolgsmeldung und lässt den Befehl trotzdem mit einem Fehler enden. In einer Subshell geht das so:</p>
+
+<p>( printf 'Prüfung abgeschlossen\n'; exit 2 ); echo $?</p>
+
+<p>Nun steht unter dem freundlichen Text eine 2. Die Teilnehmenden notieren zu jedem Versuch getrennt, was angezeigt wurde und welchen Status sie erhalten haben.</p>
+
+<h2>Eine typische Stolperfalle</h2>
+
+<p>Danach erklärt der Leiter, warum er den Status direkt hinter dem untersuchten Befehl abfragt. Gibt man zwischen beiden einen weiteren Befehl ein, überschreibt dieser den vorherigen Wert von $?. Wer mehrere Schritte untersuchen möchte, sollte den Wert deshalb sofort in einer Variablen speichern, zum Beispiel mit false; status=$?, und ihn erst anschließend ausgeben.</p>
+
+<p>Für die eigene Übung hat der Leiter außerdem eine einfache Android-Quiz-App geschrieben und installiert deren APK in ALink Apps+. Eine Frage im Quiz enthält eine Befehlsfolge. Die Teilnehmenden sagen zunächst den Status voraus, probieren die Folge im Terminal aus und kehren über die Ansicht der letzten Apps zum Quiz zurück. Zusätzliche Werkzeuge sind für diese Übung nicht nötig. Welche weiteren Programme im Terminal vorhanden sind, sollte man vor einer erweiterten Übung prüfen.</p>
+
+<p>Diese Beispiele verändern keine vorhandenen Dateien. Für spätere Übungen empfiehlt der Leiter trotzdem, mit eigens angelegten Testdateien zu arbeiten. Wie schnell sich die App bedienen lässt, hängt auch von der gewählten Installationsart ab; die hier gezeigten Werte sind Beispiele für das erwartete Verhalten der Befehle und keine Messwerte. Einen Überblick über das Terminal und die Android-Funktionen bietet die <a href="https://alinkgram.com/de/apps/plus/#features">deutsche Seite zu ALink Apps+</a>.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
