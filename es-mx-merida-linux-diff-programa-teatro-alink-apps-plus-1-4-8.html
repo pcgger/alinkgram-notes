@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mérida: comparar dos versiones de un programa de teatro con diff en ALink Apps+</title>
+<meta name="description" content="Imagina que una persona adulta coordina la presentación de un grupo de teatro comunitario en Mérida. Tiene el programa de la semana anterior y otro que acaba de recibir por…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/es-mx-merida-linux-diff-programa-teatro-alink-apps-plus-1-4-8.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Mérida: comparar dos versiones de un programa de teatro con diff en ALink Apps+</h1>
+<p class="note">Aviso: soy el desarrollador, Chao Zhang. Lo que sigue es un ejemplo hipotético.</p>
+
+<p>Imagina que una persona adulta coordina la presentación de un grupo de teatro comunitario en Mérida. Tiene el programa de la semana anterior y otro que acaba de recibir por mensaje. Los dos parecen casi iguales, pero necesita saber si cambió alguna escena antes de copiar el programa nuevo en su aplicación Android de ensayos. Puede preparar una comparación pequeña en la terminal Linux incluida en ALink Apps+.</p>
+
+<h2>Instalación y preparación</h2>
+
+<p><a href="https://alinkgram.com/es/apps/plus/">ALink Apps+ 1.4.8</a> ejecuta aplicaciones Android en iPhone y iPad a partir de los archivos APK del usuario. Requiere iOS 15 o posterior y el paquete ocupa unos 554 MB. Se puede descargar desde el sitio web y abrir con TrollStore desde la app Archivos, si la versión de iOS admite TrollStore. También se puede firmar con una cuenta propia de desarrollador, registrando antes el UDID del dispositivo y creando un perfil con las capacidades Extended Virtual Addressing e Increased Memory Limit. Sin ellas, las apps Android funcionan en modo de compatibilidad. La plataforma Android requiere una licencia.</p>
+
+<p>En este ejemplo, la coordinadora crea en la terminal una carpeta nueva con mkdir programa y entra en ella con cd programa. Guarda la versión anterior escribiendo printf 'apertura\nescena uno\nintermedio\nescena dos\n' &gt; anterior.txt. Para la versión revisada usa printf 'apertura\nescena uno\nintermedio largo\nescena dos\n' &gt; revisado.txt. Si algún comando no está disponible en su entorno, conviene anotarlo y elegir otra forma de comparar los textos.</p>
+
+<h2>Leer lo que muestra diff</h2>
+
+<p>Al ejecutar diff -u anterior.txt revisado.txt, la terminal muestra las líneas eliminadas con un signo menos y las añadidas con un signo más, junto con algunas líneas de contexto. En estos datos, intermedio aparece reemplazado por intermedio largo. Comparar los archivos no modifica ninguno de los dos originales.</p>
+
+<p>Después puede repetir el ejercicio con una diferencia menos visible. Crea otro archivo con printf 'apertura \nescena uno\nintermedio\nescena dos\n' &gt; espacio.txt, dejando un espacio después de apertura. Al compararlo con anterior.txt, diff también señala ese cambio. Esto ayuda a distinguir una modificación del contenido de un espacio escrito por descuido. La opción diff -u -w anterior.txt espacio.txt ignora todas las diferencias de espacios en blanco; sirve para revisar el texto, pero es mejor usar primero la comparación normal para saber que la diferencia existe.</p>
+
+<h2>Llevar el cambio a la aplicación</h2>
+
+<p>Una vez confirmado el cambio con quien envió el programa, la coordinadora abre su propia aplicación Android de ensayos, instalada desde su APK. Si la aplicación tiene un campo de texto, puede copiar la línea corregida mediante el portapapeles compartido entre iOS y Android. Con el botón de aplicaciones recientes puede revisar qué aplicaciones siguen abiertas y regresar a la terminal para conservar a mano ambas versiones.</p>
+
+<p>La comparación encuentra diferencias entre textos; no decide cuál programa es el correcto. Por eso conviene guardar los dos archivos hasta que el grupo confirme la versión definitiva. Las <a href="https://alinkgram.com/es/apps/plus/#install">opciones de instalación</a> describen los requisitos, y la página también explica que los archivos y lo que se escribe permanecen en el dispositivo.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>

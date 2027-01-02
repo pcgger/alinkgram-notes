@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trieste: preparare il Dock di un iPad per una visita guidata con ALink Space</title>
+<meta name="description" content="Immaginiamo che a Trieste un gruppo di volontari adulti organizzi una visita guidata in un piccolo museo di strumenti nautici. Durante la visita usano un iPad con alcune…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pcgger.github.io/alinkgram-notes/it-trieste-dock-ipad-visita-museo-alink-space-1-1-9.html">
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 44rem; margin: 2rem auto; padding: 0 1.25rem; }
+nav { font-size: .9rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.55rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+ul, ol { padding-left: 1.25rem; }
+a { overflow-wrap: anywhere; }
+.note { border-left: 3px solid #8886; padding: .5rem .9rem; margin: 1.2rem 0; font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; border-top: 1px solid #8883; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://pcgger.github.io/alinkgram-notes/">← ALinkgram notes</a></nav>
+<article>
+<h1>Trieste: preparare il Dock di un iPad per una visita guidata con ALink Space</h1>
+<p class="note">Nota di trasparenza: sono lo sviluppatore, Chao Zhang. La situazione descritta è un esempio fittizio.</p>
+
+<p>Immaginiamo che a Trieste un gruppo di volontari adulti organizzi una visita guidata in un piccolo museo di strumenti nautici. Durante la visita usano un iPad con alcune applicazioni: una mappa delle sale, un catalogo degli strumenti, un lettore di documenti e un'app per registrare le domande del pubblico. Se ogni volontario cerca le app in un punto diverso, le spiegazioni si interrompono spesso. Una persona del gruppo decide quindi di preparare il Dock prima dell'incontro.</p>
+
+<h2>Creare un ambiente per la visita</h2>
+
+<p>In <a href="https://alinkgram.com/it/space/">ALink Space 1.1.9</a> ogni ROM è un dispositivo separato, con la propria schermata Home, le proprie app e i propri dati. Non è una macchina virtuale: le app vengono eseguite in modo nativo. Il volontario crea una ROM chiamata Visita museo e vi installa le applicazioni necessarie. Può installare lo stesso catalogo anche in un'altra ROM, usata per le prove, mantenendo separati i dati delle due copie.</p>
+
+<p>ALink Space non fornisce applicazioni. Occorre importare da File, oppure scaricare da un URL, pacchetti .ipa non cifrati che si ha il diritto di usare. Serve un iPhone o un iPad con iOS 15 o successivo. L'app si installa con TrollStore oppure firmandola con il proprio Apple ID o un certificato sviluppatore; durata e limiti dipendono dal metodo scelto. Non tutte le app funzionano correttamente, e quelle cifrate scaricate dall'App Store non possono essere eseguite.</p>
+
+<h2>Distinguere le parti del Dock</h2>
+
+<p>Sul grande schermo dell'iPad, il Dock contiene le app fissate, quelle usate di recente e la Libreria app. Il volontario tiene fissate la mappa e il catalogo, cioè le due app che aprirà all'inizio di quasi ogni sala. Il lettore di documenti serve soltanto davanti a una bussola particolare, quindi non deve per forza occupare un posto tra le app fissate: lo potrà cercare nella Libreria app.</p>
+
+<p>Durante una prova apre prima la mappa, poi il catalogo, il lettore e l'app delle domande. Osserva come cambiano le app recenti rispetto a quelle fissate. Annota su un foglio quali passaggi richiedono un ritorno alla mappa, per spiegare la sequenza agli altri volontari senza confondere un'app appena usata con una scelta stabile del Dock.</p>
+
+<h2>Provare la spiegazione con più finestre</h2>
+
+<p>Le app della ROM su iPad si aprono in finestre. Il volontario affianca la mappa e il catalogo, ridimensiona le finestre e verifica che le scritte restino leggibili. Quando deve mostrare la registrazione delle domande, riduce a icona il catalogo. Queste funzioni per iPad dipendono da iPadOS, come indicato nella sezione <a href="https://alinkgram.com/it/space/#ipad">ALink Space per iPad</a>.</p>
+
+<p>Prima di modificare ancora la disposizione, crea un'istantanea della ROM. Se una prova successiva rende il percorso meno chiaro, può tornare a quel momento. Esporta inoltre la ROM in un file come copia di sicurezza. Terminata la prova, consegna ai colleghi soltanto le indicazioni sulla visita: il Dock è un aiuto per trovare le app, mentre l'ordine delle spiegazioni resta una decisione del gruppo.</p>
+</article>
+<footer>
+<p>Chao Zhang</p>
+</footer>
+</body>
+</html>
